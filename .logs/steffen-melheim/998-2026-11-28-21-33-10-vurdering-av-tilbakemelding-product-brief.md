@@ -3,19 +3,20 @@
 ## 2026-11-28 kl. 21:33 — Steffen Melheim
 
 ### Oppgave
-Se på forslagene til ny product brief i tilbakemeldingen fra faglærer og gi en vurdering av dem.
+Se på forslagene til ny product brief i tilbakemeldingen fra faglærer, gi en vurdering av dem, og deretter oppdatere `brief.md` slik at den følger tilbakemeldingen strengt.
 
 ### Plan
 - Lese tilbakemeldingen (`tilbakemelding-product-brief.md`, datert 2026-10-06) mot `brief.md`, `addendum.md` og `.memlog.md`.
 - Vurdere hvilke forslag som bør følges, og hva tilbakemeldingen ikke dekker.
+- Skrive om `brief.md` etter tilbakemeldingen, uten egne tillegg utover det den krever.
 
 ### Resultat
-- Anbefaling: følge alle tre hovedendringene (v1 for én bruker, funksjonelle suksesskriterier, forretningsmodellen ut av v1).
-- Må tas med i revisjonen: «What Makes This Different», problemet og løsningen bygger på konkurranse mot venner og må skrives om når dueller flyttes ut av v1.
-- Eksempelkriteriene bør presiseres (testdokument av en viss lengde, sidehenvisning bare for PDF, mock-modus for automatiske tester).
-- Briefen er ikke endret.
+- Anbefalte å følge de tre hovedendringene. Brukeren valgte å følge tilbakemeldingen strengt.
+- `brief.md` oppdatert (ukommittert): v1 for én bruker, neste trinn med venner, ikke-samtidige dueller og ledertavle, funksjonelle suksesskriterier, regler for XP og streak, konkret studentsituasjon, mobilflyt, tekniske valg (testmodus, testbruker, `.env`, testnotater), forretningsmodellen flyttet til Vision, og begrunnelse for redusert omfang.
+- Tolkninger: brukerkonto er beholdt i v1 (tilbakemeldingen ber om ferdige testbrukere), KI-sammendrag er tatt ut av v1 (ikke med i foreslått minimal v1), og verdiene i XP-/streak-reglene er foreslått av KI og merket `[ASSUMPTION]`.
+- `.env` er allerede dekket av `.gitignore`.
 
 ### Åpne punkter
-- Revidere `brief.md` etter tilbakemeldingen før PRD lages.
-- Avklare innleveringsfrist, siden den avgjør om asynkrone dueller skal stå som neste trinn eller bare i visjonen.
-- Beslutte om v1 skal ha innlogging og KI-sammendrag.
+- Bekrefte verdiene i XP- og streak-reglene i `brief.md`.
+- Velge KI-tjeneste (med testmodus) og webstakk før PRD.
+- Lage testnotater med forventede spørsmål.
