@@ -17,10 +17,10 @@ Se på forslagene til ny product brief i tilbakemeldingen fra faglærer, gi en v
 - `.env` er allerede dekket av `.gitignore`.
 - Brukeren besluttet at alt av typen «hvis tid» kuttes, og at prosjektet maks skal ha middels vanskelighetsgrad. `brief.md` er endret deretter (commit `b7ce84a`, pushet til `origin/main` på brukerens forespørsel, uten de to foreslåtte tekstrettelsene): «Next Step» er fjernet, venner, dueller og ledertavler står under «Not Included», og konkurransepunktene, risikoene og overskriftene er skrevet om. Daglig KI-grense og feilrapportering er tatt ut av risikoteksten siden de ikke er i omfanget. Dette erstatter v1/neste-trinn-inndelingen over.
 - Kontrollerte `brief.md` mot tilbakemeldingen: «Endre»-punktene i briefen er rettet. Bevisst avvik: ingen «neste trinn». Hullene står under åpne punkter.
-- Brukeren valgte OpenRouter som KI-tjeneste. Setningen om OpenRouter og testmodus er lagt inn under «Technical Choices» i `brief.md` (ukommittert).
+- Brukeren valgte OpenRouter som KI-tjeneste. Setningen om OpenRouter og testmodus er lagt inn under «Technical Choices» i `brief.md` (commit `b77d4c5`, pushet til `origin/main` på brukerens forespørsel). Valg av webstakk utsettes til arkitektursteget; PRD kan lages først.
 
 ### Åpne punkter
 - Bekrefte verdiene i XP- og streak-reglene i `brief.md`.
-- Velge webstakk før PRD.
+- Velge webstakk i arkitektursteget.
 - Lage testnotater med forventede spørsmål.
 - Rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell.

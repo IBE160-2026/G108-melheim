@@ -9,4 +9,4 @@
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — lage testnotater med forventede spørsmål
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beskrive hva testmodusen returnerer i `brief.md` (løst 2026-11-28)
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell
-- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge webstakk før PRD
+- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge webstakk i arkitektursteget
