@@ -13,6 +13,8 @@ Oppfølging, prompt: «jeg må adde fien en plass slik a den alltid leses av ai-
 
 Oppfølging, prompt: «yes» (svar på om filene skulle committes og refleksjonsrapporten legges inn i tidsplanen)
 
+Oppfølging, prompt: «its no problem that this is public»
+
 ### Plan
 - Lese sensorveiledningen for del 1 (7 sider).
 - Sammenligne den med dagens repo: historikk, planleggingsdokumenter, logger og `.gitignore`.
@@ -21,6 +23,7 @@ Oppfølging, prompt: «yes» (svar på om filene skulle committes og refleksjons
 - Vurdere om veiledningen hører hjemme i README eller som hel fil i repoet, og sjekke om BMAD-skillene kan laste faste dokumenter.
 - Legge PDF-en og en tekstversjon i `.docs/course/`, og importere tekstversjonen i `CLAUDE.md`.
 - Oppdatere tidsplanen og committe veiledning, `CLAUDE.md` og sjekkliste på en egen branch.
+- Registrere avklaringen om offentlig repo.
 
 ### Resultat
 - Anbefalte: korte regler i `CLAUDE.md` og en egen sjekkliste, kriteriene som inndata til hvert BMAD-steg, sporbarhet fra krav til test og commit, branch og pull request per story, og en «prøvesensur» fra ren klone før levering.
@@ -38,9 +41,9 @@ Oppfølging, prompt: «yes» (svar på om filene skulle committes og refleksjons
 - Godtatt: brukeren godkjente commit og tid til refleksjonsrapporten. Tidsplanen i sjekklisten har fått egen kolonne for rapporten.
 - Branch `docs/sensorveiledning`: commit `1367513` (veiledning) og `4f2a5d0` (regler, sjekkliste, tidsplan). Dette erstatter «ikke committet» over. Ikke pushet.
 - Sjekket med `gh`: GitHub-repoet er offentlig.
+- Korrigert av brukeren: det er ikke noe problem at sensorveiledningen blir offentlig. Ikke pushet; push og pull request er ikke bedt om ennå.
 
 ### Åpne punkter
 - PRD må beskrive en testmodus der kjerneflyten (last opp PDF, få flashcards med sidehenvisning) virker uten API-nøkkel.
 - Bekrefte den foreslåtte tidsplanen i `.docs/assessment-checklist.md`.
 - Bekrefte i en ny økt (`/memory`) at sensorveiledningen lastes via `CLAUDE.md`.
-- Avklare med faglærer om sensorveiledningen kan ligge i det offentlige repoet, før branchen pushes.
