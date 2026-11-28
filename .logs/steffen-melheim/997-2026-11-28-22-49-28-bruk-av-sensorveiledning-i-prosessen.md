@@ -11,6 +11,8 @@ Oppfølging, prompt: «er dette beste måten å utnytte denne på? den burde ikk
 
 Oppfølging, prompt: «jeg må adde fien en plass slik a den alltid leses av ai-en for hver melding som sendes så den kan ha den i nakhodet»
 
+Oppfølging, prompt: «yes» (svar på om filene skulle committes og refleksjonsrapporten legges inn i tidsplanen)
+
 ### Plan
 - Lese sensorveiledningen for del 1 (7 sider).
 - Sammenligne den med dagens repo: historikk, planleggingsdokumenter, logger og `.gitignore`.
@@ -18,6 +20,7 @@ Oppfølging, prompt: «jeg må adde fien en plass slik a den alltid leses av ai-
 - Legge vurderingsregler i `CLAUDE.md` og lage en kort sjekkliste i `.docs/`.
 - Vurdere om veiledningen hører hjemme i README eller som hel fil i repoet, og sjekke om BMAD-skillene kan laste faste dokumenter.
 - Legge PDF-en og en tekstversjon i `.docs/course/`, og importere tekstversjonen i `CLAUDE.md`.
+- Oppdatere tidsplanen og committe veiledning, `CLAUDE.md` og sjekkliste på en egen branch.
 
 ### Resultat
 - Anbefalte: korte regler i `CLAUDE.md` og en egen sjekkliste, kriteriene som inndata til hvert BMAD-steg, sporbarhet fra krav til test og commit, branch og pull request per story, og en «prøvesensur» fra ren klone før levering.
@@ -32,9 +35,12 @@ Oppfølging, prompt: «jeg må adde fien en plass slik a den alltid leses av ai-
 - `CLAUDE.md` importerer tekstversjonen med `@`, så den lastes i hver ny økt.
 - Ordsammenligning mot PDF-teksten: avvik bare i sidehoder/-bunner, gjentatte tabelloverskrifter, nummerering og innledende merknad.
 - Ikke committet. At importen lastes er ikke prøvd i en ny økt.
+- Godtatt: brukeren godkjente commit og tid til refleksjonsrapporten. Tidsplanen i sjekklisten har fått egen kolonne for rapporten.
+- Branch `docs/sensorveiledning`: commit `1367513` (veiledning) og `4f2a5d0` (regler, sjekkliste, tidsplan). Dette erstatter «ikke committet» over. Ikke pushet.
+- Sjekket med `gh`: GitHub-repoet er offentlig.
 
 ### Åpne punkter
 - PRD må beskrive en testmodus der kjerneflyten (last opp PDF, få flashcards med sidehenvisning) virker uten API-nøkkel.
 - Bekrefte den foreslåtte tidsplanen i `.docs/assessment-checklist.md`.
-- Sette av tid til refleksjonsrapporten (frist 15. desember 2026) i tidsplanen i `.docs/assessment-checklist.md`.
 - Bekrefte i en ny økt (`/memory`) at sensorveiledningen lastes via `CLAUDE.md`.
+- Avklare med faglærer om sensorveiledningen kan ligge i det offentlige repoet, før branchen pushes.
