@@ -20,3 +20,4 @@
 - [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — beslutte om sensorveiledningen (PDF) skal inn i `.docs/` (løst 2026-11-28)
 - [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — bekrefte i en ny økt (`/memory`) at sensorveiledningen lastes via `CLAUDE.md`
 - [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — avklare med faglærer om sensorveiledningen kan ligge i det offentlige repoet, før `docs/sensorveiledning` pushes (løst 2026-11-28: brukeren bekreftet at det er greit)
+- [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — notere i brief-ens `.memlog.md`/`addendum.md` at flerspiller er kuttet, før PRD lages
