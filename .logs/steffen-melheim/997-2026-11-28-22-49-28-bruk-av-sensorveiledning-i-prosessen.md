@@ -15,6 +15,8 @@ Oppfølging, prompt: «yes» (svar på om filene skulle committes og refleksjons
 
 Oppfølging, prompt: «its no problem that this is public»
 
+Oppfølging, prompt: «yes» (svar på om branchen skulle pushes og pull request åpnes)
+
 ### Plan
 - Lese sensorveiledningen for del 1 (7 sider).
 - Sammenligne den med dagens repo: historikk, planleggingsdokumenter, logger og `.gitignore`.
@@ -24,6 +26,7 @@ Oppfølging, prompt: «its no problem that this is public»
 - Legge PDF-en og en tekstversjon i `.docs/course/`, og importere tekstversjonen i `CLAUDE.md`.
 - Oppdatere tidsplanen og committe veiledning, `CLAUDE.md` og sjekkliste på en egen branch.
 - Registrere avklaringen om offentlig repo.
+- Kontrollere innholdet, pushe `docs/sensorveiledning` og åpne pull request mot `main`.
 
 ### Resultat
 - Anbefalte: korte regler i `CLAUDE.md` og en egen sjekkliste, kriteriene som inndata til hvert BMAD-steg, sporbarhet fra krav til test og commit, branch og pull request per story, og en «prøvesensur» fra ren klone før levering.
@@ -42,6 +45,8 @@ Oppfølging, prompt: «its no problem that this is public»
 - Branch `docs/sensorveiledning`: commit `1367513` (veiledning) og `4f2a5d0` (regler, sjekkliste, tidsplan). Dette erstatter «ikke committet» over. Ikke pushet.
 - Sjekket med `gh`: GitHub-repoet er offentlig.
 - Korrigert av brukeren: det er ikke noe problem at sensorveiledningen blir offentlig. Ikke pushet; push og pull request er ikke bedt om ennå.
+- Godtatt: push og pull request. Branchen er pushet og https://github.com/IBE160-2026/G108-melheim/pull/1 er åpnet (ikke merget; brukeren ser over og merger).
+- Før push: ingen treff i et enkelt mønstersøk etter hemmeligheter i endringene.
 
 ### Åpne punkter
 - PRD må beskrive en testmodus der kjerneflyten (last opp PDF, få flashcards med sidehenvisning) virker uten API-nøkkel.
