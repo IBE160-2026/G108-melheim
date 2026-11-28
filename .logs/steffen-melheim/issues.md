@@ -7,3 +7,5 @@
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — bekrefte verdiene i XP- og streak-reglene i `brief.md`
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge KI-tjeneste (med testmodus) og webstakk før PRD
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — lage testnotater med forventede spørsmål
+- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beskrive hva testmodusen returnerer i `brief.md`
+- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell

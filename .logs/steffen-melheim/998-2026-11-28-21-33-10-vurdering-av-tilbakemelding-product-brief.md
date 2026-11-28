@@ -16,8 +16,11 @@ Se på forslagene til ny product brief i tilbakemeldingen fra faglærer, gi en v
 - Tolkninger: brukerkonto er beholdt i v1 (tilbakemeldingen ber om ferdige testbrukere), KI-sammendrag er tatt ut av v1 (ikke med i foreslått minimal v1), og verdiene i XP-/streak-reglene er foreslått av KI og merket `[ASSUMPTION]`.
 - `.env` er allerede dekket av `.gitignore`.
 - Brukeren besluttet at alt av typen «hvis tid» kuttes, og at prosjektet maks skal ha middels vanskelighetsgrad. `brief.md` er endret deretter (ukommittert): «Next Step» er fjernet, venner, dueller og ledertavler står under «Not Included», og konkurransepunktene, risikoene og overskriftene er skrevet om. Daglig KI-grense og feilrapportering er tatt ut av risikoteksten siden de ikke er i omfanget. Dette erstatter v1/neste-trinn-inndelingen over.
+- Kontrollerte `brief.md` mot tilbakemeldingen: «Endre»-punktene i briefen er rettet. Bevisst avvik: ingen «neste trinn». Hullene står under åpne punkter.
 
 ### Åpne punkter
 - Bekrefte verdiene i XP- og streak-reglene i `brief.md`.
 - Velge KI-tjeneste (med testmodus) og webstakk før PRD.
 - Lage testnotater med forventede spørsmål.
+- Beskrive hva testmodusen returnerer i `brief.md`.
+- Rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell.
