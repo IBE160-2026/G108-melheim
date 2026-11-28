@@ -97,7 +97,7 @@ The website is for one student at a time, with no interaction between users.
 ## Technical Choices
 
 - One simple web stack, with no real-time technology or payment solution.
-- The AI service is not yet chosen. It must be possible to replace it with the test mode.
+- The AI service is OpenRouter, which gives access to several AI models through one API key. Without a key, the website runs in test mode and returns ready-made flashcards and quiz questions.
 - API keys are stored in a `.env` file that is kept out of Git.
 - Test notes with expected questions are kept in their own folder, so the quality of the AI questions can be checked.
 
