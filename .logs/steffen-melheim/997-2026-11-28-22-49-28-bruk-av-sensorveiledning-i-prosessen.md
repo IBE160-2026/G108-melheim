@@ -21,6 +21,10 @@ Oppfølging, prompt: «kan ikke du bare gjøre det?» (svar på å se over og me
 
 Oppfølging, prompt: «yes» (svar på om branchen skulle pushes, få pull request og merges, og om notat om flerspiller skulle legges til)
 
+Oppfølging, prompt: «/bmad-help» (status og neste steg)
+
+Oppfølging, prompt: «OK merge the branch if you think it looks ok»
+
 ### Plan
 - Lese sensorveiledningen for del 1 (7 sider).
 - Sammenligne den med dagens repo: historikk, planleggingsdokumenter, logger og `.gitignore`.
@@ -33,6 +37,7 @@ Oppfølging, prompt: «yes» (svar på om branchen skulle pushes, få pull reque
 - Kontrollere innholdet, pushe `docs/sensorveiledning` og åpne pull request mot `main`.
 - Merge pull request #1 med merge-commit, oppdatere `main` og committe BMAD-filer og brief-notater på egen branch.
 - Pushe, åpne og merge pull request for BMad-filene, og merke redusert omfang i brief-notatene på ny branch.
+- Se status for BMad-flyten, gå gjennom diffen på `docs/merk-endret-omfang` og merge den via pull request.
 
 ### Resultat
 - Anbefalte: korte regler i `CLAUDE.md` og en egen sjekkliste, kriteriene som inndata til hvert BMAD-steg, sporbarhet fra krav til test og commit, branch og pull request per story, og en «prøvesensur» fra ren klone før levering.
@@ -58,8 +63,12 @@ Oppfølging, prompt: «yes» (svar på om branchen skulle pushes, få pull reque
 - Observert: `addendum.md` og `.memlog.md` er fra september og beskriver fortsatt flerspiller, som senere er kuttet.
 - Godtatt: PR #2 (https://github.com/IBE160-2026/G108-melheim/pull/2) åpnet og merget av Claude (`4d39475`), uten registrert gjennomgang.
 - Branch `docs/merk-endret-omfang`: datert notat i `addendum.md` og ny linje i `.memlog.md`; tidligere tekst er beholdt. Ikke pushet.
+- `/bmad-help`: product brief finnes (fortsatt `draft`); neste påkrevde steg er PRD. Anbefalinger, ikke utført: flytte eller fjerne `technology.md`, avklare XP-/streak-regler og testmodus i PRD, rydde i briefen.
+- Gjennomgang før merge (Claude, hele diffen mot `main`): kun dokumentasjon i 4 filer, `git diff --check` uten funn, ingen hemmeligheter sett, notatet stemmer med omfanget i `brief.md`. Ingen feil funnet som måtte rettes. Ingen tester å kjøre.
+- Godtatt: push, pull request og merge. https://github.com/IBE160-2026/G108-melheim/pull/3 er åpnet; merges med merge-commit etter at denne loggen er pushet. Dette erstatter «ikke pushet» over. Ingen egen menneskelig gjennomgang er registrert.
+- Bekreftet at sensorveiledningen lastes via `CLAUDE.md`: innholdet lå i konteksten i en ny økt.
 
 ### Åpne punkter
 - PRD må beskrive en testmodus der kjerneflyten (last opp PDF, få flashcards med sidehenvisning) virker uten API-nøkkel.
 - Bekrefte den foreslåtte tidsplanen i `.docs/assessment-checklist.md`.
-- Bekrefte i en ny økt (`/memory`) at sensorveiledningen lastes via `CLAUDE.md`.
+- Avklare i PRD om ny gjennomføring av samme quiz gir XP, og hva som teller som en fullført flashcard-runde.
