@@ -10,7 +10,9 @@
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beskrive hva testmodusen returnerer i `brief.md` (løst 2026-11-28)
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge webstakk i arkitektursteget
-- [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — notere innleveringsfristen i prosjektet
-- [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — beslutte om sensorveiledningen skal inn i prosjektet (regler i `CLAUDE.md` og sjekkliste)
+- [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — notere innleveringsfristen i prosjektet (løst 2026-11-28)
+- [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — beslutte om sensorveiledningen skal inn i prosjektet (regler i `CLAUDE.md` og sjekkliste) (løst 2026-11-28)
 - [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — beskrive i PRD en testmodus der kjerneflyten med opplastet PDF virker uten API-nøkkel
-- [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — lagre prompts ordrett i sesjonsloggene, med hva som ble godtatt, avvist eller rettet
+- [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — lagre prompts ordrett i sesjonsloggene, med hva som ble godtatt, avvist eller rettet (løst 2026-11-28)
+- [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — bekrefte den foreslåtte tidsplanen i `.docs/assessment-checklist.md`
+- [ ] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — avklare fristen for refleksjonsrapporten (30 %) og sette av tid til den
