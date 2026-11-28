@@ -15,6 +15,7 @@ Se på forslagene til ny product brief i tilbakemeldingen fra faglærer, gi en v
 - `brief.md` oppdatert (commit `293976c`, pushet til `origin/main` på brukerens forespørsel, sammen med loggcommitene): v1 for én bruker, neste trinn med venner, ikke-samtidige dueller og ledertavle, funksjonelle suksesskriterier, regler for XP og streak, konkret studentsituasjon, mobilflyt, tekniske valg (testmodus, testbruker, `.env`, testnotater), forretningsmodellen flyttet til Vision, og begrunnelse for redusert omfang.
 - Tolkninger: brukerkonto er beholdt i v1 (tilbakemeldingen ber om ferdige testbrukere), KI-sammendrag er tatt ut av v1 (ikke med i foreslått minimal v1), og verdiene i XP-/streak-reglene er foreslått av KI og merket `[ASSUMPTION]`.
 - `.env` er allerede dekket av `.gitignore`.
+- Brukeren besluttet at alt av typen «hvis tid» kuttes, og at prosjektet maks skal ha middels vanskelighetsgrad. `brief.md` er endret deretter (ukommittert): «Next Step» er fjernet, venner, dueller og ledertavler står under «Not Included», og konkurransepunktene, risikoene og overskriftene er skrevet om. Daglig KI-grense og feilrapportering er tatt ut av risikoteksten siden de ikke er i omfanget. Dette erstatter v1/neste-trinn-inndelingen over.
 
 ### Åpne punkter
 - Bekrefte verdiene i XP- og streak-reglene i `brief.md`.
