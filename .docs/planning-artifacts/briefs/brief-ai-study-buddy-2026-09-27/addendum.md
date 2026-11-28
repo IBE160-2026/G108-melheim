@@ -1,12 +1,16 @@
 ---
 title: "Addendum: AI Study Buddy Product Brief"
 created: 2026-09-27
-updated: 2026-09-27
+updated: 2026-11-28
 ---
 
 # Addendum: AI Study Buddy
 
 Supporting detail for downstream documents (PRD, architecture). Not part of the pitch itself.
+
+## Scope change (added 2026-11-28)
+
+The text below was written on 2026-09-27, when the plan included multiplayer. After the lecturer's feedback of 2026-10-06, the scope was reduced to keep the project at most medium difficulty. Friends, multiplayer, duels, leaderboards, AI summaries, premium and payment, and native apps are **not** in scope. Observations below about multiplayer or a social layer are background research only. `brief.md` is authoritative.
 
 ## Competitive landscape (researched 2026-09-27)
 
