@@ -5,7 +5,8 @@
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — avklare innleveringsfrist (avgjør plassering av asynkrone dueller) (løst 2026-11-28)
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beslutte om v1 skal ha innlogging og KI-sammendrag (løst 2026-11-28)
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — bekrefte verdiene i XP- og streak-reglene i `brief.md`
-- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge KI-tjeneste (med testmodus) og webstakk før PRD
+- [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge KI-tjeneste (med testmodus) og webstakk før PRD (løst 2026-11-28: OpenRouter valgt, webstakk flyttet til eget punkt)
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — lage testnotater med forventede spørsmål
-- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beskrive hva testmodusen returnerer i `brief.md`
+- [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beskrive hva testmodusen returnerer i `brief.md` (løst 2026-11-28)
 - [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell
+- [ ] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — velge webstakk før PRD
