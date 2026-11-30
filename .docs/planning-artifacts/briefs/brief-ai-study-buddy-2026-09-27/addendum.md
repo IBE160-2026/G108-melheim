@@ -1,7 +1,7 @@
 ---
 title: "Addendum: AI Study Buddy Product Brief"
 created: 2026-09-27
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # Addendum: AI Study Buddy
@@ -10,7 +10,24 @@ Supporting detail for downstream documents (PRD, architecture). Not part of the 
 
 ## Scope change (added 2026-11-28)
 
-The text below was written on 2026-09-27, when the plan included multiplayer. After the lecturer's feedback of 2026-10-06, the scope was reduced to keep the project at most medium difficulty. Friends, multiplayer, duels, leaderboards, AI summaries, premium and payment, and native apps are **not** in scope. Observations below about multiplayer or a social layer are background research only. `brief.md` is authoritative.
+The research from "Competitive landscape" onwards was written on 2026-09-27, when the plan included multiplayer. After the lecturer's feedback of 2026-10-06, the scope was reduced to keep the project at most medium difficulty. Friends, multiplayer, duels, leaderboards, AI summaries, premium and payment, and native apps are **not** in scope. Observations below about multiplayer or a social layer are background research only. `brief.md` is authoritative.
+
+## Input for the PRD (added 2026-11-30)
+
+The target difficulty is easy to medium. When there is a choice, pick the simpler solution.
+
+### Open for the PRD, UX and architecture
+
+- **Short notes:** decide what happens when the notes have too little text for 10 flashcards, and set limits for file size and page count.
+- **Page references:** a PDF reference is a page number. Decide what a reference looks like for text notes, for example a short quote.
+- **Test mode:** decide how simple cards are made from the text, for example by hiding a key word in a sentence and using other words from the notes as wrong quiz options. The same input should give the same output, so it can be tested.
+- **Interface language:** use one language for the website itself. Norwegian and English apply to the notes and the generated material.
+
+### Rejected alternatives
+
+- **Ready-made test content:** cannot give correct page references for a PDF the user chooses.
+- **XP only for the first correct answer:** needs more rules and data, and no one competes for XP.
+- **A third differentiator based on source references:** NotebookLM already gives citations.
 
 ## Competitive landscape (researched 2026-09-27)
 
