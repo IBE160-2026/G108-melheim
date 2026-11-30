@@ -84,6 +84,8 @@ Oppfølging, prompt: «just screw that one. delete it. i dont work out from a ti
 
 Oppfølging, prompt: «yes» (svar på om endringen skulle committes, pushes og få pull request)
 
+Oppfølging, prompt: «yes» (svar på om pull request #4 skulle merges)
+
 ### Plan
 - Se status for BMad-flyten og anbefale neste steg.
 - Finne opphavet til tidsplanen i git-historikken og denne loggen.
@@ -96,7 +98,8 @@ Oppfølging, prompt: «yes» (svar på om endringen skulle committes, pushes og 
 - Avvist av brukeren: tidsplanen. Brukeren arbeider når det er tid, ikke etter en plan.
 - Fjernet seksjonen «Proposed timeline» og setningen som viste til den i `.docs/assessment-checklist.md`, og henvisningen i `CLAUDE.md`. Fristen 15. desember 2026 og avsnittet om prøvesensur står igjen.
 - Søk i `.docs`, `CLAUDE.md` og `README.md` etter «timeline»/«tidsplan» ga ingen treff. Eldre logger er ikke endret.
-- Godtatt: commit, push og pull request. Endringen er committet (`b1a6e58`) og https://github.com/IBE160-2026/G108-melheim/pull/4 er åpnet. Ikke merget.
+- Godtatt: commit, push og pull request. Endringen er committet (`b1a6e58`) og https://github.com/IBE160-2026/G108-melheim/pull/4 er åpnet.
+- Godtatt: merge av PR #4. Merges av Claude med merge-commit etter at denne loggen er pushet. Ingen egen menneskelig gjennomgang er registrert.
 - Gjennomgang (Claude, hele diffen mot `main`): kun dokumentasjon i 4 filer, `git diff --check` uten funn, ingen hemmeligheter sett. Ingen kode eller tester.
 - Lukket i `issues.md`: bekrefte den foreslåtte tidsplanen.
 
