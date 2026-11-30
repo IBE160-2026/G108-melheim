@@ -72,3 +72,29 @@ Oppfølging, prompt: «OK merge the branch if you think it looks ok»
 - PRD må beskrive en testmodus der kjerneflyten (last opp PDF, få flashcards med sidehenvisning) virker uten API-nøkkel.
 - Bekrefte den foreslåtte tidsplanen i `.docs/assessment-checklist.md`.
 - Avklare i PRD om ny gjennomføring av samme quiz gir XP, og hva som teller som en fullført flashcard-runde.
+
+## 2026-11-30 kl. 22:23 — Steffen Melheim
+
+### Oppgave
+Prompt: «/bmad-help» (status og neste steg)
+
+Oppfølging, prompt: «was the proposed timeline made by you or someone else?»
+
+Oppfølging, prompt: «just screw that one. delete it. i dont work out from a timeline. i just work when i have time»
+
+### Plan
+- Se status for BMad-flyten og anbefale neste steg.
+- Finne opphavet til tidsplanen i git-historikken og denne loggen.
+- Slette tidsplanen og henvisningene til den på branchen `docs/fjern-tidsplan`.
+
+### Resultat
+- `/bmad-help`: product brief er fortsatt `draft`; neste påkrevde steg er PRD. Ingen appkode ennå. `technology.md` (commit `3bdf974`, Bård Pettersen, 2026-11-12) ligger fortsatt i et offentlig repo; anbefalte å spørre om formålet før arkitektursteget.
+- Svar om opphav: tidsplanen var et KI-forslag fra 2026-11-28 (commit `4f2a5d0`), og datoene var ikke bekreftet.
+- Avvist av brukeren: tidsplanen. Brukeren arbeider når det er tid, ikke etter en plan.
+- Fjernet seksjonen «Proposed timeline» og setningen som viste til den i `.docs/assessment-checklist.md`, og henvisningen i `CLAUDE.md`. Fristen 15. desember 2026 og avsnittet om prøvesensur står igjen.
+- Søk i `.docs`, `CLAUDE.md` og `README.md` etter «timeline»/«tidsplan» ga ingen treff. Eldre logger er ikke endret.
+- Endringene i de to filene er ikke committet eller pushet. Ingen kode eller tester.
+- Lukket i `issues.md`: bekrefte den foreslåtte tidsplanen.
+
+### Åpne punkter
+Ingen nye.
