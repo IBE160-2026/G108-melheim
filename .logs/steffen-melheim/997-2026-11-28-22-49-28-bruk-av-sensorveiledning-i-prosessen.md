@@ -82,10 +82,13 @@ Oppfølging, prompt: «was the proposed timeline made by you or someone else?»
 
 Oppfølging, prompt: «just screw that one. delete it. i dont work out from a timeline. i just work when i have time»
 
+Oppfølging, prompt: «yes» (svar på om endringen skulle committes, pushes og få pull request)
+
 ### Plan
 - Se status for BMad-flyten og anbefale neste steg.
 - Finne opphavet til tidsplanen i git-historikken og denne loggen.
 - Slette tidsplanen og henvisningene til den på branchen `docs/fjern-tidsplan`.
+- Gå gjennom diffen mot `main`, committe, pushe og åpne pull request.
 
 ### Resultat
 - `/bmad-help`: product brief er fortsatt `draft`; neste påkrevde steg er PRD. Ingen appkode ennå. `technology.md` (commit `3bdf974`, Bård Pettersen, 2026-11-12) ligger fortsatt i et offentlig repo; anbefalte å spørre om formålet før arkitektursteget.
@@ -93,7 +96,8 @@ Oppfølging, prompt: «just screw that one. delete it. i dont work out from a ti
 - Avvist av brukeren: tidsplanen. Brukeren arbeider når det er tid, ikke etter en plan.
 - Fjernet seksjonen «Proposed timeline» og setningen som viste til den i `.docs/assessment-checklist.md`, og henvisningen i `CLAUDE.md`. Fristen 15. desember 2026 og avsnittet om prøvesensur står igjen.
 - Søk i `.docs`, `CLAUDE.md` og `README.md` etter «timeline»/«tidsplan» ga ingen treff. Eldre logger er ikke endret.
-- Endringene i de to filene er ikke committet eller pushet. Ingen kode eller tester.
+- Godtatt: commit, push og pull request. Endringen er committet (`b1a6e58`) og https://github.com/IBE160-2026/G108-melheim/pull/4 er åpnet. Ikke merget.
+- Gjennomgang (Claude, hele diffen mot `main`): kun dokumentasjon i 4 filer, `git diff --check` uten funn, ingen hemmeligheter sett. Ingen kode eller tester.
 - Lukket i `issues.md`: bekrefte den foreslåtte tidsplanen.
 
 ### Åpne punkter
