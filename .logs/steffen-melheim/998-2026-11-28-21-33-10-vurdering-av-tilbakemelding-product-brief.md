@@ -38,6 +38,8 @@ Oppfølging, prompt: «Just do what yput think is best and makes most sense. but
 
 Oppfølging, prompt: «regaridng next steps: 1. looks goos. 2. yes» (godkjente valgene i oversikten, og push og pull request)
 
+Oppfølging, prompt: «yes» (svar på om pull request #5 skulle merges)
+
 ### Plan
 - Gå gjennom de åpne punktene i briefen og legge fram forslag for brukeren.
 - Etter at brukeren delegerte valgene: forenkle briefen mot lett til middels vanskelighetsgrad uten å kutte kjernefunksjonene.
@@ -55,7 +57,8 @@ Oppfølging, prompt: «regaridng next steps: 1. looks goos. 2. yes» (godkjente 
 - Avvist av KI (begrunnelse i `addendum.md`): ferdiglaget testinnhold, XP bare første gang, og kildehenvisning som nytt tredje skille.
 - Avvik fra tilbakemeldingen: ingen kjente. Briefen er fortsatt ca. 1340 ord, litt over retningslinjen på to sider; ingen godkjente deler er kuttet.
 - Gjennomgang: fire små rettelser fra struktur- og språkgjennomgangen er lagt inn, og `git diff --check` var uten funn. Kun dokumentasjon, ingen kode eller tester.
-- Godtatt: push og pull request. https://github.com/IBE160-2026/G108-melheim/pull/5 er åpnet, ikke merget.
+- Godtatt: push og pull request. https://github.com/IBE160-2026/G108-melheim/pull/5 er åpnet.
+- Godtatt: merge av PR #5. Merges av Claude med merge-commit etter at denne loggen er pushet. PR-en har ingen kommentarer eller reviews, og ingen menneskelig gjennomgang av diffen er registrert.
 - Lukket i `issues.md`: XP- og streak-verdiene, punkt 2, avklaringen om ny gjennomføring og flashcard-runde, og gjennomlesingen av valgene.
 
 ### Åpne punkter
