@@ -22,5 +22,5 @@
 - [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — avklare med faglærer om sensorveiledningen kan ligge i det offentlige repoet, før `docs/sensorveiledning` pushes (løst 2026-11-28: brukeren bekreftet at det er greit)
 - [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — notere i brief-ens `.memlog.md`/`addendum.md` at flerspiller er kuttet, før PRD lages (løst 2026-11-28)
 - [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — avklare i PRD om ny gjennomføring av samme quiz gir XP, og hva som teller som en fullført flashcard-runde (løst 2026-11-30: avklart i `brief.md`)
-- [ ] 2026-11-30 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — lese gjennom valgene KI gjorde i `brief.md`
+- [x] 2026-11-30 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — lese gjennom valgene KI gjorde i `brief.md` (løst 2026-11-30: godtatt)
 - [ ] 2026-11-30 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — ta med punktene under «Input for the PRD» i `addendum.md` i PRD

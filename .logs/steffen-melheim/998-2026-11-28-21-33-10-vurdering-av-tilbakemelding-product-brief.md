@@ -36,6 +36,8 @@ Oppfølging, prompt: «CB» (valgte «Create Brief», `bmad-product-brief`)
 
 Oppfølging, prompt: «Just do what yput think is best and makes most sense. but keep in mind that this project should me at max a medium difficulty. I want it to be easy-medium»
 
+Oppfølging, prompt: «regaridng next steps: 1. looks goos. 2. yes» (godkjente valgene i oversikten, og push og pull request)
+
 ### Plan
 - Gå gjennom de åpne punktene i briefen og legge fram forslag for brukeren.
 - Etter at brukeren delegerte valgene: forenkle briefen mot lett til middels vanskelighetsgrad uten å kutte kjernefunksjonene.
@@ -44,7 +46,7 @@ Oppfølging, prompt: «Just do what yput think is best and makes most sense. but
 ### Resultat
 - Commit `debd52d` på `docs/brief-finalize` (`brief.md`, `addendum.md`, `.memlog.md`). `brief.md` har nå `status: final`.
 - Brukeren korrigerte vanskelighetsgraden fra «maks middels» til lett til middels. Tilbakemeldingen fra faglærer vurderer prosjektet uten den sosiale delen som «enkelt til middels», så kjernefunksjonene er beholdt.
-- Valgene under er gjort av KI etter delegering. Brukeren har ikke gått gjennom dem enkeltvis.
+- Valgene under er gjort av KI etter delegering. Brukeren fikk dem i en oversiktstabell og godtok dem.
 - Punkt 2 under «What Makes This Different» er fjernet; to punkter står igjen.
 - XP og streak: 10 XP per riktig svar, XP også ved ny gjennomføring, flashcards gir ingen XP, men teller for streaken. Fullført quiz og flashcard-runde er definert.
 - Testmodus lager enkle flashcards og spørsmål fra den opplastede teksten, ikke ferdiglaget innhold. Det gamle opplegget kunne ikke gi riktige sidehenvisninger.
@@ -53,9 +55,8 @@ Oppfølging, prompt: «Just do what yput think is best and makes most sense. but
 - Avvist av KI (begrunnelse i `addendum.md`): ferdiglaget testinnhold, XP bare første gang, og kildehenvisning som nytt tredje skille.
 - Avvik fra tilbakemeldingen: ingen kjente. Briefen er fortsatt ca. 1340 ord, litt over retningslinjen på to sider; ingen godkjente deler er kuttet.
 - Gjennomgang: fire små rettelser fra struktur- og språkgjennomgangen er lagt inn, og `git diff --check` var uten funn. Kun dokumentasjon, ingen kode eller tester.
-- Ikke pushet; ingen pull request.
-- Lukket i `issues.md`: XP- og streak-verdiene, punkt 2, og avklaringen om ny gjennomføring og flashcard-runde.
+- Godtatt: push og pull request. https://github.com/IBE160-2026/G108-melheim/pull/5 er åpnet, ikke merget.
+- Lukket i `issues.md`: XP- og streak-verdiene, punkt 2, avklaringen om ny gjennomføring og flashcard-runde, og gjennomlesingen av valgene.
 
 ### Åpne punkter
-- Lese gjennom valgene KI gjorde i `brief.md`.
 - Ta med punktene under «Input for the PRD» i `addendum.md` i PRD (korte notater og filgrenser, henvisning for tekstnotater, testmodus, språk på selve nettsiden).
