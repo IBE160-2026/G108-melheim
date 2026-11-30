@@ -4,7 +4,7 @@ Når en oppgave eller økt avsluttes, før sluttoppsummeringen, bruk `sesjonslog
 
 ## Assessment rules (IBE160 part 1)
 
-Submission deadline for both the application (part 1) and the reflection report: **15 December 2026**. Keep the examiner guide below in mind in every task, and check results against the relevant criteria. `.docs/assessment-checklist.md` has a short checklist and the timeline.
+Submission deadline for both the application (part 1) and the reflection report: **15 December 2026**. Keep the examiner guide below in mind in every task, and check results against the relevant criteria. `.docs/assessment-checklist.md` has a short checklist.
 
 - Work on one branch per story and merge it through a pull request. Ask before pushing or opening a pull request.
 - Make small commits with a descriptive message that names the story, for example `Story 1.2: add PDF upload`.
