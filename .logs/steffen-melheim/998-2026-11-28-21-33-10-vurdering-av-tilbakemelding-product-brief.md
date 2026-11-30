@@ -24,3 +24,42 @@ Se på forslagene til ny product brief i tilbakemeldingen fra faglærer, gi en v
 - Velge webstakk i arkitektursteget.
 - Lage testnotater med forventede spørsmål.
 - Rette punkt 2 under «What Makes This Different», som ikke lenger er en reell forskjell.
+
+## 2026-11-30 kl. 22:32 — Steffen Melheim
+
+### Oppgave
+Se status i BMad-flyten og ferdigstille product brief før PRD.
+
+Prompt: «/bmad-help»
+
+Oppfølging, prompt: «CB» (valgte «Create Brief», `bmad-product-brief`)
+
+Oppfølging, prompt: «Just do what yput think is best and makes most sense. but keep in mind that this project should me at max a medium difficulty. I want it to be easy-medium»
+
+Oppfølging, prompt: «regaridng next steps: 1. looks goos. 2. yes» (godkjente valgene i oversikten, og push og pull request)
+
+Oppfølging, prompt: «yes» (svar på om pull request #5 skulle merges)
+
+### Plan
+- Gå gjennom de åpne punktene i briefen og legge fram forslag for brukeren.
+- Etter at brukeren delegerte valgene: forenkle briefen mot lett til middels vanskelighetsgrad uten å kutte kjernefunksjonene.
+- Kjøre `bmad-review` (struktur og språk) i samme økt, uten underagenter, sette status `final` og committe på branchen `docs/brief-finalize`.
+
+### Resultat
+- Commit `debd52d` på `docs/brief-finalize` (`brief.md`, `addendum.md`, `.memlog.md`). `brief.md` har nå `status: final`.
+- Brukeren korrigerte vanskelighetsgraden fra «maks middels» til lett til middels. Tilbakemeldingen fra faglærer vurderer prosjektet uten den sosiale delen som «enkelt til middels», så kjernefunksjonene er beholdt.
+- Valgene under er gjort av KI etter delegering. Brukeren fikk dem i en oversiktstabell og godtok dem.
+- Punkt 2 under «What Makes This Different» er fjernet; to punkter står igjen.
+- XP og streak: 10 XP per riktig svar, XP også ved ny gjennomføring, flashcards gir ingen XP, men teller for streaken. Fullført quiz og flashcard-runde er definert.
+- Testmodus lager enkle flashcards og spørsmål fra den opplastede teksten, ikke ferdiglaget innhold. Det gamle opplegget kunne ikke gi riktige sidehenvisninger.
+- Forenklet: kun flervalgsquiz og PDF med markerbar tekst. Glemt passord, e-postbekreftelse, innlogging via andre tjenester, skannede eller håndskrevne notater, redigering av kort og spaced repetition står under «Not Included».
+- Nye suksesskriterier: norsk og engelsk innhold følger språket i notatene, og hele flyten virker i testmodus.
+- Avvist av KI (begrunnelse i `addendum.md`): ferdiglaget testinnhold, XP bare første gang, og kildehenvisning som nytt tredje skille.
+- Avvik fra tilbakemeldingen: ingen kjente. Briefen er fortsatt ca. 1340 ord, litt over retningslinjen på to sider; ingen godkjente deler er kuttet.
+- Gjennomgang: fire små rettelser fra struktur- og språkgjennomgangen er lagt inn, og `git diff --check` var uten funn. Kun dokumentasjon, ingen kode eller tester.
+- Godtatt: push og pull request. https://github.com/IBE160-2026/G108-melheim/pull/5 er åpnet.
+- Godtatt: merge av PR #5. Merges av Claude med merge-commit etter at denne loggen er pushet. PR-en har ingen kommentarer eller reviews, og ingen menneskelig gjennomgang av diffen er registrert.
+- Lukket i `issues.md`: XP- og streak-verdiene, punkt 2, avklaringen om ny gjennomføring og flashcard-runde, og gjennomlesingen av valgene.
+
+### Åpne punkter
+- Ta med punktene under «Input for the PRD» i `addendum.md` i PRD (korte notater og filgrenser, henvisning for tekstnotater, testmodus, språk på selve nettsiden).

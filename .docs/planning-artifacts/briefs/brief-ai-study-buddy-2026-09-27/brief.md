@@ -1,8 +1,8 @@
 ---
 title: "Product Brief: AI Study Buddy"
-status: draft
+status: final
 created: 2026-09-27
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # Product Brief: AI Study Buddy
@@ -32,14 +32,13 @@ AI Study Buddy works in two simple steps:
 
 **Practising on mobile:**
 - **Flashcards:** one card on the screen at a time. The student taps to see the answer and the reference to the notes, then moves to the next card.
-- **Quiz:** one question on the screen at a time. The student picks an answer, and at the end sees the score, the XP earned and the streak.
+- **Quiz:** one multiple-choice question on the screen at a time. The student picks an answer, and at the end sees the score, the XP earned and the streak.
 
 ## What Makes This Different
 
-Other tools already exist. Quizlet and Google NotebookLM can make flashcards and quizzes with AI, Gizmo lets friends quiz each other, and Kahoot is popular for quizzes in the classroom. AI Study Buddy stands out in three ways:
+Other tools already exist. Quizlet and Google NotebookLM can make flashcards and quizzes with AI, Gizmo lets friends quiz each other, and Kahoot is popular for quizzes in the classroom. AI Study Buddy stands out in two ways:
 
 - **It competes with the phone, not with other study tools.** Short quizzes, XP and a daily streak make it easy to spend a few free minutes on the student's own course material.
-- **Made for university students, by students, with no teacher needed.** Kahoot and similar tools are mostly used by teachers in schools. With AI Study Buddy, students create and practise quizzes on their own.
 - **Made for Norway first.** Most big competitors focus on English-speaking users. We support both Norwegian and English material from the start.
 
 ## Who This Serves
@@ -52,35 +51,37 @@ Other tools already exist. Quizlet and Google NotebookLM can make flashcards and
 
 The project is successful when these can be checked and tested:
 
-- A student can upload a PDF and get at least 10 flashcards with a page reference to the notes.
+- A student can upload a PDF with selectable text and get at least 10 flashcards, each with a page reference to the notes.
 - A student can upload text notes and get flashcards and quiz questions with a reference to the notes.
+- Norwegian notes give flashcards and quiz questions in Norwegian, and English notes give them in English.
 - A quiz gives the correct score and updates the streak.
 - XP and streak follow the rules below.
 - The website can be run locally in test mode, with a ready-made test user and without an AI key or paid account.
+- In test mode, upload, flashcards and quizzes all work, and PDF page references are correct.
 - Flashcards and quizzes can be used on both PC and mobile.
 
 ## Points and Streak Rules
 
-`[ASSUMPTION: values to be confirmed]`
-
 - Each correct quiz answer gives 10 XP. Wrong answers give 0 XP.
-- A day counts when the student completes at least one quiz or one round of flashcards.
+- A quiz can be retaken, and correct answers give XP every time.
+- Flashcards give no XP, but they count towards the streak.
+- A quiz is completed when every question is answered. A flashcard round is completed when the answer to every card in the set has been shown.
+- A day counts when the student completes at least one quiz or one flashcard round.
 - The streak goes up by 1 for each day that counts, and by no more than 1 per day.
 - If a whole day passes without a completed quiz or flashcard round, the streak starts again from 0.
 - Days follow Norwegian time.
 
 ## Scope
 
-We have reduced the scope, based on feedback from the course lecturer (2026-10-06). The earlier plan included friends, quiz battles and leaderboards, which was too much for one semester. These are now removed from the project, so that it is no more than medium difficulty.
+We have reduced the scope, based on feedback from the course lecturer (2026-10-06). The earlier plan included friends, quiz battles and leaderboards, which was too much for one semester. These are now removed from the project. We aim for easy to medium difficulty, so each included feature is kept simple.
 
 ### Included
 
 The website is for one student at a time, with no interaction between users.
 
-- Creating a user account, plus a ready-made test user
-- Uploading notes (text and PDF)
-- AI-made flashcards and quizzes with a reference to the notes
-- Practising alone
+- Simple user accounts (sign up and log in), plus a ready-made test user
+- Uploading notes (text, and PDF with selectable text)
+- AI-made flashcards and multiple-choice quizzes with a reference to the notes
 - XP and a daily streak
 - A test mode for the AI that works without an AI key
 - A website that works well on both PC and mobile
@@ -93,11 +94,15 @@ The website is for one student at a time, with no interaction between users.
 - Apps in the App Store or Google Play
 - Tools for teachers
 - Connection to university systems such as Canvas
+- Password reset, email verification and login through other services
+- Scanned or handwritten notes
+- Editing the AI-made cards and questions
+- Spaced repetition (automatic planning of when to repeat each card)
 
 ## Technical Choices
 
 - One simple web stack, with no real-time technology or payment solution.
-- The AI service is OpenRouter, which gives access to several AI models through one API key. Without a key, the website runs in test mode and returns ready-made flashcards and quiz questions.
+- The AI service is OpenRouter, which gives access to several AI models through one API key. Without a key, the website runs in test mode. It then makes simple flashcards and quiz questions directly from the uploaded text, without AI.
 - API keys are stored in a `.env` file that is kept out of Git.
 - Test notes with expected questions are kept in their own folder, so the quality of the AI questions can be checked.
 
