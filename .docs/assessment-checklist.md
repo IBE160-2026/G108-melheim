@@ -4,7 +4,7 @@ A short summary, in our own words, of the examiner guide for part 1 ("Sensorveil
 
 **Deadline: 15 December 2026**, for both the application and the reflection report. The examiner looks at the last commit before the deadline.
 
-Part 1 (application and repository) counts for 70 % of the grade. The reflection report counts for 30 %; its requirements are not covered here, but it is part of the timeline. The weights are guidance, and the requirements are judged against the level of ambition we have chosen.
+Part 1 (application and repository) counts for 70 % of the grade. The reflection report counts for 30 %; its requirements are not covered here. The weights are guidance, and the requirements are judged against the level of ambition we have chosen.
 
 ## 1. Process and AI control (30 %)
 
@@ -87,20 +87,6 @@ Part 1 (application and repository) counts for 70 % of the grade. The reflection
 - Tests fail or only test trivial things
 - Much dead code, duplicate files or leftovers from rejected AI attempts
 - AI documentation is general and cannot be linked to real changes
-
-## Proposed timeline
-
-| Dates | Application | Reflection report |
-|---|---|---|
-| 28–29 November | Tidy the repository, write the PRD | Start noting examples in the session logs |
-| 30 November – 1 December | UX design and architecture | Keep noting examples |
-| 2–3 December | Epics, stories and sprint plan; first story gives a runnable app, tests and README | Keep noting examples |
-| 4–9 December | Build the core stories, one branch and review at a time; all core features done by 9 December | Keep noting examples |
-| 10 December | First mock grading | Outline |
-| 11–12 December | Fix the findings, including design and accessibility | Write the first draft |
-| 13 December | Second mock grading from a clean clone | Finish the draft |
-| 14 December | Final README, buffer and submission | Final edit and submission |
-| 15 December | Deadline; no new work planned | Deadline |
 
 ## Mock grading
 
