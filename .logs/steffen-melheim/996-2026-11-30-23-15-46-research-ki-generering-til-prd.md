@@ -50,9 +50,12 @@ Prompt: «finish the research by doing b1 as well»
 ### Resultat
 - Mappe: [brainstorm-test-mode-question-generation-2026-12-03](../../.docs/brainstorming/brainstorm-test-mode-question-generation-2026-12-03/) med `.memlog.md` (106 idéer fra 11 teknikker), [brainstorm-intent.md](../../.docs/brainstorming/brainstorm-test-mode-question-generation-2026-12-03/brainstorm-intent.md) (input til PRD) og `brainstorm.html`.
 - Hovedforslag: skjul ett ord i en setning fra notatene, hent gale alternativer fra samme dokument, del teksten per side først, la en felles kontroll gjelde både testmodus og KI, og bygg testmodus først.
-- Alle idéer og prioriteringer er laget av KI. Brukeren har ikke vurdert, godtatt eller avvist dem ennå. Ingenting er prototypet eller testet.
-- R1, R2 og B1 er dermed gjennomført. Research- og idémyldringsfilene er fortsatt ikke committet (spurt forrige økt, ikke besvart).
+- Alle idéer og prioriteringer er laget av KI. Ingenting er prototypet eller testet.
+- R1, R2 og B1 er dermed gjennomført.
 - Lukket åpent punkt: idémyldringen B1.
+- Oppfølging, prompt: «looks good, yes commit and push it». Brukeren godtok resultatet slik det ble lagt fram, uten å ta stilling til de åpne valgene til PRD.
+- Committet og pushet til `origin/docs/research-prd-input`: `8378010` (research, R1 og R2) og `d116141` (idémyldring, B1). Før commit: søk etter personopplysninger, lokale stier og hemmeligheter uten funn, og en overflødig linje i idémyldringsloggens toppfelt fjernet.
+- Pull request er ikke åpnet.
 
 ### Åpne punkter
 - Vurdere forslagene i `brainstorm-intent.md` og ta dem med i PRD.
