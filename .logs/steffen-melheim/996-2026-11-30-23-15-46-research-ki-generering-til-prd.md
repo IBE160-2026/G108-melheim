@@ -35,3 +35,25 @@ Oppfølging, prompt: «A» (valgte tre parallelle research-agenter framfor resea
 - Avklare om OpenRouters databehandleravtale dekker en student, om selskapet står på EU–US Data Privacy Framework-lista, og skolens regler for opplasting av forelesningsstoff til KI-tjenester.
 - Undersøke tekstuthenting fra PDF (R3) i arkitektursteget eller første opplastingsstory.
 - Avklare om `technology.md` kan ligge i det offentlige repoet.
+
+## 2026-12-03 kl. 22:51 — Steffen Melheim
+
+### Oppgave
+Fullføre researchen med idémyldringen B1: hvordan testmodus kan lage flashcards og flervalgsspørsmål uten KI, med riktige sidehenvisninger og lik output hver gang.
+
+Prompt: «finish the research by doing b1 as well»
+
+### Plan
+- `bmad-brainstorming` i modusen «Ideate for me» (tolket ut fra prompten, siden KI tidligere hadde sagt at økten ville være interaktiv), uten underagenter, på branchen `docs/research-prd-input`.
+- Idémyldring med flere teknikker, deretter prioritering med MoSCoW.
+
+### Resultat
+- Mappe: [brainstorm-test-mode-question-generation-2026-12-03](../../.docs/brainstorming/brainstorm-test-mode-question-generation-2026-12-03/) med `.memlog.md` (106 idéer fra 11 teknikker), [brainstorm-intent.md](../../.docs/brainstorming/brainstorm-test-mode-question-generation-2026-12-03/brainstorm-intent.md) (input til PRD) og `brainstorm.html`.
+- Hovedforslag: skjul ett ord i en setning fra notatene, hent gale alternativer fra samme dokument, del teksten per side først, la en felles kontroll gjelde både testmodus og KI, og bygg testmodus først.
+- Alle idéer og prioriteringer er laget av KI. Brukeren har ikke vurdert, godtatt eller avvist dem ennå. Ingenting er prototypet eller testet.
+- R1, R2 og B1 er dermed gjennomført. Research- og idémyldringsfilene er fortsatt ikke committet (spurt forrige økt, ikke besvart).
+- Lukket åpent punkt: idémyldringen B1.
+
+### Åpne punkter
+- Vurdere forslagene i `brainstorm-intent.md` og ta dem med i PRD.
+- Beslutte i PRD: hvor mye tekst som kreves for minst 10 flashcards, om flashcards og quiz bruker ulike setninger, og om testbrukeren får et ferdig lastet eksempeldokument.

@@ -24,10 +24,12 @@
 - [x] 2026-11-28 [bruk-av-sensorveiledning-i-prosessen](997-2026-11-28-22-49-28-bruk-av-sensorveiledning-i-prosessen.md) — avklare i PRD om ny gjennomføring av samme quiz gir XP, og hva som teller som en fullført flashcard-runde (løst 2026-11-30: avklart i `brief.md`)
 - [x] 2026-11-30 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — lese gjennom valgene KI gjorde i `brief.md` (løst 2026-11-30: godtatt)
 - [ ] 2026-11-30 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — ta med punktene under «Input for the PRD» i `addendum.md` i PRD
-- [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — gjennomføre idémyldringen B1 om testmodus
+- [x] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — gjennomføre idémyldringen B1 om testmodus (løst 2026-12-03)
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — ta med anbefalingene P1–P11 fra researchrapporten i PRD
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — beslutte i PRD: tre eller fire svaralternativer, sletting av dårlige kort/spørsmål, om nynorsk loves, og grense for opplasting
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — teste modellkandidatene på egne notater (bokmål, nynorsk, engelsk) med API-nøkkel, og måle feilsitering og kostnad
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — avklare om OpenRouters databehandleravtale dekker en student, om selskapet står på EU–US Data Privacy Framework-lista, og skolens regler for opplasting av forelesningsstoff til KI-tjenester
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — undersøke tekstuthenting fra PDF (R3) i arkitektursteget eller første opplastingsstory
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — avklare om `technology.md` kan ligge i det offentlige repoet
+- [ ] 2026-12-03 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — vurdere forslagene i `brainstorm-intent.md` om testmodus og ta dem med i PRD
+- [ ] 2026-12-03 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — beslutte i PRD: hvor mye tekst som kreves for minst 10 flashcards, om flashcards og quiz bruker ulike setninger, og om testbrukeren får et eksempeldokument
