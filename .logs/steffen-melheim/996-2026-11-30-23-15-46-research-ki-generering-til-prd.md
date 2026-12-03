@@ -55,7 +55,7 @@ Prompt: «finish the research by doing b1 as well»
 - Lukket åpent punkt: idémyldringen B1.
 - Oppfølging, prompt: «looks good, yes commit and push it». Brukeren godtok resultatet slik det ble lagt fram, uten å ta stilling til de åpne valgene til PRD.
 - Committet og pushet til `origin/docs/research-prd-input`: `8378010` (research, R1 og R2) og `d116141` (idémyldring, B1). Før commit: søk etter personopplysninger, lokale stier og hemmeligheter uten funn, og en overflødig linje i idémyldringsloggens toppfelt fjernet.
-- Pull request er ikke åpnet.
+- Oppfølging, prompt: «yes» (svar på om pull request skulle åpnes og merges). Pull request #6 er åpnet og merges til `main`: https://github.com/IBE160-2026/G108-melheim/pull/6
 
 ### Åpne punkter
 - Vurdere forslagene i `brainstorm-intent.md` og ta dem med i PRD.
