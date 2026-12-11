@@ -2,7 +2,7 @@
 title: "PRD: AI Study Buddy"
 status: draft
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-11
 ---
 
 # PRD: AI Study Buddy
@@ -19,7 +19,7 @@ This PRD says what AI Study Buddy v1 must do. It is written for the group, the e
 Section 4 groups the functional requirements (FR-1 to FR-29) by feature. Section 5 holds the requirements for the whole site (NFR-1 to NFR-12). Words defined in the Glossary (section 3) always have that meaning.
 
 - Requirements taken from the research or the brainstorm name their source, for example "(research P6)".
-- `[ASSUMPTION: …]` marks a choice made in this draft that Steffen has not confirmed yet. Section 9 lists them all.
+- Section 8 lists the open questions.
 - Exact screen layout and wording belong to the UX step.
 - Technical detail for the architecture step, rejected alternatives and how each input was used are in [addendum.md](addendum.md).
 
@@ -55,7 +55,7 @@ Two principles shape v1:
 
 ### 2.3 Key user journeys
 
-[ASSUMPTION: the journeys are drafted from the brief's bus example and the examiner guide, not from real sessions. Confirm or replace them in the coaching pass.]
+The journeys are written from the brief's bus example and the examiner guide, not from observed study sessions, and the optional user check (SM-6) can confirm UJ-1 and UJ-2.
 
 **UJ-1. Sara turns a week of lecture notes into flashcards.**
 Sara, a second-year nursing student, has 14 pages of lecture notes as a PDF and an exam in five weeks. Re-reading has not worked, and a classmate shares the link. On the phone, Sara signs up with a username and password and lands on an empty home page that says what to do first. Sara taps **Add notes**, reads the short privacy notice, uploads the PDF and sees that the study set is being made. After a short wait the study set opens: 15 items, labelled as made by AI and possibly wrong. In the first flashcard round Sara turns each flashcard, sees the answer, the quote and "page 6", and checks one quote against the PDF. When the last flashcard has been turned, the streak shows 1.
@@ -73,7 +73,7 @@ Kari examines IBE160 projects and has about 15 to 20 minutes to get each one run
 *Realized by FR-3, FR-11, FR-13, FR-14, FR-19 and NFR-1 to NFR-3.*
 
 **UJ-4. Jonas's upload falls back to test mode.**
-The site runs with a free AI model whose daily quota is used up. Jonas adds new notes. The AI call fails twice, so after a short wait the site makes the study set in test mode and labels it "Made without AI: the AI service did not answer". Jonas practises as normal. The server log records the fallback and the reason, so the developer notices.
+The site is set up with an OpenRouter key that has run out of credit. Jonas adds new notes. OpenRouter answers with an error, and the one extra try fails the same way. After a short wait, well within the 90-second limit, the site makes the study set in test mode and labels it "Made without AI: the AI service did not answer." Jonas practises as normal. The server log records the fallback and the reason, so the developer notices.
 *Realized by FR-14, FR-16 to FR-18 and FR-20.*
 
 ## 3. Glossary
@@ -112,7 +112,7 @@ A student signs up with a username and a password and stays logged in on that de
 
 A visitor can create an account with a username and a password. Realizes UJ-1.
 
-- The username has 3 to 30 characters (letters, digits, `-` and `_`) and is unique, ignoring case. [ASSUMPTION: username instead of email, to store less personal data]
+- The username has 3 to 30 characters (letters, digits, `-` and `_`) and is unique, ignoring case. A username is used instead of an email, to store less personal data.
 - The password has at least 8 characters.
 - A taken username or invalid input gives a message next to the field, and the form keeps the username.
 - After signing up, the student is logged in and sees the home page.
@@ -122,14 +122,14 @@ A visitor can create an account with a username and a password. Realizes UJ-1.
 A student can log in with username and password, and log out. Realizes UJ-2.
 
 - A wrong username or password gives one message that does not say which of them was wrong.
-- The student stays logged in on that browser until logging out, for at most 30 days. [ASSUMPTION: 30 days]
+- The student stays logged in on that browser until logging out, for at most 30 days.
 - After logging out, no page with student data opens without logging in again.
 
 #### FR-3: Test user
 
 After the setup step in the README, a test user exists with the username and password given in the README. Realizes UJ-3.
 
-- The test user has one study set, made at setup by test mode from a sample notes file. [ASSUMPTION: seed a sample study set. It is made by the same generator, not written by hand]
+- The test user has one study set, made at setup by test mode from a sample notes file, not written by hand.
 - Running setup again creates no second test user and no second sample study set.
 
 #### FR-4: Own data only
@@ -145,15 +145,15 @@ A student adds notes by uploading a PDF with selectable text or by pasting text.
 
 #### FR-5: Upload a PDF
 
-A student can upload a PDF with selectable text of at most 30 pages and 10 MB. [ASSUMPTION: 30 pages (research P7) and 10 MB]
+A student can upload a PDF with selectable text of at most 30 pages (research P7) and 10 MB.
 
 - A file over a limit is refused with a message that states the limit.
-- The site keeps the text of each page with its page number, not the PDF file itself. [ASSUMPTION: the original file is not stored]
+- The site keeps the text of each page with its page number, not the PDF file itself.
 - Lines repeated on most pages, such as headers, footers and page numbers, are not used for items. (brainstorm)
 
 #### FR-6: Paste text
 
-A student can paste text of at most 15,000 words as notes. [ASSUMPTION: pasting instead of uploading a .txt file, and the 15,000-word limit]
+A student can paste text of at most 15,000 words as notes.
 
 - Empty text, or text over the limit, is refused with a message.
 - Pasted text has no page numbers, so its references are quotes only.
@@ -168,7 +168,7 @@ A student can type a name for the study set when adding notes.
 
 The add-notes page shows a short privacy notice above the upload button. The notice matches the current mode. (research P10) Realizes UJ-1.
 
-- In AI mode it says that the notes text is sent to OpenRouter and an AI provider outside Norway, and that they may keep it (see OQ-1). It asks the student not to add sensitive personal data, other people's personal data, or material they do not have the right to share.
+- In AI mode it says that the notes text is sent to OpenRouter and an AI provider outside Norway. It also says that the site asks on every request that they keep no data and do not train on it, but that the site cannot guarantee this (NFR-6). It asks the student not to add sensitive personal data, other people's personal data, or material they do not have the right to share.
 - In test mode it says that the notes are not sent to any AI service.
 
 #### FR-9: Clear upload errors
@@ -180,21 +180,21 @@ When notes cannot be used, the student gets a message that says what is wrong an
 
 ### 4.3 Study sets and items
 
-Each time a student adds notes, the site makes one study set with up to 15 items. Each item is one fact from the notes as a question with one correct answer, two wrong options and a reference. The same item is used as a flashcard and as a quiz question, so the quiz tests what the flashcards practised. [ASSUMPTION: flashcards and quiz share the same items instead of using different sentences]
+Each time a student adds notes, the site makes one study set with up to 15 items. Each item is one fact from the notes as a question with one correct answer, two wrong options and a reference. The same item is used as a flashcard and as a quiz question, so the quiz tests what the flashcards practised.
 
 #### FR-10: Items
 
-Every study set holds 1 to 15 items. Every item has a question, one correct answer, two wrong options and a reference. [ASSUMPTION: three options (research P5) and at most 15 items]
+Every study set holds 1 to 15 items. Every item has a question, one correct answer, two wrong options and a reference.
 
-- Every quiz question has exactly three options. Exactly one of them is the correct answer, and no two options are the same, ignoring case and surrounding spaces.
+- Every quiz question has exactly three options (research P5). Exactly one of them is the correct answer, and no two options are the same, ignoring case and surrounding spaces.
 - No two items in a study set have the same question.
-- The program, not the AI, sets the order of the options, and the order stays the same each time the quiz is taken. [ASSUMPTION: option order fixed when the study set is made]
+- The program, not the AI, sets the order of the options, and the order stays the same each time the quiz is taken.
 
 #### FR-11: References
 
 Every item has a reference the student can check: a quote from the notes, plus the page number when the notes are a PDF. (research P6) Realizes UJ-1, UJ-2 and UJ-3.
 
-- The quote is copied exactly from the notes and has at most 40 words. [ASSUMPTION: 40 words]
+- The quote is copied exactly from the notes and has at most 40 words.
 - The program finds the quote in the notes and sets the page number. A page number from the AI is never used.
 - An item whose quote is not found within one page of the notes is never saved or shown.
 - Page numbers count the first page of the PDF file as page 1, even if the document prints other numbers on its pages.
@@ -204,13 +204,13 @@ Every item has a reference the student can check: a quote from the notes, plus t
 Items are in the language of the notes. (research P9)
 
 - Bokmål notes give Bokmål items, and English notes give English items.
-- Nynorsk notes are supported and tested. In AI mode, Nynorsk output is best effort, because AI models are weaker in Nynorsk (research section 1). [ASSUMPTION: Nynorsk is tested but not promised in AI mode]
+- Nynorsk notes are supported and tested. In AI mode, Nynorsk output is best effort, because AI models are weaker in Nynorsk (research section 1).
 - Test mode keeps the language of the notes, because its items reuse sentences from the notes.
 - The manual review (NFR-5) checks the language of every reviewed AI item.
 
 #### FR-13: Number of items
 
-Notes with at least 800 words of running text (full sentences, not bullet lists) give at least 10 items. [ASSUMPTION: 800 words, to be checked with the sample notes, see OQ-5]
+Notes with at least 800 words of running text (full sentences, not bullet lists) give at least 10 items. The number is checked with the sample notes (OQ-5).
 
 - In test mode, every sample notes file with at least 800 words of running text gives at least 10 items (automated test).
 - With less text, the study set is made with as many items as possible, and the student is told how many were made and why.
@@ -235,15 +235,17 @@ While a study set is being made, the student sees that the work is in progress. 
 
 ### 4.4 AI mode, test mode and fallback
 
-The site has two ways to make items behind the same interface: AI mode when an OpenRouter API key is set, and test mode when it is not. Both go through the same checker. If AI mode fails, the site falls back to test mode and says so. The site therefore keeps working when a free AI model is down or out of quota. Realizes UJ-3 and UJ-4.
+The site has two ways to make items behind the same interface: AI mode when an OpenRouter API key is set, and test mode when it is not. Both go through the same checker. If AI mode fails, the site falls back to test mode and says so. The site therefore keeps working when the AI model is down or the key has no credit left. Realizes UJ-3 and UJ-4.
 
 #### FR-16: AI mode setup
 
 When an OpenRouter API key is set in `.env`, the site makes study sets in AI mode with the model named in `.env`. (research P1)
 
 - The model is a setting, so changing it needs no code change.
+- The default model in `.env.example` is a low-cost paid model that has a zero-data-retention endpoint and supports structured output. The exact model is chosen under OQ-2.
 - An optional backup model can be set. It is used for the second try in FR-18.
-- The README explains how to create a free OpenRouter key and where to put it, and names a model that works with a free key at the time of writing. [ASSUMPTION: the default model is a free model, see OQ-1]
+- The README explains how to create an OpenRouter key, how to add a small amount of credit, and where to put the key. It says plainly that the site uses test mode when there is no key, or when the key has no credit (fallback, FR-18), so AI mode needs credit.
+- The README shows at least one screenshot of a study set made in AI mode, so a reader without credit can see what AI mode gives.
 - The API key is used only on the server. It never reaches the browser and is never written to a log.
 
 #### FR-17: Shared checker
@@ -258,9 +260,9 @@ Every item from AI mode or test mode goes through the same checker before it is 
 
 If AI mode fails, the site makes the study set in test mode and says why. Realizes UJ-4.
 
-- AI mode fails when OpenRouter returns an error (including a rate limit or a used-up quota), when there is no usable answer within 90 seconds in total, or when no item passes the checker. [ASSUMPTION: 90 seconds]
+- AI mode fails when OpenRouter returns an error (including a rate limit or a key with no credit left), when there is no usable answer within 90 seconds in total, or when no item passes the checker.
 - Before falling back, the site tries once more if there is time left within the 90 seconds, with the backup model if one is set.
-- If AI mode gives 1 to 9 items that pass the checker, the site keeps them and tells the student how many were made and why (FR-13). It does not fall back. [ASSUMPTION: a short AI study set is kept]
+- If AI mode gives 1 to 9 items that pass the checker, the site keeps them and tells the student how many were made and why (FR-13). It does not fall back.
 - A fallback is never silent: the generation label says that the study set was made without AI and why (FR-14).
 - Every fallback is written to the server log with the time, the reason and the model, but without the notes text or the key.
 
@@ -286,7 +288,7 @@ A student can start a flashcard round on a study set and see one flashcard at a 
 
 - The front shows the question. Tapping, clicking, Enter or Space shows the back: the correct answer and the reference.
 - The round shows progress, for example "3 of 12".
-- **Next** appears only after the back has been shown. [ASSUMPTION: no skipping, so every round that reaches the end is complete]
+- **Next** appears only after the back has been shown. There is no skipping, so every round that reaches the end is complete.
 - Flashcards come in the order of the study set.
 
 #### FR-22: Completing a flashcard round
@@ -321,7 +323,7 @@ After the last quiz question, the student sees the score (for example "9 of 12")
 
 A student earns 10 XP for each correct answer in a completed quiz, 0 XP for a wrong answer and no XP for flashcard rounds. Realizes UJ-2.
 
-- XP is added when the quiz is completed. [ASSUMPTION: the brief gives XP per correct answer; adding it at completion means an unfinished quiz needs no saving]
+- XP is added when the quiz is completed, so an unfinished quiz needs no saving.
 - Total XP is the sum of XP from all completed quizzes.
 
 #### FR-26: Counting days
@@ -362,7 +364,7 @@ After logging in, the student sees the home page: total XP, the current streak, 
 A student can delete a study set after confirming. (research P10)
 
 - The notes text and the items of the study set are removed from the database, which a test checks.
-- XP and past counting days do not change, so neither does the streak. [ASSUMPTION: deleting a study set keeps XP and streak]
+- XP and past counting days do not change, so neither does the streak.
 
 ## 5. Requirements for the whole site
 
@@ -370,7 +372,7 @@ A student can delete a study set after confirming. (research P10)
 
 A person new to the project can start the site, log in as the test user and complete a quiz by following only the README on a clean machine. No AI key, paid account or help from the group is needed. (examiner criterion 6)
 
-- The README gives: what the site does, prerequisites with versions, exact commands to copy for setup, start and tests, the test user's login, how to add an optional OpenRouter key, the folder structure, and links to the planning documents.
+- The README gives: what the site does, prerequisites with versions, exact commands to copy for setup, start and tests, the test user's login, how to add an optional OpenRouter key and credit (FR-16), the folder structure, and links to the planning documents.
 - After the dependencies are installed, the site and the tests work in test mode without network access.
 - A dry run checks this before submission (SM-2).
 
@@ -379,7 +381,7 @@ A person new to the project can start the site, log in as the test user and comp
 - All settings are in `.env`, which is listed in `.gitignore`. `.env.example` lists every setting with a safe example value, such as `OPENROUTER_API_KEY=din-nøkkel-her`.
 - No API key, password or `.env` file is in the repo or its history.
 - With an empty or missing key, the site starts in test mode without an error.
-- If a paid model is used, the README recommends a credit limit on the key. (research P7)
+- The README recommends a credit limit on the key, because the default model is paid. (research P7)
 
 #### NFR-3: Automated tests without key or network
 
@@ -422,7 +424,7 @@ When the AI model or the instructions to the AI change, at least 30 AI items mad
 - Only the notes text is sent to the AI, never the file or the username.
 - The privacy notice (FR-8) and deleting study sets (FR-29) give the student control over the notes.
 - The project is developed and tested only with own or made-up notes, and the README says so.
-- [NOTE FOR PM] A free model cannot be asked to keep no data (OQ-1). If a free model stays the default, the privacy notice must say that the AI provider may keep the text.
+- Every AI request asks that the provider keeps no data and does not use the text for training (zero data retention and no data collection). If the configured model cannot meet this, the request fails and the site falls back to test mode (FR-18). The site never loosens these settings by itself. (research P3)
 
 #### NFR-7: Security
 
@@ -449,8 +451,6 @@ The site meets the basic WCAG 2.1 AA requirements that apply to its screens. (ex
 
 #### NFR-10: Speed
 
-[ASSUMPTION: the limits below]
-
 - In test mode, a study set from a 30-page PDF is ready within 10 seconds on a normal laptop.
 - Other pages and actions respond within 1 second when the site runs locally.
 - In AI mode, the student waits at most 90 seconds before the study set is ready or the site falls back (FR-18).
@@ -464,7 +464,7 @@ Wrong input and repeated actions never show a crash page. (examiner criterion 2)
 
 #### NFR-12: Interface language
 
-The whole interface is in Norwegian Bokmål, in short and plain sentences. Items keep the language of the notes (FR-12). [ASSUMPTION: Bokmål interface]
+The whole interface is in Norwegian Bokmål, in short and plain sentences. Items keep the language of the notes (FR-12).
 
 ## 6. Scope
 
@@ -483,9 +483,9 @@ The whole interface is in Norwegian Bokmål, in short and plain sentences. Items
 
 - **Friends, duels, leaderboards and multiplayer:** removed after the lecturer's feedback (2026-10-06), because they were too much for one semester.
 - **Premium and payment, AI summaries, native apps, teacher tools and Canvas:** outside the brief.
-- **Password reset, email verification, login through other services and deleting the account:** keeps accounts simple. Deleting study sets already removes the notes. [ASSUMPTION: no account deletion in v1]
+- **Password reset, email verification, login through other services and deleting the account:** keeps accounts simple. Deleting study sets already removes the notes.
 - **Scanned or handwritten notes:** would need text recognition. The site explains the problem instead (FR-9).
-- **Editing, deleting or reporting single items:** the brief excludes editing, and the quote lets the student judge an item. Research P8 suggested considering deletion. v1 keeps to deleting whole study sets. [ASSUMPTION: no single-item deletion]
+- **Editing, deleting or reporting single items:** the brief excludes editing, and the quote lets the student judge an item. Research P8 suggested considering deletion. v1 keeps to deleting whole study sets.
 - **Uploading .txt or Word files:** pasting covers text, and Word and Google Docs can export to PDF.
 - **Spaced repetition and rating your own flashcard answers:** outside the brief.
 - **Two-column PDF layouts, notes in mixed languages and renaming a study set:** accepted limits for v1.
@@ -503,14 +503,14 @@ The whole interface is in Norwegian Bokmål, in short and plain sentences. Items
 **Primary**
 
 - **SM-1: The brief's success criteria pass.** Every criterion under "Success Criteria" in the brief has at least one automated test or written manual test, and all of them pass at the submission commit. Validates FR-5, FR-6, FR-10 to FR-13, FR-19, FR-21 to FR-27, NFR-1 and NFR-8.
-- **SM-2: The README works for a newcomer.** Someone who has not worked on the project completes UJ-3 from the README alone, in at most 15 minutes and without help. Validates NFR-1, NFR-2 and FR-3. [ASSUMPTION: a classmate does this dry run]
-- **SM-3: AI items are good enough.** In the manual review (NFR-5) of at least 30 items, at least 80% pass all four checks. Validates FR-10 to FR-12 and FR-17. [ASSUMPTION: 80%]
+- **SM-2: The README works for a newcomer.** A classmate who has not worked on the project completes UJ-3 from the README alone, in at most 15 minutes and without help. Validates NFR-1, NFR-2 and FR-3.
+- **SM-3: AI items are good enough.** In the manual review (NFR-5) of at least 30 items, at least 80% pass all four checks. Validates FR-10 to FR-12 and FR-17.
 
 **Secondary**
 
 - **SM-4: References are right.** 100% of saved items have their quote on the page they name, checked automatically over all sample notes. Validates FR-11.
 - **SM-5: Works on a phone and with a keyboard.** UJ-1 and UJ-2 are completed on a 360 px wide screen and with the keyboard alone, and the results are recorded in a manual test log. Validates NFR-8 and NFR-9.
-- **SM-6 (optional): Real students understand it.** Three fellow students complete UJ-1 and UJ-2 on their own phones without help. What confused them goes into the UX document. [ASSUMPTION: optional user check]
+- **SM-6 (optional): Real students understand it.** Three fellow students complete UJ-1 and UJ-2 on their own phones without help. What confused them goes into the UX document.
 
 **Counter-metrics (do not optimise)**
 
@@ -520,47 +520,8 @@ The whole interface is in Norwegian Bokmål, in short and plain sentences. Items
 
 ## 8. Open questions
 
-1. **OQ-1: Free model, or paid model with zero data retention?** [NOTE FOR PM] Steffen wants the README to explain a free OpenRouter key, so the examiner can try AI mode. But the research found three limits on free models:
-   - none of them has a zero-retention endpoint
-   - only 4 of 10 support structured output
-   - they allow only 50 requests a day
-
-   **Option A:** a free model is the default, so a free key works. The privacy notice says that the provider may keep the text.
-   **Option B:** a low-cost paid model with zero data retention is the default, at well under USD 0.05 per study set. With a free key and no credit, the site falls back to test mode.
-
-   The site runs either way. Decide before the architecture step.
-2. **OQ-2: Which model, and how often does it misquote?** Test the shortlist (research P2) and at least one free model on the sample notes with a key, and log misquotes and token use. Decide before the AI-mode story.
+1. **OQ-1: Free model, or paid model with zero data retention?** Decided: a low-cost paid model with zero data retention, see FR-16.
+2. **OQ-2: Which model, and how often does it misquote?** Test the shortlist (research P2) on the sample notes with a key, and log misquotes and token use. The model must have a zero-retention endpoint with structured output (FR-16). Decide before the AI-mode story.
 3. **OQ-3: Legal points.** Does OpenRouter's data processing agreement cover a student? Is OpenRouter on the EU–US Data Privacy Framework list? What are the school's rules for uploading lecture material to AI services? Until these are answered, only own or made-up notes are used (NFR-6). This does not block building.
 4. **OQ-4: How well does PDF text extraction work on real lecture PDFs?** This is not researched yet (R3). Choose the library in the architecture step, and test it on the sample PDFs in the first upload story.
 5. **OQ-5: Is 800 words of running text the right promise for 10 items?** Check it with the sample notes in the test-mode story, and update FR-13.
-
-## 9. Assumptions index
-
-Every `[ASSUMPTION]` in this document, for the coaching pass:
-
-- §2.3: the user journeys are drafted from the brief and the examiner guide, not from real sessions.
-- FR-1: username instead of email.
-- FR-2: the student stays logged in for at most 30 days.
-- FR-3: the test user gets a sample study set made by test mode.
-- FR-5: the PDF limit is 30 pages and 10 MB.
-- FR-5: the original PDF file is not stored.
-- FR-6: text is pasted instead of uploaded as a .txt file, with a limit of 15,000 words.
-- §4.3: flashcards and quiz share the same items.
-- FR-10: three options per quiz question, and at most 15 items per study set.
-- FR-10: the option order is fixed when the study set is made.
-- FR-11: a quote has at most 40 words.
-- FR-12: Nynorsk is tested but not promised in AI mode.
-- FR-13: 800 words of running text give at least 10 items (OQ-5).
-- FR-16: the default model is a free model (OQ-1).
-- FR-18: AI mode has 90 seconds in total.
-- FR-18: 1 to 9 AI items are kept without fallback.
-- FR-21: **Next** appears only after the back of the flashcard has been shown.
-- FR-25: XP is added when the quiz is completed.
-- FR-29: deleting a study set keeps XP and streak.
-- NFR-10: the speed limits.
-- NFR-12: the interface is in Norwegian Bokmål.
-- §6.2: no account deletion in v1.
-- §6.2: no editing, deleting or reporting of single items.
-- SM-2: a classmate does the README dry run.
-- SM-3: the pass rate for AI items is 80%.
-- SM-6: the user check with three fellow students is optional.

@@ -1,7 +1,7 @@
 ---
 title: "Addendum: AI Study Buddy PRD"
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-11
 ---
 
 # Addendum: AI Study Buddy PRD
@@ -12,11 +12,16 @@ This file holds detail for the architecture step and the reasons behind the choi
 
 ### 1.1 AI requests through OpenRouter
 
-These points come from the [research](../../research/technical-ai-question-generation-and-quality-2026-11-30/research.md), sections 2 and 3, checked on 2026-11-30. Check them again when the model is chosen (OQ-2).
+These points come from the [research](../../research/technical-ai-question-generation-and-quality-2026-11-30/research.md), sections 2 and 3, checked on 2026-11-30, and from the choice of default model (section 2.12). Check them again when the model is chosen (OQ-2).
 
 - Send requests from the server only.
-- Ask for structured output: `response_format` with `json_schema` and `strict: true`, plus `provider.require_parameters: true`, so that a provider cannot silently ignore the format. Only 4 of 10 free models listed structured output, so check the chosen model.
-- Privacy settings exist: `provider.zdr: true` and `provider.data_collection: "deny"`. No free model has a zero-retention endpoint, so which settings to send depends on OQ-1.
+- Ask for structured output: `response_format` with `json_schema` and `strict: true`, plus `provider.require_parameters: true`, so that a provider cannot silently ignore the format. Support differs between provider endpoints, so check the chosen model.
+- Ask for privacy on every request: `provider.zdr: true` (zero data retention) and `provider.data_collection: "deny"`.
+- These four settings come from research P3 and are kept in full. The site never loosens them by itself. If the model cannot meet them, the request fails and the site falls back to test mode (NFR-6, FR-18).
+- The default model in `.env.example` is a low-cost paid model with a zero-retention endpoint that supports structured output (FR-16). The exact model is chosen under OQ-2.
+- A key without credit gets an error from OpenRouter (402, insufficient credits). This triggers the fallback to test mode (FR-18).
+- The developer needs a small amount of credit for development and for the manual review of AI items (NFR-5, SM-3).
+- The README needs a short section on how to add credit. It also recommends a credit limit on the key (FR-16, NFR-2).
 - Handle these failures:
   - an `error` object inside a `200 OK`
   - empty content with `finish_reason: "length"`, when reasoning uses up the output limit
@@ -24,9 +29,9 @@ These points come from the [research](../../research/technical-ai-question-gener
   - codes 402, 408, 429, 502 and 503, and `Retry-After`
 - Keep reasoning low or off, and allow generous output: about 5,000 tokens for 15 items.
 - Ask the AI for about 15 items. Each has a question, a correct answer, two wrong options and a quote of at most 40 words. Do not ask for page numbers, because the program finds them (FR-11).
-- Free models allow 20 requests a minute and 50 a day, or 1,000 a day after buying 10 credits.
+- Free models are not used, because none has a zero-retention endpoint (section 2.12).
 - Model IDs disappear often: about 40% in six months. That is why the model is a setting (FR-16).
-- Shortlist to test (research P2): `deepseek/deepseek-v4.1-flash`, `google/gemma-4-31b-it` and `openai/gpt-6-luna`, plus at least one free model with structured output (OQ-1, OQ-2).
+- Shortlist to test (research P2): `deepseek/deepseek-v4.1-flash`, `google/gemma-4-31b-it` and `openai/gpt-6-luna` (OQ-2). All three had zero-retention endpoints with structured output on 2026-11-30.
 - Suggested setting names: `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` and the optional `OPENROUTER_BACKUP_MODEL`. The architecture step can change them.
 
 ### 1.2 Finding quotes
@@ -68,7 +73,7 @@ These rules come from the [brainstorm](../../../brainstorming/brainstorm-test-mo
 
 | # | Topic | Chosen | Not chosen | Why |
 |---|---|---|---|---|
-| 2.1 | AI fails | Fall back to test mode, with a label that names the reason (FR-18) | Show an error and stop (brainstorm Must 1) | Steffen decided this on 2026-12-06: the site must run when the examiner tests, even if a free model is down or out of quota. The label keeps the fallback from being silent. |
+| 2.1 | AI fails | Fall back to test mode, with a label that names the reason (FR-18) | Show an error and stop (brainstorm Must 1) | Steffen decided this on 2026-12-06: the site must run when the examiner tests, even if the AI model is down or the key has no credit. The label keeps the fallback from being silent. |
 | 2.2 | Options per quiz question | 3 | 4 | Research P5: three are enough. Test mode finds two good wrong options more easily in short notes. Four only lowers the chance of a lucky guess (33% to 25%), and no one competes for XP. |
 | 2.3 | Flashcards and quiz | The same items | Different sentences | Halves the text needed for 10 items, and keeps one item type. The quiz tests what the flashcards practised. |
 | 2.4 | Bad items | Delete the whole study set | Delete or report single items (research P8) | The brief excludes editing, and the quote lets the student judge. Deleting single items would affect the quiz and the completion rules. |
@@ -79,8 +84,13 @@ These rules come from the [brainstorm](../../../brainstorming/brainstorm-test-mo
 | 2.9 | Option order | Fixed when the study set is made | New order for each quiz | The same input gives the same output, which can be tested, and it is simpler. |
 | 2.10 | Interface language | Bokmål | English | The target users are Norwegian students. |
 | 2.11 | Content for the test user | One sample study set, made by test mode at setup | Hand-written cards, or nothing | The examiner can practise at once. The brief's addendum rejected ready-made content only as test-mode output for the student's own PDF. |
+| 2.12 | Default AI model | A low-cost paid model with a zero-retention endpoint (FR-16) | A free model, or a free model plus a switch to a paid model | See the three options below. |
 
-All of these except 2.1 are `[ASSUMPTION]` in the PRD until Steffen confirms them.
+**2.12 Default AI model.** Three options were considered:
+
+- **A. A free model as default.** A free key would let the examiner see AI mode. But no free model has a zero-retention endpoint, only 4 of 10 support structured output, free models allow 50 requests a day, and the list of free models changes often.
+- **B. A low-cost paid model with a zero-retention endpoint (chosen).** The research P3 privacy settings are kept in full, and structured output is more reliable. A study set costs well under USD 0.05. The downside: a reader without credit sees only test mode, so the README shows screenshots of a study set made in AI mode.
+- **C. A free model as default, plus a documented switch to a paid model for real notes.** More to build and test, and the site would need two privacy notices.
 
 ## 3. Differences from the brief
 
@@ -96,7 +106,7 @@ The brief stays as it is. The PRD is the newer document and refines it here:
 |---|---|
 | Research P1 (model as a setting) | FR-16 |
 | Research P2 (test models on own notes) | OQ-2, section 1.1 |
-| Research P3 (request settings) | Section 1.1, OQ-1 |
+| Research P3 (request settings) | FR-16, NFR-6, sections 1.1 and 2.12 |
 | Research P4 (check every answer, retry once) | FR-17, FR-18 |
 | Research P5 (three options, shuffled by the program) | FR-10 |
 | Research P6 (program checks the quote and sets the page) | FR-11 |
@@ -117,6 +127,6 @@ The brief stays as it is. The PRD is the newer document and refines it here:
 | Brief addendum: how test mode makes items | FR-19, section 1.3 |
 | Brief addendum: one interface language | NFR-12 |
 | Steffen's note, 2026-12-06: `.env` and `.env.example` | NFR-2 |
-| Steffen's note: README explains a free OpenRouter key | FR-16, OQ-1 |
+| Steffen's note: README explains a free OpenRouter key | FR-16, changed: the README now explains a key with credit, following the OQ-1 decision (see 2.12) |
 | Steffen's note: fallback when the AI fails | FR-18 |
 | Steffen's note: tests use a fake AI, never OpenRouter | NFR-3, FR-17 |
