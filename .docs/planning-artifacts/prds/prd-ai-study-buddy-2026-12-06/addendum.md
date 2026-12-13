@@ -21,7 +21,7 @@ These points come from the [research](../../research/technical-ai-question-gener
 - Ask for privacy on every request: `provider.zdr: true` (zero data retention) and `provider.data_collection: "deny"`.
 - These four settings come from research P3 and are kept in full. The site never loosens them by itself. If the model cannot meet them, the request fails and the site falls back to test mode (NFR-6, FR-18).
 - The default model in `.env.example` is a low-cost paid model with a zero-retention endpoint that supports structured output (FR-16). The exact model is chosen under OQ-2.
-- A key without credit gets an error from OpenRouter (402, insufficient credits), and a wrong key gets 401. Both trigger the fallback to test mode (FR-18).
+- A key without credit gets an error from OpenRouter (402, insufficient credits), and a wrong key gets 401. Both trigger the fallback to test mode at once, without a second try (FR-18).
 - The developer needs a small amount of credit for development, for recording the real answers that the fake AI provider replays (NFR-3), and for the manual review of AI items (NFR-5, SM-3).
 - The README needs a short section on how to add credit. It recommends a credit limit on the key (FR-16, NFR-2). It also says that OpenRouter adds a 5.5% fee, at least USD 0.80, when credit is bought, and that the account holder must be at least 18.
 - Handle these failures:
@@ -59,7 +59,7 @@ These rules come from the [brainstorm](../../../brainstorming/brainstorm-test-mo
 
 - **Build order:** build test mode before AI mode, so the checker, the screens and the tests work without AI cost. (brainstorm)
 - **Splitting:** split the text by page first, then into sentences. Splitting must cope with abbreviations (f.eks., bl.a., e.g.), initials, decimals, dates and words split across lines.
-- **Headers and footers:** before splitting, remove lines that repeat on more than half of the pages, when the notes have at least 3 pages. Lines that are only a page number, such as "3" or "Side 3 av 14", change on every page, so a rule of their own removes them.
+- **Headers and footers:** this rule belongs to text extraction and applies in both modes (FR-5). Before splitting, remove lines that repeat on more than half of the pages, when the notes have at least 3 pages. Lines that are only a page number, such as "3" or "Side 3 av 14", change on every page, so a rule of their own removes them.
 - **Weak sentences:** skip sentences that open with "Dette", "This" or similar, URLs, reference lines (lines with links, or mostly digits and punctuation), and sentences with fewer than about 8 or more than about 30 words. If fewer than 10 sentences remain, relax these rules, but never past 40 words, the quote limit in FR-11.
 - **Answer word:**
   - not a stopword (one merged list for Bokmål, Nynorsk and English)

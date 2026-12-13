@@ -81,7 +81,7 @@ Kari examines IBE160 projects and has about 15 to 20 minutes to get each one run
 *Realized by FR-3, FR-11, FR-13, FR-14, FR-19 and NFR-1 to NFR-3.*
 
 **UJ-4. Jonas's upload falls back to test mode.**
-The site is set up with an OpenRouter key that has run out of credit. Jonas adds new notes. OpenRouter answers with an error, and the one extra try fails the same way. After a short wait, well within the 90-second limit, the site makes the study set in test mode. Its generation label says that it was made without AI, because the AI service refused the request: no credit left. Jonas practises as normal. The server log records the fallback and the reason, so the developer notices.
+The site is set up with an OpenRouter key that has run out of credit. Jonas adds new notes. OpenRouter refuses the request because the key has no credit left. A second try cannot succeed, so the site makes the study set in test mode at once. Its generation label says that it was made without AI, because the AI service refused the request: no credit left. Jonas practises as normal. The server log records the fallback and the reason, so the developer notices.
 *Realized by FR-14, FR-16 to FR-18 and FR-20.*
 
 ## 3. Glossary
@@ -160,6 +160,7 @@ A student can upload a PDF with selectable text of at most 30 pages (research P7
 
 - A file over a limit is refused with a message that states the limit.
 - The site keeps the text of each page with its page number, not the PDF file itself.
+- **Should:** lines that repeat on most pages, such as headers and footers, and lines that are only a page number are removed from the text before it is stored. This applies in both modes.
 
 #### FR-6 (Must): Paste text
 
@@ -280,7 +281,8 @@ Every item from AI mode or test mode goes through the same checker before it is 
 If AI mode fails, the site makes the study set in test mode and says why. Realizes UJ-4.
 
 - AI mode fails when OpenRouter answers with an error (for example a rate limit, a key with no credit left, or no provider that meets the privacy settings in NFR-6), when there is no usable answer within 90 seconds in total, or when no item passes the checker.
-- Before falling back, the site tries once more if there is time left within the 90 seconds, with the backup model if one is set.
+- Before falling back, the site tries once more, with the backup model if one is set, when the error might pass on a second try (a time-out, a rate limit or a server error) and there is time left within the 90 seconds.
+- When OpenRouter refuses the key (an invalid key or no credit left), the site falls back at once, without a second try.
 - If AI mode gives 1 to 9 items that pass the checker, the site keeps them and tells the student how many were made and why (FR-13). It does not fall back.
 - A fallback is never silent: the generation label says that the study set was made without AI and names the cause (FR-14).
 - Every fallback is written to the server log with the time, the reason and the model, but without the notes text or the key.
@@ -294,7 +296,6 @@ When no API key is set, the site makes study sets in test mode, with no network 
 - The answer word is never a stopword (a common small word) and never the first word of the sentence. Numbers and names are chosen first, and each word is asked at most once per study set.
 - The two wrong options are other words from the same notes, of the same kind as the answer (number, name or other word) and of similar length, and they are not in the sentence. A sentence without two such words gives no item.
 - The same notes always give the same study set (same items, order and options), so tests can compare against saved expected output.
-- **Should:** lines that repeat on most pages, such as headers and footers, and lines that are only a page number are removed before the text is split into sentences.
 - **Should:** when more sentences qualify than are needed, they are taken from across the pages.
 - Addendum 1.3 has the detailed rules and their starting values. The test-mode story fixes the values and records them. From then on, the saved expected output (NFR-4) is the acceptance test.
 
@@ -383,7 +384,7 @@ After logging in, the student sees the home page: total XP, the current streak, 
 - Each study set in the list shows its name, date, number of items and generation label, with buttons for a flashcard round and a quiz. The newest study set comes first.
 - A student with no study sets sees a short explanation of the first step and the **Add notes** button.
 
-#### FR-29 (Should): Delete a study set
+#### FR-29 (Must): Delete a study set
 
 A student can delete a study set after confirming. (research P10)
 
@@ -421,7 +422,7 @@ All automated tests run with one command from the README, without an API key and
   - fallback, including the 90-second limit and the label for each cause (FR-14, FR-18)
   - test mode giving the same output twice, and matching the saved expected output for each sample notes file (FR-19)
   - sentence splitting in awkward cases, such as abbreviations, decimals and initials (FR-19)
-  - removing header, footer and page-number lines (FR-19)
+  - removing header, footer and page-number lines (FR-5)
   - every quote found on the page it names (FR-11)
   - every upload error (FR-9)
   - XP and streak, including midnight and the summer-time change days (FR-25 to FR-27)
