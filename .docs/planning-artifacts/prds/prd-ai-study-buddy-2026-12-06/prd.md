@@ -1,8 +1,8 @@
 ---
 title: "PRD: AI Study Buddy"
-status: draft
+status: final
 created: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # PRD: AI Study Buddy
@@ -25,7 +25,7 @@ Section 4 groups the functional requirements (FR-1 to FR-29) by feature. Section
 - Exact screen layout and wording belong to the UX step.
 - Technical detail for the architecture step, rejected alternatives and how each input was used are in [addendum.md](addendum.md).
 
-**Traceability.** Each story names the FR and NFR IDs it delivers. Test names or descriptions include those IDs, for example "FR-27: streak is 0 after a missed day". Each pull request names its story and the IDs. Manual tests, including the AI review (NFR-5), are logged with the ID, date and result in one file: `.docs/testing/manual-test-log.md`. Later changes to this PRD are listed in the change log (section 9).
+**Traceability.** Each story names the FR and NFR IDs it delivers. Test names or descriptions include those IDs, for example "FR-27: streak is 0 after a missed day". Each pull request names its story and the IDs. Manual tests, including the manual review of AI items (NFR-5), are logged with the ID, date and result in one file: `.docs/testing/manual-test-log.md`. Later changes to this PRD are listed in the change log (section 9).
 
 ## 1. Vision
 
@@ -63,11 +63,11 @@ The main users are students at Norwegian universities and university colleges wh
 
 ### 2.3 Key user journeys
 
-The journeys are written from the brief's bus example and the examiner guide, not from observed study sessions, and the optional user check (SM-6) can confirm UJ-1 and UJ-2. UJ-1 and UJ-2 show the intended use; in v1, phones reach the site over the same Wi-Fi (section 6.2).
+The journeys are based on the brief's bus example and the examiner guide, not on observed study sessions. The optional user check (SM-6) can confirm UJ-1 and UJ-2. These two journeys show the intended use. In v1, phones reach the site only over the same Wi-Fi as the computer that runs it (section 6.2).
 
 **UJ-1. Sara turns a week of lecture notes into flashcards.**
 Sara, a second-year nursing student, has 14 pages of lecture notes as a PDF and an exam in five weeks. Re-reading has not worked, and a classmate shares the link. On the phone, Sara signs up with a username and password and lands on an empty home page that says what to do first. Sara taps **Add notes**, reads the short privacy notice, uploads the PDF and sees that the study set is being made. After a short wait the study set opens: 15 items, labelled as made by AI and possibly wrong. In the first flashcard round Sara turns each flashcard, sees the answer, the quote and "page 6", and checks one quote against the PDF. When the last flashcard has been turned, the streak shows 1.
-**Edge case:** Sara's next file is a scanned PDF. The site says it has no selectable text and suggests exporting the notes to PDF from Word or Google Docs. Nothing is saved.
+**Edge case:** Sara's next file is a scanned PDF. The site says the file has no selectable text and suggests exporting the notes to PDF from Word or Google Docs. Nothing is saved.
 *Realized by FR-1, FR-5, FR-8, FR-9, FR-11, FR-13 to FR-15, FR-21, FR-22, FR-27 and FR-28.*
 
 **UJ-2. Jonas keeps the streak going on the bus.**
@@ -81,7 +81,7 @@ Kari examines IBE160 projects and has about 15 to 20 minutes to get each one run
 *Realized by FR-3, FR-11, FR-13, FR-14, FR-19 and NFR-1 to NFR-3.*
 
 **UJ-4. Jonas's upload falls back to test mode.**
-The site is set up with an OpenRouter key that has run out of credit. Jonas adds new notes. OpenRouter refuses the request because the key has no credit left. A second try cannot succeed, so the site makes the study set in test mode at once. Its generation label says that it was made without AI, because the AI service refused the request: no credit left. Jonas practises as normal. The server log records the fallback and the reason, so the developer notices.
+The site is set up with an OpenRouter key that has run out of credit. Jonas adds new notes. OpenRouter refuses the request. A second try cannot succeed, so the site makes the study set in test mode at once. Its generation label says that it was made without AI, because the AI service refused the request: no credit left. Jonas practises as normal. The server log records the fallback and the reason, so the developer notices.
 *Realized by FR-14, FR-16 to FR-18 and FR-20.*
 
 ## 3. Glossary
@@ -111,13 +111,13 @@ The site is set up with an OpenRouter key that has run out of credit. Jonas adds
 - **Fake AI provider** — a stand-in for OpenRouter in the tests. It returns saved answers and never uses the network (NFR-3).
 - **Generation label** — the text on a study set that says whether it was made in AI mode, in test mode or by fallback, and why.
 - **Privacy notice** — the short text on the add-notes page about where the notes go.
-- **Sample notes** — notes files in the repo, written for the project, used for tests, the AI review and the test user's study set.
+- **Sample notes** — notes files in the repo, written for the project, used for tests, the manual review (NFR-5) and the test user's study set.
 
 ## 4. Features
 
 ### 4.1 Accounts and the test user
 
-A student signs up with a username and a password and stays logged in on that device. There is no email (addendum 2.5), password reset or login through other services (brief). A test user exists after setup, so nobody has to sign up to try the site.
+A student signs up with a username and a password and stays logged in on that browser. There is no email (addendum 2.5), password reset or login through other services (brief). A test user exists after setup, so nobody has to sign up to try the site.
 
 #### FR-1 (Must): Sign up
 
@@ -179,7 +179,7 @@ A student can type a name for the study set when adding notes.
 
 The add-notes page shows a short privacy notice above the upload button. The notice matches the current mode. (research P10) Realizes UJ-1.
 
-- In AI mode it says that the notes text is sent to OpenRouter in the USA, outside the EEA, and on to an AI provider. It says that the site asks on every request that they keep no data and do not train on it, but that some providers may still keep the text for a limited time to detect abuse, so the site cannot guarantee it (NFR-6). It asks the student not to add sensitive personal data, other people's personal data, or material they do not have the right to share.
+- In AI mode it says that the notes text is sent to OpenRouter in the USA, outside the EEA, and on to an AI provider. It says that on every request the site asks them to keep no data and not to train on it. It also says that some providers may still keep the text for a limited time to detect abuse, so the site cannot guarantee this (NFR-6). It asks the student not to add sensitive personal data, other people's personal data, or material they do not have the right to share.
 - In test mode it says that the notes are not sent to any AI service.
 
 #### FR-9 (Must): Clear upload errors
@@ -292,8 +292,8 @@ If AI mode fails, the site makes the study set in test mode and says why. Realiz
 When no API key is set, the site makes study sets in test mode, with no network calls. (brainstorm) Realizes UJ-3.
 
 - Each item comes from one sentence in the notes. The question is the sentence with the answer word blanked wherever it appears in that sentence, and the correct answer is that word. The quote is the whole sentence.
-- Only full sentences of normal length are used, and a sentence never spans two pages. Sentences that point back, such as those that start with "Dette" or "This", links and reference lines are skipped.
-- The answer word is never a stopword (a common small word) and never the first word of the sentence. Numbers and names are chosen first, and each word is asked at most once per study set.
+- Only full sentences of normal length are used, and a sentence never spans two pages. Sentences that point back (such as those that start with "Dette" or "This"), links and reference lines are skipped.
+- The answer word is never a stopword (a common small word) and never the first word of the sentence. Numbers and names are chosen first, and each word is the answer at most once per study set.
 - The two wrong options are other words from the same notes, of the same kind as the answer (number, name or other word) and of similar length, and they are not in the sentence. A sentence without two such words gives no item.
 - The same notes always give the same study set (same items, order and options), so tests can compare against saved expected output.
 - **Should:** when more sentences qualify than are needed, they are taken from across the pages.
@@ -432,7 +432,7 @@ All automated tests run with one command from the README, without an API key and
 
 #### NFR-4 (Must): Sample notes
 
-A folder in the repo holds sample notes written for the project. Each notes file comes with its saved expected test-mode output, and each problem file with the message it should give. Files used in the AI review also list their expected key points. (research P11, brainstorm)
+A folder in the repo holds sample notes written for the project. Each notes file comes with its saved expected test-mode output, and each problem file with the message it should give. Files used in the manual review also list their expected key points. (research P11, brainstorm)
 
 - At least one PDF and one text file (used as pasted text) each in Bokmål, Nynorsk and English.
 - At least one problem file each: a scanned PDF, a password-protected PDF, a damaged PDF and notes that are too short.
@@ -458,7 +458,7 @@ Before submission, and after each change of the AI model, at least 30 AI items m
 - Only the notes text is sent to the AI, never the file or the username.
 - The privacy notice (FR-8) and deleting study sets (FR-29) give the student control over the notes.
 - The project is developed and tested only with own or made-up notes, and the README says so.
-- Every AI request asks that the provider keeps no data and does not use the text for training (zero data retention and no data collection). If the configured model cannot meet this, the request fails and the site falls back to test mode (FR-18). The site never loosens these settings by itself. (research P3)
+- Every AI request asks the provider to keep no data and not to use the text for training (zero data retention and no data collection). If the configured model cannot meet this, the request fails and the site falls back to test mode (FR-18). The site never loosens these settings by itself. (research P3)
 
 #### NFR-7 (Must): Security
 
@@ -475,7 +475,7 @@ Before submission, and after each change of the AI model, at least 30 AI items m
 - The site works in one current desktop browser and one current phone browser, for example Chrome on a laptop and Safari on an iPhone.
 - **Should:** it also works in current versions of Chrome, Safari, Firefox and Edge on desktop and phone.
 - Every screen works from 360 px wide (phone) to desktop without sideways scrolling, with touch, mouse and keyboard.
-- Phone checks open the site, which runs on a computer, from a phone on the same Wi-Fi, as the README explains (section 6.2).
+- For phone checks, the site runs on a computer and is opened from a phone on the same Wi-Fi, as the README explains (section 6.2).
 
 #### NFR-9 (Must): Accessibility
 
@@ -484,7 +484,8 @@ The site is based on the basic WCAG 2.1 AA requirements that apply to its screen
 - UJ-1, UJ-2 and UJ-3 can be done with the keyboard alone, with a visible focus marker.
 - Text contrast is at least 4.5:1. Right, wrong and labels are never shown by colour alone.
 - Every form field has a visible label, and every error message is tied to its field.
-- Images and buttons that show only an icon have a text alternative, and the page language is set to Norwegian Bokmål.
+- Images and buttons that show only an icon have a text alternative.
+- The page language is set to Norwegian Bokmål.
 - Feedback that appears without a new page, such as right or wrong, progress and error messages, is read out by screen readers.
 - Pages work at 200% zoom, and touch targets are at least 44 × 44 px (the group's own choice, stricter than AA).
 - An automated accessibility checker and a manual keyboard test check this.

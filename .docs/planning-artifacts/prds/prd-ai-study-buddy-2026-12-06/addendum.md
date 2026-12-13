@@ -6,29 +6,26 @@ updated: 2026-12-11
 
 # Addendum: AI Study Buddy PRD
 
-This file holds detail for the architecture step and the reasons behind the choices in the PRD. It adds no requirements: [prd.md](prd.md) decides. Competitor research and the evidence base stay in the [brief's addendum](../../briefs/brief-ai-study-buddy-2026-09-27/addendum.md).
+This file holds detail for the architecture step and the reasons behind the choices in the PRD. It adds no requirements, and if the two differ, [prd.md](prd.md) decides. Competitor research and the evidence base stay in the [brief's addendum](../../briefs/brief-ai-study-buddy-2026-09-27/addendum.md).
 
 ## 1. Input for the architecture step
 
-The brief asks for one simple web stack, with no real-time technology and no payment solution. NFR-1 lists what setup may not need.
+The brief asks for one simple web stack, with no real-time technology and no payment solution. NFR-1 lists what setup must work without.
 
 ### 1.1 AI requests through OpenRouter
 
-These points come from the [research](../../research/technical-ai-question-generation-and-quality-2026-11-30/research.md), sections 2 to 4 and the digests behind them, checked on 2026-11-30, and from the choice of default model (section 2.12). Check them again when the model is chosen (OQ-2).
+These points come from sections 2 to 4 of the [research](../../research/technical-ai-question-generation-and-quality-2026-11-30/research.md) and the digests behind them, checked on 2026-11-30, and from the choice of default model (section 2.12). Check them again when the model is chosen (OQ-2).
 
 - Send requests from the server only.
 - Ask for structured output: `response_format` with `json_schema` and `strict: true`, plus `provider.require_parameters: true`, so that a provider cannot silently ignore the format. Support differs between provider endpoints, so check the chosen model.
 - Ask for privacy on every request: `provider.zdr: true` (zero data retention) and `provider.data_collection: "deny"`.
 - These four settings come from research P3 and are kept in full. The site never loosens them by itself. If the model cannot meet them, the request fails and the site falls back to test mode (NFR-6, FR-18).
-- The default model in `.env.example` is a low-cost paid model with a zero-retention endpoint that supports structured output (FR-16). The exact model is chosen under OQ-2.
-- A key without credit gets an error from OpenRouter (402, insufficient credits), and a wrong key gets 401. Both trigger the fallback to test mode at once, without a second try (FR-18).
-- The developer needs a small amount of credit for development, for recording the real answers that the fake AI provider replays (NFR-3), and for the manual review of AI items (NFR-5, SM-3).
-- The README needs a short section on how to add credit. It recommends a credit limit on the key (FR-16, NFR-2). It also says that OpenRouter adds a 5.5% fee, at least USD 0.80, when credit is bought, and that the account holder must be at least 18.
 - Handle these failures:
   - an `error` object inside a `200 OK`
   - empty content with `finish_reason: "length"`, when reasoning uses up the output limit
   - refusals returned as normal text
-  - codes 401, 402, 408, 429, 502 and 503, and `Retry-After`
+  - HTTP status codes 401, 402, 408, 429, 502 and 503, and the `Retry-After` header
+- A key without credit gets an error from OpenRouter (402, insufficient credits), and a wrong key gets 401. Both trigger the fallback to test mode at once, without a second try (FR-18).
 - Keep reasoning low or off. Set the output limit to at least 2 to 3 times the expected output: 15 items need about 4,200 tokens, at about 280 tokens per item with its quote and JSON. Check the chosen provider's output cap, because some endpoints allow only 8,192 tokens.
 - Ask the AI for up to 15 items. Each has a question, a correct answer, two wrong options and a quote of at most 40 words. Do not ask for page numbers, because the program finds them (FR-11).
 - Put these item-writing rules in the instructions to the AI (research section 4, FR-10):
@@ -38,33 +35,36 @@ These points come from the [research](../../research/technical-ai-question-gener
   - no trick questions, no absolute words such as "always", and no negative questions
 - Do not ask the AI to balance where the correct answer is placed. In one study this gave wrong answer keys for one model, and the program shuffles the options anyway (FR-10).
 - Keep the instructions to the AI in one versioned file, so each review can name the version it used (NFR-5).
+- The default model in `.env.example` is a low-cost paid model with a zero-retention endpoint that supports structured output (FR-16). The exact model is chosen under OQ-2.
 - Free models are not used, because none has a zero-retention endpoint (section 2.12).
-- Model IDs disappear often: about 40% in six months, in one comparison where some may be renames. That is why the model is a setting (FR-16).
+- Model IDs disappear often: about 40% in six months in one comparison, though some of these may be renames. That is why the model is a setting (FR-16).
 - Shortlist to test (research P2): `deepseek/deepseek-v4.1-flash`, `google/gemma-4-31b-it` and `openai/gpt-6-luna` (OQ-2). All three had zero-retention endpoints with structured output on 2026-11-30. `openai/gpt-6-luna` had only one such endpoint, on Azure, so it has no backup provider.
 - Suggested setting names: `OPENROUTER_API_KEY` (empty in `.env.example`, NFR-2), `OPENROUTER_MODEL` and the optional `OPENROUTER_BACKUP_MODEL`. The architecture step can change them.
+- The developer needs a small amount of credit for development, for recording the real answers that the fake AI provider replays (NFR-3), and for the manual review of AI items (NFR-5, SM-3).
+- The README needs a short section on how to add credit. It recommends a credit limit on the key (FR-16, NFR-2). It also says that OpenRouter adds a 5.5% fee, at least USD 0.80, when credit is bought, and that the account holder must be at least 18.
 
 ### 1.2 Finding quotes
 
-From the research, section 5. These rules decide when a quote counts as found (FR-11).
+These rules come from section 5 of the research. They decide when a quote counts as found (FR-11).
 
 - Normalise both the quote and the page text before comparing: Unicode form, case, spaces and line breaks, quotation marks, dashes and ligatures.
 - For PDF text, also join words split across lines, with a fallback that ignores spaces.
-- Removing hyphens can wrongly join real hyphenated words, so keep the original text for display. The student sees the original text (FR-11).
+- Removing hyphens can wrongly join real hyphenated words, so keep the original text for display. That is the text the student sees (FR-11).
 - Start without fuzzy matching. No source supports a threshold.
 - A quote that is found does not prove that the answer follows from it. The manual review (NFR-5) covers that.
 
 ### 1.3 Test-mode rules
 
-These rules come from the [brainstorm](../../../brainstorming/brainstorm-test-mode-question-generation-2026-12-03/brainstorm-intent.md), Must and Should. Only Must 1 is changed, see section 2.1. FR-19 states the core rules as requirements. The numbers below are starting values: the test-mode story fixes them against the sample notes and records the final values.
+These rules come from the [brainstorm](../../../brainstorming/brainstorm-test-mode-question-generation-2026-12-03/brainstorm-intent.md), its Must and Should points. Only Must 1 is changed (see section 2.1). FR-19 states the core rules as requirements. The numbers below are starting values: the test-mode story fixes them against the sample notes and records the final values.
 
 - **Build order:** build test mode before AI mode, so the checker, the screens and the tests work without AI cost. (brainstorm)
 - **Splitting:** split the text by page first, then into sentences. Splitting must cope with abbreviations (f.eks., bl.a., e.g.), initials, decimals, dates and words split across lines.
 - **Headers and footers:** this rule belongs to text extraction and applies in both modes (FR-5). Before splitting, remove lines that repeat on more than half of the pages, when the notes have at least 3 pages. Lines that are only a page number, such as "3" or "Side 3 av 14", change on every page, so a rule of their own removes them.
-- **Weak sentences:** skip sentences that open with "Dette", "This" or similar, URLs, reference lines (lines with links, or mostly digits and punctuation), and sentences with fewer than about 8 or more than about 30 words. If fewer than 10 sentences remain, relax these rules, but never past 40 words, the quote limit in FR-11.
+- **Weak sentences:** skip sentences that open with "Dette", "This" or similar; URLs; reference lines (lines with links, or mostly digits and punctuation); and sentences with fewer than about 8 or more than about 30 words. If fewer than 10 sentences remain, relax these rules, but never past 40 words, the quote limit in FR-11.
 - **Answer word:**
   - not a stopword (one merged list for Bokmål, Nynorsk and English)
   - at least 4 characters long, except numbers, and never the first word
-  - numbers first, then capitalised words, then words that appear 2 to 6 times in the notes
+  - chosen in this order: numbers first, then capitalised words, then words that appear 2 to 6 times in the notes
   - used only once per study set
   - every occurrence in the sentence is blanked, and the blank has a fixed width, so its length does not give the answer away
 - **Wrong options:**
@@ -111,7 +111,7 @@ Who decided what, and when, is recorded in `.memlog.md` in this folder and in th
 
 ## 3. Differences from the brief
 
-The brief stays as it is. The PRD is the newer document and refines it here:
+The brief is not changed. The PRD is the newer document and refines the brief on these points:
 
 - The brief says the site runs in test mode without a key. The PRD also uses test mode when the AI fails (FR-18).
 - The brief gives 10 XP for each correct answer. The PRD adds the XP when the quiz is completed, and an unfinished quiz gives none (FR-25).
@@ -131,18 +131,18 @@ The brief stays as it is. The PRD is the newer document and refines it here:
 | Research P6 (program checks the quote and sets the page) | FR-11 |
 | Research P7 (upload limit, credit limit, reasoning) | FR-5, NFR-2, section 1.1 |
 | Research P8 (label AI content, consider deletion) | FR-14, PRD section 6.2 |
-| Research P9 (language of the output) | FR-12, NFR-5; the automatic check is set aside, see 2.14 |
+| Research P9 (language of the output) | FR-12, NFR-5; the automatic check is set aside, see section 2.14 |
 | Research P10 (privacy notice, extracted text only, deletion) | FR-8, FR-29, NFR-6 |
-| Research P11 (fixed test notes, manual review) | NFR-3, NFR-4, NFR-5; the review timing is changed, see 2.15 |
+| Research P11 (fixed test notes, manual review) | NFR-3, NFR-4, NFR-5; the review timing is changed, see section 2.15 |
 | Research section 4 (item-writing rules) | FR-10, NFR-5, section 1.1 |
-| Brainstorm Must 1 (no silent switch) | FR-18, changed, see 2.1 |
+| Brainstorm Must 1 (no silent switch) | FR-18, changed, see section 2.1 |
 | Brainstorm Must 2 (format of flashcards and quiz questions) | FR-10, FR-19 |
 | Brainstorm Must 3 to 6 (test-mode rules) | FR-19, section 1.3 |
 | Brainstorm Must 7 (clear error messages) | FR-9, FR-13 |
 | Brainstorm Must 8 (sample notes with expected output) | NFR-4 |
 | Brainstorm Should (sample document for the test user) | FR-3 |
 | Brainstorm Should (other points) | FR-19, section 1.3 |
-| Brainstorm shape, won't, tests, decisions and limits | PRD section 4.4, FR-17 and FR-20 (shape); NFR-3 (tests); FR-3, FR-10, FR-13, PRD section 4.3, and 2.2, 2.3 and 2.11 (decisions); section 1.3 (won't, limits, build order) |
+| Brainstorm shape, won't, tests, decisions and limits | PRD section 4.4, FR-17 and FR-20 (shape); NFR-3 (tests); FR-3, FR-10, FR-13, PRD section 4.3, and sections 2.2, 2.3 and 2.11 (decisions); section 1.3 (won't, limits, build order) |
 | Brief: whole document | PRD section 1 (vision, game feel, the two differences), PRD section 2 (main users), SM-1 (success criteria), FR-24 to FR-27 (points and streak), PRD section 6 (scope), FR-16, FR-19, NFR-2 and NFR-4 (technical choices), FR-8 and NFR-6 (privacy risk) |
 | Brief addendum: scope change (multiplayer cut) | PRD section 6.2 |
 | Brief addendum: easy to medium, pick the simpler solution | PRD section 6 |
@@ -150,11 +150,11 @@ The brief stays as it is. The PRD is the newer document and refines it here:
 | Brief addendum: what a reference looks like | FR-11 |
 | Brief addendum: how test mode makes items | FR-19, section 1.3 |
 | Brief addendum: one interface language | NFR-12 |
-| Brief addendum, rejected: ready-made test content | FR-3 and 2.11: the sample study set is made by test mode at setup |
+| Brief addendum, rejected: ready-made test content | FR-3 and section 2.11: the sample study set is made by test mode at setup |
 | Brief addendum, rejected: XP only for the first correct answer | FR-24 keeps XP for every correct answer |
 | Brief addendum, rejected: references as a difference from other tools | Not used as a difference (PRD section 1). References stay a core feature (FR-11) |
-| Lecturer's feedback on the brief (2026-10-06) | PRD section 6.2 (scope cut), SM-1 (testable criteria), FR-3, FR-19 and NFR-1 (test mode and test user), NFR-2 and NFR-4 (keys and test notes), PRD section 1 (game feel), 2.4 (reporting errors), 2.13 (daily AI limit set aside) |
+| Lecturer's feedback on the brief (2026-10-06) | PRD section 6.2 (scope cut), SM-1 (testable criteria), FR-3, FR-19 and NFR-1 (test mode and test user), NFR-2 and NFR-4 (keys and test notes), PRD section 1 (game feel), section 2.4 (reporting errors), section 2.13 (daily AI limit set aside) |
 | Setup note (see `.memlog.md`): `.env` and `.env.example` | NFR-2, changed: the key is empty in `.env.example`, and a comment shows the format |
-| Setup note: README explains a free OpenRouter key | FR-16, changed: the README now explains a key with credit, following the OQ-1 decision (see 2.12) |
+| Setup note: README explains a free OpenRouter key | FR-16, changed: the README now explains a key with credit, following the OQ-1 decision (see section 2.12) |
 | Setup note: fallback when the AI fails or the key is missing | FR-18; key missing: FR-19, NFR-2 |
-| Setup note: tests use a fake AI, never OpenRouter | NFR-3, FR-17 |
+| Setup note: tests use a fake AI provider, never OpenRouter | NFR-3, FR-17 |
