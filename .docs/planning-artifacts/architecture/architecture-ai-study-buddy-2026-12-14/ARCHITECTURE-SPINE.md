@@ -1,0 +1,413 @@
+---
+name: 'AI Study Buddy'
+type: architecture-spine
+purpose: build-substrate
+altitude: feature
+paradigm: 'modular monolith (vertical slices) with ports and adapters at the AI boundary; thin client'
+scope: 'AI Study Buddy v1 (MVP): the whole website, all PRD FR-1 to FR-29 and NFR-1 to NFR-12, run locally'
+status: final
+created: '2026-12-14'
+updated: '2026-12-14'
+binds: [FR-1..FR-29, NFR-1..NFR-12]
+sources:
+  - ../../prds/prd-ai-study-buddy-2026-12-06/prd.md
+  - ../../prds/prd-ai-study-buddy-2026-12-06/addendum.md
+  - ../../ux-designs/ux-ai-study-buddy-2026-12-14/DESIGN.md
+  - ../../ux-designs/ux-ai-study-buddy-2026-12-14/EXPERIENCE.md
+  - ../../research/technical-ai-question-generation-and-quality-2026-11-30/research.md
+  - ../technology.md
+companions: []
+---
+
+# Architecture Spine: AI Study Buddy
+
+## Design Paradigm
+
+**Modular monolith with vertical slices.** One FastAPI backend holds all rules and data. Each slice owns its tables and HTTP routes. Generation is a **port with two adapters** (test mode and OpenRouter) behind one shared checker. The Next.js frontend is a **thin client**: it renders, collects input and calls `/api`. It never decides a score, XP, a streak or whether an item is valid.
+
+| Layer | Where | Holds |
+| --- | --- | --- |
+| HTTP | `backend/app/modules/<slice>/routes.py` | FastAPI routers, Pydantic request and response schemas |
+| Slice logic | `backend/app/modules/<slice>/service.py` | the rules of that slice |
+| Data | `backend/app/modules/<slice>/models.py`, `repo.py` | SQLAlchemy models and queries for the slice's own tables |
+| Shared core | `backend/app/core/` | settings, DB engine and session, error type and codes, clock |
+| Frontend | `frontend/src/app/` (routes), `frontend/src/modules/<slice>/` (views) | pages, components, CSS Modules |
+
+## Invariants & Rules
+
+```mermaid
+flowchart LR
+  FE[frontend] -->|HTTP /api only| routes
+  routes --> service --> repo --> core
+  service --> core
+  study_sets --> notes
+  study_sets --> generation
+  generation --> notes
+  practice --> study_sets
+  progress --> practice
+  study_sets --> identity
+  practice --> identity
+  progress --> identity
+  notes --> identity
+```
+
+Arrows point from a slice to what it may call. A slice calls another slice only through that slice's `service.py`, never its `repo.py` or models. `core` depends on no slice. The `current_user` dependency lives in `identity`. No cycles.
+
+### AD-1: Three services in Docker Compose, single origin [ADOPTED]
+
+- **Binds:** NFR-1, NFR-2, NFR-8, all
+- **Prevents:** two origins with CORS and cookie mismatches; a phone on the LAN needing several ports; a first start that fails because the database is not ready yet.
+- **Rule:**
+  - `docker compose up --build` starts exactly three services:
+    - `db`: `postgres:18.7`, volume `pgdata` at `/var/lib/postgresql`, healthcheck `pg_isready`
+    - `backend`: FastAPI on `:8000`, healthcheck `GET /api/health`, starts after `db` is healthy
+    - `frontend`: Next.js on `:3000`, starts after `backend` is healthy
+  - Only port 3000 is published. Next.js rewrites `/api/*` to `http://backend:8000/api/*`, and every backend route is under `/api`.
+  - The default compose file is the production-like path the examiner runs: `next build` + `next start` and `uvicorn` without reload.
+  - `compose.dev.yml` is the only place for dev mode: source mounts, reload, `next dev`, `allowedDevOrigins`, a published db port.
+  - `.env` is optional (`env_file` with `required: false`). `docker compose down -v` resets the data.
+  - The host needs only Docker Desktop and git. No AI key, paid service or cloud account.
+  - *Deviation:* PRD NFR-1 originally said "no Docker, no database server". Steffen chose Docker Compose with Postgres on 2026-12-14, and NFR-1 was updated to match.
+
+### AD-2: The server is the source of truth for scores and progress
+
+- **Binds:** FR-10, FR-23 to FR-28, NFR-7
+- **Prevents:** a frontend that computes or shows XP, scores or streaks the server never confirmed.
+- **Rule:** the backend computes quiz score, XP, counting days and streak from stored data. The frontend shows only numbers the API returned. Item order, option order and `correct_index` come from the stored set. The frontend never reshuffles anything.
+
+### AD-3: Each table has one owning slice
+
+- **Binds:** all
+- **Prevents:** two slices writing the same rows with different rules.
+- **Rule:** only the owner writes. Other slices read through the owner's service.
+
+| Table | Owner | Notes |
+| --- | --- | --- |
+| `users`, `sessions` | identity | |
+| `study_sets` | study_sets | status, name, language, cause, model, prompt version, seed, idempotency key |
+| `note_pages` | notes | inserted through the notes service inside study_sets' create transaction |
+| `items` | study_sets | inserted only from the `GenerationResult` that generation returns (AD-6). Generation writes no rows. |
+| `completions` | practice | progress only reads them |
+
+### AD-4: Notes are stored as page text, never as a file
+
+- **Binds:** FR-5, FR-6, FR-9, FR-11, NFR-6, OQ-4
+- **Prevents:** files left on disk; page numbers that differ between extraction and the checker.
+- **Rule:**
+  - The `notes` slice turns an upload into an ordered list of `note_pages(page_no, text)`. Page 1 is the first page of the file. Pasted text becomes one page with `page_no = null`.
+  - PDFs are read in memory with **pypdf** (exact pin) and then discarded.
+  - The 10 MB, 30-page and 15,000-word limits are checked by the backend, which returns its own error codes.
+  - All FR-9 checks and the header and footer clean-up happen here, before a set exists.
+  - The checker and both generators read only `note_pages`.
+
+### AD-5: Generation lifecycle: check first, then make in the background
+
+- **Binds:** FR-9, FR-13 to FR-15, FR-18, NFR-11
+- **Prevents:** a making screen that can fail; duplicate sets on reload or double-click; sets stuck in `making`; a set page that is shown half-made.
+- **Rule:**
+  1. **Create.** `POST /api/study-sets` (multipart) checks the input (AD-4) and runs a quick test-mode dry run. If either fails, it returns 4xx with an error code and saves nothing.
+  2. **Save and answer.** On success, it creates the set with `status = making`, its `note_pages` and its `idempotency_key` in one transaction, and returns `202 {id}`.
+     - The key comes from the `Idempotency-Key` header. The add-notes page makes a new key each time it loads.
+     - `(owner_id, idempotency_key)` is unique, so a repeated key returns the same `202 {id}`.
+  3. **Generate.** The route schedules a FastAPI `BackgroundTasks` job and passes it only the set id.
+     - The job opens its own DB session and calls `generation.service.make_items`.
+     - It saves the items and sets `status = ready`, with cause, model, prompt version and item count, in one transaction.
+     - If the set was deleted in the meantime, the job saves nothing.
+  4. **While making.** A set in `making` is never listed. Its `GET`, completion and `DELETE` routes answer `409 set_not_ready`, and the frontend then goes to `/lager/{id}`. That page polls `GET /api/study-sets/{id}/status`.
+  5. **On startup.** The backend finishes every set still in `making` in test mode, with cause `no_key` if no key is set and `timeout` otherwise.
+
+  There is no queue or worker service.
+
+### AD-6: One generator port, one shared checker, one owner of fallback
+
+- **Binds:** FR-10, FR-11, FR-13, FR-17 to FR-20
+- **Prevents:** test mode and AI mode accepting items by different rules; AI page numbers or quotes reaching the database unchecked; two places deciding when to fall back.
+- **Rule:**
+  - **Adapters.** `generation` defines `Generator.generate(pages, lang) -> list[CandidateItem]` with two adapters, `TestModeGenerator` and `OpenRouterGenerator`. An adapter only produces candidates, or raises `GeneratorFailure(kind)`.
+  - **Fallback.** Only `generation.service.make_items(pages, lang, seed)` decides retries and test-mode fallback. It returns `GenerationResult(items, cause, model, prompt_version)`.
+  - **Checker.** Every candidate passes through the one `checker` module, which:
+    - applies the FR-10 rules
+    - finds the quote in exactly one page after normalisation (addendum §1.2)
+    - stores the **original matched span** from the page text as `quote`
+    - sets `page_no` itself
+    - removes duplicates and keeps at most 15
+    - orders the options (AD-7)
+
+    Only checker output is saved. Adapters never assign page numbers or option order.
+
+### AD-7: Fixed option order from a per-set seed
+
+- **Binds:** FR-10, FR-19, FR-21, FR-23
+- **Prevents:** option order changing between retakes; tests that cannot repeat.
+- **Rule:**
+  - `seed = sha256(NFC-normalised notes text as UTF-8).hexdigest()`, stored on the set.
+  - For the item at final `position` p, the checker shuffles with `random.Random(f"{seed}:{p}")`.
+  - Each item stores `option_0`, `option_1`, `option_2` and `correct_index` (0–2).
+  - Test mode makes every random choice from the same seed.
+  - Nothing is reshuffled after save.
+
+### AD-8: The OpenRouter adapter's contract is fixed in code
+
+- **Binds:** FR-16, FR-18, NFR-2, NFR-6, research P3
+- **Prevents:** a setting that loosens privacy; retries past the time budget; the key leaking; truncated answers that always fall back.
+- **Rule:**
+  - **Client.** The adapter is a thin sync `httpx.Client`.
+  - **Request constants.** Every request sends these values, which are constants in code, not settings:
+    - `response_format` `json_schema` with `strict: true`
+    - `provider.require_parameters: true`
+    - `provider.zdr: true`
+    - `provider.data_collection: "deny"`
+    - reasoning at low effort, or off
+    - `max_tokens: 8000`
+  - **Time budget and retries.** The total deadline is 90 s, measured with `core.clock.monotonic()`. Retry once (with the backup model if one is set) only on timeout, 408, 429 or 5xx, and only if time remains; honour `Retry-After`. On 401 or 402, fall back at once.
+  - **Bad answers.** An error object inside a 200, `finish_reason: "length"`, a refusal or unparseable JSON raises `GeneratorFailure("unusable")`.
+  - **Prompt.** The prompt lives in one versioned file, `modules/generation/prompts/v<N>.md`. Its version is logged and stored on the set.
+  - **Key.** Only this adapter reads the key. It is never logged, returned or sent to the frontend.
+
+### AD-9: The generation cause is a closed enum, set by one table
+
+- **Binds:** FR-14, FR-18, FR-20
+- **Prevents:** labels inferred differently on different screens; the same failure stored as different causes.
+- **Rule:** `make_items` sets `study_sets.cause` once, from this table:
+
+| Situation | `cause` |
+| --- | --- |
+| AI mode returned ≥ 1 checked item | `ai` |
+| no key set (incl. startup recovery without a key) | `no_key` |
+| OpenRouter answered 401 or 402 | `ai_refused` |
+| 90 s used up, or timeout/408/429/5xx after the retry (incl. startup recovery with a key) | `timeout` |
+| AI answered, but unusable output or 0 checked items | `no_usable_items` |
+| the seed's sample set | `sample` |
+
+  The frontend maps the cause to its label in one place, `modules/study_sets/labels.ts`. The "fewer items" notice shows when `item_count < 10`, with its text chosen by cause in the same file.
+
+### AD-10: Every data query is scoped to the owner
+
+- **Binds:** FR-4, NFR-7
+- **Prevents:** one student reading or changing another student's set.
+- **Rule:**
+  - Every repo function for owned data takes `owner_id` and filters on it.
+  - A set that belongs to someone else gets the same `404 not_found` as one that does not exist.
+  - Routes get the user only from `identity`'s `current_user` dependency, never from the request body.
+  - A two-user test covers every owned route.
+
+### AD-11: Sessions live in the database, behind an HttpOnly cookie
+
+- **Binds:** FR-1 to FR-3, NFR-7
+- **Prevents:** an auth secret the examiner must configure; a logout that does not end the session; a redirect loop on a stale cookie.
+- **Rule:**
+  - **Log-in.** Log-in creates a random 32-byte token. The client gets it in the `session` cookie (HttpOnly, SameSite=Lax, Path=/, Max-Age 30 days). The DB stores only its SHA-256 hash and expiry. Log-out deletes the row.
+  - **Passwords.** Hashed with `bcrypt`, used directly. A password over 72 UTF-8 bytes is rejected with `password_too_long`.
+  - **Usernames.** Uniqueness is on `username_key = username.casefold()`, stored in its own column. There are no roles and no JWTs.
+  - **Expired session.** Any `401` from the backend also clears the cookie. The client then goes to `/logg-inn?utlopt=1`.
+  - **Frontend check.** `src/proxy.ts` (Next 16's name for middleware) only redirects protected pages to `/logg-inn` when there is no cookie. Its matcher excludes `/api`, `/_next` and `/fonts`. `/logg-inn` and `/registrer` call `GET /api/me` and go to `/` on 200.
+
+### AD-12: Completions are idempotent, and progress is derived from them
+
+- **Binds:** FR-22 to FR-29, NFR-11
+- **Prevents:** double XP on reload or retry; XP or streak lost when a set is deleted; time-zone errors at midnight or DST.
+- **Rule:**
+  - **Attempt id.** The frontend creates one `attempt_id` (UUID) when a quiz or round starts, and sends it with the single completion `POST`. `completions.attempt_id` is unique. A repeat, including a race on the unique key, returns the stored result.
+  - **Quiz.** A quiz `POST` carries exactly one answer per item, or the server answers `answers_mismatch`. The server scores it, and XP = 10 × correct.
+  - **Round.** A round `POST` carries the attempt id only, and gives 0 XP.
+  - **Stored per row.** `completed_at` (UTC) and `oslo_day` (the `Europe/Oslo` date at that moment, from `core.clock.oslo_today()`). `set_id` is nullable with `ON DELETE SET NULL`.
+  - **Derived values.** Total XP, counting days, the streak and the 7-day strip are computed from `completions` and never kept as counters.
+  - **End screen.** After a successful completion the page replaces its URL with `?fullfort=1`. Loading a round or quiz page with that flag redirects to `/studiesett/{id}`.
+  - **Abandoned.** An abandoned quiz or round sends nothing.
+
+### AD-13: Settings come from `.env`, and an empty key means test mode
+
+- **Binds:** NFR-1, NFR-2, FR-8, FR-16
+- **Prevents:** a crash or a half-on AI mode when the key is missing; secrets in the frontend bundle; a privacy notice that shows the wrong mode.
+- **Rule:**
+  - The backend reads all settings through one `pydantic-settings` class in `core/settings.py`.
+  - An empty or missing `OPENROUTER_API_KEY` means test mode only, with no error.
+  - The frontend learns the mode only from `GET /api/mode`.
+  - Compose passes `.env` to `backend` only. No secret uses the `NEXT_PUBLIC_` prefix.
+  - `.env` is gitignored. `.env.example` is committed with an empty key. Every other setting has a working local default.
+
+### AD-14: Errors travel as codes; the frontend owns the Norwegian text
+
+- **Binds:** FR-1, FR-9, NFR-7, NFR-9, NFR-11, NFR-12
+- **Prevents:** the same error shown with two texts; a missing text for a new code; stack traces reaching the user.
+- **Rule:**
+  - **Body.** Every 4xx or 5xx body is `{"error": {"code": ErrorCode, "field": str | null, "params": {str: number} | null}}`, set by one exception handler in `core`. `field` names the form field. `params` carries only numbers, such as limits and counts.
+  - **Codes.** `ErrorCode` is a `StrEnum` in `core/errors.py` and appears in the OpenAPI schema. The frontend's `src/lib/errors.ts` is a `Record<ErrorCode, string>` of EXPERIENCE.md texts, so the type check fails if a text is missing.
+  - **Validation errors.** FastAPI validation errors map to `invalid_input` with `field` set.
+  - **No prose.** The backend never returns user-facing prose, paths or traces.
+
+### AD-15: Tests never touch the network or the real database
+
+- **Binds:** NFR-3, NFR-9, FR-4, FR-17 to FR-19, FR-26, FR-27, FR-29
+- **Prevents:** tests that need a key, a running Postgres or today's date; schema features that work on only one of the two databases.
+- **Rule:**
+  - **Merge gate.** One documented command runs the backend pytest and the frontend Vitest in containers, with no key and no network. It exits non-zero if any test fails, and all tests must pass before merging.
+  - **Backend tests.** They run on SQLite in memory (`StaticPool`, `PRAGMA foreign_keys=ON`). `pytest-socket` runs with `--disable-socket --allow-unix-socket`.
+  - **Fake OpenRouter.** An `httpx.MockTransport` replays recorded responses from `backend/tests/fixtures/openrouter/`.
+  - **Clock.** Time comes only from `core/clock.py` (`now()`, `monotonic()`, `oslo_today()`), which a `fake_clock` fixture swaps.
+  - **Portable models.** Models use only types that behave the same on Postgres and SQLite. A UTC-aware `DateTime` type is used, and there are no `JSONB`, `ARRAY`, `citext` or Postgres-only functions. A test checks that there is exactly one Alembic head.
+  - **Second tier.** End-to-end and automated accessibility checks (Playwright + axe, NFR-9) run in the official Playwright image against a separate compose project with an empty key. They run for UI stories and before submission.
+  - **Traceability.** Every test names the FR or NFR it covers.
+
+## Consistency Conventions
+
+| Concern | Convention |
+| --- | --- |
+| Naming | Python `snake_case` modules and functions, `PascalCase` models. DB tables plural `snake_case`. TS components `PascalCase.tsx`, each with a sibling `PascalCase.module.css`. Frontend routes in Norwegian (EXPERIENCE.md); API paths in English with plural nouns. |
+| IDs | UUID v4 for every public id. Never sequential ids in URLs. |
+| JSON | `snake_case` keys, the same as the Pydantic schemas. Frontend types are generated from the OpenAPI schema with `openapi-typescript` into `frontend/src/lib/api/schema.d.ts`. The file is committed, and its script exports the schema without a running server. No hand-written API types. |
+| API calls | Pages are client components. All calls go through `src/lib/api/client.ts` to relative `/api`. No server-side fetching and no Server Actions. |
+| Dates | Timestamps in ISO 8601 UTC with `Z`. Calendar days as `YYYY-MM-DD` in Europe/Oslo. |
+| Language | `nb`, `nn` or `en`, stored per set, default `nb`. The frontend uses it for `lang`. The backend fills in the default name (FR-7). |
+| DB changes | Only through Alembic migrations in `backend/migrations/`. The backend container runs `alembic upgrade head`, then the seed, then `uvicorn`. No `create_all` outside tests. |
+| Seeding | `python -m app.seed` is idempotent. It creates the test user, and the sample set through the same save path as the job, with cause `sample`, reading from `/sample-notes`. |
+| Sample notes | One `sample-notes/` folder at the repo root (NFR-4), mounted read-only into the backend at `/sample-notes`. Seed and tests use it. |
+| Styling | Plain CSS: CSS Modules per component, plus one `src/styles/tokens.css` that mirrors the DESIGN.md frontmatter tokens as custom properties. No Tailwind and no UI library. Native elements come first. Fonts are self-hosted WOFF2 files in `public/fonts/`. |
+| Text | All UI text in Norwegian Bokmål, in the frontend. User content is rendered as plain text, never as HTML. |
+| Logging | Python `logging` to stdout (`docker compose logs`). Generation logs time, cause, model and prompt version. Never notes text, passwords, tokens or the key. |
+| Sync code | Backend routes and services are plain `def` (sync SQLAlchemy, sync `httpx`). No `async def` in modules. |
+
+### Shared API shapes
+
+Field names are binding; the code owns the rest of the endpoint list.
+
+| Shape | Fields |
+| --- | --- |
+| `Me` (`GET /api/me`) | `id`, `username` |
+| `Mode` (`GET /api/mode`) | `ai_mode: bool` |
+| `SetStatus` | `id`, `status: making \| ready`, `ai_mode` |
+| `SetSummary` (home list) | `id`, `name`, `created_at`, `item_count`, `cause` |
+| `SetDetail` | `SetSummary` + `lang`, `items[]` |
+| `Item` | `id`, `position`, `question`, `options: [str, str, str]`, `correct_index`, `quote`, `page_no: int \| null` |
+| `Progress` (`GET /api/progress`) | `total_xp`, `streak`, `today_counted`, `last_7_days: [{day, counted}]` |
+| `CompletionResult` | `kind: quiz \| round`, `correct`, `total`, `xp_earned`, `progress: Progress` |
+
+## Stack
+
+| Name | Version |
+| --- | --- |
+| Docker Desktop (Compose v2.24+ for optional `env_file`) | current |
+| PostgreSQL (image `postgres:18.7`) | 18.7 |
+| Python (image `python:3.13-slim`), uv | 3.13 |
+| FastAPI + python-multipart | 0.168 / 0.0.34 |
+| Uvicorn | 0.57 |
+| Pydantic / pydantic-settings | 2.14 / 2.16 |
+| SQLAlchemy (sync) + psycopg 3 | 2.1 / 3.3 |
+| Alembic | 1.20 |
+| httpx | 0.29 |
+| pypdf (exact pin) | 7.4.0 |
+| bcrypt | 5.1 |
+| tzdata | 2026.6 |
+| pytest + pytest-socket | 9.2 / 0.8 |
+| Node.js (image `node:24-alpine`), @types/node | 24 LTS |
+| Next.js (App Router) + React | 16.5 / 19.3 |
+| TypeScript (stay on 5.x) | 5.9 |
+| openapi-typescript | 7.13 |
+| Vitest | 5.1 |
+| Playwright + @axe-core/playwright (official Playwright image) | 1.66 / 4.14 |
+
+## Structural Seed
+
+```mermaid
+flowchart LR
+  subgraph host[Student's machine]
+    B[Browser, PC or phone on same Wi-Fi]
+    subgraph compose[docker compose]
+      FE[frontend\nNext.js :3000\npublished]
+      BE[backend\nFastAPI :8000\ninternal]
+      DB[(db\nPostgres 18.7\nvolume pgdata)]
+    end
+  end
+  OR[OpenRouter API\nonly if key set]
+  B -->|HTTP :3000| FE
+  FE -->|rewrite /api/*| BE
+  BE --> DB
+  BE -.->|HTTPS, ZDR| OR
+```
+
+```mermaid
+erDiagram
+  users ||--o{ sessions : has
+  users ||--o{ study_sets : owns
+  study_sets ||--|{ note_pages : "made from"
+  study_sets ||--o{ items : contains
+  users ||--o{ completions : earns
+  study_sets |o--o{ completions : "set null on delete"
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> making: POST passed checks + dry run (202)
+  making --> ready: job saved items and cause
+  making --> ready: startup recovery in test mode
+  making --> [*]: deleted before ready (job saves nothing)
+  ready --> [*]: deleted (pages and items removed, completions kept)
+```
+
+```text
+.
+  docker-compose.yml        # examiner path: db, backend, frontend
+  compose.dev.yml           # dev override: mounts, reload, next dev
+  .env.example
+  sample-notes/             # NFR-4 files, mounted into backend
+  backend/
+    pyproject.toml uv.lock Dockerfile
+    migrations/             # Alembic
+    app/
+      main.py seed.py
+      core/                 # settings, db, errors, clock
+      modules/
+        identity/ notes/ study_sets/ practice/ progress/
+        generation/         # service, checker, test_mode, openrouter, prompts/v<N>.md
+    tests/
+      fixtures/openrouter/ golden/
+  frontend/
+    package.json Dockerfile next.config.ts
+    public/fonts/
+    src/
+      proxy.ts              # cookie-presence redirect only
+      app/                  # Norwegian routes
+      modules/<slice>/      # views and components per slice
+      lib/api/              # client.ts + generated schema.d.ts
+      lib/errors.ts
+      styles/tokens.css
+  e2e/                      # Playwright + axe (second tier)
+```
+
+## Capability → Architecture Map
+
+| Capability / Area | Lives in | Governed by |
+| --- | --- | --- |
+| FR-1 to FR-3 accounts, test user | `identity`, `seed.py` | AD-10, AD-11, AD-14, Seeding |
+| FR-4 own data only | every slice's `repo.py` | AD-10 |
+| FR-5, FR-6, FR-9 upload, paste, errors | `notes` | AD-4, AD-5, AD-14 |
+| FR-7, FR-12 name, language | `study_sets` | Language convention |
+| FR-8 privacy notice | frontend `legg-til` | AD-13 (`/api/mode`) |
+| FR-10, FR-11, FR-17 item rules, quotes, checker | `generation/checker` | AD-6, AD-7 |
+| FR-13, FR-15 counts, making screen | `study_sets`, `generation`, frontend `lager/[id]` | AD-5, AD-9 |
+| FR-14, FR-20 generation label | `study_sets.cause`, frontend `labels.ts` | AD-9 |
+| FR-16, FR-18 AI mode and fallback | `generation/service`, `generation/openrouter` | AD-6, AD-8, AD-9, AD-13 |
+| FR-19 test mode | `generation/test_mode` | AD-6, AD-7, AD-15 |
+| FR-21, FR-22 flashcards | frontend `studiesett/[id]/kort`, `practice` | AD-2, AD-12 |
+| FR-23 to FR-25 quiz, result, XP | frontend `studiesett/[id]/quiz`, `practice` | AD-2, AD-12 |
+| FR-26 to FR-28 counting days, streak, home | `progress`, frontend `/` | AD-2, AD-12 |
+| FR-29 delete set | `study_sets` | AD-3, AD-5, AD-12 |
+| NFR-1, NFR-2 setup and config | compose files, `.env.example` | AD-1, AD-13 |
+| NFR-3, NFR-9 tests and a11y checks | `backend/tests`, frontend tests, `e2e/` | AD-15 |
+| NFR-6, NFR-7 privacy and security | `core`, `identity`, `generation/openrouter` | AD-8, AD-10, AD-11, AD-14 |
+| NFR-8, NFR-12 devices, language | frontend | AD-1, Styling and Text conventions |
+| NFR-10, NFR-11 speed, no crash pages | whole app | AD-1 (production build), AD-5, AD-12, AD-14 |
+
+## Deferred
+
+| Item | Why it can wait |
+| --- | --- |
+| Model choice (OQ-2) | It is a setting (`OPENROUTER_MODEL`), decided by testing before the AI-mode story. |
+| Legal points (OQ-3) | They do not change the architecture. Only own or made-up notes are used until they are answered. |
+| 800-word threshold (OQ-5) and exact test-mode rules (addendum §1.3) | Rule values, fixed in the test-mode story and its golden files. |
+| Exact compose mechanism for the one test command | The setup story picks it, within AD-15's rule. |
+| Endpoint paths beyond those named | The code and its OpenAPI own them, within the shapes above. |
+| Polling interval and making-screen timing | UX detail for the making story, within AD-5. |
+| Public hosting, HTTPS, backups, CI | v1 is local only (PRD 6.2). The container test command (AD-15) is the gate before merge. |
+| Backup model (FR-16 Could) | The adapter already accepts an optional second model id. |
+| Rate limiting, CSP, client data-fetching library | Local, single-user scale in v1. They can be added without breaking any AD. |
