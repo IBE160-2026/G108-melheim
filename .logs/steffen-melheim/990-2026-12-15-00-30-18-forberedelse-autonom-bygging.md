@@ -10,6 +10,15 @@ Steffen vil bygge alle epics og stories automatisk med `/goal` og `--dangerously
 2. «my plan is to run it wit dangerousli skip permission on. are there any steps i can skip now because that will handle it?»
 3. «what does this do?»
 4. «sure. add this»
+5. «yes» (push av CLAUDE.md-endringen)
+6. «we can drop the databasa for now as i will run it locally first, databasa will come after when i have said the app looks ok. so I guess I only need the openrouter key(s)?»
+7. «im not dropping the database, but im dropping it for this nightrun where i will use goal commando. i will implement it later»
+8. «lets do A. i have now opend docker, what do do now»
+9. «jeg har nå kopiert nøkkelen, skal jeg bare lime den inn i env filen?»
+10. «I think it should be ther enow»
+11. «what do you mean, credit at 5 dollars is fine for me, lets just stivk with that»
+12. (skjermbilde av OpenRouter) «where»
+13. «done»
 
 ### Plan
 - Sjekket verktøyene på maskinen (docker, compose, node, python, uv, gh, git), gh-innlogging, `.gitignore` for `.env`, og hva arkitekturspinen og `epics.md` krever av nøkkel, bilder og manuelle steg.
@@ -18,11 +27,14 @@ Steffen vil bygge alle epics og stories automatisk med `/goal` og `--dangerously
 ### Resultat
 - **Verktøy:** Docker 29.8 og Compose 5.5.1 er installert, men Docker-daemonen kjørte ikke. git 2.55, gh 2.101 (innlogget), uv 0.12 og Node 26 er på plass. Python 3.9 på maskinen er greit, fordi appen kjører Python 3.13 i container. `.env` er gitignorert.
 - **Godtatt av Steffen:** med `--dangerously-skip-permissions` trengs ikke tillatelseslisten i `.claude/settings.local.json`. Regelen i `CLAUDE.md` om å spørre før push og PR gjelder likevel, så den trenger en skriftlig unntaksregel.
-- **`CLAUDE.md`:** ny midlertidig seksjon «Autonomous build run (temporary)». Den gir Claude lov til å pushe story-brancher, åpne PR og merge til main med merge-commit, men bare etter at alle tester er grønne og kodegjennomgangen er kjørt og logget. Commit `f7722aa` på main, ikke pushet.
+- **`CLAUDE.md`:** ny midlertidig seksjon «Autonomous build run (temporary)». Den gir Claude lov til å pushe story-brancher, åpne PR og merge til main med merge-commit, men bare etter at alle tester er grønne og kodegjennomgangen er kjørt og logget. Commit `f7722aa` på main, pushet sammen med loggen.
+- **Database i nattkjøringen:** Steffen vurderte å droppe PostgreSQL for nattkjøringen. Claude forklarte at PostgreSQL startes automatisk av Docker Compose og ikke krever oppsett fra ham, og ga to valg: A (behold planen, Docker Desktop kjører) eller B (SQLite uten Docker, med avvik å rette senere). **Steffen valgte A**, så planen er uendret.
+- **Docker:** Docker Desktop er startet, og en testcontainer kjørte. Bildene `postgres:18.7`, `python:3.13-slim`, `node:24-alpine` og `mcr.microsoft.com/playwright:v1.66.0-noble` er lastet ned på forhånd (ca. 4,8 GB).
+- **OpenRouter:** Claude lagde `.env` (gitignorert, sjekket med `git check-ignore`) med tom nøkkel og `OPENROUTER_MODEL=openai/gpt-6-luna`. Steffen limte inn nøkkelen selv. Claude sjekket formatet uten å vise nøkkelen og spurte OpenRouter (gratis oppslag) om status. Nøkkelen virket, men kontoen hadde $0 i kreditt. Steffen kjøpte $5, og ny sjekk viser `total_credits: 5`. `openai/gpt-6-luna` tilbys av flere leverandører med strukturert output. ZDR kunne ikke sjekkes herfra, men det kreves i hver forespørsel (AD-8) og sjekkes i story 4.3.
+- **Avvik godtatt av Steffen:** grensen på nøkkelen er $5 (ca. 55 NOK) i stedet for de anbefalte ca. $4. Dette er litt over taket på 50 NOK i OQ-2 og arkitekturspinens AD-8. Det må oppdateres i spinen og PRD-en (se åpne punkter).
 
 ### Åpne punkter
-- Start Docker Desktop og slå på «Start Docker Desktop when you sign in» før den autonome kjøringen.
-- Lag OpenRouter-konto og nøkkel: kjøp ca. $5 kreditt, sett en grense på ca. $4 på nøkkelen, slå av prompt-logging og trening, sjekk at `openai/gpt-6-luna` har ZDR og strukturert output, og legg nøkkelen i `.env` (trengs bare for epic 4).
+- Oppdater taket i OQ-2 (PRD) og AD-8 (arkitekturspinen) fra 50 NOK / ca. $4 til $5 (Steffens beslutning 2026-12-15), f.eks. i story 4.1.
 - Bestem før kjøringen: merge hver PR etter grønne tester (anbefalt), rett M1–M5 i storyen som berører dem (anbefalt), og eventuelt legg ekte forelesnings-PDF-er i en gitignorert mappe for story 2.4.
 - Bekreft hvordan `/goal` virker i denne Claude Code-versjonen før kjøringen starter.
 - Fjern seksjonen «Autonomous build run (temporary)» fra `CLAUDE.md` når kjøringen er ferdig.
