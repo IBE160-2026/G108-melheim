@@ -46,3 +46,8 @@
 - [ ] 2026-12-14 [arkitektur-ai-study-buddy](993-2026-12-14-18-06-39-arkitektur-ai-study-buddy.md) — måle SM-2 (15 minutter) med første nedlasting og bygg av Docker-imagene i oppsett-storyen
 - [ ] 2026-12-14 [arkitektur-ai-study-buddy](993-2026-12-14-18-06-39-arkitektur-ai-study-buddy.md) — teste pypdf-uthenting (AD-4) på ekte forelesnings-PDF-er i første opplastingsstory
 - [ ] 2026-12-14 [epics-og-stories](992-2026-12-14-23-47-39-epics-og-stories.md) — se over KI-beslutningene fra epics-steget (brukernavn med æøå, 10 MB = 10 485 760 byte, første side ved flere sitattreff, nytt forsøk bare med ≥ 10 s igjen, testbruker testbruker/testpassord, de fem avvikene og modellvalget gpt-6-luna)
+- [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M1: rett AD-6 i arkitekturspinen («exactly one page») til «første side ved flere treff», slik story 2.2 sier, før story 2.2
+- [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M2: velg linter og formatter (f.eks. ruff, ESLint og Prettier) i spinen eller som AC i story 1.1
+- [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M3: beskriv hvordan `first_today` returneres når samme fullføring sendes på nytt (story 3.1/3.3), og legg til en test
+- [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M4: gi feilkodene for 401 (ingen sesjon) og 500 navn og tekst i `errors.ts` (story 1.1 og 1.4)
+- [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M5: samkjør AD-8 og inventaret i `epics.md` («400/404-style») med AD-9 og story 4.2 (enhver 4xx unntatt 408 og 429)
