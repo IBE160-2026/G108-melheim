@@ -16,6 +16,10 @@ Submission deadline for both the application (part 1) and the reflection report:
 - Never commit secrets, `.env` files, dependencies or build output. Never backdate or rewrite history.
 - The app must run by following `README.md` alone, without an AI key. Update the README when setup changes.
 
+## Autonomous build run (temporary)
+
+While running all stories unattended, Claude may push each story branch, open its pull request and merge it into main with a merge commit, but only after the story's tests all pass and a code review has been run and logged. Never force-push, rewrite history or merge a PR with failing tests. Remove this section when the run is finished.
+
 ## Examiner guide (always loaded)
 
 Original: `.docs/course/sensorveiledning-del1.pdf`.
