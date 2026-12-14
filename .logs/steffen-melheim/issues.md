@@ -1,6 +1,6 @@
 # Åpne punkter
 
-- [ ] 2026-11-28 [hent-siste-endringer-fra-github](999-2026-11-28-21-30-55-hent-siste-endringer-fra-github.md) — avklare hvilken rolle `technology.md` skal ha for AI Study Buddy (den beskriver `pytagoras-website-v2`)
+- [x] 2026-11-28 [hent-siste-endringer-fra-github](999-2026-11-28-21-30-55-hent-siste-endringer-fra-github.md) — avklare hvilken rolle `technology.md` skal ha for AI Study Buddy (den beskriver `pytagoras-website-v2`) (løst 2026-12-14: foretrukket stack, tilpasset MVP i arkitekturen)
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — revidere `brief.md` etter tilbakemeldingen før PRD lages (løst 2026-11-28)
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — avklare innleveringsfrist (avgjør plassering av asynkrone dueller) (løst 2026-11-28)
 - [x] 2026-11-28 [vurdering-av-tilbakemelding-product-brief](998-2026-11-28-21-33-10-vurdering-av-tilbakemelding-product-brief.md) — beslutte om v1 skal ha innlogging og KI-sammendrag (løst 2026-11-28)
@@ -29,7 +29,7 @@
 - [x] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — beslutte i PRD: tre eller fire svaralternativer, sletting av dårlige kort/spørsmål, om nynorsk loves, og grense for opplasting (løst 2026-12-11: tre alternativer, ingen sletting av enkeltelementer, nynorsk «best effort» i KI-modus, 30 sider/10 MB og 15 000 ord)
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — teste modellkandidatene på egne notater (bokmål, nynorsk, engelsk) med API-nøkkel, og måle feilsitering og kostnad
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — avklare om OpenRouters databehandleravtale dekker en student, om selskapet står på EU–US Data Privacy Framework-lista, og skolens regler for opplasting av forelesningsstoff til KI-tjenester
-- [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — undersøke tekstuthenting fra PDF (R3) i arkitektursteget eller første opplastingsstory
+- [x] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — undersøke tekstuthenting fra PDF (R3) i arkitektursteget eller første opplastingsstory (løst 2026-12-14: pypdf valgt i AD-4; testes på ekte PDF-er i opplastingsstoryen)
 - [ ] 2026-11-30 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — avklare om `technology.md` kan ligge i det offentlige repoet
 - [x] 2026-12-03 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — vurdere forslagene i `brainstorm-intent.md` om testmodus og ta dem med i PRD (løst 2026-12-06: tatt med i PRD-utkastet; Must 1 erstattet med fallback etter Steffens beslutning)
 - [x] 2026-12-03 [research-ki-generering-til-prd](996-2026-11-30-23-15-46-research-ki-generering-til-prd.md) — beslutte i PRD: hvor mye tekst som kreves for minst 10 flashcards, om flashcards og quiz bruker ulike setninger, og om testbrukeren får et eksempeldokument (løst 2026-12-11: 800 ord, sjekkes via OQ-5; samme elementer; eksempelsett)
@@ -42,3 +42,6 @@
 - [x] 2026-12-14 [ux-designkonsepter](994-2026-12-14-13-41-10-ux-designkonsepter.md) — avklare foreslåtte tillegg utenfor PRD: «ca. N min» og tastene 1–3 (C), 7-dagers flammestripe (B), generasjonsmerke på sluttskjermer (A, C) (løst 2026-12-14: bare flammestripen beholdt, lagt i PRD FR-28)
 - [ ] 2026-12-14 [ux-designkonsepter](994-2026-12-14-13-41-10-ux-designkonsepter.md) — lese gjennom den norske UI-teksten i EXPERIENCE.md (generasjonsmerker, opplastingsfeil, personvernvarsel) før stories skrives
 - [ ] 2026-12-14 [ux-designkonsepter](994-2026-12-14-13-41-10-ux-designkonsepter.md) — bygg personvernvarselet etter FR-8-teksten i EXPERIENCE.md og legg til språkvalget; mockup 05/06 viser en kortere versjon
+- [ ] 2026-12-14 [arkitektur-ai-study-buddy](993-2026-12-14-18-06-39-arkitektur-ai-study-buddy.md) — se over KI-beslutningene i arkitekturens `.memlog.md` (avvik fra technology.md: sync SQLAlchemy, DB-sesjoner, httpx i stedet for pydantic-ai, ingen Tailwind/shadcn/TanStack Query)
+- [ ] 2026-12-14 [arkitektur-ai-study-buddy](993-2026-12-14-18-06-39-arkitektur-ai-study-buddy.md) — måle SM-2 (15 minutter) med første nedlasting og bygg av Docker-imagene i oppsett-storyen
+- [ ] 2026-12-14 [arkitektur-ai-study-buddy](993-2026-12-14-18-06-39-arkitektur-ai-study-buddy.md) — teste pypdf-uthenting (AD-4) på ekte forelesnings-PDF-er i første opplastingsstory

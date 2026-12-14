@@ -76,7 +76,7 @@ Jonas, a first-year economics student, has ten minutes on the bus before a lectu
 *Realized by FR-2, FR-11, FR-14 and FR-23 to FR-28.*
 
 **UJ-3. Kari, an examiner, runs the site from the README.**
-Kari examines IBE160 projects and has about 15 to 20 minutes to get each one running. Kari has no OpenRouter key. On a clean machine with the prerequisites the README lists, Kari copies `.env.example` to `.env` without changes. The key is empty there, so the site runs in test mode. Kari runs the setup and start commands and logs in as the test user. The home page already has a sample study set labelled as made without AI. Kari uploads the Nynorsk sample PDF from the repo, opens the PDF next to the study set and finds each quote on the page the flashcard names. A quiz gives XP and updates the streak. The test command passes with no key and no network.
+Kari examines IBE160 projects and has about 15 to 20 minutes to get each one running. Kari has no OpenRouter key. On a clean machine with the prerequisites the README lists, Kari copies `.env.example` to `.env` without changes. The key is empty there, so the site runs in test mode. Kari runs the one start command, which pulls and builds the Docker images on the first run and therefore needs network once, and logs in as the test user. The home page already has a sample study set labelled as made without AI. Kari uploads the Nynorsk sample PDF from the repo, opens the PDF next to the study set and finds each quote on the page the flashcard names. A quiz gives XP and updates the streak. The test command runs in containers and passes with no key and no network.
 **Edge case:** a two-page sample PDF gives a study set with only a few items and a message that says why there are fewer than 10.
 *Realized by FR-3, FR-11, FR-13, FR-14, FR-19 and NFR-1 to NFR-3.*
 
@@ -401,16 +401,18 @@ A student can delete a study set after confirming. (research P10)
 
 A person new to the project can start the site, log in as the test user and complete a quiz by following only the README on a clean machine. No AI key, paid account or help from the group is needed. (examiner criterion 6)
 
-- Setup needs only the prerequisites the README lists: no Docker, no separate database server, no paid service and no cloud account.
-- The README gives: what the site does, prerequisites with versions, exact commands to copy for setup, start and tests, the test user's login, how to add an optional OpenRouter key and credit (FR-16), screenshots of both modes (FR-16), the Should and Could items not built (section 6.1), the folder structure, and links to the planning documents in `.docs/`, the session logs in `.logs/` and the manual test log (section 0).
-- After the dependencies are installed, the site and the tests work in test mode without network access.
+- The prerequisites are Docker Desktop (with Docker Compose v2.24 or newer) and git. Node.js, Python and a database do not need to be installed on the machine itself. No paid service and no cloud account are needed.
+- One command, `docker compose up --build`, starts the site in test mode, with no AI key.
+- The README gives: what the site does, prerequisites with versions, including the Docker version, exact commands to copy for setup, start and tests, how to view the logs (`docker compose logs`), how to reset the data (`docker compose down -v`), how to find the computer's LAN IP address to open the site on a phone, the test user's login, how to add an optional OpenRouter key and credit (FR-16), screenshots of both modes (FR-16), the Should and Could items not built (section 6.1), the folder structure, and links to the planning documents in `.docs/`, the session logs in `.logs/` and the manual test log (section 0).
+- After the Docker images are pulled and built on the first run, the site and the tests work in test mode without network access.
 - A dry run checks this before submission (SM-2).
+- *Changed 2026-12-14:* this requirement first said "no Docker, no separate database server". In the architecture step Steffen chose Docker Compose with a PostgreSQL database server instead, because he wants a real database server and the same Docker setup as his preferred stack (`.docs/planning-artifacts/architecture/technology.md`). The examiner still needs no AI key, and one command starts everything (architecture AD-1).
 
 #### NFR-2 (Must): Settings and secrets
 
 - All settings are in `.env`, which is listed in `.gitignore`. `.env.example` lists every setting. `OPENROUTER_API_KEY` is empty there, and a comment and the README show what a key looks like.
 - No real API key or password, and no `.env` file, is in the repo or its history. The test user's password in the README is made up for local testing.
-- The local database file and log files are never committed, and README images and sample files are kept small.
+- The database lives in a Docker volume and the logs go to the console, so neither is committed. README images and sample files are kept small.
 - With an empty or missing key, the site starts in test mode without an error.
 - The README recommends a credit limit on the key, because the default model is paid. (research P7)
 
@@ -515,7 +517,7 @@ The whole interface is in Norwegian Bokmål, in short and plain sentences. Items
 
 ## 6. Scope
 
-v1 is kept at easy-to-medium difficulty. When two solutions meet a requirement, choose the simpler one. (brief addendum)
+v1 is kept at easy-to-medium difficulty. When two solutions meet a requirement, choose the simpler one. (brief addendum) One exception is made on purpose: Docker Compose with a PostgreSQL server is used instead of a local database file. Steffen chose it in the architecture step, because he wants a real database server and Docker like his preferred stack, and one command still starts the site (NFR-1).
 
 ### 6.1 In scope for v1
 
@@ -557,7 +559,7 @@ The v1 metrics check that the site works as specified. They do not test the bet 
 **Primary**
 
 - **SM-1: The brief's success criteria pass.** Every criterion under "Success Criteria" in the brief has at least one automated test or written manual test, and all of them pass at the submission commit. A criterion that the PRD narrows (addendum section 3) is tested in its narrowed form, for example "at least 10 flashcards" through FR-13. Validates FR-5, FR-6, FR-10 to FR-13, FR-19, FR-21 to FR-27, NFR-1 and NFR-8.
-- **SM-2: The README works for a newcomer.** A classmate who has not worked on the project completes UJ-3 from the README alone, in at most 15 minutes and without help. Validates NFR-1, NFR-2 and FR-3.
+- **SM-2: The README works for a newcomer.** A classmate who has not worked on the project completes UJ-3 from the README alone, in at most 15 minutes and without help. The 15 minutes include the first pull and build of the Docker images. Validates NFR-1, NFR-2 and FR-3.
 - **SM-3: AI items are good enough.** In the manual review (NFR-5) of at least 30 items, at least 80% pass all five checks. The review record is in the repo and linked from the README. Validates FR-10 to FR-12 and FR-17.
 
 **Secondary**
@@ -586,3 +588,4 @@ The v1 metrics check that the site works as specified. They do not test the bet 
 - 2026-12-14: FR-28 gets a Should for a seven-day strip on the desktop home page, chosen in the UX step (concept B, Lommearkade).
 - 2026-12-14: rules added from the UX step, each with its reason: an 80-character name limit (FR-7), all FR-9 checks before the making screen (FR-15), and a leave-round dialog and end-screen reload behaviour (NFR-11).
 - 2026-12-14: FR-12 gets an optional language choice on the add-notes page, so item text is marked with the notes' language (WCAG 3.1.2).
+- 2026-12-14: NFR-1 changed from "no Docker, no separate database server" to Docker Compose with PostgreSQL, chosen by Steffen in the architecture step. UJ-3, NFR-2, section 6 and SM-2 updated to match.
