@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" lang="nb">
+<title>Hjem – Lommearkade</title>
+<desc>Hjemmesiden med HUD (340 XP, 6 dager på rad, dagens sjekkpunkt ikke nådd) og tre studiesett med generasjonsmerke og knappene Kort og Quiz.</desc>
+<defs>
+  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FFC93C"/><rect width="6" height="12" fill="#FF7A35"/></pattern>
+</defs>
+<rect width="390" height="844" fill="#101419"/>
+<g font-family="'Rubik','Avenir Next','Segoe UI',system-ui,sans-serif">
+<text x="32" y="30" font-size="15" font-weight="700" fill="#F6F1E7">08:12</text>
+<rect x="330" y="19" width="26" height="13" rx="4" fill="none" stroke="#F6F1E7" stroke-width="1.8"/>
+<rect x="333" y="22" width="17" height="7" rx="2" fill="#F6F1E7"/>
+<rect x="357.5" y="23" width="2.5" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="300" y="27" width="4" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="307" y="24" width="4" height="8" rx="1" fill="#F6F1E7"/>
+<rect x="314" y="21" width="4" height="11" rx="1" fill="#F6F1E7"/>
+<g transform="translate(18 52) scale(1.05)"><rect x="4" y="6" width="20" height="26" rx="4" fill="#FF7A35" stroke="#05070A" stroke-width="2.5" transform="rotate(-12 14 19)"/><rect x="11" y="4" width="20" height="26" rx="4" fill="#F6F1E7" stroke="#05070A" stroke-width="2.5" transform="rotate(6 21 17)"/><circle cx="27" cy="27" r="8" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle cx="27" cy="27" r="3.6" fill="none" stroke="#05070A" stroke-width="1.8"/></g>
+<text x="64" y="77" font-size="18" font-weight="800" fill="#F6F1E7">AI Study Buddy</text>
+<text x="370" y="77" font-size="15" font-weight="700" fill="#B3BDC9" text-anchor="end">Logg ut</text>
+<path d="M316 82 H370" stroke="#B3BDC9" stroke-width="1.5"/>
+<rect x="20" y="104" width="350" height="128" rx="20" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<path d="M195 116 V168" stroke="#3D4957" stroke-width="2"/>
+<path d="M36 180 H354" stroke="#3D4957" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<g transform="translate(48 142) scale(1.25)"><circle r="10.5" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle r="5.5" fill="none" stroke="#05070A" stroke-width="2"/></g>
+<text x="72" y="150" font-size="30" font-weight="800" fill="#F6F1E7">340</text>
+<text x="135" y="150" font-size="16" font-weight="800" fill="#FFC93C">XP</text>
+<text x="72" y="168" font-size="13" font-weight="500" fill="#B3BDC9">XP totalt</text>
+<g transform="translate(224 141) scale(1.25)"><path d="M0 -11.5 C3 -6.5 9.5 -3 9.5 3 C9.5 8.5 5 11.5 0 11.5 C-5 11.5 -9.5 8.5 -9.5 3 C-9.5 -1.5 -6.5 -3.5 -5 -7.5 C-3.5 -4.5 -2.5 -3.5 -1 -2.5 C-1.5 -6 -1 -9 0 -11.5 Z" fill="#FF7A35" stroke="#05070A" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 2 C2.2 4 4.3 5.3 4.3 7.8 C4.3 10 2.3 11.5 0 11.5 C-2.3 11.5 -4.3 10 -4.3 7.8 C-4.3 5.3 -2.2 4 0 2 Z" fill="#FFC93C"/></g>
+<text x="248" y="150" font-size="30" font-weight="800" fill="#F6F1E7">6</text>
+<text x="248" y="168" font-size="13" font-weight="500" fill="#B3BDC9">dager på rad</text>
+<g transform="translate(44 206) scale(0.95)"><path d="M-6 11.5 V-11" fill="none" stroke="#B3BDC9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 -10.5 H8 L4.5 -5 L8 0.5 H-6 Z" fill="#27303B" stroke="#B3BDC9" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="64" y="203" font-size="15" font-weight="800" fill="#F6F1E7">Dagens sjekkpunkt: ikke nådd</text>
+<text x="64" y="221" font-size="13" font-weight="500" fill="#B3BDC9">Én quiz eller kortrunde i dag gir 7 på rad.</text>
+<text x="20" y="276" font-size="22" font-weight="800" fill="#F6F1E7">Studiesettene dine</text>
+<rect x="258" y="246" width="112" height="44" rx="12" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<path d="M276 268 H290 M283 261 V275" fill="none" stroke="#FFC93C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="273" font-size="15" font-weight="800" fill="#F6F1E7">Legg til</text>
+<rect x="20" y="302" width="350" height="170" rx="20" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<text x="36" y="336" font-size="19" font-weight="800" fill="#F6F1E7">Farmakologi uke 3</text>
+<text x="36" y="358" font-size="14" font-weight="500" fill="#B3BDC9">15 kort · 9. des</text>
+<rect x="36" y="372" width="26" height="26" rx="7" fill="#101419" stroke="#F6F1E7" stroke-width="1.8"/>
+<text x="49" y="389.5" font-size="11" font-weight="800" fill="#F6F1E7" text-anchor="middle">KI</text>
+<text x="72" y="383" font-size="13" font-weight="700" fill="#F6F1E7">Laget av KI.</text>
+<text x="72" y="400" font-size="13" font-weight="500" fill="#B3BDC9">Kan inneholde feil – sjekk sitatet.</text>
+<rect x="40" y="419" width="151.0" height="44" rx="14" fill="#4F5B6A"/>
+<rect x="36" y="414" width="151.0" height="44" rx="14" fill="#27303B" stroke="#4F5B6A" stroke-width="2.5"/>
+<g transform="translate(88.26 436.0) scale(0.85)"><rect x="-9" y="-6" width="13" height="16" rx="2.5" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -6 V-8.5 A2.5 2.5 0 0 1 -1.5 -11 H6.5 A2.5 2.5 0 0 1 9 -8.5 V2.5 A2.5 2.5 0 0 1 6.5 5 H4" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="109" y="442" font-size="16" font-weight="800" fill="#F6F1E7">Kort</text>
+<rect x="207.0" y="419" width="151.0" height="44" rx="14" fill="#F6F1E7"/>
+<rect x="203.0" y="414" width="151.0" height="44" rx="14" fill="#FFC93C" stroke="#05070A" stroke-width="3"/>
+<g transform="translate(255.26 436.0) scale(0.9)"><circle r="10.5" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle r="5.5" fill="none" stroke="#05070A" stroke-width="2"/></g>
+<text x="276" y="442" font-size="16" font-weight="800" fill="#101419">Quiz</text>
+<rect x="20" y="484" width="350" height="170" rx="20" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<text x="36" y="518" font-size="19" font-weight="800" fill="#F6F1E7">Mikroøkonomi – elastisitet</text>
+<text x="36" y="540" font-size="14" font-weight="500" fill="#B3BDC9">12 kort · 4. des</text>
+<rect x="36" y="554" width="26" height="26" rx="7" fill="#101419" stroke="#F6F1E7" stroke-width="1.8"/>
+<text x="49" y="571.5" font-size="11" font-weight="800" fill="#F6F1E7" text-anchor="middle">KI</text>
+<text x="72" y="565" font-size="13" font-weight="700" fill="#F6F1E7">Laget av KI.</text>
+<text x="72" y="582" font-size="13" font-weight="500" fill="#B3BDC9">Kan inneholde feil – sjekk sitatet.</text>
+<rect x="40" y="601" width="151.0" height="44" rx="14" fill="#4F5B6A"/>
+<rect x="36" y="596" width="151.0" height="44" rx="14" fill="#27303B" stroke="#4F5B6A" stroke-width="2.5"/>
+<g transform="translate(88.26 618.0) scale(0.85)"><rect x="-9" y="-6" width="13" height="16" rx="2.5" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -6 V-8.5 A2.5 2.5 0 0 1 -1.5 -11 H6.5 A2.5 2.5 0 0 1 9 -8.5 V2.5 A2.5 2.5 0 0 1 6.5 5 H4" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="109" y="624" font-size="16" font-weight="800" fill="#F6F1E7">Kort</text>
+<rect x="207.0" y="601" width="151.0" height="44" rx="14" fill="#F6F1E7"/>
+<rect x="203.0" y="596" width="151.0" height="44" rx="14" fill="#FFC93C" stroke="#05070A" stroke-width="3"/>
+<g transform="translate(255.26 618.0) scale(0.9)"><circle r="10.5" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle r="5.5" fill="none" stroke="#05070A" stroke-width="2"/></g>
+<text x="276" y="624" font-size="16" font-weight="800" fill="#101419">Quiz</text>
+<rect x="20" y="666" width="350" height="170" rx="20" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<text x="36" y="700" font-size="19" font-weight="800" fill="#F6F1E7">Eksempelnotater</text>
+<text x="36" y="722" font-size="14" font-weight="500" fill="#B3BDC9">10 kort · 1. des</text>
+<rect x="36" y="736" width="26" height="26" rx="7" fill="#101419" stroke="#F6F1E7" stroke-width="1.8"/>
+<g transform="translate(49 749) scale(0.62)"><path d="M-7 -10 H3 L8 -5 V10 H-7 Z M3 -10 V-5 H8 M-3.5 0 H4.5 M-3.5 4.5 H4.5" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="72" y="754" font-size="13" font-weight="700" fill="#F6F1E7">Laget uten KI – eksempelnotater</text>
+<rect x="40" y="783" width="151.0" height="44" rx="14" fill="#4F5B6A"/>
+<rect x="36" y="778" width="151.0" height="44" rx="14" fill="#27303B" stroke="#4F5B6A" stroke-width="2.5"/>
+<g transform="translate(88.26 800.0) scale(0.85)"><rect x="-9" y="-6" width="13" height="16" rx="2.5" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -6 V-8.5 A2.5 2.5 0 0 1 -1.5 -11 H6.5 A2.5 2.5 0 0 1 9 -8.5 V2.5 A2.5 2.5 0 0 1 6.5 5 H4" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="109" y="806" font-size="16" font-weight="800" fill="#F6F1E7">Kort</text>
+<rect x="207.0" y="783" width="151.0" height="44" rx="14" fill="#F6F1E7"/>
+<rect x="203.0" y="778" width="151.0" height="44" rx="14" fill="#FFC93C" stroke="#05070A" stroke-width="3"/>
+<g transform="translate(255.26 800.0) scale(0.9)"><circle r="10.5" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle r="5.5" fill="none" stroke="#05070A" stroke-width="2"/></g>
+<text x="276" y="806" font-size="16" font-weight="800" fill="#101419">Quiz</text>
+</g>
+</svg>

@@ -2,7 +2,7 @@
 title: "PRD: AI Study Buddy"
 status: final
 created: 2026-12-06
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # PRD: AI Study Buddy
@@ -383,6 +383,7 @@ After logging in, the student sees the home page: total XP, the current streak, 
 
 - Each study set in the list shows its name, date, number of items and generation label, with buttons for a flashcard round and a quiz. The newest study set comes first.
 - A student with no study sets sees a short explanation of the first step and the **Add notes** button.
+- **Should:** on wide screens (desktop), the home page also shows the last seven days, marking each counting day. It is display only and uses the counting days the site already stores (FR-26). Added in the UX step (2026-12-14) because it makes the streak easier to read and costs little to build.
 
 #### FR-29 (Must): Delete a study set
 
@@ -577,3 +578,4 @@ The v1 metrics check that the site works as specified. They do not test the bet 
 ## 9. Change log
 
 - 2026-12-11: first final version.
+- 2026-12-14: FR-28 gets a Should for a seven-day strip on the desktop home page, chosen in the UX step (concept B, Lommearkade).
