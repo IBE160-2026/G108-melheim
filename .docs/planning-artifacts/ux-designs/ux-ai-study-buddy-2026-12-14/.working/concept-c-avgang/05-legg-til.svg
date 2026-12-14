@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Legg til notater – konsept C Avgang</title>
+<desc>Valg mellom PDF og Lim inn tekst, navnefelt, valgt PDF-fil med grenser, personvernvarsel for KI-modus over knappen Lag studiesett.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<g transform="translate(12 16) scale(1)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 18l-6-6 6-6"/>
+</g>
+<text class="s" x="38" y="34" font-size="16" font-weight="600" fill="#121518">Hjem</text>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="104" font-size="28" font-weight="700" fill="#121518" letter-spacing="-0.5">Legg til notater</text>
+<text class="s" x="20" y="130" font-size="15" font-weight="400" fill="#4B525A">Vi lager inntil 15 kort og quizspørsmål.</text>
+<rect x="20" y="148" width="350" height="48" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<rect x="22" y="150" width="173" height="44" rx="1" fill="#121518"/>
+<g transform="translate(70 162) scale(0.833333)" fill="none" stroke="#FFFFFF" color="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/>
+<path d="M14 3v4h4"/>
+</g>
+<text class="s" x="96" y="178" font-size="16" font-weight="700" fill="#FFFFFF">PDF</text>
+<g transform="translate(222 162) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6h16M4 10h16M4 14h11M4 18h8"/>
+</g>
+<text class="s" x="248" y="178" font-size="16" font-weight="600" fill="#121518">Lim inn tekst</text>
+<text class="s" x="20" y="230" font-size="14" font-weight="600" fill="#121518">Navn på studiesettet</text>
+<rect x="20" y="240" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<text class="s" x="36" y="272" font-size="16" font-weight="400" fill="#121518">Farmakologi uke 3</text>
+<text class="s" x="20" y="322" font-size="14" font-weight="600" fill="#121518">PDF-fil</text>
+<rect x="20" y="332" width="350" height="68" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<g transform="translate(34 354) scale(1)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/>
+<path d="M14 3v4h4"/>
+</g>
+<text class="s" x="68" y="360" font-size="15" font-weight="600" fill="#121518">farmakologi-uke3.pdf</text>
+<text class="m" x="68" y="380" font-size="13" font-weight="400" fill="#4B525A">14 sider · 1,2 MB</text>
+<text class="s" x="356" y="371" font-size="15" font-weight="600" fill="#121518" text-anchor="end">Bytt fil</text>
+<line x1="309.335" y1="375" x2="356" y2="375" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="20" y="420" font-size="13" font-weight="400" fill="#4B525A">PDF med tekst, maks 30 sider og 10 MB.</text>
+<rect x="20" y="438" width="350" height="141" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(34 451) scale(0.75)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="11" width="14" height="10" rx="1"/>
+<path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+</g>
+<text class="s" x="60" y="465" font-size="14" font-weight="700" fill="#121518">Personvern</text>
+<text class="s" font-size="14" font-weight="400" fill="#121518"><tspan x="34" y="490">Teksten i notatene sendes til OpenRouter i</tspan><tspan x="34" y="509">USA og videre til en KI-leverandør. Vi ber</tspan><tspan x="34" y="528">dem ikke lagre eller trene på den, men kan</tspan><tspan x="34" y="547">ikke garantere det. Ikke legg inn sensitive</tspan><tspan x="34" y="566">personopplysninger.</tspan></text>
+<rect x="20" y="595" width="350" height="52" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="125.88" y="626.76" font-size="16" font-weight="700" fill="#121518">Lag studiesett</text>
+<g transform="translate(244.12 611) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4"/>
+</g>
+<g transform="translate(20 665) scale(0.666667)" fill="none" stroke="#4B525A" color="#4B525A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</g>
+<text class="s" x="42" y="678" font-size="13" font-weight="400" fill="#4B525A">Tar vanligvis under ett minutt, maks 90 sekunder.</text>
+</svg>

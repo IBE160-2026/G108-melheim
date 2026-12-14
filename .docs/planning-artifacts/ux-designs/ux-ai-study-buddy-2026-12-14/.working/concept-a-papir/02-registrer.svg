@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Lag konto – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Registrering på mobil med brukernavn, passord og gjenta passord. Brukernavnfeltet har en feilmelding med rødpenn-ikon: brukernavnet er tatt. Skjemaet beholder brukernavnet.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<rect x="12" y="8" width="113.33664" height="44" rx="8" fill="none"/>
+<path transform="translate(16 20) scale(0.8333333333333334)" d="M15 5 L8 12 L15 19" fill="none" stroke="#23418F" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="37" class="s" font-size="17" font-weight="600" fill="#23418F">Logg inn</text>
+<line x1="0" y1="60.5" x2="390" y2="60.5" stroke="#DCD1BE"/>
+<text x="20" y="118" class="d" font-size="32" font-weight="600" fill="#2A251F">Lag en konto</text>
+<text x="20" y="152" class="s" font-size="17" font-weight="400" fill="#5F564B"><tspan x="20" dy="0">Du trenger bare et brukernavn og et</tspan><tspan x="20" dy="25">passord. Ingen e-post.</tspan></text>
+<text x="20" y="226" class="s" font-size="16" font-weight="600" fill="#2A251F">Brukernavn</text>
+<rect x="20" y="237" width="350" height="48" rx="8" fill="#FFFCF4" stroke="#A3301C" stroke-width="2"/>
+<text x="34" y="267" class="s" font-size="17" font-weight="400" fill="#2A251F">sara</text>
+<path transform="translate(20 295) scale(0.75)" d="M12 3 A9 9 0 1 0 12.01 3 Z M12 7.5 V13 M12 16.5 V16.6" fill="none" stroke="#A3301C" stroke-width="2.67" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="309" class="s" font-size="15" font-weight="600" fill="#A3301C"><tspan x="46" dy="0">Brukernavnet «sara» er tatt. Prøv et annet.</tspan></text>
+<text x="20" y="333" class="s" font-size="15" font-weight="400" fill="#5F564B"><tspan x="20" dy="0">3–30 tegn: bokstaver, tall, - og _.</tspan></text>
+<text x="20" y="378" class="s" font-size="16" font-weight="600" fill="#2A251F">Passord</text>
+<rect x="20" y="389" width="350" height="48" rx="8" fill="#FFFCF4" stroke="#8B7E6B" stroke-width="1.25"/>
+<circle cx="38" cy="413" r="4" fill="#2A251F"/>
+<circle cx="51" cy="413" r="4" fill="#2A251F"/>
+<circle cx="64" cy="413" r="4" fill="#2A251F"/>
+<circle cx="77" cy="413" r="4" fill="#2A251F"/>
+<circle cx="90" cy="413" r="4" fill="#2A251F"/>
+<circle cx="103" cy="413" r="4" fill="#2A251F"/>
+<circle cx="116" cy="413" r="4" fill="#2A251F"/>
+<circle cx="129" cy="413" r="4" fill="#2A251F"/>
+<circle cx="142" cy="413" r="4" fill="#2A251F"/>
+<circle cx="155" cy="413" r="4" fill="#2A251F"/>
+<text x="20" y="459" class="s" font-size="15" font-weight="400" fill="#5F564B"><tspan x="20" dy="0">Minst 8 tegn.</tspan></text>
+<text x="20" y="504" class="s" font-size="16" font-weight="600" fill="#2A251F">Gjenta passordet</text>
+<rect x="20" y="515" width="350" height="48" rx="8" fill="#FFFCF4" stroke="#8B7E6B" stroke-width="1.25"/>
+<circle cx="38" cy="539" r="4" fill="#2A251F"/>
+<circle cx="51" cy="539" r="4" fill="#2A251F"/>
+<circle cx="64" cy="539" r="4" fill="#2A251F"/>
+<circle cx="77" cy="539" r="4" fill="#2A251F"/>
+<circle cx="90" cy="539" r="4" fill="#2A251F"/>
+<circle cx="103" cy="539" r="4" fill="#2A251F"/>
+<circle cx="116" cy="539" r="4" fill="#2A251F"/>
+<circle cx="129" cy="539" r="4" fill="#2A251F"/>
+<circle cx="142" cy="539" r="4" fill="#2A251F"/>
+<circle cx="155" cy="539" r="4" fill="#2A251F"/>
+<rect x="20" y="593" width="350" height="52" rx="8" fill="#23418F"/>
+<text x="152.59452" y="624.95" class="s" font-size="17" font-weight="600" fill="#FFFCF4">Lag konto</text>
+<text x="20" y="681" class="s" font-size="16" font-weight="400" fill="#5F564B">Har du konto?</text>
+<text x="128.704" y="681" class="s" font-size="16" font-weight="600" fill="#23418F">Logg inn</text><line x1="128.7" y1="684.5" x2="195.1" y2="684.5" stroke="#23418F" stroke-width="1.25"/>
+</svg>

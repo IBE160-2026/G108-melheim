@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Hjem, tom – konsept C Avgang</title>
+<desc>Hjem uten studiesett: tavla viser 0 XP og streak 0, dagens rute er stiplet. Under forklares første steg som en linje med tre stopp og knappen Legg til notater.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<circle cx="28.14" cy="29.22" r="7.14" fill="#FFC400" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="44.28" y="35" font-size="17" font-weight="700" fill="#121518" letter-spacing="-0.2">AI Study Buddy</text>
+<text class="s" x="346" y="34" font-size="15" font-weight="600" fill="#121518" text-anchor="end">Logg ut</text>
+<g transform="translate(350 18) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>
+</g>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<rect x="0" y="56" width="390" height="220" fill="#121518"/>
+<text class="s" x="20" y="86" font-size="11" font-weight="600" fill="#B9C0C7" letter-spacing="1.1">XP TOTALT</text>
+<text class="s" x="200" y="86" font-size="11" font-weight="600" fill="#B9C0C7" letter-spacing="1.1">STREAK</text>
+<text class="m" x="18" y="132" font-size="44" font-weight="600" fill="#FFFFFF">0</text>
+<text class="m" x="198" y="132" font-size="44" font-weight="600" fill="#FFFFFF">0</text>
+<text class="s" x="232.488" y="132" font-size="15" font-weight="400" fill="#B9C0C7">dager på rad</text>
+<rect x="20" y="150" width="46.5714" height="60" rx="2" fill="#2A3036"/>
+<text class="s" x="43.2857" y="167.4" font-size="11" font-weight="600" fill="#B9C0C7" text-anchor="middle" letter-spacing="0.8">TIR</text>
+<text class="m" x="43.2857" y="187.2" font-size="16" font-weight="600" fill="#B9C0C7" text-anchor="middle">8</text>
+<rect x="70.5714" y="150" width="46.5714" height="60" rx="2" fill="#2A3036"/>
+<text class="s" x="93.8571" y="167.4" font-size="11" font-weight="600" fill="#B9C0C7" text-anchor="middle" letter-spacing="0.8">ONS</text>
+<text class="m" x="93.8571" y="187.2" font-size="16" font-weight="600" fill="#B9C0C7" text-anchor="middle">9</text>
+<rect x="121.143" y="150" width="46.5714" height="60" rx="2" fill="#2A3036"/>
+<text class="s" x="144.429" y="167.4" font-size="11" font-weight="600" fill="#B9C0C7" text-anchor="middle" letter-spacing="0.8">TOR</text>
+<text class="m" x="144.429" y="187.2" font-size="16" font-weight="600" fill="#B9C0C7" text-anchor="middle">10</text>
+<rect x="171.714" y="150" width="46.5714" height="60" rx="2" fill="#2A3036"/>
+<text class="s" x="195" y="167.4" font-size="11" font-weight="600" fill="#B9C0C7" text-anchor="middle" letter-spacing="0.8">FRE</text>
+<text class="m" x="195" y="187.2" font-size="16" font-weight="600" fill="#B9C0C7" text-anchor="middle">11</text>
+<rect x="222.286" y="150" width="46.5714" height="60" rx="2" fill="#2A3036"/>
+<text class="s" x="245.571" y="167.4" font-size="11" font-weight="600" fill="#B9C0C7" text-anchor="middle" letter-spacing="0.8">LØR</text>
+<text class="m" x="245.571" y="187.2" font-size="16" font-weight="600" fill="#B9C0C7" text-anchor="middle">12</text>
+<rect x="272.857" y="150" width="46.5714" height="60" rx="2" fill="#2A3036"/>
+<text class="s" x="296.143" y="167.4" font-size="11" font-weight="600" fill="#B9C0C7" text-anchor="middle" letter-spacing="0.8">SØN</text>
+<text class="m" x="296.143" y="187.2" font-size="16" font-weight="600" fill="#B9C0C7" text-anchor="middle">13</text>
+<rect x="324.429" y="151" width="44.5714" height="58" rx="2" fill="none" stroke="#FFC400" stroke-width="2" stroke-dasharray="4 3"/>
+<text class="s" x="346.714" y="167.4" font-size="10" font-weight="600" fill="#FFC400" text-anchor="middle" letter-spacing="0.8">I DAG</text>
+<text class="m" x="346.714" y="187.2" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">14</text>
+<text class="s" font-size="14" font-weight="400" fill="#FFFFFF"><tspan x="20" y="236">I dag teller ikke ennå.</tspan><tspan x="20" y="255">Fullfør en runde for å starte en streak.</tspan></text>
+<text class="s" x="20" y="322" font-size="22" font-weight="700" fill="#121518">Studiesett</text>
+<line x1="20" y1="340" x2="370" y2="340" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="380" font-size="20" font-weight="700" fill="#121518">Ingen studiesett ennå.</text>
+<text class="s" font-size="16" font-weight="400" fill="#4B525A"><tspan x="20" y="408">Legg til notatene dine, så lager vi kort</tspan><tspan x="20" y="430">og quiz fra dem. Slik går det til:</tspan></text>
+<line x1="30" y1="472" x2="30" y2="588" stroke="#121518" stroke-width="3"/>
+<circle cx="30" cy="472" r="9" fill="#FFC400" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="56" y="477" font-size="16" font-weight="700" fill="#121518">Legg til notater</text>
+<text class="s" x="56" y="497" font-size="14" font-weight="400" fill="#4B525A">PDF med tekst, eller lim inn tekst.</text>
+<circle cx="30" cy="530" r="6.5" fill="#FFFFFF" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="56" y="535" font-size="16" font-weight="700" fill="#121518">Øv med kort</text>
+<text class="s" x="56" y="555" font-size="14" font-weight="400" fill="#4B525A">Snu kortene og sjekk sitatet.</text>
+<circle cx="30" cy="588" r="6.5" fill="#FFFFFF" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="56" y="593" font-size="16" font-weight="700" fill="#121518">Ta quiz</text>
+<text class="s" x="56" y="613" font-size="14" font-weight="400" fill="#4B525A">10 XP for hvert riktig svar.</text>
+<rect x="20" y="628" width="350" height="52" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(122.328 644) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 5v14M5 12h14"/>
+</g>
+<text class="s" x="150.328" y="659.76" font-size="16" font-weight="700" fill="#121518">Legg til notater</text>
+</svg>

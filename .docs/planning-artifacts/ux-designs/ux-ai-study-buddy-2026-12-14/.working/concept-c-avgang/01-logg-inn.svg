@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Logg inn – konsept C Avgang</title>
+<desc>Innlogging med brukernavn og passord, lenke til å lage konto. Nederst forklares tjenesten som en linje med fire stopp.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<circle cx="28.14" cy="29.22" r="7.14" fill="#FFC400" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="44.28" y="35" font-size="17" font-weight="700" fill="#121518" letter-spacing="-0.2">AI Study Buddy</text>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="124" font-size="32" font-weight="700" fill="#121518" letter-spacing="-0.6">Logg inn</text>
+<text class="s" x="20" y="154" font-size="16" font-weight="400" fill="#4B525A">Øv på egne notater i ledige minutter.</text>
+<text class="s" x="20" y="206" font-size="14" font-weight="600" fill="#121518">Brukernavn</text>
+<rect x="20" y="216" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<text class="s" x="36" y="248" font-size="16" font-weight="400" fill="#121518">sara.h</text>
+<text class="s" x="20" y="298" font-size="14" font-weight="600" fill="#121518">Passord</text>
+<rect x="20" y="308" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<circle cx="40" cy="334" r="4" fill="#121518"/>
+<circle cx="54" cy="334" r="4" fill="#121518"/>
+<circle cx="68" cy="334" r="4" fill="#121518"/>
+<circle cx="82" cy="334" r="4" fill="#121518"/>
+<circle cx="96" cy="334" r="4" fill="#121518"/>
+<circle cx="110" cy="334" r="4" fill="#121518"/>
+<circle cx="124" cy="334" r="4" fill="#121518"/>
+<circle cx="138" cy="334" r="4" fill="#121518"/>
+<circle cx="152" cy="334" r="4" fill="#121518"/>
+<circle cx="166" cy="334" r="4" fill="#121518"/>
+<rect x="20" y="392" width="350" height="52" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="146.336" y="423.76" font-size="16" font-weight="700" fill="#121518">Logg inn</text>
+<g transform="translate(223.664 408) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14M13 6l6 6-6 6"/>
+</g>
+<text class="s" x="20" y="484" font-size="16" font-weight="400" fill="#4B525A">Ny her?</text>
+<text class="s" x="80" y="484" font-size="16" font-weight="600" fill="#121518">Lag en konto</text>
+<line x1="80" y1="488" x2="181.344" y2="488" stroke="#121518" stroke-width="1.5"/>
+<line x1="20" y1="556" x2="370" y2="556" stroke="#C8CCD0" stroke-width="1"/>
+<text class="s" x="20" y="586" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">SLIK VIRKER DET</text>
+<line x1="63.75" y1="616" x2="326.25" y2="616" stroke="#121518" stroke-width="3"/>
+<circle cx="63.75" cy="616" r="8.5" fill="#FFC400" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="63.75" y="650" font-size="15" font-weight="700" fill="#121518" text-anchor="middle">Notater</text>
+<text class="s" x="63.75" y="670" font-size="13" font-weight="400" fill="#4B525A" text-anchor="middle">dine egne</text>
+<circle cx="151.25" cy="616" r="6" fill="#FFFFFF" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="151.25" y="650" font-size="15" font-weight="700" fill="#121518" text-anchor="middle">Kort</text>
+<text class="s" x="151.25" y="670" font-size="13" font-weight="400" fill="#4B525A" text-anchor="middle">snu og sjekk</text>
+<circle cx="238.75" cy="616" r="6" fill="#FFFFFF" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="238.75" y="650" font-size="15" font-weight="700" fill="#121518" text-anchor="middle">Quiz</text>
+<text class="s" x="238.75" y="670" font-size="13" font-weight="400" fill="#4B525A" text-anchor="middle">gir XP</text>
+<circle cx="326.25" cy="616" r="6" fill="#FFFFFF" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="326.25" y="650" font-size="15" font-weight="700" fill="#121518" text-anchor="middle">Streak</text>
+<text class="s" x="326.25" y="670" font-size="13" font-weight="400" fill="#4B525A" text-anchor="middle">øv hver dag</text>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Quiz, spørsmål – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Quizspørsmål 5 av 12 med fremdrift som pennestreker og genereringsmerket øverst. Spørsmålet i serif og tre svaralternativer som papirlapper med bokstav A, B og C. Alternativ B har synlig tastaturfokus.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<path transform="translate(18 21) scale(0.8333333333333334)" d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="#23418F" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="37" class="s" font-size="17" font-weight="600" fill="#23418F">Avslutt</text>
+<text x="370" y="37" class="s num" font-size="17" font-weight="700" fill="#2A251F" text-anchor="end">5 av 12</text>
+<line x1="25.0" y1="70" x2="44.2" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="54.2" y1="70" x2="73.3" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="83.3" y1="70" x2="102.5" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="112.5" y1="70" x2="131.7" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<rect x="138.7" y="62" width="25.2" height="16" rx="1" fill="#F6DB5C"/>
+<line x1="141.7" y1="70" x2="160.8" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="170.8" y1="70" x2="190.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.0" y1="70" x2="219.2" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="229.2" y1="70" x2="248.3" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="258.3" y1="70" x2="277.5" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="70" x2="306.7" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="316.7" y1="70" x2="335.8" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="345.8" y1="70" x2="365.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(20 97) scale(0.8333333333333334)"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="#5F564B" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" class="s" font-size="9.5" font-weight="700" fill="#5F564B">KI</text></g><text x="46" y="112" class="s" font-size="14" fill="#5F564B"><tspan font-weight="600" fill="#2A251F">Laget av KI.</tspan> Kan inneholde feil – sjekk sitatet.</text>
+<line x1="0" y1="128.5" x2="390" y2="128.5" stroke="#DCD1BE"/>
+<text x="20" y="176" class="d" font-size="24" font-weight="600" fill="#2A251F"><tspan x="20" dy="0">Hva skjer med etterspurt</tspan><tspan x="20" dy="32">mengde når prisen øker og</tspan><tspan x="20" dy="32">etterspørselen er elastisk?</tspan></text>
+<text x="20" y="286" class="s" font-size="15" font-weight="400" fill="#5F564B">Velg ett svar. Du kan ikke endre det etterpå.</text>
+<rect x="20" y="304" width="350" height="60" rx="8" fill="#FFFCF4" stroke="#8B7E6B" stroke-width="1.25" filter="url(#liftlow)"/>
+<circle cx="46" cy="334.0" r="14" fill="none" stroke="#8B7E6B" stroke-width="1.5"/>
+<text x="46" y="339.0" class="s" font-size="15" font-weight="600" fill="#5F564B" text-anchor="middle">A</text>
+<text x="72" y="340.0" class="s" font-size="17" font-weight="400" fill="#2A251F">Den faller mer enn prisen øker</text>
+<rect x="16" y="370" width="358" height="68" rx="11" fill="none" stroke="#23418F" stroke-width="2.5"/>
+<rect x="20" y="374" width="350" height="60" rx="8" fill="#FFFCF4" stroke="#23418F" stroke-width="2" filter="url(#liftlow)"/>
+<circle cx="46" cy="404.0" r="14" fill="none" stroke="#8B7E6B" stroke-width="1.5"/>
+<text x="46" y="409.0" class="s" font-size="15" font-weight="600" fill="#5F564B" text-anchor="middle">B</text>
+<text x="72" y="410.0" class="s" font-size="17" font-weight="400" fill="#2A251F">Den holder seg uendret</text>
+<rect x="20" y="444" width="350" height="60" rx="8" fill="#FFFCF4" stroke="#8B7E6B" stroke-width="1.25" filter="url(#liftlow)"/>
+<circle cx="46" cy="474.0" r="14" fill="none" stroke="#8B7E6B" stroke-width="1.5"/>
+<text x="46" y="479.0" class="s" font-size="15" font-weight="600" fill="#5F564B" text-anchor="middle">C</text>
+<text x="72" y="480.0" class="s" font-size="17" font-weight="400" fill="#2A251F">Den øker litt</text>
+<text x="20" y="728" class="s" font-size="15" font-weight="400" fill="#5F564B">Tastatur: Tab flytter, Enter velger.</text>
+</svg>

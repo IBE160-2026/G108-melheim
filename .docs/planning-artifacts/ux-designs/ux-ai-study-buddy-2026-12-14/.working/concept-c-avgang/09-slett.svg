@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Slett studiesett – konsept C Avgang</title>
+<desc>Bekreftelsesdialog over studiesettsiden. Sier at notatene og kortene slettes, at XP og streak beholdes, og har fokusmarkør på Avbryt.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<g transform="translate(12 16) scale(1)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 18l-6-6 6-6"/>
+</g>
+<text class="s" x="38" y="34" font-size="16" font-weight="600" fill="#121518">Hjem</text>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="106" font-size="30" font-weight="700" fill="#121518" letter-spacing="-0.6">Farmakologi uke 3</text>
+<text class="m" x="20" y="134" font-size="14" font-weight="400" fill="#4B525A">15 kort · laget 9. des 2026</text>
+<rect x="20" y="152" width="350" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<rect x="32" y="165" width="26" height="18" rx="2" fill="#121518"/>
+<text class="s" x="45" y="178" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">KI</text>
+<text class="s" font-size="13" font-weight="400" fill="#121518"><tspan x="66" y="178">Laget av KI. Kan inneholde feil – sjekk sitatet.</tspan></text>
+<line x1="20" y1="222" x2="370" y2="222" stroke="#121518" stroke-width="2"/>
+<rect x="20" y="234" width="350" height="72" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(34 248) scale(1)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="7" width="12" height="14" rx="1"/>
+<path d="M8 3h11a1 1 0 0 1 1 1v13"/>
+</g>
+<text class="s" x="68" y="265" font-size="19" font-weight="700" fill="#121518">Kortrunde</text>
+<text class="m" x="169.827" y="265" font-size="13" font-weight="500" fill="#121518">15 kort · ca. 5 min</text>
+<text class="s" x="68" y="288" font-size="13" font-weight="400" fill="#121518">Snu hvert kort og sjekk sitatet.</text>
+<g transform="translate(338 258) scale(0.916667)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14M13 6l6 6-6 6"/>
+</g>
+<rect x="20" y="326" width="350" height="72" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(34 340) scale(1)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6l1.5 1.5L8 5M11 6.5h9M4 12l1.5 1.5L8 11M11 12.5h9M11 18.5h9M4.5 18.5h3"/>
+</g>
+<text class="s" x="68" y="357" font-size="19" font-weight="700" fill="#121518">Quiz</text>
+<text class="m" x="118.109" y="357" font-size="13" font-weight="500" fill="#121518">15 spørsmål · ca. 4 min</text>
+<text class="s" x="68" y="380" font-size="13" font-weight="400" fill="#121518">Tre svar per spørsmål. 10 XP per riktig.</text>
+<g transform="translate(338 350) scale(0.916667)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14M13 6l6 6-6 6"/>
+</g>
+<text class="s" x="20" y="444" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">OM SETTET</text>
+<line x1="20" y1="456" x2="370" y2="456" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="484" font-size="14" font-weight="400" fill="#4B525A">Kilde</text>
+<text class="m" x="370" y="484" font-size="14" font-weight="500" fill="#121518" text-anchor="end">farmakologi-uke3.pdf</text>
+<line x1="20" y1="498" x2="370" y2="498" stroke="#C8CCD0" stroke-width="1"/>
+<text class="s" x="20" y="526" font-size="14" font-weight="400" fill="#4B525A">Sider</text>
+<text class="m" x="370" y="526" font-size="14" font-weight="500" fill="#121518" text-anchor="end">14</text>
+<line x1="20" y1="540" x2="370" y2="540" stroke="#C8CCD0" stroke-width="1"/>
+<text class="s" x="20" y="568" font-size="14" font-weight="400" fill="#4B525A">Laget</text>
+<text class="m" x="370" y="568" font-size="14" font-weight="500" fill="#121518" text-anchor="end">9. des 2026 kl. 21.14</text>
+<line x1="20" y1="582" x2="370" y2="582" stroke="#C8CCD0" stroke-width="1"/>
+<text class="s" x="20" y="610" font-size="14" font-weight="400" fill="#4B525A">Hver oppgave</text>
+<text class="s" x="370" y="610" font-size="14" font-weight="500" fill="#121518" text-anchor="end">sitat + sidetall</text>
+<line x1="20" y1="624" x2="370" y2="624" stroke="#C8CCD0" stroke-width="1"/>
+<g transform="translate(20 660) scale(0.833333)" fill="none" stroke="#B3261E" color="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+</g>
+<text class="s" x="48" y="675" font-size="15" font-weight="600" fill="#B3261E">Slett studiesett</text>
+<line x1="48" y1="679" x2="156.345" y2="679" stroke="#B3261E" stroke-width="1.5"/>
+<rect x="0" y="0" width="390" height="844" fill="#121518" fill-opacity="0.62"/>
+<rect x="20" y="236" width="350" height="330" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<text class="s" font-size="22" font-weight="700" fill="#121518"><tspan x="40" y="282">Slette «Farmakologi uke 3»?</tspan></text>
+<text class="s" font-size="16" font-weight="400" fill="#121518"><tspan x="40" y="320">Notatene og alle 15 kortene slettes.</tspan><tspan x="40" y="342">Det kan ikke angres.</tspan></text>
+<rect x="40" y="362" width="310" height="48" rx="2" fill="#E3F0E8"/>
+<g transform="translate(52 374) scale(0.916667)" fill="none" stroke="#1E7148" color="#1E7148" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M8 12.5l3 3 5-6"/>
+</g>
+<text class="s" x="84" y="392" font-size="15" font-weight="600" fill="#1E7148">XP og streak beholdes.</text>
+<rect x="40" y="432" width="310" height="48" rx="2" fill="#B3261E" stroke="#B3261E" stroke-width="1.5"/>
+<g transform="translate(116.104 446) scale(0.833333)" fill="none" stroke="#FFFFFF" color="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+</g>
+<text class="s" x="144.104" y="461.76" font-size="16" font-weight="700" fill="#FFFFFF">Slett studiesettet</text>
+<rect x="40" y="494" width="310" height="48" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="195" y="523.76" font-size="16" font-weight="700" fill="#121518" text-anchor="middle">Avbryt</text>
+<rect x="36" y="490" width="318" height="56" rx="4" fill="none" stroke="#121518" stroke-width="2.5"/>
+</svg>

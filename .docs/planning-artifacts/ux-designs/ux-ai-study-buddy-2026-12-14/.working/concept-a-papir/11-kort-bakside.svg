@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Kortrunde, bakside – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Baksiden av kortet: spørsmålet i liten tekst, svaret i serif, og en revet sitatlapp med markeringstusj og en blekkfane med side 6, slik at studenten kan sjekke svaret mot notatene. Knappen Neste kort under.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<path transform="translate(18 21) scale(0.8333333333333334)" d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="#23418F" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="37" class="s" font-size="17" font-weight="600" fill="#23418F">Avslutt</text>
+<text x="370" y="37" class="s num" font-size="17" font-weight="700" fill="#2A251F" text-anchor="end">3 av 15</text>
+<line x1="25.0" y1="70" x2="38.3" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="48.3" y1="70" x2="61.7" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<rect x="68.7" y="62" width="19.3" height="16" rx="1" fill="#F6DB5C"/>
+<line x1="71.7" y1="70" x2="85.0" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="95.0" y1="70" x2="108.3" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="118.3" y1="70" x2="131.7" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="141.7" y1="70" x2="155.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="165.0" y1="70" x2="178.3" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="188.3" y1="70" x2="201.7" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="211.7" y1="70" x2="225.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="235.0" y1="70" x2="248.3" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="258.3" y1="70" x2="271.7" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="281.7" y1="70" x2="295.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="305.0" y1="70" x2="318.3" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="328.3" y1="70" x2="341.7" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="351.7" y1="70" x2="365.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(20 97) scale(0.8333333333333334)"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="#5F564B" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" class="s" font-size="9.5" font-weight="700" fill="#5F564B">KI</text></g><text x="46" y="112" class="s" font-size="14" fill="#5F564B"><tspan font-weight="600" fill="#2A251F">Laget av KI.</tspan> Kan inneholde feil – sjekk sitatet.</text>
+<line x1="0" y1="128.5" x2="390" y2="128.5" stroke="#DCD1BE"/>
+<rect x="20" y="150" width="350" height="520" rx="3" fill="#FFFCF4" filter="url(#lift)"/>
+<line x1="20" y1="194.5" x2="370" y2="194.5" stroke="#23418F" stroke-opacity="0.45" stroke-width="1.2"/>
+<line x1="20" y1="230.5" x2="370" y2="230.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="266.5" x2="370" y2="266.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="302.5" x2="370" y2="302.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="338.5" x2="370" y2="338.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="374.5" x2="370" y2="374.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="410.5" x2="370" y2="410.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="446.5" x2="370" y2="446.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="482.5" x2="370" y2="482.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="518.5" x2="370" y2="518.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="554.5" x2="370" y2="554.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="590.5" x2="370" y2="590.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="20" y1="626.5" x2="370" y2="626.5" stroke="#C9D3E8" stroke-width="1"/>
+<text x="40" y="180" class="s" font-size="15" font-weight="400" fill="#5F564B">Hva er halveringstiden til et legemiddel?</text>
+<text x="40" y="260" class="d" font-size="26" font-weight="600" fill="#2A251F"><tspan x="40" dy="0">Tiden det tar før</tspan><tspan x="40" dy="36">konsentrasjonen i</tspan><tspan x="40" dy="36">blodet er halvert.</tspan></text>
+<path d="M32.0 367.6 L40.0 368.3 L48.7 368.1 L57.4 365.6 L64.3 368.8 L71.9 368.7 L77.3 367.1 L83.3 367.4 L90.6 365.5 L96.5 366.5 L105.2 368.2 L110.8 368.3 L116.3 367.7 L121.9 365.5 L130.3 366.2 L136.2 368.9 L144.7 366.5 L153.5 367.4 L161.2 366.2 L170.0 367.9 L178.9 368.6 L185.1 366.8 L190.7 366.0 L196.0 366.6 L203.4 365.5 L211.1 366.7 L217.4 368.4 L224.3 366.6 L231.2 368.0 L236.4 368.9 L241.5 368.1 L249.9 365.6 L258.1 366.8 L265.4 365.5 L270.6 366.1 L279.4 366.2 L287.4 368.8 L296.2 366.7 L302.6 367.3 L310.7 365.9 L318.7 368.3 L327.1 365.6 L335.9 365.8 L342.3 367.6 L350.0 366.7 L350.0 530.7 L342.8 531.1 L336.6 530.6 L331.2 530.5 L323.5 533.5 L317.8 530.2 L308.9 531.9 L302.3 530.8 L294.9 532.9 L288.1 531.5 L282.8 533.2 L277.7 531.7 L269.4 530.5 L261.4 533.3 L253.9 532.8 L248.5 531.5 L242.9 533.0 L236.7 531.6 L227.7 533.0 L218.8 531.6 L211.9 532.6 L204.9 531.0 L198.3 530.5 L191.8 533.5 L183.0 532.2 L176.0 531.2 L170.6 531.0 L162.5 533.0 L156.0 532.8 L148.0 532.4 L140.3 532.7 L133.8 532.5 L127.7 531.7 L119.6 532.4 L113.5 533.3 L105.9 532.0 L100.8 531.9 L94.8 532.4 L88.0 532.9 L80.4 532.8 L74.0 532.3 L66.0 532.9 L59.6 533.0 L51.2 532.4 L42.2 533.3 L35.2 531.9 L32.0 532.9 Z" fill="#FFFCF4" filter="url(#liftlow)"/>
+<path transform="translate(48 381) scale(0.75)" d="M5 17 C5 12 6 9 10 7 M7.5 11.5 A2.5 2.5 0 1 0 7.51 11.5 M14 17 C14 12 15 9 19 7 M16.5 11.5 A2.5 2.5 0 1 0 16.51 11.5" fill="none" stroke="#5F564B" stroke-width="2.40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="72" y="396" class="s" font-size="14" font-weight="600" fill="#5F564B">Sitat fra notatene dine</text>
+<path d="M47.0 415.4 L271.3 416.2 Q274.3 425.2 272.3 436.0 L46.0 435.2 Q44.0 425.2 47.0 415.4 Z" fill="#F6DB5C"/>
+<path d="M47.0 442.9 L279.0 443.4 Q282.0 452.2 280.0 463.2 L46.0 462.6 Q44.0 452.2 47.0 442.9 Z" fill="#F6DB5C"/>
+<path d="M47.0 468.7 L288.0 468.8 Q291.0 479.2 289.0 488.5 L46.0 488.4 Q44.0 479.2 47.0 468.7 Z" fill="#F6DB5C"/>
+<path d="M47.0 495.4 L97.6 497.8 Q100.6 506.2 98.6 517.5 L46.0 515.2 Q44.0 506.2 47.0 495.4 Z" fill="#F6DB5C"/>
+<text x="50" y="430" class="d" font-size="17" font-weight="400" fill="#2A251F" font-style="italic"><tspan x="50" dy="0">Halveringstid er tiden det tar</tspan><tspan x="50" dy="27">før plasmakonsentrasjonen av</tspan><tspan x="50" dy="27">et legemiddel er redusert til det</tspan><tspan x="50" dy="27">halve.</tspan></text>
+<path d="M308 380 H364 Q370 380 370 386 V410 Q370 416 364 416 H308 Z" fill="#23418F"/>
+<text x="340.0" y="403" class="s" font-size="14" font-weight="700" fill="#FFFCF4" text-anchor="middle">side 6</text>
+<rect x="20" y="698" width="350" height="52" rx="8" fill="#23418F"/>
+<text x="150.95911999999998" y="729.95" class="s" font-size="17" font-weight="600" fill="#FFFCF4">Neste kort</text>
+<path transform="translate(247.0 714) scale(0.8333333333333334)" d="M9 5 L16 12 L9 19" fill="none" stroke="#FFFCF4" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
