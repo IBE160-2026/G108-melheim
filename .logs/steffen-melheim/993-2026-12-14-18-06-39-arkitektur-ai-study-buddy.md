@@ -11,6 +11,7 @@ Steffens prompts, ordrett:
 2. Svar i spørsmålsdialogen om appens form: «I want to have a database, and also i want to use docker»
 3. Valg i dialogene: «Postgres in Docker Compose (Recommended)», «FastAPI + Next.js (Recommended)», «Plain CSS + tokens (Recommended)», «Fast path (Recommended)» og «Architecture doc only (Recommended)».
 4. «ja, commit og push» (svar på spørsmålet om å pushe og åpne PR)
+5. «bare merge du»
 
 **Godtatt:** KI-anbefalingene for stil (ren CSS etter DESIGN.md, ikke Tailwind/shadcn), arbeidsmåte (fast path), leveranse (bare arkitekturdokumentet) og appens form (FastAPI + Next.js).
 
@@ -59,6 +60,7 @@ Steffens prompts, ordrett:
   - `4533de1` arkitekturspine
   - `3747f21` PRD-endringen
 - **Push og pull request:** etter Steffens «ja, commit og push» ble grenen pushet og PR #9 åpnet: https://github.com/IBE160-2026/G108-melheim/pull/9. Alt var allerede committet, så det kom ingen nye commits.
+- **Merge:** etter «bare merge du» ble PR #9 merget med en merge-commit (`7c93637`), og lokal `main` ble oppdatert.
 - **Løste punkter i `issues.md`:**
   - technology.md sin rolle er avklart: foretrukket stack, tilpasset.
   - Tekstuthenting fra PDF (R3) er avgjort i arkitekturen.
