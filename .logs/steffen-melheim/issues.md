@@ -51,3 +51,8 @@
 - [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M3: beskriv hvordan `first_today` returneres når samme fullføring sendes på nytt (story 3.1/3.3), og legg til en test
 - [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M4: gi feilkodene for 401 (ingen sesjon) og 500 navn og tekst i `errors.ts` (story 1.1 og 1.4)
 - [ ] 2026-12-15 [sprintplanlegging](991-2026-12-15-00-17-47-sprintplanlegging.md) — M5: samkjør AD-8 og inventaret i `epics.md` («400/404-style») med AD-9 og story 4.2 (enhver 4xx unntatt 408 og 429)
+- [ ] 2026-12-15 [forberedelse-autonom-bygging](990-2026-12-15-00-30-18-forberedelse-autonom-bygging.md) — start Docker Desktop og slå på «Start Docker Desktop when you sign in» før den autonome kjøringen
+- [ ] 2026-12-15 [forberedelse-autonom-bygging](990-2026-12-15-00-30-18-forberedelse-autonom-bygging.md) — lag OpenRouter-nøkkel med kredittgrense ca. $4, slå av prompt-logging og trening, sjekk at `openai/gpt-6-luna` har ZDR, og legg nøkkelen i `.env` (trengs bare for epic 4)
+- [ ] 2026-12-15 [forberedelse-autonom-bygging](990-2026-12-15-00-30-18-forberedelse-autonom-bygging.md) — bestem merge-regel, M1–M5-retting og eventuelle ekte forelesnings-PDF-er (gitignorert mappe) før kjøringen
+- [ ] 2026-12-15 [forberedelse-autonom-bygging](990-2026-12-15-00-30-18-forberedelse-autonom-bygging.md) — bekreft hvordan `/goal` virker før den autonome kjøringen
+- [ ] 2026-12-15 [forberedelse-autonom-bygging](990-2026-12-15-00-30-18-forberedelse-autonom-bygging.md) — fjern seksjonen «Autonomous build run (temporary)» fra `CLAUDE.md` når kjøringen er ferdig
