@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" lang="nb">
+<title>Logg inn – Lommearkade</title>
+<desc>Innlogging på mobil: logo, tre spillbrikker (XP, rekke, sjekkpunkt), brukernavn-felt i fokus, passord, gul Logg inn-knapp og lenke til ny konto.</desc>
+<defs>
+  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FFC93C"/><rect width="6" height="12" fill="#FF7A35"/></pattern>
+</defs>
+<rect width="390" height="844" fill="#101419"/>
+<g font-family="'Rubik','Avenir Next','Segoe UI',system-ui,sans-serif">
+<text x="32" y="30" font-size="15" font-weight="700" fill="#F6F1E7">08:12</text>
+<rect x="330" y="19" width="26" height="13" rx="4" fill="none" stroke="#F6F1E7" stroke-width="1.8"/>
+<rect x="333" y="22" width="17" height="7" rx="2" fill="#F6F1E7"/>
+<rect x="357.5" y="23" width="2.5" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="300" y="27" width="4" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="307" y="24" width="4" height="8" rx="1" fill="#F6F1E7"/>
+<rect x="314" y="21" width="4" height="11" rx="1" fill="#F6F1E7"/>
+<g transform="translate(20 92) scale(1.5)"><rect x="4" y="6" width="20" height="26" rx="4" fill="#FF7A35" stroke="#05070A" stroke-width="2.5" transform="rotate(-12 14 19)"/><rect x="11" y="4" width="20" height="26" rx="4" fill="#F6F1E7" stroke="#05070A" stroke-width="2.5" transform="rotate(6 21 17)"/><circle cx="27" cy="27" r="8" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle cx="27" cy="27" r="3.6" fill="none" stroke="#05070A" stroke-width="1.8"/></g>
+<text x="20" y="190" font-size="34" font-weight="800" fill="#F6F1E7">AI Study Buddy</text>
+<text x="20" y="222" font-size="17" font-weight="500" fill="#B3BDC9"><tspan x="20" dy="0">Notatene dine blir kort og quiz.</tspan><tspan x="20" dy="24">Øv fem minutter, samle XP.</tspan></text>
+<rect x="20" y="285" width="86" height="44" rx="22" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(42 307) scale(0.85)"><circle r="10.5" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle r="5.5" fill="none" stroke="#05070A" stroke-width="2"/></g>
+<text x="60" y="312" font-size="14" font-weight="700" fill="#F6F1E7">XP</text>
+<rect x="112" y="285" width="110" height="44" rx="22" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(134 307) scale(0.85)"><path d="M0 -11.5 C3 -6.5 9.5 -3 9.5 3 C9.5 8.5 5 11.5 0 11.5 C-5 11.5 -9.5 8.5 -9.5 3 C-9.5 -1.5 -6.5 -3.5 -5 -7.5 C-3.5 -4.5 -2.5 -3.5 -1 -2.5 C-1.5 -6 -1 -9 0 -11.5 Z" fill="#FF7A35" stroke="#05070A" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 2 C2.2 4 4.3 5.3 4.3 7.8 C4.3 10 2.3 11.5 0 11.5 C-2.3 11.5 -4.3 10 -4.3 7.8 C-4.3 5.3 -2.2 4 0 2 Z" fill="#FFC93C"/></g>
+<text x="152" y="312" font-size="14" font-weight="700" fill="#F6F1E7">Rekke</text>
+<rect x="228" y="285" width="142" height="44" rx="22" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(250 307) scale(0.85)"><path d="M-6 11.5 V-11" fill="none" stroke="#F6F1E7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-6 -10.5 H8 L4.5 -5 L8 0.5 H-6 Z" fill="#3FD9C2" stroke="#05070A" stroke-width="2" stroke-linejoin="round"/><path d="M-2.2 -5 L0.3 -2.6 L4.4 -7.4" fill="none" stroke="#05070A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="268" y="312" font-size="14" font-weight="700" fill="#F6F1E7">Sjekkpunkt</text>
+<text x="20" y="384" font-size="15" font-weight="700" fill="#F6F1E7">Brukernavn</text>
+<rect x="15" y="389" width="360" height="66" rx="18" fill="none" stroke="#8FD3FF" stroke-width="3"/>
+<rect x="20" y="394" width="350" height="56" rx="14" fill="#1C232C" stroke="#F6F1E7" stroke-width="3"/>
+<text x="36" y="428" font-size="17" font-weight="500" fill="#F6F1E7">sara_n</text>
+<path d="M89 410 V434" stroke="#FFC93C" stroke-width="2.5"/>
+<text x="20" y="488" font-size="15" font-weight="700" fill="#F6F1E7">Passord</text>
+<rect x="20" y="498" width="350" height="56" rx="14" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<circle cx="42" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="57" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="72" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="87" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="102" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="117" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="132" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="147" cy="526" r="4.5" fill="#F6F1E7"/>
+<circle cx="162" cy="526" r="4.5" fill="#F6F1E7"/>
+<g transform="translate(342 526) scale(0.9)"><path d="M-10 0 C-6 -6.5 6 -6.5 10 0 C6 6.5 -6 6.5 -10 0 Z" fill="none" stroke="#B3BDC9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle r="3" fill="#B3BDC9"/></g>
+<rect x="24" y="593" width="350" height="56" rx="14" fill="#F6F1E7"/>
+<rect x="20" y="588" width="350" height="56" rx="14" fill="#FFC93C" stroke="#05070A" stroke-width="3"/>
+<text x="195" y="622" font-size="17" font-weight="800" fill="#101419" text-anchor="middle">Logg inn</text>
+<text x="195" y="700" font-size="16" font-weight="500" fill="#B3BDC9" text-anchor="end" dx="-4">Ny her?</text>
+<text x="199" y="700" font-size="16" font-weight="700" fill="#FFC93C">Lag en konto</text>
+<path d="M199 706 H300" stroke="#FFC93C" stroke-width="2"/>
+<text x="195" y="790" font-size="14" font-weight="500" fill="#B3BDC9" text-anchor="middle">Ingen e-post. Bare brukernavn og passord.</text>
+</g>
+</svg>

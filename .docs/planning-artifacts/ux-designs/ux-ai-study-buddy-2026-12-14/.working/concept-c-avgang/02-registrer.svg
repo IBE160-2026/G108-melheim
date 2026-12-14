@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Lag konto – konsept C Avgang</title>
+<desc>Registrering med brukernavn, passord og gjenta passord. Feltet Gjenta passord viser en feil i tekst, ikon og tykk ramme.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<circle cx="28.14" cy="29.22" r="7.14" fill="#FFC400" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="44.28" y="35" font-size="17" font-weight="700" fill="#121518" letter-spacing="-0.2">AI Study Buddy</text>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="124" font-size="32" font-weight="700" fill="#121518" letter-spacing="-0.6">Lag konto</text>
+<text class="s" x="20" y="154" font-size="16" font-weight="400" fill="#4B525A">Det tar under ett minutt.</text>
+<text class="s" x="20" y="206" font-size="14" font-weight="600" fill="#121518">Brukernavn</text>
+<rect x="20" y="216" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<text class="s" x="36" y="248" font-size="16" font-weight="400" fill="#121518">sara.h</text>
+<text class="s" x="20" y="298" font-size="14" font-weight="600" fill="#121518">Passord</text>
+<rect x="20" y="308" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<circle cx="40" cy="334" r="4" fill="#121518"/>
+<circle cx="54" cy="334" r="4" fill="#121518"/>
+<circle cx="68" cy="334" r="4" fill="#121518"/>
+<circle cx="82" cy="334" r="4" fill="#121518"/>
+<circle cx="96" cy="334" r="4" fill="#121518"/>
+<circle cx="110" cy="334" r="4" fill="#121518"/>
+<circle cx="124" cy="334" r="4" fill="#121518"/>
+<circle cx="138" cy="334" r="4" fill="#121518"/>
+<circle cx="152" cy="334" r="4" fill="#121518"/>
+<circle cx="166" cy="334" r="4" fill="#121518"/>
+<text class="s" x="20" y="382" font-size="13" font-weight="400" fill="#4B525A">Minst 8 tegn.</text>
+<text class="s" x="20" y="416" font-size="14" font-weight="600" fill="#121518">Gjenta passord</text>
+<rect x="20" y="426" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#B3261E" stroke-width="2.5"/>
+<circle cx="40" cy="452" r="4" fill="#121518"/>
+<circle cx="54" cy="452" r="4" fill="#121518"/>
+<circle cx="68" cy="452" r="4" fill="#121518"/>
+<circle cx="82" cy="452" r="4" fill="#121518"/>
+<circle cx="96" cy="452" r="4" fill="#121518"/>
+<circle cx="110" cy="452" r="4" fill="#121518"/>
+<circle cx="124" cy="452" r="4" fill="#121518"/>
+<circle cx="138" cy="452" r="4" fill="#121518"/>
+<circle cx="152" cy="452" r="4" fill="#121518"/>
+<g transform="translate(20 486) scale(0.75)" fill="none" stroke="#B3261E" color="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v6"/>
+<circle cx="12" cy="16.4" r=".6" fill="currentColor"/>
+</g>
+<text class="s" font-size="14" font-weight="600" fill="#B3261E"><tspan x="46" y="500">Passordene er ikke like. Skriv det</tspan><tspan x="46" y="519">samme passordet i begge feltene.</tspan></text>
+<rect x="20" y="552" width="350" height="52" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="141.888" y="583.76" font-size="16" font-weight="700" fill="#121518">Lag konto</text>
+<g transform="translate(228.112 568) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12h14M13 6l6 6-6 6"/>
+</g>
+<text class="s" x="20" y="644" font-size="16" font-weight="400" fill="#4B525A">Har du konto?</text>
+<text class="s" x="126.064" y="644" font-size="16" font-weight="600" fill="#121518">Logg inn</text>
+<line x1="126.064" y1="648" x2="195.392" y2="648" stroke="#121518" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" lang="nb">
+<title>Kort, bakside – Lommearkade</title>
+<desc>Kortrunde, bakside: spørsmålet dempet, svaret stort, beviskort på lyst papir med sitat og side 6, og knappen Neste.</desc>
+<defs>
+  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FFC93C"/><rect width="6" height="12" fill="#FF7A35"/></pattern>
+</defs>
+<rect width="390" height="844" fill="#101419"/>
+<g font-family="'Rubik','Avenir Next','Segoe UI',system-ui,sans-serif">
+<text x="32" y="30" font-size="15" font-weight="700" fill="#F6F1E7">08:12</text>
+<rect x="330" y="19" width="26" height="13" rx="4" fill="none" stroke="#F6F1E7" stroke-width="1.8"/>
+<rect x="333" y="22" width="17" height="7" rx="2" fill="#F6F1E7"/>
+<rect x="357.5" y="23" width="2.5" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="300" y="27" width="4" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="307" y="24" width="4" height="8" rx="1" fill="#F6F1E7"/>
+<rect x="314" y="21" width="4" height="11" rx="1" fill="#F6F1E7"/>
+<rect x="16" y="52" width="44" height="44" rx="12" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(38 74) scale(1)"><path d="M-5 -5 L5 5 M5 -5 L-5 5" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="74" y="81" font-size="17" font-weight="800" fill="#F6F1E7">Kort 3 av 15</text>
+<rect x="308" y="54" width="62" height="40" rx="12" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(328 73) scale(0.82)"><path d="M0 -11.5 C3 -6.5 9.5 -3 9.5 3 C9.5 8.5 5 11.5 0 11.5 C-5 11.5 -9.5 8.5 -9.5 3 C-9.5 -1.5 -6.5 -3.5 -5 -7.5 C-3.5 -4.5 -2.5 -3.5 -1 -2.5 C-1.5 -6 -1 -9 0 -11.5 Z" fill="#FF7A35" stroke="#05070A" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 2 C2.2 4 4.3 5.3 4.3 7.8 C4.3 10 2.3 11.5 0 11.5 C-2.3 11.5 -4.3 10 -4.3 7.8 C-4.3 5.3 -2.2 4 0 2 Z" fill="#FFC93C"/></g>
+<text x="344" y="80" font-size="17" font-weight="800" fill="#F6F1E7">6</text>
+<path d="M28.0 124 H362.0" stroke="#3D4957" stroke-width="3"/>
+<path d="M28.0 124 H75.7" stroke="#F6F1E7" stroke-width="3"/>
+<circle cx="28.0" cy="124" r="6" fill="#F6F1E7"/>
+<circle cx="51.9" cy="124" r="6" fill="#F6F1E7"/>
+<circle cx="75.7" cy="124" r="11" fill="#101419" stroke="#FFC93C" stroke-width="3"/>
+<circle cx="75.7" cy="124" r="4" fill="#FFC93C"/>
+<circle cx="99.6" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="123.4" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="147.3" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="171.1" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="195.0" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="218.9" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="242.7" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="266.6" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="290.4" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="314.3" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="338.1" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="362.0" cy="124" r="5" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<rect x="20" y="152" width="26" height="26" rx="7" fill="#101419" stroke="#F6F1E7" stroke-width="1.8"/>
+<text x="33" y="169.5" font-size="11" font-weight="800" fill="#F6F1E7" text-anchor="middle">KI</text>
+<text x="56" y="163" font-size="13" font-weight="700" fill="#F6F1E7">Laget av KI.</text>
+<text x="56" y="180" font-size="13" font-weight="500" fill="#B3BDC9">Kan inneholde feil – sjekk sitatet.</text>
+<rect x="20" y="206" width="346" height="236" rx="24" fill="#27303B" stroke="#4F5B6A" stroke-width="2.5"/>
+<text x="44" y="244" font-size="15" font-weight="600" fill="#B3BDC9"><tspan x="44" dy="0">Hva er halveringstiden til et</tspan><tspan x="44" dy="21">legemiddel?</tspan></text>
+<path d="M44 284 H342" stroke="#3D4957" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="44" y="326" font-size="22" font-weight="800" fill="#F6F1E7"><tspan x="44" dy="0">Tiden det tar før</tspan><tspan x="44" dy="30">konsentrasjonen i blodet</tspan><tspan x="44" dy="30">er halvert.</tspan></text>
+<rect x="20" y="466" width="350" height="167" rx="14" fill="#F6F1E7"/>
+<g transform="translate(46 492) scale(0.72)"><path d="M-7 -10 H3 L8 -5 V10 H-7 Z M3 -10 V-5 H8 M-3.5 0 H4.5 M-3.5 4.5 H4.5" fill="none" stroke="#1E2329" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="62" y="497" font-size="14" font-weight="700" fill="#1E2329">Sitat fra notatene dine</text>
+<rect x="288" y="478" width="66" height="28" rx="8" fill="none" stroke="#1E2329" stroke-width="2"/>
+<text x="321.0" y="497" font-size="14" font-weight="800" fill="#1E2329" text-anchor="middle">side 6</text>
+<text x="38" y="536" font-size="16" font-weight="400" fill="#1E2329" font-family="'Source Serif 4',Georgia,'Times New Roman',serif"><tspan x="38" dy="0">«Halveringstid er tiden det tar før</tspan><tspan x="38" dy="23">plasmakonsentrasjonen av et legemiddel</tspan><tspan x="38" dy="23">er redusert til det halve.»</tspan></text>
+<text x="38" y="615" font-size="13" font-weight="500" fill="#4D5763">Stemmer ikke svaret? Notatene dine gjelder.</text>
+<rect x="24" y="757" width="346" height="56" rx="14" fill="#F6F1E7"/>
+<rect x="20" y="752" width="346" height="56" rx="14" fill="#FFC93C" stroke="#05070A" stroke-width="3"/>
+<text x="193" y="786" font-size="17" font-weight="800" fill="#101419" text-anchor="middle">Neste kort</text>
+<g transform="translate(320 780) scale(1)"><path d="M-7 0 H7 M2 -5.5 L7.5 0 L2 5.5" fill="none" stroke="#101419" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

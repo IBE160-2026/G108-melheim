@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Hjem – konsept C Avgang</title>
+<desc>Hjem med tavle (340 XP, streak 6, sju dagsruter der i dag er stiplet fordi den ikke teller ennå) og studiesett som en rutetabell, nyeste først, med dato, navn, antall kort, anslått tid, merking og knappene Kort og Quiz.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<circle cx="28.14" cy="29.22" r="7.14" fill="#FFC400" stroke="#121518" stroke-width="2.5"/>
+<text class="s" x="44.28" y="35" font-size="17" font-weight="700" fill="#121518" letter-spacing="-0.2">AI Study Buddy</text>
+<text class="s" x="346" y="34" font-size="15" font-weight="600" fill="#121518" text-anchor="end">Logg ut</text>
+<g transform="translate(350 18) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>
+</g>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<rect x="0" y="56" width="390" height="220" fill="#121518"/>
+<text class="s" x="20" y="86" font-size="11" font-weight="600" fill="#B9C0C7" letter-spacing="1.1">XP TOTALT</text>
+<text class="s" x="200" y="86" font-size="11" font-weight="600" fill="#B9C0C7" letter-spacing="1.1">STREAK</text>
+<text class="m" x="18" y="132" font-size="44" font-weight="600" fill="#FFFFFF">340</text>
+<text class="m" x="198" y="132" font-size="44" font-weight="600" fill="#FFFFFF">6</text>
+<text class="s" x="232.488" y="132" font-size="15" font-weight="400" fill="#B9C0C7">dager på rad</text>
+<rect x="20" y="150" width="46.5714" height="60" rx="2" fill="#FFFFFF"/>
+<text class="s" x="43.2857" y="167.4" font-size="11" font-weight="600" fill="#4B525A" text-anchor="middle" letter-spacing="0.8">TIR</text>
+<text class="m" x="43.2857" y="187.2" font-size="16" font-weight="600" fill="#121518" text-anchor="middle">8</text>
+<g transform="translate(37.2857 192) scale(0.5)" fill="none" stroke="#121518" color="#121518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/>
+</g>
+<rect x="70.5714" y="150" width="46.5714" height="60" rx="2" fill="#FFFFFF"/>
+<text class="s" x="93.8571" y="167.4" font-size="11" font-weight="600" fill="#4B525A" text-anchor="middle" letter-spacing="0.8">ONS</text>
+<text class="m" x="93.8571" y="187.2" font-size="16" font-weight="600" fill="#121518" text-anchor="middle">9</text>
+<g transform="translate(87.8571 192) scale(0.5)" fill="none" stroke="#121518" color="#121518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/>
+</g>
+<rect x="121.143" y="150" width="46.5714" height="60" rx="2" fill="#FFFFFF"/>
+<text class="s" x="144.429" y="167.4" font-size="11" font-weight="600" fill="#4B525A" text-anchor="middle" letter-spacing="0.8">TOR</text>
+<text class="m" x="144.429" y="187.2" font-size="16" font-weight="600" fill="#121518" text-anchor="middle">10</text>
+<g transform="translate(138.429 192) scale(0.5)" fill="none" stroke="#121518" color="#121518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/>
+</g>
+<rect x="171.714" y="150" width="46.5714" height="60" rx="2" fill="#FFFFFF"/>
+<text class="s" x="195" y="167.4" font-size="11" font-weight="600" fill="#4B525A" text-anchor="middle" letter-spacing="0.8">FRE</text>
+<text class="m" x="195" y="187.2" font-size="16" font-weight="600" fill="#121518" text-anchor="middle">11</text>
+<g transform="translate(189 192) scale(0.5)" fill="none" stroke="#121518" color="#121518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/>
+</g>
+<rect x="222.286" y="150" width="46.5714" height="60" rx="2" fill="#FFFFFF"/>
+<text class="s" x="245.571" y="167.4" font-size="11" font-weight="600" fill="#4B525A" text-anchor="middle" letter-spacing="0.8">LØR</text>
+<text class="m" x="245.571" y="187.2" font-size="16" font-weight="600" fill="#121518" text-anchor="middle">12</text>
+<g transform="translate(239.571 192) scale(0.5)" fill="none" stroke="#121518" color="#121518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/>
+</g>
+<rect x="272.857" y="150" width="46.5714" height="60" rx="2" fill="#FFFFFF"/>
+<text class="s" x="296.143" y="167.4" font-size="11" font-weight="600" fill="#4B525A" text-anchor="middle" letter-spacing="0.8">SØN</text>
+<text class="m" x="296.143" y="187.2" font-size="16" font-weight="600" fill="#121518" text-anchor="middle">13</text>
+<g transform="translate(290.143 192) scale(0.5)" fill="none" stroke="#121518" color="#121518" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 12.5l4.5 4.5L19 7.5"/>
+</g>
+<rect x="324.429" y="151" width="44.5714" height="58" rx="2" fill="none" stroke="#FFC400" stroke-width="2" stroke-dasharray="4 3"/>
+<text class="s" x="346.714" y="167.4" font-size="10" font-weight="600" fill="#FFC400" text-anchor="middle" letter-spacing="0.8">I DAG</text>
+<text class="m" x="346.714" y="187.2" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="middle">14</text>
+<text class="s" font-size="14" font-weight="400" fill="#FFFFFF"><tspan x="20" y="236">I dag teller ikke ennå.</tspan><tspan x="20" y="255">Fullfør en runde for å holde streaken.</tspan></text>
+<text class="s" x="20" y="325" font-size="22" font-weight="700" fill="#121518">Studiesett</text>
+<text class="m" x="135.558" y="325" font-size="15" font-weight="500" fill="#4B525A">3</text>
+<rect x="196" y="296" width="174" height="44" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(213.995 308) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 5v14M5 12h14"/>
+</g>
+<text class="s" x="241.995" y="323.4" font-size="15" font-weight="700" fill="#121518">Legg til notater</text>
+<line x1="20" y1="354" x2="370" y2="354" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="373" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">DATO</text>
+<text class="s" x="80" y="373" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">STUDIESETT</text>
+<line x1="20" y1="382" x2="370" y2="382" stroke="#C8CCD0" stroke-width="1"/>
+<text class="m" x="20" y="413" font-size="22" font-weight="600" fill="#121518">09</text>
+<text class="s" x="21" y="430" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">DES</text>
+<text class="s" x="80" y="411" font-size="17" font-weight="700" fill="#121518">Farmakologi uke 3</text>
+<text class="m" x="80" y="431" font-size="13" font-weight="400" fill="#4B525A">15 kort · ca. 5 min</text>
+<rect x="80" y="442" width="26" height="18" rx="2" fill="#121518"/>
+<text class="s" x="93" y="455" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">KI</text>
+<text class="s" font-size="13" font-weight="400" fill="#121518"><tspan x="114" y="455">Laget av KI. Kan inneholde feil –</tspan><tspan x="114" y="473">sjekk sitatet.</tspan></text>
+<rect x="80" y="480" width="141" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(121.088 492) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="7" width="12" height="14" rx="1"/>
+<path d="M8 3h11a1 1 0 0 1 1 1v13"/>
+</g>
+<text class="s" x="149.088" y="507.4" font-size="15" font-weight="700" fill="#121518">Kort</text>
+<rect x="229" y="480" width="141" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(269.668 492) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6l1.5 1.5L8 5M11 6.5h9M4 12l1.5 1.5L8 11M11 12.5h9M11 18.5h9M4.5 18.5h3"/>
+</g>
+<text class="s" x="297.668" y="507.4" font-size="15" font-weight="700" fill="#121518">Quiz</text>
+<line x1="20" y1="536" x2="370" y2="536" stroke="#C8CCD0" stroke-width="1"/>
+<text class="m" x="20" y="567" font-size="22" font-weight="600" fill="#121518">04</text>
+<text class="s" x="21" y="584" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">DES</text>
+<text class="s" x="80" y="565" font-size="17" font-weight="700" fill="#121518">Mikroøkonomi – elastisitet</text>
+<text class="m" x="80" y="585" font-size="13" font-weight="400" fill="#4B525A">12 kort · ca. 4 min</text>
+<rect x="80" y="596" width="26" height="18" rx="2" fill="#121518"/>
+<text class="s" x="93" y="609" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">KI</text>
+<text class="s" font-size="13" font-weight="400" fill="#121518"><tspan x="114" y="609">Laget av KI. Kan inneholde feil –</tspan><tspan x="114" y="627">sjekk sitatet.</tspan></text>
+<rect x="80" y="634" width="141" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(121.088 646) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="7" width="12" height="14" rx="1"/>
+<path d="M8 3h11a1 1 0 0 1 1 1v13"/>
+</g>
+<text class="s" x="149.088" y="661.4" font-size="15" font-weight="700" fill="#121518">Kort</text>
+<rect x="229" y="634" width="141" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(269.668 646) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6l1.5 1.5L8 5M11 6.5h9M4 12l1.5 1.5L8 11M11 12.5h9M11 18.5h9M4.5 18.5h3"/>
+</g>
+<text class="s" x="297.668" y="661.4" font-size="15" font-weight="700" fill="#121518">Quiz</text>
+<line x1="20" y1="690" x2="370" y2="690" stroke="#C8CCD0" stroke-width="1"/>
+<text class="m" x="20" y="721" font-size="22" font-weight="600" fill="#121518">01</text>
+<text class="s" x="21" y="738" font-size="11" font-weight="600" fill="#4B525A" letter-spacing="1.1">DES</text>
+<text class="s" x="80" y="719" font-size="17" font-weight="700" fill="#121518">Eksempelnotater</text>
+<text class="m" x="80" y="739" font-size="13" font-weight="400" fill="#4B525A">10 kort · ca. 3 min</text>
+<rect x="80.75" y="750.75" width="56.5" height="16.5" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="109" y="763" font-size="11" font-weight="700" fill="#121518" text-anchor="middle" letter-spacing="0.6">UTEN KI</text>
+<text class="s" font-size="13" font-weight="400" fill="#121518"><tspan x="146" y="763">Laget uten KI – eksempelnotater.</tspan></text>
+<rect x="80" y="788" width="141" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(121.088 800) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="7" width="12" height="14" rx="1"/>
+<path d="M8 3h11a1 1 0 0 1 1 1v13"/>
+</g>
+<text class="s" x="149.088" y="815.4" font-size="15" font-weight="700" fill="#121518">Kort</text>
+<rect x="229" y="788" width="141" height="44" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(269.668 800) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6l1.5 1.5L8 5M11 6.5h9M4 12l1.5 1.5L8 11M11 12.5h9M11 18.5h9M4.5 18.5h3"/>
+</g>
+<text class="s" x="297.668" y="815.4" font-size="15" font-weight="700" fill="#121518">Quiz</text>
+<line x1="20" y1="844" x2="370" y2="844" stroke="#C8CCD0" stroke-width="1"/>
+</svg>

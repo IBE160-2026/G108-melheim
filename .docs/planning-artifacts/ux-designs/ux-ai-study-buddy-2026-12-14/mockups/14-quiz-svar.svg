@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" lang="nb">
+<title>Quiz etter feil svar – Lommearkade</title>
+<desc>Etter feil svar: valgt svar merket Feil med kryss-ikon og tekst, riktig svar merket Riktig med hake, node 5 i løypa viser kryss, beviskort med sitat og side 4, knappen Neste.</desc>
+<defs>
+  <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FFC93C"/><rect width="6" height="12" fill="#FF7A35"/></pattern>
+</defs>
+<rect width="390" height="844" fill="#101419"/>
+<g font-family="'Rubik','Avenir Next','Segoe UI',system-ui,sans-serif">
+<text x="32" y="30" font-size="15" font-weight="700" fill="#F6F1E7">08:12</text>
+<rect x="330" y="19" width="26" height="13" rx="4" fill="none" stroke="#F6F1E7" stroke-width="1.8"/>
+<rect x="333" y="22" width="17" height="7" rx="2" fill="#F6F1E7"/>
+<rect x="357.5" y="23" width="2.5" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="300" y="27" width="4" height="5" rx="1" fill="#F6F1E7"/>
+<rect x="307" y="24" width="4" height="8" rx="1" fill="#F6F1E7"/>
+<rect x="314" y="21" width="4" height="11" rx="1" fill="#F6F1E7"/>
+<rect x="16" y="52" width="44" height="44" rx="12" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(38 74) scale(1)"><path d="M-5 -5 L5 5 M5 -5 L-5 5" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="74" y="81" font-size="17" font-weight="800" fill="#F6F1E7">Spørsmål 5 av 12</text>
+<rect x="264" y="54" width="106" height="40" rx="12" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<g transform="translate(284 74) scale(0.82)"><circle r="10.5" fill="#FFC93C" stroke="#05070A" stroke-width="2.5"/><circle r="5.5" fill="none" stroke="#05070A" stroke-width="2"/></g>
+<text x="300" y="80" font-size="16" font-weight="800" fill="#F6F1E7">340 XP</text>
+<path d="M29.0 124 H361.0" stroke="#3D4957" stroke-width="3"/>
+<path d="M29.0 124 H179.9" stroke="#F6F1E7" stroke-width="3"/>
+<circle cx="29.0" cy="124" r="9" fill="#3FD9C2" stroke="#05070A" stroke-width="1.5"/>
+<g transform="translate(29.0 124) scale(0.6923076923076923)"><path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="59.2" cy="124" r="9" fill="#3FD9C2" stroke="#05070A" stroke-width="1.5"/>
+<g transform="translate(59.2 124) scale(0.6923076923076923)"><path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="89.4" cy="124" r="9" fill="#FF7A90" stroke="#05070A" stroke-width="1.5"/>
+<g transform="translate(89.4 124) scale(0.6923076923076923)"><path d="M-5 -5 L5 5 M5 -5 L-5 5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="119.5" cy="124" r="9" fill="#3FD9C2" stroke="#05070A" stroke-width="1.5"/>
+<g transform="translate(119.5 124) scale(0.6923076923076923)"><path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="149.7" cy="124" r="9" fill="#FF7A90" stroke="#05070A" stroke-width="1.5"/>
+<g transform="translate(149.7 124) scale(0.6923076923076923)"><path d="M-5 -5 L5 5 M5 -5 L-5 5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle cx="179.9" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="210.1" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="240.3" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="270.5" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="300.6" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="330.8" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<circle cx="361.0" cy="124" r="6" fill="#27303B" stroke="#3D4957" stroke-width="2"/>
+<rect x="20" y="152" width="26" height="26" rx="7" fill="#101419" stroke="#F6F1E7" stroke-width="1.8"/>
+<text x="33" y="169.5" font-size="11" font-weight="800" fill="#F6F1E7" text-anchor="middle">KI</text>
+<text x="56" y="163" font-size="13" font-weight="700" fill="#F6F1E7">Laget av KI.</text>
+<text x="56" y="180" font-size="13" font-weight="500" fill="#B3BDC9">Kan inneholde feil – sjekk sitatet.</text>
+<text x="20" y="230" font-size="21" font-weight="800" fill="#F6F1E7"><tspan x="20" dy="0">Hva skjer med etterspurt</tspan><tspan x="20" dy="29">mengde når prisen øker og</tspan><tspan x="20" dy="29">etterspørselen er elastisk?</tspan></text>
+<rect x="22" y="315" width="346" height="64" rx="16" fill="#27303B" stroke="#FF7A90" stroke-width="3"/>
+<circle cx="52" cy="347" r="15" fill="#FF7A90" stroke="#05070A" stroke-width="2"/>
+<g transform="translate(52 347) scale(1.096153846153846)"><path d="M-5 -5 L5 5 M5 -5 L-5 5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="82" y="342" font-size="17" font-weight="600" fill="#F6F1E7">Den holder seg uendret</text>
+<text x="82" y="364" font-size="13" font-weight="800" fill="#FF7A90">Feil – ditt svar</text>
+<rect x="22" y="391" width="346" height="64" rx="16" fill="#27303B" stroke="#3FD9C2" stroke-width="3"/>
+<circle cx="52" cy="423" r="15" fill="#3FD9C2" stroke="#05070A" stroke-width="2"/>
+<g transform="translate(52 423) scale(1.096153846153846)"><path d="M-6 0 L-2 4.5 L6.5 -5" fill="none" stroke="#05070A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="82" y="418" font-size="17" font-weight="600" fill="#F6F1E7">Den faller mer enn prisen øker</text>
+<text x="82" y="440" font-size="13" font-weight="800" fill="#3FD9C2">Riktig svar</text>
+<rect x="22" y="467" width="346" height="64" rx="16" fill="#1C232C" stroke="#3D4957" stroke-width="2"/>
+<rect x="36" y="483" width="32" height="32" rx="9" fill="#101419" stroke="#3D4957" stroke-width="2"/>
+<text x="52" y="504" font-size="15" font-weight="800" fill="#B3BDC9" text-anchor="middle">C</text>
+<text x="82" y="505" font-size="17" font-weight="500" fill="#B3BDC9">Den øker litt</text>
+<rect x="20" y="552" width="350" height="167" rx="14" fill="#F6F1E7"/>
+<g transform="translate(46 578) scale(0.72)"><path d="M-7 -10 H3 L8 -5 V10 H-7 Z M3 -10 V-5 H8 M-3.5 0 H4.5 M-3.5 4.5 H4.5" fill="none" stroke="#1E2329" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="62" y="583" font-size="14" font-weight="700" fill="#1E2329">Sitat fra notatene dine</text>
+<rect x="288" y="564" width="66" height="28" rx="8" fill="none" stroke="#1E2329" stroke-width="2"/>
+<text x="321.0" y="583" font-size="14" font-weight="800" fill="#1E2329" text-anchor="middle">side 4</text>
+<text x="38" y="622" font-size="16" font-weight="400" fill="#1E2329" font-family="'Source Serif 4',Georgia,'Times New Roman',serif"><tspan x="38" dy="0">«Når etterspørselen er elastisk, faller</tspan><tspan x="38" dy="23">etterspurt mengde prosentvis mer enn</tspan><tspan x="38" dy="23">prisen øker.»</tspan></text>
+<text x="38" y="701" font-size="13" font-weight="500" fill="#4D5763">Stemmer ikke svaret? Notatene dine gjelder.</text>
+<rect x="24" y="765" width="346" height="56" rx="14" fill="#F6F1E7"/>
+<rect x="20" y="760" width="346" height="56" rx="14" fill="#FFC93C" stroke="#05070A" stroke-width="3"/>
+<text x="193" y="794" font-size="17" font-weight="800" fill="#101419" text-anchor="middle">Neste spørsmål</text>
+<g transform="translate(330 788) scale(1)"><path d="M-7 0 H7 M2 -5.5 L7.5 0 L2 5.5" fill="none" stroke="#101419" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

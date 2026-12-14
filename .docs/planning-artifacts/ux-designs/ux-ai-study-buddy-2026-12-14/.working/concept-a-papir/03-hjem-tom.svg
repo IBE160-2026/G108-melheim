@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Hjem, tom – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Hjemmeside for ny student: 0 dager på rad med tom stiplet strekliste, 0 XP som blekkstempel uten blekk, dagens avkrysningsboks tom. Et linjert kartotekkort forklarer de tre første stegene, og knappen Legg til notater står under.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<path transform="translate(20 20) scale(0.9166666666666666)" d="M12 2 L18 9 L14.5 20 H9.5 L6 9 Z M12 2 V12 M12 12 A1.6 1.6 0 1 0 12.01 12 M9.5 20 V22 H14.5 V20" fill="none" stroke="#23418F" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"/><text x="47" y="38" class="d" font-size="19" font-weight="600" fill="#2A251F">AI Study Buddy</text>
+<line x1="0" y1="60.5" x2="390" y2="60.5" stroke="#DCD1BE"/>
+<path transform="translate(288 21) scale(0.8333333333333334)" d="M10 4 H5 V20 H10 M14 8 L18 12 L14 16 M18 12 H9" fill="none" stroke="#23418F" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="370" y="37" class="s" font-size="16" font-weight="600" fill="#23418F" text-anchor="end">Logg ut</text><line x1="311.6" y1="40.5" x2="370.0" y2="40.5" stroke="#23418F" stroke-width="1.25"/>
+<text x="20" y="112" class="d" font-size="32" font-weight="600" fill="#2A251F">Hei, Sara</text>
+<rect x="20" y="134" width="350" height="148" rx="3" fill="#FFFCF4" filter="url(#liftlow)"/>
+<rect x="38" y="154" width="150" height="34" rx="2" fill="none" stroke="#8B7E6B" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="50" y="176" class="s" font-size="14" font-weight="400" fill="#5F564B">Ingen streker ennå</text>
+<text x="38" y="214" class="s" font-size="17" font-weight="600" fill="#2A251F">0 dager på rad</text>
+<g transform="rotate(0 298 182)" opacity="1" stroke-dasharray="0"><rect x="238.49349999999998" y="143.0" width="119.013" height="78" rx="6" fill="none" stroke="#5F564B" stroke-width="2.2"/><rect x="242.49349999999998" y="147.0" width="111.013" height="70" rx="3" fill="none" stroke="#5F564B" stroke-width="1"/><text x="298" y="183.0" class="d" font-size="30" font-weight="700" fill="#5F564B" text-anchor="middle" letter-spacing="-0.5">0</text><text x="298" y="210.0" class="s" font-size="13" font-weight="700" fill="#5F564B" text-anchor="middle" letter-spacing="1.5">XP TOTALT</text></g>
+<line x1="36" y1="230.5" x2="354" y2="230.5" stroke="#DCD1BE"/>
+<path d="M39 245 L63 244 L64 268 L40 269 Z" fill="#FFFCF4" stroke="#2A251F" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="78" y="254" class="s" font-size="16" font-weight="600" fill="#2A251F">I dag teller ikke ennå</text>
+<text x="78" y="273" class="s" font-size="14" font-weight="400" fill="#5F564B">Fullfør en quiz eller en kortrunde.</text>
+<rect x="20" y="318" width="350" height="300" rx="3" fill="#FFFCF4" filter="url(#lift)"/>
+<text x="38" y="358" class="d" font-size="24" font-weight="600" fill="#2A251F">Første steg</text>
+<line x1="20" y1="378.5" x2="370" y2="378.5" stroke="#23418F" stroke-opacity="0.45" stroke-width="1.2"/>
+<circle cx="52" cy="412" r="14" fill="none" stroke="#23418F" stroke-width="1.6"/>
+<text x="52" y="418" class="d" font-size="16" font-weight="700" fill="#23418F" text-anchor="middle">1</text>
+<text x="78" y="418" class="s" font-size="17" font-weight="400" fill="#2A251F"><tspan x="78" dy="0">Legg til notatene dine som PDF</tspan><tspan x="78" dy="24">eller lim inn tekst.</tspan></text>
+<circle cx="52" cy="482" r="14" fill="none" stroke="#23418F" stroke-width="1.6"/>
+<text x="52" y="488" class="d" font-size="16" font-weight="700" fill="#23418F" text-anchor="middle">2</text>
+<text x="78" y="488" class="s" font-size="17" font-weight="400" fill="#2A251F"><tspan x="78" dy="0">Vi lager kort og quiz, med sitat</tspan><tspan x="78" dy="24">og sidetall fra notatene.</tspan></text>
+<circle cx="52" cy="552" r="14" fill="none" stroke="#23418F" stroke-width="1.6"/>
+<text x="52" y="558" class="d" font-size="16" font-weight="700" fill="#23418F" text-anchor="middle">3</text>
+<text x="78" y="558" class="s" font-size="17" font-weight="400" fill="#2A251F"><tspan x="78" dy="0">Øv fem minutter og sett din</tspan><tspan x="78" dy="24">første strek i rekka.</tspan></text>
+<rect x="20" y="642" width="350" height="52" rx="8" fill="#23418F"/>
+<path transform="translate(117.83928 658.0) scale(0.8333333333333334)" d="M12 5 V19 M5 12 H19" fill="none" stroke="#FFFCF4" stroke-width="2.40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="143.83928" y="673.95" class="s" font-size="17" font-weight="600" fill="#FFFCF4">Legg til notater</text>
+<text x="20" y="726" class="s" font-size="15" font-weight="400" fill="#5F564B">Tar under ett minutt å komme i gang.</text>
+</svg>

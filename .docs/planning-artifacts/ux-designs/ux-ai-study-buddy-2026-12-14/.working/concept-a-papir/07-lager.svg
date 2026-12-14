@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Lager studiesett – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Ventetilstand: en vifte av kartotekkort der det øverste blir skrevet med fyllepenn. Teksten sier at sitatene sjekkes, viser medgått tid mot inntil 1 minutt 30 i KI-modus, og at studenten kan gå fra siden fordi settet dukker opp på Hjem.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<rect x="12" y="8" width="84.18232" height="44" rx="8" fill="none"/>
+<path transform="translate(16 20) scale(0.8333333333333334)" d="M15 5 L8 12 L15 19" fill="none" stroke="#23418F" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="37" class="s" font-size="17" font-weight="600" fill="#23418F">Hjem</text>
+<line x1="0" y1="60.5" x2="390" y2="60.5" stroke="#DCD1BE"/>
+<g transform="rotate(-7 195 250)">
+<rect x="47" y="130" width="260" height="170" rx="3" fill="#FFFCF4" filter="url(#lift)"/>
+<line x1="47" y1="154.5" x2="307" y2="154.5" stroke="#23418F" stroke-opacity="0.45" stroke-width="1.2"/>
+<line x1="47" y1="184.5" x2="307" y2="184.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="47" y1="214.5" x2="307" y2="214.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="47" y1="244.5" x2="307" y2="244.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="47" y1="274.5" x2="307" y2="274.5" stroke="#C9D3E8" stroke-width="1"/>
+</g>
+<g transform="rotate(5 195 250)">
+<rect x="81" y="130" width="260" height="170" rx="3" fill="#FFFCF4" filter="url(#lift)"/>
+<line x1="81" y1="154.5" x2="341" y2="154.5" stroke="#23418F" stroke-opacity="0.45" stroke-width="1.2"/>
+<line x1="81" y1="184.5" x2="341" y2="184.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="81" y1="214.5" x2="341" y2="214.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="81" y1="244.5" x2="341" y2="244.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="81" y1="274.5" x2="341" y2="274.5" stroke="#C9D3E8" stroke-width="1"/>
+</g>
+<g transform="rotate(-1.5 195 250)">
+<rect x="65" y="130" width="260" height="170" rx="3" fill="#FFFCF4" filter="url(#lift)"/>
+<line x1="65" y1="154.5" x2="325" y2="154.5" stroke="#23418F" stroke-opacity="0.45" stroke-width="1.2"/>
+<line x1="65" y1="184.5" x2="325" y2="184.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="65" y1="214.5" x2="325" y2="214.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="65" y1="244.5" x2="325" y2="244.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="65" y1="274.5" x2="325" y2="274.5" stroke="#C9D3E8" stroke-width="1"/>
+<path d="M83 178 C115 168 155 182 195 174 S245 170 265 176" fill="none" stroke="#23418F" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M83 208 C109 200 145 212 175 205" fill="none" stroke="#23418F" stroke-width="2.4" stroke-linecap="round"/>
+<g transform="translate(171 186) rotate(35)"><path transform="translate(-10 -24) scale(1.0833333333333333)" d="M12 2 L18 9 L14.5 20 H9.5 L6 9 Z M12 2 V12 M12 12 A1.6 1.6 0 1 0 12.01 12 M9.5 20 V22 H14.5 V20" fill="none" stroke="#23418F" stroke-width="1.66" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<text x="20" y="360" class="d" font-size="30" font-weight="600" fill="#2A251F">Lager studiesettet …</text>
+<text x="20" y="396" class="s" font-size="17" font-weight="400" fill="#2A251F"><tspan x="20" dy="0">Vi skriver kort og quiz fra «forelesning-uke4»</tspan><tspan x="20" dy="25">og sjekker hvert sitat mot notatene.</tspan></text>
+<rect x="20" y="455" width="350" height="10" rx="5" fill="#ECE3D2"/>
+<rect x="20" y="455" width="89.4" height="10" rx="5" fill="#23418F"/>
+<path transform="translate(20 477) scale(0.8333333333333334)" d="M12 3 A9 9 0 1 0 12.01 3 Z M12 7 V12 L15.5 14" fill="none" stroke="#5F564B" stroke-width="2.16" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="493" class="s num" font-size="15" font-weight="400" fill="#5F564B">0:23 brukt · med KI tar det opptil 1:30</text>
+<rect x="20" y="531" width="350" height="108" rx="3" fill="#FFFCF4" filter="url(#liftlow)"/>
+<text x="38" y="563" class="s" font-size="17" font-weight="600" fill="#2A251F">Du trenger ikke vente her</text>
+<text x="38" y="589" class="s" font-size="16" font-weight="400" fill="#2A251F"><tspan x="38" dy="0">Gå gjerne fra siden. Settet dukker opp på</tspan><tspan x="38" dy="23">Hjem når det er ferdig.</tspan></text>
+<rect x="20" y="663" width="350" height="48" rx="8" fill="#FFFCF4" stroke="#23418F" stroke-width="1.5"/>
+<path transform="translate(147.48864 677.0) scale(0.8333333333333334)" d="M15 5 L8 12 L15 19" fill="none" stroke="#23418F" stroke-width="2.40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="173.48864" y="692.95" class="s" font-size="17" font-weight="600" fill="#23418F">Til Hjem</text>
+</svg>

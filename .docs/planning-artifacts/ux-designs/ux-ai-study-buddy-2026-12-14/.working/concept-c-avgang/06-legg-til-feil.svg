@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb">
+<title>Legg til notater med feil – konsept C Avgang</title>
+<desc>Skannet PDF uten tekst: feilmelding øverst sier hva som er galt, hva man gjør (eksporter til PDF fra Word eller Google Docs) og at ingenting er lagret. Filfeltet er merket med ikon, ord og tykk ramme.</desc>
+<style>
+  .s{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif}
+  .m{font-family:'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+</style>
+<rect width="390" height="844" fill="#F1F2EF"/>
+<rect x="0" y="0" width="390" height="56" fill="#F1F2EF"/>
+<g transform="translate(12 16) scale(1)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 18l-6-6 6-6"/>
+</g>
+<text class="s" x="38" y="34" font-size="16" font-weight="600" fill="#121518">Hjem</text>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#121518" stroke-width="2"/>
+<text class="s" x="20" y="104" font-size="28" font-weight="700" fill="#121518" letter-spacing="-0.5">Legg til notater</text>
+<rect x="20" y="128" width="350" height="150" rx="2" fill="#FBE8E6" stroke="#B3261E" stroke-width="2"/>
+<g transform="translate(34 142) scale(0.916667)" fill="none" stroke="#B3261E" color="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M9 9l6 6M15 9l-6 6"/>
+</g>
+<text class="s" x="66" y="159" font-size="16" font-weight="700" fill="#B3261E">Vi fant ingen tekst i PDF-en.</text>
+<text class="s" font-size="14" font-weight="400" fill="#121518"><tspan x="66" y="184">Filen ser ut til å være skannet. Åpne</tspan><tspan x="66" y="204">notatene i Word eller Google Docs,</tspan><tspan x="66" y="224">eksporter til PDF og last opp på nytt.</tspan></text>
+<text class="s" x="66" y="254" font-size="14" font-weight="600" fill="#121518">Ingenting er lagret.</text>
+<rect x="20" y="306" width="350" height="48" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<rect x="22" y="308" width="173" height="44" rx="1" fill="#121518"/>
+<g transform="translate(70 320) scale(0.833333)" fill="none" stroke="#FFFFFF" color="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/>
+<path d="M14 3v4h4"/>
+</g>
+<text class="s" x="96" y="336" font-size="16" font-weight="700" fill="#FFFFFF">PDF</text>
+<g transform="translate(222 320) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6h16M4 10h16M4 14h11M4 18h8"/>
+</g>
+<text class="s" x="248" y="336" font-size="16" font-weight="600" fill="#121518">Lim inn tekst</text>
+<text class="s" x="20" y="388" font-size="14" font-weight="600" fill="#121518">Navn på studiesettet</text>
+<rect x="20" y="398" width="350" height="52" rx="2" fill="#FFFFFF" stroke="#4B525A" stroke-width="1.5"/>
+<text class="s" x="36" y="430" font-size="16" font-weight="400" fill="#121518">Farmakologi uke 4</text>
+<text class="s" x="20" y="480" font-size="14" font-weight="600" fill="#121518">PDF-fil</text>
+<rect x="20" y="490" width="350" height="68" rx="2" fill="#FFFFFF" stroke="#B3261E" stroke-width="2.5"/>
+<g transform="translate(34 512) scale(1)" fill="none" stroke="#B3261E" color="#B3261E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/>
+<path d="M14 3v4h4M10 12l4 4M14 12l-4 4"/>
+</g>
+<text class="s" x="68" y="518" font-size="15" font-weight="600" fill="#121518">skannet-notater.pdf</text>
+<text class="s" x="68" y="538" font-size="13" font-weight="600" fill="#B3261E">Ingen tekst å lese</text>
+<text class="s" x="356" y="529" font-size="15" font-weight="600" fill="#121518" text-anchor="end">Bytt fil</text>
+<line x1="309.335" y1="533" x2="356" y2="533" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="20" y="578" font-size="13" font-weight="400" fill="#4B525A">PDF med tekst, maks 30 sider og 10 MB.</text>
+<rect x="20" y="596" width="350" height="141" rx="2" fill="#FFFFFF" stroke="#121518" stroke-width="1.5"/>
+<g transform="translate(34 609) scale(0.75)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="11" width="14" height="10" rx="1"/>
+<path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+</g>
+<text class="s" x="60" y="623" font-size="14" font-weight="700" fill="#121518">Personvern</text>
+<text class="s" font-size="14" font-weight="400" fill="#121518"><tspan x="34" y="648">Teksten i notatene sendes til OpenRouter i</tspan><tspan x="34" y="667">USA og videre til en KI-leverandør. Vi ber</tspan><tspan x="34" y="686">dem ikke lagre eller trene på den, men kan</tspan><tspan x="34" y="705">ikke garantere det. Ikke legg inn sensitive</tspan><tspan x="34" y="724">personopplysninger.</tspan></text>
+<rect x="20" y="753" width="350" height="52" rx="2" fill="#FFC400" stroke="#121518" stroke-width="1.5"/>
+<text class="s" x="125.88" y="784.76" font-size="16" font-weight="700" fill="#121518">Lag studiesett</text>
+<g transform="translate(244.12 769) scale(0.833333)" fill="none" stroke="#121518" color="#121518" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4"/>
+</g>
+</svg>

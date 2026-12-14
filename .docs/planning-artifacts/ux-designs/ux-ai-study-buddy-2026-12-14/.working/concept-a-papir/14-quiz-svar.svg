@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Quiz etter feil svar – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Quiz etter feil svar: Feil denne gangen. Valgt svar Den øker litt har rødt kryss og teksten Ditt svar – feil. Riktig svar har hake, teksten Riktig svar og markeringstusj. Under står sitatlappen med side 4 og knappen Neste spørsmål.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<path transform="translate(18 21) scale(0.8333333333333334)" d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="#23418F" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="37" class="s" font-size="17" font-weight="600" fill="#23418F">Avslutt</text>
+<text x="370" y="37" class="s num" font-size="17" font-weight="700" fill="#2A251F" text-anchor="end">5 av 12</text>
+<line x1="25.0" y1="70" x2="44.2" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="54.2" y1="70" x2="73.3" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="83.3" y1="70" x2="102.5" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="112.5" y1="70" x2="131.7" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<rect x="138.7" y="62" width="25.2" height="16" rx="1" fill="#F6DB5C"/>
+<line x1="141.7" y1="70" x2="160.8" y2="70" stroke="#2A251F" stroke-width="3" stroke-linecap="round"/>
+<line x1="170.8" y1="70" x2="190.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.0" y1="70" x2="219.2" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="229.2" y1="70" x2="248.3" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="258.3" y1="70" x2="277.5" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="287.5" y1="70" x2="306.7" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="316.7" y1="70" x2="335.8" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<line x1="345.8" y1="70" x2="365.0" y2="70" stroke="#DCD1BE" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(20 97) scale(0.8333333333333334)"><rect x="2.5" y="4.5" width="19" height="15" rx="2" fill="none" stroke="#5F564B" stroke-width="1.6"/><text x="12" y="16" text-anchor="middle" class="s" font-size="9.5" font-weight="700" fill="#5F564B">KI</text></g><text x="46" y="112" class="s" font-size="14" fill="#5F564B"><tspan font-weight="600" fill="#2A251F">Laget av KI.</tspan> Kan inneholde feil – sjekk sitatet.</text>
+<line x1="0" y1="128.5" x2="390" y2="128.5" stroke="#DCD1BE"/>
+<text x="20" y="176" class="d" font-size="24" font-weight="600" fill="#2A251F"><tspan x="20" dy="0">Hva skjer med etterspurt</tspan><tspan x="20" dy="32">mengde når prisen øker og</tspan><tspan x="20" dy="32">etterspørselen er elastisk?</tspan></text>
+<path transform="translate(20 268) scale(0.9166666666666666)" d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" fill="none" stroke="#A3301C" stroke-width="2.84" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="286" class="d" font-size="20" font-weight="600" fill="#A3301C">Feil denne gangen.</text>
+<rect x="20" y="304" width="350" height="60" rx="8" fill="#FFFCF4" stroke="#2A251F" stroke-width="2"/>
+<path d="M67.0 334.3 L318.2 334.7 Q321.2 343.2 319.2 354.5 L66.0 354.0 Q64.0 343.2 67.0 334.3 Z" fill="#F6DB5C"/>
+<path transform="translate(34 318) scale(1.0)" d="M4.5 12.5 L9.5 17.5 L19.5 6.5" fill="none" stroke="#23418F" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="326" class="s" font-size="13" font-weight="700" fill="#23418F">Riktig svar</text>
+<text x="70" y="348" class="s" font-size="17" font-weight="600" fill="#2A251F">Den faller mer enn prisen øker</text>
+<rect x="20" y="374" width="350" height="60" rx="8" fill="#F4EDE0" stroke="#DCD1BE" stroke-width="1.25"/>
+<text x="70" y="410.0" class="s" font-size="17" font-weight="400" fill="#5F564B">Den holder seg uendret</text>
+<rect x="20" y="444" width="350" height="60" rx="8" fill="#F7E3DC" stroke="#A3301C" stroke-width="2"/>
+<path transform="translate(34 462) scale(1.0)" d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5" fill="none" stroke="#A3301C" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="466" class="s" font-size="13" font-weight="700" fill="#A3301C">Ditt svar – feil</text>
+<text x="70" y="488" class="s" font-size="17" font-weight="400" fill="#2A251F">Den øker litt</text>
+<path d="M20.0 523.1 L27.2 524.7 L34.1 523.3 L41.5 522.1 L48.5 523.7 L56.7 521.8 L62.9 521.8 L71.1 523.9 L76.3 524.9 L85.1 523.8 L92.6 522.1 L97.7 523.3 L102.9 522.2 L108.9 521.6 L115.7 523.0 L124.1 523.3 L131.7 523.2 L139.3 523.1 L145.4 525.0 L154.4 524.4 L162.2 522.6 L168.2 522.5 L173.4 524.2 L180.0 524.5 L186.6 524.9 L195.0 521.5 L200.8 524.7 L207.7 524.9 L214.3 521.8 L221.8 524.2 L227.9 521.8 L234.2 524.9 L242.2 521.9 L248.2 521.9 L253.5 524.3 L259.2 523.5 L266.0 522.2 L273.9 522.0 L281.5 521.9 L288.2 522.2 L294.2 524.9 L302.4 522.6 L311.0 522.2 L317.6 524.5 L325.1 521.9 L334.1 522.2 L340.1 524.2 L346.4 522.5 L350.0 521.8 L350.0 656.5 L344.0 657.1 L337.5 656.6 L328.7 656.7 L321.4 658.0 L315.7 655.5 L307.0 657.9 L301.0 655.7 L293.1 658.3 L287.3 658.3 L278.8 657.1 L272.1 655.4 L266.9 658.4 L261.0 657.5 L254.9 657.9 L247.6 656.0 L241.9 657.5 L236.6 655.8 L229.3 658.0 L221.9 656.0 L213.2 655.7 L208.2 655.9 L201.4 655.2 L195.7 656.3 L188.4 655.5 L181.9 658.1 L173.0 657.3 L165.2 657.0 L159.7 655.1 L154.6 658.2 L146.8 658.4 L141.7 657.2 L134.8 657.6 L128.5 658.5 L123.2 656.9 L115.3 658.2 L107.3 657.5 L99.1 658.2 L92.7 657.4 L84.1 658.0 L77.5 657.8 L69.0 657.0 L61.5 656.3 L54.2 657.1 L48.9 657.2 L39.9 658.1 L32.0 656.4 L24.0 657.0 L20.0 657.9 Z" fill="#FFFCF4" filter="url(#liftlow)"/>
+<path transform="translate(36 537) scale(0.75)" d="M5 17 C5 12 6 9 10 7 M7.5 11.5 A2.5 2.5 0 1 0 7.51 11.5 M14 17 C14 12 15 9 19 7 M16.5 11.5 A2.5 2.5 0 1 0 16.51 11.5" fill="none" stroke="#5F564B" stroke-width="2.40" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="552" class="s" font-size="14" font-weight="600" fill="#5F564B">Sitat fra notatene dine</text>
+<path d="M35.0 571.9 L251.8 572.6 Q254.8 581.5 252.8 591.2 L34.0 590.4 Q32.0 581.5 35.0 571.9 Z" fill="#F6DB5C"/>
+<path d="M35.0 596.9 L212.2 597.9 Q215.2 606.5 213.2 616.4 L34.0 615.5 Q32.0 606.5 35.0 596.9 Z" fill="#F6DB5C"/>
+<path d="M35.0 621.4 L265.2 623.0 Q268.2 631.5 266.2 641.5 L34.0 639.9 Q32.0 631.5 35.0 621.4 Z" fill="#F6DB5C"/>
+<text x="38" y="586" class="d" font-size="16" font-weight="400" fill="#2A251F" font-style="italic"><tspan x="38" dy="0">Når etterspørselen er elastisk,</tspan><tspan x="38" dy="25">faller etterspurt mengde</tspan><tspan x="38" dy="25">prosentvis mer enn prisen øker.</tspan></text>
+<path d="M308 536 H364 Q370 536 370 542 V566 Q370 572 364 572 H308 Z" fill="#23418F"/>
+<text x="340.0" y="559" class="s" font-size="14" font-weight="700" fill="#FFFCF4" text-anchor="middle">side 4</text>
+<rect x="20" y="698" width="350" height="52" rx="8" fill="#23418F"/>
+<text x="128.88564" y="729.95" class="s" font-size="17" font-weight="600" fill="#FFFCF4">Neste spørsmål</text>
+<path transform="translate(265.0 714) scale(0.8333333333333334)" d="M9 5 L16 12 L9 19" fill="none" stroke="#FFFCF4" stroke-width="2.64" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

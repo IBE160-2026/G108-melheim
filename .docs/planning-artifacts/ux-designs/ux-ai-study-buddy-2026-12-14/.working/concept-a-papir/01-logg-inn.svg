@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" lang="nb" role="img">
+  <title>Logg inn – AI Study Buddy (konsept A, Papir og blekk)</title>
+  <desc>Innloggingsside på mobil: overskrift med markeringstusj, felt for brukernavn og passord, Logg inn-knapp og lenke til å lage konto. Et kartotekkort og en sitatlapp stikker opp nederst.</desc>
+  <defs>
+    <style>
+      .d { font-family: Fraunces, 'Source Serif 4', Georgia, 'Times New Roman', serif; }
+      .s { font-family: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#4A3B24" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#4A3B24" flood-opacity="0.08"/>
+    </filter>
+    <filter id="liftlow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#4A3B24" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="390" height="844" fill="#F4EDE0"/>
+<path transform="translate(20 34) scale(0.9166666666666666)" d="M12 2 L18 9 L14.5 20 H9.5 L6 9 Z M12 2 V12 M12 12 A1.6 1.6 0 1 0 12.01 12 M9.5 20 V22 H14.5 V20" fill="none" stroke="#23418F" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"/><text x="47" y="52" class="d" font-size="19" font-weight="600" fill="#2A251F">AI Study Buddy</text>
+<path d="M19.0 150.1 L292.0 150.3 Q295.0 171.9 293.0 192.1 L18.0 191.9 Q16.0 171.9 19.0 150.1 Z" fill="#F6DB5C"/>
+<text x="20" y="140" class="d" font-size="36" font-weight="600" fill="#2A251F"><tspan x="20" dy="0">Notatene dine,</tspan><tspan x="20" dy="42">klare til øving.</tspan></text>
+<text x="20" y="222" class="s" font-size="17" font-weight="400" fill="#5F564B"><tspan x="20" dy="0">Kort og quiz laget av dine egne notater.</tspan><tspan x="20" dy="25">Hvert spørsmål viser sitatet det kommer fra.</tspan></text>
+<text x="20" y="302" class="s" font-size="16" font-weight="600" fill="#2A251F">Brukernavn</text>
+<rect x="20" y="313" width="350" height="48" rx="8" fill="#FFFCF4" stroke="#8B7E6B" stroke-width="1.25"/>
+<text x="34" y="343" class="s" font-size="17" font-weight="400" fill="#2A251F">sara_n</text>
+<text x="20" y="396" class="s" font-size="16" font-weight="600" fill="#2A251F">Passord</text>
+<rect x="20" y="407" width="350" height="48" rx="8" fill="#FFFCF4" stroke="#8B7E6B" stroke-width="1.25"/>
+<circle cx="38" cy="431" r="4" fill="#2A251F"/>
+<circle cx="51" cy="431" r="4" fill="#2A251F"/>
+<circle cx="64" cy="431" r="4" fill="#2A251F"/>
+<circle cx="77" cy="431" r="4" fill="#2A251F"/>
+<circle cx="90" cy="431" r="4" fill="#2A251F"/>
+<circle cx="103" cy="431" r="4" fill="#2A251F"/>
+<circle cx="116" cy="431" r="4" fill="#2A251F"/>
+<circle cx="129" cy="431" r="4" fill="#2A251F"/>
+<circle cx="142" cy="431" r="4" fill="#2A251F"/>
+<rect x="20" y="483" width="350" height="52" rx="8" fill="#23418F"/>
+<text x="158.33168" y="514.95" class="s" font-size="17" font-weight="600" fill="#FFFCF4">Logg inn</text>
+<text x="20" y="571" class="s" font-size="16" font-weight="400" fill="#5F564B">Ny her?</text>
+<text x="82.16" y="571" class="s" font-size="16" font-weight="600" fill="#23418F">Lag en konto</text><line x1="82.2" y1="574.5" x2="182.0" y2="574.5" stroke="#23418F" stroke-width="1.25"/>
+<g transform="rotate(-6 290 758)">
+<rect x="160" y="668" width="290" height="200" rx="3" fill="#FFFCF4" filter="url(#lift)"/>
+<line x1="160" y1="690.5" x2="450" y2="690.5" stroke="#23418F" stroke-opacity="0.45" stroke-width="1.2"/>
+<line x1="160" y1="724.5" x2="450" y2="724.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="160" y1="758.5" x2="450" y2="758.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="160" y1="792.5" x2="450" y2="792.5" stroke="#C9D3E8" stroke-width="1"/>
+<line x1="160" y1="826.5" x2="450" y2="826.5" stroke="#C9D3E8" stroke-width="1"/>
+<text x="178" y="716" class="d" font-size="21" font-weight="600" fill="#2A251F">Hva er halveringstiden</text>
+<text x="178" y="752" class="d" font-size="21" font-weight="600" fill="#2A251F">til et legemiddel?</text>
+</g>
+<g transform="rotate(3 110 798)">
+<path d="M-20.0 765.2 L-13.5 764.0 L-5.0 763.5 L2.0 766.6 L7.3 765.4 L14.8 763.6 L21.3 766.0 L28.1 766.0 L33.7 764.3 L39.2 765.3 L47.9 765.6 L55.9 764.8 L63.9 763.9 L70.1 765.9 L78.0 765.0 L83.4 764.4 L89.2 764.5 L97.4 764.2 L106.0 766.6 L111.2 764.8 L118.2 763.6 L124.9 766.7 L130.3 765.6 L135.8 765.5 L144.4 764.2 L149.4 763.8 L156.6 763.6 L161.9 765.2 L170.6 765.0 L177.2 765.7 L182.6 765.5 L188.2 765.6 L197.1 763.7 L204.3 765.6 L209.9 764.4 L216.0 767.0 L216.0 883.7 L208.2 884.3 L202.2 883.1 L197.1 882.3 L189.4 883.1 L181.3 881.3 L174.9 884.0 L167.5 882.6 L160.9 884.5 L153.6 881.1 L145.4 882.2 L138.7 881.7 L131.9 882.1 L126.6 883.2 L121.2 883.7 L116.1 883.7 L107.8 882.7 L100.0 881.9 L92.0 882.5 L86.1 884.4 L79.5 882.3 L71.1 882.3 L63.4 881.6 L55.0 881.9 L49.8 884.4 L44.1 884.3 L35.2 883.1 L30.1 881.2 L24.3 882.4 L16.9 884.4 L10.4 881.5 L3.2 881.5 L-2.2 882.9 L-9.9 881.2 L-16.7 883.5 L-20.0 882.3 Z" fill="#FFFCF4" filter="url(#lift)"/>
+<path d="M1.0 790.5 L171.8 791.7 Q174.8 801.2 172.8 811.5 L0.0 810.2 Q-2.0 801.2 1.0 790.5 Z" fill="#F6DB5C"/>
+<text x="4" y="806" class="d" font-size="17" font-weight="400" fill="#2A251F" font-style="italic">Halveringstid er tiden</text>
+<path d="M1.0 817.9 L99.9 818.4 Q102.9 827.2 100.9 838.2 L0.0 837.6 Q-2.0 827.2 1.0 817.9 Z" fill="#F6DB5C"/>
+<text x="4" y="832" class="d" font-size="17" font-weight="400" fill="#2A251F" font-style="italic">det tar før …</text>
+<path d="M178 776 H232 Q238 776 238 782 V806 Q238 812 232 812 H178 Z" fill="#23418F"/>
+<text x="206" y="799" class="s" font-size="13" font-weight="700" fill="#FFFCF4" text-anchor="middle">side 6</text>
+</g>
+</svg>
