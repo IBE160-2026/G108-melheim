@@ -1,7 +1,7 @@
 ---
 title: "Addendum: AI Study Buddy PRD"
 created: 2026-12-06
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Addendum: AI Study Buddy PRD
@@ -10,7 +10,7 @@ This file holds detail for the architecture step and the reasons behind the choi
 
 ## 1. Input for the architecture step
 
-The brief asks for one simple web stack, with no real-time technology and no payment solution. NFR-1 lists what setup must work without.
+The brief asks for one simple web stack, with no real-time technology and no payment solution. NFR-1 lists the prerequisites: Docker Desktop and git, with one command to start the site (changed 2026-12-14, see NFR-1).
 
 ### 1.1 AI requests through OpenRouter
 
@@ -145,7 +145,7 @@ The brief is not changed. The PRD is the newer document and refines the brief on
 | Brainstorm shape, won't, tests, decisions and limits | PRD section 4.4, FR-17 and FR-20 (shape); NFR-3 (tests); FR-3, FR-10, FR-13, PRD section 4.3, and sections 2.2, 2.3 and 2.11 (decisions); section 1.3 (won't, limits, build order) |
 | Brief: whole document | PRD section 1 (vision, game feel, the two differences), PRD section 2 (main users), SM-1 (success criteria), FR-24 to FR-27 (points and streak), PRD section 6 (scope), FR-16, FR-19, NFR-2 and NFR-4 (technical choices), FR-8 and NFR-6 (privacy risk) |
 | Brief addendum: scope change (multiplayer cut) | PRD section 6.2 |
-| Brief addendum: easy to medium, pick the simpler solution | PRD section 6 |
+| Brief addendum: easy to medium, pick the simpler solution | PRD section 6, with one exception: Docker Compose with PostgreSQL (NFR-1, changed 2026-12-14) |
 | Brief addendum: short notes and limits | FR-5, FR-6, FR-13 |
 | Brief addendum: what a reference looks like | FR-11 |
 | Brief addendum: how test mode makes items | FR-19, section 1.3 |
