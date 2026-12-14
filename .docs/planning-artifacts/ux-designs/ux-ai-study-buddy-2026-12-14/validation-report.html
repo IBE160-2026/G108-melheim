@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Design Validation: AI Study Buddy</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --muted: #78716c;
+
+    --verdict-strong: #16a34a;
+    --verdict-adequate: #65a30d;
+    --verdict-thin: #d97706;
+    --verdict-broken: #dc2626;
+
+    --sev-low: #64748b;
+    --sev-medium: #ca8a04;
+    --sev-high: #ea580c;
+    --sev-critical: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  header.report-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .title h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .title .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  .synthesis {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--muted);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 15.5px;
+  }
+  .synthesis p { margin: 0 0 10px; }
+  .synthesis p:last-child { margin-bottom: 0; }
+
+  .dimension-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .dim-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .dim-card .dim-name { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .dim-card .dim-verdict { font-size: 14px; font-weight: 600; }
+
+  section.dimension, section.reviewer-section { margin-bottom: 14px; }
+  section.dimension details, section.reviewer-section details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  section summary {
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  section summary::-webkit-details-marker { display: none; }
+  section summary::before {
+    content: "▸";
+    display: inline-block;
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+  section details[open] summary::before { transform: rotate(90deg); }
+  section summary h2 {
+    display: inline;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    flex: 1;
+  }
+  .verdict-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: white;
+  }
+  .verdict-strong { background: var(--verdict-strong); }
+  .verdict-adequate { background: var(--verdict-adequate); }
+  .verdict-thin { background: var(--verdict-thin); }
+  .verdict-broken { background: var(--verdict-broken); }
+
+  .dim-body { padding: 4px 20px 18px; }
+  .dim-judgment { color: var(--text); font-size: 14.5px; }
+  .dim-judgment p { margin: 0 0 10px; }
+
+  .findings-list { padding: 0 20px 4px; }
+  article.finding {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+  article.finding:first-child { border-top: none; }
+  article.finding header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  .badge-sev-low { background: rgba(100, 116, 139, 0.12); color: var(--sev-low); }
+  .badge-sev-medium { background: rgba(202, 138, 4, 0.14); color: var(--sev-medium); }
+  .badge-sev-high { background: rgba(234, 88, 12, 0.14); color: var(--sev-high); }
+  .badge-sev-critical { background: rgba(220, 38, 38, 0.14); color: var(--sev-critical); }
+  .finding-title { margin: 0; font-size: 15px; font-weight: 500; flex: 1; min-width: 200px; }
+  .finding-location { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--muted); }
+  .finding-note, .finding-fix { margin-top: 6px; font-size: 14px; }
+  .finding-fix strong { color: var(--muted); font-weight: 500; }
+
+  .reviewer-source {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .mechanical {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .mechanical h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .mechanical ul { margin: 0; padding-left: 20px; }
+  .mechanical li { margin-bottom: 4px; color: var(--text); }
+
+  footer.report-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  footer .meta { display: flex; gap: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="report-header">
+      <div class="title">
+        <h1>AI Study Buddy — UX Design Validation Report</h1>
+        <div class="subtitle">.docs/planning-artifacts/ux-designs/ux-ai-study-buddy-2026-12-14/ (DESIGN.md + EXPERIENCE.md)</div>
+      </div>
+    </header>
+    <div class="synthesis">
+      <p>The pair is a usable contract. All 63 token references resolve, every colour has a hex value, and the contrast table was re-measured and is correct. All four PRD journeys are present with named protagonists, a climax and a failure path, and all 16 mocks are linked where they apply. The one rubric blocker is a behaviour gap: the spine tells the student they can leave the making screen, but says nothing about what they see if the set then fails (FR-9). The rest are traceability and consistency gaps: accepted decisions still listed as open, PRD terms renamed without a mapping, the paste-text path under-specified, and the rejected concepts not linked as process evidence.</p>
+      <p>The accessibility lens confirms the colour work and the core patterns (native dialogs, aria-disabled quiz lock, reduced motion), but adds a second blocker: the flashcard front mixes a heading and a button, so Space does not turn the card for a keyboard user and UJ-1 fails NFR-9. Its should-fix list is mostly about saying more: focus after swaps, one announcement channel, the making-screen animation, field and dialog names, reflow and min-heights. Together: 2 critical, 27 medium, 28 low.</p>
+    </div>
+    <div class="dimension-summary">
+      <div class="dim-card">
+        <div class="dim-name">Flow coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Token completeness</div>
+        <div class="dim-verdict" style="color: var(--verdict-strong)">strong</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Component coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">State coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Visual reference coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Bloat &amp; overspecification</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Inheritance discipline</div>
+        <div class="dim-verdict" style="color: var(--verdict-thin)">thin</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Shape fit</div>
+        <div class="dim-verdict" style="color: var(--verdict-strong)">strong</div>
+      </div>
+    </div>
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>Flow coverage</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Checked UJ-1 to UJ-4 against PRD 2.3: names verbatim, protagonist named, numbered steps, a climax beat and a failure or edge path in each. Then checked that every surface (PRD 4.8 screens plus spine-added surfaces) is reached by a flow.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R1 · Three surfaces have no journey that lands on them</h3>
+              <span class="finding-location">EXPERIENCE.md, Key Flows</span>
+            </header>
+            <div class="finding-note">The paste-text mode of add notes (FR-6, Must), the delete dialog (FR-29, Must) and the leave round dialog (spine addition) appear in no flow, apart from one sentence about the leave dialog in UJ-2.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a variant path to UJ-1 (Sara pastes text instead of a PDF) and a short delete flow covering FR-29 (dialog, focus on Avbryt, Slett, back on home with the set gone).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R2 · UJ-3 examiner on a laptop points to phone mocks</h3>
+              <span class="finding-location">EXPERIENCE.md, UJ-3 steps 1-2</span>
+            </header>
+            <div class="finding-note">Kari uses a laptop, but the flow cites phone mocks, and [04] shows three sets while the test user has one.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Say that the phone mock is shown and desktop is one centred column; note that [04] shows a fuller list than the test user has.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>Token completeness</h2>
+          <span class="verdict-pill verdict-strong">strong</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Every frontmatter token and every {path} reference (55 in DESIGN.md, 8 in EXPERIENCE.md) resolves. All colours are hex; the scrim is 8-digit hex. Every ratio in the contrast table was recomputed with the WCAG 2.1 formula and is correct. Dark only, so no light/dark pairs are needed.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R3 · Focus-ring gap is defined two ways</h3>
+              <span class="finding-location">DESIGN.md frontmatter components.field-focus.ring vs spacing.focus-ring-gap</span>
+            </header>
+            <div class="finding-note">spacing.focus-ring-gap is 4px, but field-focus.ring says &#x27;3px {colors.focus}, 3px gap&#x27;. spacing.focus-ring-width has no user.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Write the ring as &#x27;{spacing.focus-ring-width} {colors.focus}, {spacing.focus-ring-gap} gap&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R4 · Contrast table omits the edges that carry control boundaries</h3>
+              <span class="finding-location">DESIGN.md Colors table; button-utility, button-quiet; Do&#x27;s and Don&#x27;ts</span>
+            </header>
+            <div class="finding-note">slate on bg is 2.67:1 and on panel 2.29:1; line on panel is 1.73:1. Do&#x27;s and Don&#x27;ts says never use line as the only edge of a control, yet button-utility and button-quiet do exactly that.</div>
+            <div class="finding-fix"><strong>Fix:</strong> State the rule precisely (text-labelled controls may use line or slate; icon-only controls need a 3:1 edge or a 3:1 icon) and add the slate and line-on-panel rows to the table.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R5 · Button height stated as 52-56 px but only one token</h3>
+              <span class="finding-location">DESIGN.md Layout &amp; Spacing</span>
+            </header>
+            <div class="finding-note">Prose says main buttons are 52-56 px tall; the only token is button-height 56px.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Say 56 px, or name the smaller pressables and their floor.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>Component coverage</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Listed every component named in either spine and checked for a visual entry in DESIGN.md Components and a behaviour row in EXPERIENCE.md Component Patterns. 19 of 24 have both.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R6 · Text area for &#x27;Lim inn tekst&#x27; has no visual or behaviour spec</h3>
+              <span class="finding-location">DESIGN.md Components; EXPERIENCE.md Component Patterns</span>
+            </header>
+            <div class="finding-note">FR-6 is a Must, but height, word counter, the text-mode limits line and the FR-7 name hint (first five words) are not specified, and no mock shows the text tab.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a text-area token and a Component Patterns row; add the text-mode limits line and name hint to Voice and Tone.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R7 · Four components exist in one spine only</h3>
+              <span class="finding-location">DESIGN.md Field, Layout; EXPERIENCE.md Responsive, Voice and Tone</span>
+            </header>
+            <div class="finding-note">Password show/hide toggle (no behaviour), desktop top bar (no component entry), desktop &#x27;how to check a card&#x27; strip (no visual spec) and the inline lost-connection message (no visual spec).</div>
+            <div class="finding-fix"><strong>Fix:</strong> One DESIGN.md line and one Component Patterns row each.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R8 · Component names drift between the files</h3>
+              <span class="finding-location">DESIGN.md &#x27;Making a study set&#x27;, &#x27;Pressable button&#x27;; EXPERIENCE.md &#x27;Making progress bar&#x27;, &#x27;Utility controls&#x27;</span>
+            </header>
+            <div class="finding-note">The same component has different headings in the two spines.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Use the same names in both files.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details open>
+        <summary>
+          <h2>State coverage</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Walked every IA row against empty, loading, submitting, error, offline, session-ended and permission states.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-critical">critical</span>
+              <h3 class="finding-title">R9 · Failure after leaving the making screen has no surface</h3>
+              <span class="finding-location">EXPERIENCE.md State Patterns &#x27;Making | Failed&#x27;, &#x27;Making | Left or reloaded&#x27;, &#x27;Home | A set is being made&#x27;</span>
+            </header>
+            <div class="finding-note">The spine says &#x27;Du kan gå fra siden&#x27;, but &#x27;Failed (no items at all)&#x27; only covers a student still on the page. A student who went home never sees the FR-9 message, the set never appears, and they may upload again. This changes the data model, so architecture needs the answer.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Decide one behaviour and log it in the memlog.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R10 · Direct visit to a set that is still being made is not covered</h3>
+              <span class="finding-location">EXPERIENCE.md State Patterns</span>
+            </header>
+            <div class="finding-note">A direct visit to /studiesett/{id}, /kort or /quiz while the set is being made has no state.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a row: redirect to /lager/{id}.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R11 · Small states are uncovered</h3>
+              <span class="finding-location">EXPERIENCE.md State Patterns</span>
+            </header>
+            <div class="finding-note">Logged-in visit to /logg-inn or /registrer; log in with empty fields; feedback and focus after a delete; the making screen after 1:30 or after a fallback while the text still says &#x27;KI-en lager kort&#x27;.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One row each.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>Visual reference coverage</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>All 16 mocks are linked inline where they apply and each link names what it shows. Spines-win is stated once per file. imports/ is empty. .working/ (concepts A, B, C, concept-brief.md, concepts.html) is tracked in git but not linked.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R12 · Design-process evidence is not linked</h3>
+              <span class="finding-location">EXPERIENCE.md Inspiration &amp; Anti-patterns; DESIGN.md intro</span>
+            </header>
+            <div class="finding-note">Neither spine links .working/concepts.html, concept-brief.md or .memlog.md. Dot-folders are easy to miss on GitHub, and the examiner guide (criteria 1 and 4) looks for exactly this.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add one &#x27;Process&#x27; line in each spine&#x27;s intro linking the concepts overview, the brief and the memlog, with the date and the user&#x27;s pick.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R13 · Mock-only copy has no spine source</h3>
+              <span class="finding-location">mocks 01, 02, 05, 08, 10, 16</span>
+            </header>
+            <div class="finding-note">Strings such as the FR-7 name hint, the limits line, &#x27;Neste kommer når du har sett svaret.&#x27;, the &#x27;Slik sjekker du et kort&#x27; body, the sign-up notes and the desktop captions exist only in mocks. Since spines win, they have no source of truth.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Lift them into Voice and Tone &#x27;Other screens and messages&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R14 · Mock privacy notice is shorter than FR-8</h3>
+              <span class="finding-location">mocks 05, 06</span>
+            </header>
+            <div class="finding-note">The mock leaves out &#x27;utenfor EØS&#x27;, the abuse-retention caveat and the other-people/rights sentence. The spine flags it, but an examiner may read the mock as FR-8 unmet.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Update the SVG text (about three more lines).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R15 · Navigation rule does not match some mocks</h3>
+              <span class="finding-location">EXPERIENCE.md Information Architecture, Navigation</span>
+            </header>
+            <div class="finding-note">&#x27;Every inner page has a back link Hjem&#x27; does not match [07] or the end screens [12], [15].</div>
+            <div class="finding-fix"><strong>Fix:</strong> Name the exceptions.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>Bloat &amp; overspecification</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Little bloat. The long Voice and Tone tables are the deliverable the PRD asks for (FR-14: exact wording decided in the UX step).</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R16 · Hex values and radii are written twice</h3>
+              <span class="finding-location">DESIGN.md Colors and Shapes tables</span>
+            </header>
+            <div class="finding-note">Values appear in the frontmatter and again in the prose tables; two copies can drift.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Drop the value column or say &#x27;frontmatter wins&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R17 · Breakpoints appear in both spines</h3>
+              <span class="finding-location">DESIGN.md Layout &amp; Spacing; EXPERIENCE.md Responsive &amp; Platform</span>
+            </header>
+            <div class="finding-note">Widths and the tablet assumption are stated twice.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Keep widths in DESIGN.md and behaviour in EXPERIENCE.md, with a cross-link.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details open>
+        <summary>
+          <h2>Inheritance discipline</h2>
+          <span class="verdict-pill verdict-thin">thin</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>UJ names are verbatim and all memlog decisions are present, but status, terms and scope do not trace cleanly back to the memlog and the PRD.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R18 · Open Questions contradict the memlog</h3>
+              <span class="finding-location">EXPERIENCE.md Open Questions 1, 3, 5, 6, 7</span>
+            </header>
+            <div class="finding-note">The memlog records that the user accepted the assumptions as is, but Open Questions still ask the user to confirm or drop them. The memlog wins, so readers get the wrong status.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Move resolved items out of the list; keep only the copy read-through, lang on item text and the mock privacy text.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R19 · PRD glossary terms are renamed without a mapping</h3>
+              <span class="finding-location">EXPERIENCE.md IA &#x27;HUD&#x27;, Component Patterns; DESIGN.md Components</span>
+            </header>
+            <div class="finding-note">checkpoint, rekke, evidence card, level track and &#x27;kort&#x27; as item count do not appear in the PRD glossary.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a short Terms table: spine term, PRD term, UI word.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R20 · Spine additions to scope are not traced back to the PRD</h3>
+              <span class="finding-location">EXPERIENCE.md Voice and Tone &#x27;Name too long&#x27;, IA &#x27;Leave round dialog&#x27;, State Patterns &#x27;Reload on the end screen&#x27;</span>
+            </header>
+            <div class="finding-note">The 80-character name limit, the leave round dialog and the end-screen reload are new requirements; only the flame strip reached the PRD change log.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add them to the PRD with a reason (FR-7, FR-21/FR-23 or NFR-11, change log).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">R21 · AI fewer-items copy can state a false reason</h3>
+              <span class="finding-location">EXPERIENCE.md Voice and Tone &#x27;Fewer items&#x27;</span>
+            </header>
+            <div class="finding-note">&#x27;hadde sitater vi ikke fant i notatene&#x27; states one cause as fact, but the checker also removes items for duplicate questions and bad options (FR-17).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Reword so the copy never claims a cause the site cannot know.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R22 · sources differ between the spines</h3>
+              <span class="finding-location">frontmatter of both files</span>
+            </header>
+            <div class="finding-note">DESIGN.md lists PRD and brief; EXPERIENCE.md lists only the PRD.</div>
+            <div class="finding-fix"><strong>Fix:</strong> List the same sources in both.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R23 · Sample label punctuation differs</h3>
+              <span class="finding-location">EXPERIENCE.md Voice and Tone vs mocks 04, 16</span>
+            </header>
+            <div class="finding-note">Spine &#x27;Laget uten KI – eksempelnotater.&#x27; vs mocks without the full stop.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Make them agree.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>Shape fit</h2>
+          <span class="verdict-pill verdict-strong">strong</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>DESIGN.md sections are in canonical order. EXPERIENCE.md has every required default; Inspiration &amp; Anti-patterns and Responsive &amp; Platform are triggered and present; the invented Motion section is backed by a user decision.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">R24 · Both files still say status: draft</h3>
+              <span class="finding-location">frontmatter of both files</span>
+            </header>
+            <div class="finding-note">Expected before Finalize.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Set final after the fixes.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <section class="reviewer-section">
+      <details>
+        <summary>
+          <h2>Accessibility review</h2>
+          <span class="reviewer-source">review-accessibility.md</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>WCAG 2.1 AA lens. Every claimed contrast ratio was recomputed and matches. Colour is never the only signal; the focus ring is specified with strong contrast; dialogs are native with a safe default; reduced motion is covered; quiz options use aria-disabled. Most findings are gaps where a developer would have to guess. One finding is a contradiction that breaks the keyboard flow in UJ-1. 1 blocker, 15 should-fix, 17 nits.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-critical">critical</span>
+              <h3 class="finding-title">B1 · Flashcard front: heading inside a button breaks Space and the accessible name</h3>
+              <span class="finding-location">EXPERIENCE.md Component Patterns &#x27;Flashcard&#x27;, Accessibility Floor; DESIGN.md &#x27;Flashcard&#x27;; mock 10</span>
+            </header>
+            <div class="finding-note">The front is &#x27;one big button&#x27;, yet focus moves to &#x27;the question heading&#x27;, which sits inside it. That is invalid HTML, the heading role is lost, and Space on a focused heading scrolls instead of turning the card, so UJ-1 fails NFR-9. The button name would also run set name, number, question and hint together.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Focus the front button itself on a new card; name = the question, &#x27;Snu kortet&#x27; as description; hint and key chip aria-hidden; nothing focusable inside.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S1 · Back and evidence card may be in the accessibility tree before the turn</h3>
+              <span class="finding-location">EXPERIENCE.md Motion &#x27;Flashcard flip&#x27;; Component Patterns</span>
+            </header>
+            <div class="finding-note">A CSS 3D flip often keeps both faces in the DOM, so a screen reader reads the answer before the turn, and the front stays in the tab order after it.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Before the turn the back is not in the DOM or is hidden/inert; after the turn the front is removed or inert.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S2 · Two announcements at once on &#x27;Neste&#x27;</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">Focus moves to the new question and the live region says &#x27;Kort 4 av 15&#x27; at the same moment; one is often dropped.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Use one channel: progress in what gets focus; live region for right/wrong only.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S3 · Focus after a client-side swap to the end screen is undefined</h3>
+              <span class="finding-location">EXPERIENCE.md IA end screens; Accessibility Floor</span>
+            </header>
+            <div class="finding-note">If the end screen is swapped in, focus stays on a removed button and falls to body.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Focus the new h1 (tabindex -1) whenever content is swapped without a page load.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S4 · Making-screen animation runs up to 90 s with no way to stop it</h3>
+              <span class="finding-location">EXPERIENCE.md Motion, State Patterns &#x27;Making&#x27;; DESIGN.md; mock 07</span>
+            </header>
+            <div class="finding-note">WCAG 2.2.2: moving content next to other content and a button needs pause/stop/hide. Motion also says &#x27;three moments only&#x27; but omits this one.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Animate for the first 5 s then show it static, or add a stop control; list it in the Motion table.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S5 · &#x27;Studiesettet er klart&#x27; is cut off; no state for an overlong wait</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor; State Patterns &#x27;Making&#x27;</span>
+            </header>
+            <div class="finding-note">The page navigates away as the announcement fires. Test mode has no maximum, and nothing covers a hung fallback after 1:30.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Drop the &#x27;klart&#x27; announcement and rely on title and h1; add a &#x27;Det tar lengre tid enn vanlig&#x27; state after about 2:00, announced once.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S6 · Flame strip has no text alternative; empty-day edge fails 3:1</h3>
+              <span class="finding-location">DESIGN.md &#x27;Flame strip&#x27;; EXPERIENCE.md; mock 16</span>
+            </header>
+            <div class="finding-note">The HUD sentence does not say which days counted. Empty-day circles use line on panel (1.73:1).</div>
+            <div class="finding-fix"><strong>Fix:</strong> role=img with a label listing the days (or a hidden list); circles aria-hidden; empty-day border in a 3:1 colour.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S7 · Segmented tabs: role, state and size undefined</h3>
+              <span class="finding-location">EXPERIENCE.md &#x27;Segmented tabs&#x27;, Interaction Primitives; DESIGN.md; mock 05</span>
+            </header>
+            <div class="finding-note">&#x27;Radio-like&#x27; fixes no role; radios use arrow keys, which the primitives forbid; selected state is colour only; the segment is 42 px tall.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Two native radios in a fieldset with a legend; allow arrow keys in radio groups; segments at least 44 px.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S8 · Log-in error is not tied to a field</h3>
+              <span class="finding-location">EXPERIENCE.md State Patterns &#x27;Log in / sign up | Error&#x27;</span>
+            </header>
+            <div class="finding-note">FR-2 must not reveal which field was wrong, but NFR-9 says every error is tied to its field.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Link the message to both fields with aria-describedby and aria-invalid; focus the username field.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S9 · role=alert on server-rendered errors is unreliable; lost-connection message is silent</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor; State Patterns &#x27;Connection lost&#x27;</span>
+            </header>
+            <div class="finding-note">role=alert in content present at page load is not reliably announced. The lost-connection message has no announcement at all.</div>
+            <div class="finding-fix"><strong>Fix:</strong> On an error page load, focus the first field with an error; use role=alert only for client-inserted errors; announce the lost-connection message and focus &#x27;Prøv igjen&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S10 · min-width token invites a CSS min-width that breaks reflow</h3>
+              <span class="finding-location">DESIGN.md spacing.min-width; Layout</span>
+            </header>
+            <div class="finding-note">A CSS min-width of 360 px fails 1.4.10 at 320 CSS px (400 % zoom).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Rename the token (design-min-width) and say: no CSS min-width on html/body; reflow at 320 CSS px.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S11 · Fixed pixel heights clip at 200 % text or with text spacing</h3>
+              <span class="finding-location">DESIGN.md frontmatter heights; flashcard &#x27;about 450 px&#x27;</span>
+            </header>
+            <div class="finding-note">button-height, option-height, field, action-tile, the PDF picker and the flashcard are written as heights.</div>
+            <div class="finding-fix"><strong>Fix:</strong> State that all are min-heights in rem with padding, so boxes grow with text.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S12 · Item text in another language has no lang</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor &#x27;Language&#x27;; Open Questions 4</span>
+            </header>
+            <div class="finding-note">Whole sentences in English or Nynorsk inside an nb page fail 3.1.2 (AA).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add an optional language choice on add notes stored per set and set lang on item text; or record a known deviation in the PRD.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S13 · No autocomplete values on log-in fields</h3>
+              <span class="finding-location">EXPERIENCE.md &#x27;Field + error&#x27;</span>
+            </header>
+            <div class="finding-note">1.3.5 needs machine-readable input purpose.</div>
+            <div class="finding-fix"><strong>Fix:</strong> username / current-password on log in; username / new-password / new-password on sign up.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S14 · Document title is not specified</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">Only the h1 is specified; screen readers announce the title first on every load.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Unique &#x27;{screen} – AI Study Buddy&#x27; title per screen.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">S15 · Dialog has no accessible name</h3>
+              <span class="finding-location">EXPERIENCE.md &#x27;Dialog&#x27;; DESIGN.md &#x27;Dialog&#x27;; mock 09</span>
+            </header>
+            <div class="finding-note">Native dialog alone is announced as just &#x27;dialog&#x27;.</div>
+            <div class="finding-fix"><strong>Fix:</strong> aria-labelledby the title, aria-describedby the body; open with showModal().</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N1 · Focus ring vanishes over the cream hard shadow</h3>
+              <span class="finding-location">DESIGN.md Elevation; mocks 13, 16</span>
+            </header>
+            <div class="finding-note">With a 4 px offset the ring crosses the ink shadow (1.44:1) on the bottom and right.</div>
+            <div class="finding-fix"><strong>Fix:</strong> outline-offset = shadow offset + gap on pressables.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N2 · Three different focus-gap values</h3>
+              <span class="finding-location">DESIGN.md field-focus.ring; mock 01</span>
+            </header>
+            <div class="finding-note">3 px, 4 px and about 2 px.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Use the token everywhere.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N3 · Evidence card reads like a tab stop</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">&#x27;Tab then reaches the evidence card&#x27; suggests static text is focusable.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Reading order reaches the evidence card; Tab reaches &#x27;Neste kort&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N4 · &#x27;disabled&#x27; contradicts &#x27;focus stays on it&#x27;</h3>
+              <span class="finding-location">DESIGN.md Pressable button; EXPERIENCE.md</span>
+            </header>
+            <div class="finding-note">The HTML disabled attribute drops focus.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Use aria-disabled while busy; say where the disabled look is used.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N5 · Level track semantics and to-do node contrast</h3>
+              <span class="finding-location">DESIGN.md / EXPERIENCE.md &#x27;Level track&#x27;</span>
+            </header>
+            <div class="finding-note">To-do nodes use line and panel-raised; semantics unstated.</div>
+            <div class="finding-fix"><strong>Fix:</strong> aria-hidden on the track; optionally a stronger to-do border.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N6 · HUD &#x27;one sentence&#x27; has no implementation note</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">Inner-page pods are not covered.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One visually hidden sentence per HUD, visuals aria-hidden, not a live region.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N7 · Every study set row has buttons named just &#x27;Kort&#x27; and &#x27;Quiz&#x27;</h3>
+              <span class="finding-location">DESIGN.md &#x27;Study set card&#x27;; mocks 04, 16</span>
+            </header>
+            <div class="finding-note">They cannot be told apart in a button list.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Names &#x27;Kort: {navn}&#x27; / &#x27;Quiz: {navn}&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N8 · Text-only controls have no drawn hit area</h3>
+              <span class="finding-location">mocks 01, 05, 09, 16</span>
+            </header>
+            <div class="finding-note">Back link, &#x27;Lag en konto&#x27;, password eye, desktop &#x27;Logg ut&#x27; (which also lacks its outline).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Pad to 44 × 44; draw the outline on &#x27;Logg ut&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N9 · faint on panel-raised is 4.45:1</h3>
+              <span class="finding-location">DESIGN.md Colors &#x27;faint&#x27;</span>
+            </header>
+            <div class="finding-note">Not used there today.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add it to &#x27;Not used for&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N10 · Safety-relevant lines are 13 px</h3>
+              <span class="finding-location">DESIGN.md caption; mocks 11, 13, 14</span>
+            </header>
+            <div class="finding-note">Generation label line 2 and &#x27;Feil – ditt svar&#x27; are small on a phone in a bus.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Consider 14 px.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N11 · Show/hide password state undefined</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor &#x27;Icons&#x27;</span>
+            </header>
+            
+            <div class="finding-fix"><strong>Fix:</strong> aria-pressed, or swap the name between &#x27;Vis passord&#x27; and &#x27;Skjul passord&#x27;.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N12 · Mock 14 shows no focus ring on the picked option</h3>
+              <span class="finding-location">mock 14</span>
+            </header>
+            <div class="finding-note">The spec says focus stays on it.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Draw the ring or note that the mock shows mouse use.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N13 · Quiz options are not grouped</h3>
+              <span class="finding-location">EXPERIENCE.md &#x27;Quiz option&#x27;</span>
+            </header>
+            
+            <div class="finding-fix"><strong>Fix:</strong> role=group labelled by the question; letter chip aria-hidden.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N14 · aria-hidden intro chips hide visible words</h3>
+              <span class="finding-location">EXPERIENCE.md &#x27;Intro chips&#x27;</span>
+            </header>
+            <div class="finding-note">Acceptable as decoration.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Optionally expose as a plain list.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N15 · Session length not stated</h3>
+              <span class="finding-location">EXPERIENCE.md State Patterns &#x27;Session ended&#x27;</span>
+            </header>
+            <div class="finding-note">A short session could lose a quiz in progress.</div>
+            <div class="finding-fix"><strong>Fix:</strong> At least 20 hours, or set in architecture.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N16 · No landmarks named</h3>
+              <span class="finding-location">EXPERIENCE.md IA / Responsive</span>
+            </header>
+            
+            <div class="finding-fix"><strong>Fix:</strong> header, main, and the desktop HUD column as an aside.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">N17 · Dialog edge on the scrim is soft</h3>
+              <span class="finding-location">DESIGN.md &#x27;Dialog&#x27;; mock 09</span>
+            </header>
+            <div class="finding-note">1.25:1 fill, 2.16:1 border; not required.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Optionally a slate border.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+    <div class="mechanical">
+      <h3>Mechanical notes</h3>
+      <ul>
+        <li>Token references: 55 (DESIGN.md) + 8 (EXPERIENCE.md), 0 unresolved. Defined but unreferenced: spacing.focus-ring-width, typography.page-title-desktop (prose only), spacing.1-12 (named as numbers in prose).</li>
+        <li>Contrast: all 15 table rows recomputed by both reviewers; all match to one decimal. New pairs measured by the accessibility lens: faint on panel-raised 4.45:1, slate on bg/panel 2.67/2.29:1, line on panel 1.73:1.</li>
+        <li>Mocks: field borders in 01, 02, 05, 06 are #8B96A3 as the memlog says; no generation label on 12 or 15; streak copy in 04 and 16 matches Voice and Tone.</li>
+        <li>No Mermaid in either file.</li>
+        <li>Severity mapping used in this report: reviewer &#x27;blocker&#x27; = critical, &#x27;should-fix&#x27; = medium, &#x27;nit&#x27; = low.</li>
+      </ul>
+    </div>
+    <footer class="report-footer">
+      <div class="meta">
+        <span>Rubric: review-rubric.md</span>
+        <span>Accessibility: review-accessibility.md</span>
+        <span>Generated: 2026-12-14T15:21</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

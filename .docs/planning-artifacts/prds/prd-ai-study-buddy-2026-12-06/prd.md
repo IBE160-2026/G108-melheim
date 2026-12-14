@@ -174,6 +174,7 @@ A student can paste text of at most 15,000 words as notes.
 A student can type a name for the study set when adding notes.
 
 - If the name is left empty, it becomes the PDF file name without `.pdf`, or the first five words of the pasted text.
+- The name has at most 80 characters; a longer name is refused with a message (NFR-11). Decided in the UX step (2026-12-14), so that "very long names" in NFR-11 has a limit that can be tested.
 
 #### FR-8 (Must): Privacy notice
 
@@ -220,6 +221,7 @@ Items are in the language of the notes. (research P9)
 - Nynorsk notes are supported and tested. In AI mode, Nynorsk output is best effort: no study has measured AI-made questions in Norwegian, and in a 2025 benchmark of open models, results were generally weaker in Nynorsk than in Bokmål (research section 4).
 - Test mode keeps the language of the notes, because its items reuse sentences from the notes.
 - The manual review (NFR-5) checks the language of every reviewed AI item. There is no automatic language check (addendum 2.14).
+- The add-notes page has an optional choice of the notes' language: Bokmål (default), Nynorsk or English. It is stored with the study set and marks the item text with that language, so screen readers read it with the right voice (WCAG 3.1.2, NFR-9). In AI mode it is also passed on as the language to write in. Decided in the UX step (2026-12-14), because the site has no language detection and the page itself is in Bokmål.
 
 #### FR-13 (Must): Number of items
 
@@ -251,6 +253,7 @@ While a study set is being made, the student sees that the work is in progress. 
 - If the student leaves or reloads the page during the wait, the server still finishes the study set, and it appears on the home page when it is ready.
 - A study set appears on the home page only when it is complete. A half-made study set is never shown.
 - Reloading or clicking the button again during the wait never makes a second study set.
+- Every check in FR-9, including a quick test-mode dry run that proves at least one item can be made, runs before the making screen opens, and its errors show on the add-notes page. Making a study set then always ends in a study set, from AI mode or by fallback. Decided in the UX step (2026-12-14), because a student who has left the making screen would otherwise never see the error.
 
 ### 4.4 AI mode, test mode and fallback
 
@@ -503,6 +506,8 @@ Wrong input and repeated actions never show a crash page. (examiner criterion 2)
 
 - Covered cases: double clicks, reload or the back button during a quiz or flashcard round, empty forms, very long names, and addresses that do not exist.
 - Every case gives a message and a way back to the home page.
+- Closing a flashcard round or quiz with its close button first asks the student to confirm, because nothing is saved (FR-22, FR-23). Decided in the UX step (2026-12-14), so a round is not lost by one mistaken tap.
+- Reloading a flashcard or quiz end screen opens the study set page instead of starting a new round, and gives no XP or counting day again. Decided in the UX step (2026-12-14), because the result is already saved when the end screen shows.
 
 #### NFR-12 (Must): Interface language
 
@@ -579,3 +584,5 @@ The v1 metrics check that the site works as specified. They do not test the bet 
 
 - 2026-12-11: first final version.
 - 2026-12-14: FR-28 gets a Should for a seven-day strip on the desktop home page, chosen in the UX step (concept B, Lommearkade).
+- 2026-12-14: rules added from the UX step, each with its reason: an 80-character name limit (FR-7), all FR-9 checks before the making screen (FR-15), and a leave-round dialog and end-screen reload behaviour (NFR-11).
+- 2026-12-14: FR-12 gets an optional language choice on the add-notes page, so item text is marked with the notes' language (WCAG 3.1.2).

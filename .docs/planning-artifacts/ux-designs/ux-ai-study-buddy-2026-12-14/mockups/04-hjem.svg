@@ -70,7 +70,7 @@
 <text x="36" y="722" font-size="14" font-weight="500" fill="#B3BDC9">10 kort · 1. des</text>
 <rect x="36" y="736" width="26" height="26" rx="7" fill="#101419" stroke="#F6F1E7" stroke-width="1.8"/>
 <g transform="translate(49 749) scale(0.62)"><path d="M-7 -10 H3 L8 -5 V10 H-7 Z M3 -10 V-5 H8 M-3.5 0 H4.5 M-3.5 4.5 H4.5" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="72" y="754" font-size="13" font-weight="700" fill="#F6F1E7">Laget uten KI – eksempelnotater</text>
+<text x="72" y="754" font-size="13" font-weight="700" fill="#F6F1E7">Laget uten KI – eksempelnotater.</text>
 <rect x="40" y="783" width="151.0" height="44" rx="14" fill="#4F5B6A"/>
 <rect x="36" y="778" width="151.0" height="44" rx="14" fill="#27303B" stroke="#4F5B6A" stroke-width="2.5"/>
 <g transform="translate(88.26 800.0) scale(0.85)"><rect x="-9" y="-6" width="13" height="16" rx="2.5" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-4 -6 V-8.5 A2.5 2.5 0 0 1 -1.5 -11 H6.5 A2.5 2.5 0 0 1 9 -8.5 V2.5 A2.5 2.5 0 0 1 6.5 5 H4" fill="none" stroke="#F6F1E7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
