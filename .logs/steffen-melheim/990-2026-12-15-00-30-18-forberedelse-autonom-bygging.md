@@ -19,6 +19,8 @@ Steffen vil bygge alle epics og stories automatisk med `/goal` og `--dangerously
 11. «what do you mean, credit at 5 dollars is fine for me, lets just stivk with that»
 12. (skjermbilde av OpenRouter) «where»
 13. «done»
+14. «so what about the cli. which do you need»
+15. «sure, use your reccomendations but dont start the run yet»
 
 ### Plan
 - Sjekket verktøyene på maskinen (docker, compose, node, python, uv, gh, git), gh-innlogging, `.gitignore` for `.env`, og hva arkitekturspinen og `epics.md` krever av nøkkel, bilder og manuelle steg.
@@ -32,6 +34,9 @@ Steffen vil bygge alle epics og stories automatisk med `/goal` og `--dangerously
 - **Docker:** Docker Desktop er startet, og en testcontainer kjørte. Bildene `postgres:18.7`, `python:3.13-slim`, `node:24-alpine` og `mcr.microsoft.com/playwright:v1.66.0-noble` er lastet ned på forhånd (ca. 4,8 GB).
 - **OpenRouter:** Claude lagde `.env` (gitignorert, sjekket med `git check-ignore`) med tom nøkkel og `OPENROUTER_MODEL=openai/gpt-6-luna`. Steffen limte inn nøkkelen selv. Claude sjekket formatet uten å vise nøkkelen og spurte OpenRouter (gratis oppslag) om status. Nøkkelen virket, men kontoen hadde $0 i kreditt. Steffen kjøpte $5, og ny sjekk viser `total_credits: 5`. `openai/gpt-6-luna` tilbys av flere leverandører med strukturert output. ZDR kunne ikke sjekkes herfra, men det kreves i hver forespørsel (AD-8) og sjekkes i story 4.3.
 - **Avvik godtatt av Steffen:** grensen på nøkkelen er $5 (ca. 55 NOK) i stedet for de anbefalte ca. $4. Dette er litt over taket på 50 NOK i OQ-2 og arkitekturspinens AD-8. Det må oppdateres i spinen og PRD-en (se åpne punkter).
+- **CLI:** alle verktøyene kjøringen trenger, er allerede installert (docker/compose, git, gh, uv, curl, claude, caffeinate). Python 3.13, Node 24, Playwright og PostgreSQL kjører i containere.
+- **Steffens beslutninger (Claudes anbefalinger godtatt):** merge hver PR etter grønne tester og logget gjennomgang; rett M1–M5 i storyen de gjelder; ingen ekte forelesnings-PDF-er, bare egne eksempelnotater. Retrospektiver hoppes over.
+- **Startprompt** for kjøringen lagret i `.docs/implementation-artifacts/autonomous-run-prompt.md` (commit `3a4a518`): én subagent per story med `bmad-build`, tester, `bmad-code-review`, sesjonslogg, PR og merge. Oppgaver som krever en person, forberedes og føres som åpne punkter. Kjøringen ble **ikke** startet, etter Steffens ønske.
 
 ### Åpne punkter
 - Oppdater taket i OQ-2 (PRD) og AD-8 (arkitekturspinen) fra 50 NOK / ca. $4 til $5 (Steffens beslutning 2026-12-15), f.eks. i story 4.1.
