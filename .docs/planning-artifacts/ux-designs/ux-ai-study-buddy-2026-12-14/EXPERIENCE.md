@@ -1,6 +1,6 @@
 ---
 name: AI Study Buddy
-status: draft
+status: final
 created: 2026-12-14
 updated: 2026-12-14
 design: ./DESIGN.md
@@ -13,18 +13,18 @@ sources:
 
 > How the site works: screens, words, states, interaction, accessibility and journeys. [DESIGN.md](./DESIGN.md) owns how it looks. Requirements are cited by their PRD id (FR-n, NFR-n, UJ-n) and not repeated here. The mockups in [`mockups/`](./mockups/) are illustrations. **If a mockup and this file disagree, this file wins.**
 >
-> **Process trail.** Round-1 concepts A, B and C are in [`.working/concepts.html`](./.working/concepts.html) (brief: [`.working/concept-brief.md`](./.working/concept-brief.md)). The user chose B on 2026-12-14; A and C were rejected. Every decision, with the user's prompts, is in [`.memlog.md`](./.memlog.md). Review findings and how they were fixed: [`validation-report.md`](./validation-report.md).
+> **Process trail.** Round-1 concepts A, B and C: [`.working/concepts.html`](./.working/concepts.html) (brief: [`.working/concept-brief.md`](./.working/concept-brief.md)). The user chose B on 2026-12-14; A and C were rejected. Every decision, with the user's prompts: [`.memlog.md`](./.memlog.md). Review findings and fixes: [`validation-report.md`](./validation-report.md).
 
 ## Foundation
 
 - **Form factor:** a website, not an app. Mobile-first (phones are the main device, PRD section 2), and it works from 360 px wide to desktop with touch, mouse and keyboard (NFR-8).
 - **Theme:** dark only. No light theme, no `prefers-color-scheme` switch.
-- **UI system:** none assumed. Plain HTML, CSS and inline SVG icons; no component library. The architecture step picks the framework. Native HTML elements come first (`button`, `a`, `form`, `label`, `input type="radio"`, `dialog`), so keyboard and screen reader support come for free.
+- **UI system:** none assumed. Plain HTML, CSS and inline SVG icons; no component library. The architecture step picks the framework. Native HTML elements come first (`button`, `a`, `form`, `label`, `input type="radio"`, `dialog`), so keyboard and screen reader support comes for free.
 - **Visual reference:** DESIGN.md, concept B "Lommearkade". Tokens are cited by path in curly braces, for example {colors.coin}.
 - **Language:** the whole interface is Norwegian Bokmål (NFR-12). Items keep the language of the notes (FR-12).
 - **Server-rendered truth:** XP, streak, counting days and scores come from the server (NFR-7). The page never shows a number the server has not confirmed.
 
-**Terms.** The spines use a few words that the PRD glossary does not. They mean the same thing:
+**Terms.** The spines use a few words that the PRD glossary does not. Each means the same as its PRD term:
 
 | Spine term | PRD term (glossary or FR) | UI word |
 |---|---|---|
@@ -41,12 +41,12 @@ sources:
 
 Eight screens and two end screens (PRD 4.8), plus two fallback pages and two dialogs. Routes are a proposal for the architecture step. [ASSUMPTION]
 
-| Screen | Route | Reached from | What is on it | Mock |
+| Screen | Route | Reached from | What is on it | Mockup |
 |---|---|---|---|---|
 | Log in | `/logg-inn` | Start when logged out; after log out | Logo, one-line pitch, intro chips, username, password, "Logg inn", link "Lag en konto" | [01](./mockups/01-logg-inn.svg) |
 | Sign up | `/registrer` | "Lag en konto" | Username (with rule hint), password (with rule hint), confirm password, "Lag konto", back link to log in | [02](./mockups/02-registrer.svg) |
 | Home | `/` | After log in or sign up; "Hjem" link or button on inner pages | HUD panel (XP, streak, checkpoint), list of study sets newest first, "Legg til" / "Legg til notater", "Logg ut". Empty state when there are no sets. Desktop adds the top bar, the flame strip and the "how to check a card" strip. | [03](./mockups/03-hjem-tom.svg), [04](./mockups/04-hjem.svg), [16](./mockups/16-hjem-desktop.svg) |
-| Add notes | `/legg-til` | "Legg til" on home | Choice "PDF" / "Lim inn tekst" (segmented tabs), name field, language choice «Språk i notatene» (Bokmål / Nynorsk / Engelsk, default Bokmål; FR-12), PDF picker or text area, limits line, privacy notice for the current mode, "Lag studiesett". All FR-9 checks run here, before the making screen opens (FR-15). | [05](./mockups/05-legg-til.svg), [06](./mockups/06-legg-til-feil.svg) |
+| Add notes | `/legg-til` | "Legg til" on home | Choice "PDF" / "Lim inn tekst" (segmented tabs), name field, language choice «Språk i notatene» (Bokmål / Nynorsk / Engelsk, default Bokmål; FR-12), PDF picker or text area, limits line, privacy notice for the current mode, "Lag studiesett" | [05](./mockups/05-legg-til.svg), [06](./mockups/06-legg-til-feil.svg) |
 | Making a study set | `/lager/{id}` | "Lag studiesett", after the checks pass | Static deck picture, set name, striped bar (moves for 5 s), time waited, max wait (AI mode only), "you can leave" notice, "Gå til hjem" | [07](./mockups/07-lager.svg) |
 | Study set page | `/studiesett/{id}` | Opens by itself when the set is ready; card title on home | Name, item count and date, generation label, "fewer items" notice when it applies, "Start quiz", "Start kortrunde", "Slik sjekker du et kort", "Slett studiesett" | [08](./mockups/08-studiesett.svg) |
 | Delete dialog | over the study set page | "Slett studiesett" | What is deleted, what is kept, "Avbryt", "Slett" | [09](./mockups/09-slett.svg) |
@@ -195,34 +195,35 @@ Notice title «Før du laster opp», above «Lag studiesett».
 
 ## Component Patterns
 
-Behaviour. Visual specs are in DESIGN.md, Components; the names are the same in both files.
+Behaviour only. Visual specs are in DESIGN.md, Components, with the same names in the same order.
 
 | Component | Use | Behaviour rules |
 |---|---|---|
-| HUD | All logged-in pages | Display only. Values come from the server on page load. The checkpoint flag reads FR-26 for today in Europe/Oslo time. The streak follows FR-27, so it can show 6 in the morning before today counts. |
-| Desktop top bar | Home and inner pages, 1024 px and up | Logo (links to home), username as plain text, "Logg ut" as a utility control. Inside `<header>`. |
-| Study set card | Home | The title links to the study set page. "Kort" starts a flashcard round, "Quiz" starts a quiz, both directly. Their accessible names are "Kort: {navn}" and "Quiz: {navn}" (visible word first, the rest visually hidden), so rows can be told apart. Sets that are still being made are not listed (FR-15). Newest first (FR-28). |
-| How-to-check strip | Desktop home, under the list | Static text, not a control. |
 | Pressable button | Everywhere | Real `<button>` or `<a>`. One primary per screen or per decision. While a request runs, the button is busy: label changes, `aria-disabled="true"` is set (never the `disabled` attribute), more presses are ignored and focus stays on it. |
 | Utility controls | Back link, close ✕, tabs, "Bytt", "Logg ut", "Slett studiesett", password toggle | Always a visible text label, or an accessible name for ✕ ("Avslutt runden"). Hit area at least `{spacing.touch-min}` even when only text is drawn. |
 | Action tile | Study set page | "Start quiz" and "Start kortrunde" are big buttons that start the round at once. The meta line states the count and the reward rule ("15 spørsmål · 10 XP per riktig svar", "15 kort · teller for rekken"). |
-| Making a study set | Making screen | The bar moves without a percentage for the first 5 s, then stands still (WCAG 2.2.2); "Har ventet {m:ss}" keeps counting. The deck picture is static. Bar and counter are hidden from screen readers. |
-| Intro chips | Log in | Decorative teaser, not controls. Not focusable, `aria-hidden`. |
-| Segmented tabs | Add notes | Two native `<input type="radio">` in a `<fieldset>` with the legend "Hvordan vil du legge til notatene?", styled as segments. Arrow keys move between them (native). The choice shows the PDF picker or the text area. Switching keeps the name field. Switching from text to PDF keeps the pasted text until the page is left. The privacy notice does not change with the choice; it changes with the mode. |
+| HUD | All logged-in pages | Display only. Values come from the server on page load. The checkpoint flag shows whether today counts (FR-26), in Europe/Oslo time. The streak follows FR-27, so it can show 6 in the morning before today counts. |
+| Desktop top bar | Home and inner pages, 1024 px and up | Logo (links to home), username as plain text, "Logg ut" as a utility control. Inside `<header>`. |
+| Study set card | Home | The title links to the study set page. "Kort" starts a flashcard round, "Quiz" starts a quiz, both directly. Their accessible names are "Kort: {navn}" and "Quiz: {navn}" (visible word first, the rest visually hidden), so rows can be told apart. Sets that are still being made are not listed (FR-15). Newest first (FR-28). |
+| Flame strip | Desktop home only | Display only. Seven days ending today, from stored counting days (FR-26, FR-28 Should). One `role="img"` with the text alternative from Voice and Tone; the circles inside are `aria-hidden`. |
+| How-to-check strip | Desktop home, under the list | Static text, not a control. |
 | Field + error | All forms | Label above, hint below. Errors are checked on submit, not while typing. On submit with errors, focus moves to the first field with an error. A field keeps its value after an error, except passwords (FR-1 keeps the username). `autocomplete`: log in `username` and `current-password`; sign up `username`, `new-password`, `new-password`. |
 | Password toggle | Log in, sign up | A `<button type="button">` next to the field. Its name swaps between "Vis passord" and "Skjul passord". Focus stays on it. The field goes back to hidden after submit. |
 | Text area | Add notes, "Lim inn tekst" | Native `<textarea>` with a visible label "Notatene dine". No live word counter (it would be noisy for screen readers); the limits line states the limit, and the server counts on submit (FR-6). An empty name uses the first five words (FR-7). |
+| Select | Add notes, «Språk i notatene» | Native `<select>` with a visible `<label>`, styled as {components.field}. Options Bokmål (default), Nynorsk and Engelsk (FR-12). Shown in both modes; switching between PDF and text keeps the choice. The choice is stored with the study set and sets `lang` on item text (Accessibility Floor). Native keyboard use; no custom dropdown. |
 | PDF picker | Add notes | Native file input styled as the 72 px field. Accepts `.pdf`. After choosing, shows file name, size and page count if the browser can tell; the server checks the limits (NFR-7). "Bytt" opens the file dialog again. |
+| Segmented tabs | Add notes | Two native `<input type="radio">` in a `<fieldset>` with the legend "Hvordan vil du legge til notatene?", styled as segments. Arrow keys move between them (native). The choice shows the PDF picker or the text area. Switching keeps the name field. Switching from text to PDF keeps the pasted text until the page is left. The privacy notice does not change with the choice; it changes with the mode. |
 | Generation label | Home rows, study set page, top of flashcard and quiz screens | Text is fixed per case (Voice and Tone). Never on end screens. Never hidden, never collapsed. |
-| Evidence card | Flashcard back, quiz after answering | Not in the page until the answer is shown. The quote is shown as plain text (NFR-7). Page stamp only when the notes are a PDF (FR-11). Static text, never a tab stop. |
 | Level track | Flashcard round, quiz, quiz end screen | Display only and `aria-hidden="true"`. Not clickable; you cannot jump to a card. The text twin "Kort 3 av 15" / "Spørsmål 5 av 12" carries the meaning. |
 | Flashcard | Flashcard round | The front is **one native `<button>`**. Its accessible name is the question (`aria-labelledby` on the question text); its description is the progress and "Snu kortet" (`aria-describedby`). Nothing inside it is focusable and there is no heading inside it; the set name, card number, hint and key chip inside it are `aria-hidden`. Tap, click, Enter or Space turns it (FR-21). Turning is one-way: the front is then removed from the page, and the back stays until "Neste kort". Before the turn, the back and the evidence card are not in the page at all. |
 | Quiz option | Quiz | Three options in the fixed, seeded order (FR-10): the same order every time and in every state. They sit in `role="group"` labelled by the question. Letter chips are `aria-hidden` (labels only). First pick locks all three (FR-23). |
+| Evidence card | Flashcard back, quiz after answering | Not in the page until the answer is shown. The quote is shown as plain text (NFR-7). Page stamp only when the notes are a PDF (FR-11). Static text, never a tab stop. |
 | Notice | Add notes, making, study set page, home after a delete | Static text. Not dismissible. |
-| Lost-connection message | Under the button on flashcard and quiz pages | Inserted under the button that failed, with "Prøv igjen". `role="alert"` (announced once); focus moves to "Prøv igjen". The current card or answer stays on screen. |
 | Dialog | Delete, leave round | Native `<dialog>` opened with `showModal()`. `aria-labelledby` points to the title and `aria-describedby` to the body text. Focus starts on the safe choice ("Avbryt" / "Fortsett"). Esc and the safe button close it with no change. Focus returns to the button that opened it. Never two dialogs at once. |
-| Flame strip | Desktop home only | Display only. Seven days ending today, from stored counting days (FR-26, FR-28 Should). One `role="img"` with the text alternative from Voice and Tone; the circles inside are `aria-hidden`. |
-| Reward tile, streak badge | End screens | Display only. "+1" shows only when the streak went up with this round. |
+| Lost-connection message | Under the button on flashcard and quiz pages | Inserted under the button that failed, with "Prøv igjen". `role="alert"` (announced once); focus moves to "Prøv igjen". The current card or answer stays on screen. |
+| Making a study set | Making screen | The bar moves without a percentage for the first 5 s, then stands still (WCAG 2.2.2); "Har ventet {m:ss}" keeps counting. The deck picture is static. Bar and counter are hidden from screen readers. |
+| Reward tile and streak badge | End screens | Display only. "+1" shows only when the streak went up with this round. |
+| Intro chips | Log in | Decorative teaser, not controls. Not focusable, `aria-hidden`. |
 
 ## State Patterns
 
@@ -237,7 +238,7 @@ Behaviour. Visual specs are in DESIGN.md, Components; the names are the same in 
 | Log in / sign up | Submitting | Button busy ("Logger inn …" / "Lager konto …"). |
 | Log in / sign up | Visited while logged in | Redirect to home. |
 | Add notes | Default | PDF chosen, privacy notice for the current mode ([05](./mockups/05-legg-til.svg)). |
-| Add notes | Text chosen | Text area instead of the PDF picker; name hint and limits line in their text version. No mock; this file is the spec. |
+| Add notes | Text chosen | Text area instead of the PDF picker; name hint and limits line in their text version. No mockup; this file is the spec. |
 | Add notes | Checking | "Lag studiesett" busy ("Sjekker notatene …"). The server runs every FR-9 check, including a quick test-mode dry run that proves at least one item can be made (FR-15). In test mode this takes at most a few seconds (NFR-10). |
 | Add notes | Upload error | Shown here, never later. Field border rose, message with icon under the field, «Ingenting er lagret.», form keeps name and mode ([06](./mockups/06-legg-til-feil.svg)). The page is rendered again with the error, so focus goes to the field with the error and the message reaches the screen reader through `aria-describedby`. |
 | Add notes | Checks passed | The making screen opens. |
@@ -246,7 +247,7 @@ Behaviour. Visual specs are in DESIGN.md, Components; the names are the same in 
 | Making | Ready | Study set page opens by itself (FR-15). Its `<title>` and `<h1>` tell the student where they are; there is no separate "ready" announcement. |
 | Making | Fallback happened | No special state, and the making text does not change; the set opens with its fallback label (FR-18). |
 | Making | Left or reloaded | Leaving is safe. Reloading `/lager/{id}` shows the same wait, or the study set page if it is ready. No second set (FR-15). |
-| Making | Cannot fail | The checks on add notes already proved that at least one item can be made, so making always ends in a study set: from AI mode or by fallback to test mode (FR-15, FR-18). There is no failure screen after add notes. |
+| Making | Cannot fail | The checks on add notes proved that an item can be made, so making always ends in a study set (FR-15, FR-18). There is no failure screen after add notes. |
 | Study set, round or quiz | Visited while the set is still being made | Redirect to `/lager/{id}`. |
 | Study set page | Normal | Tiles, how-to-check notice ([08](./mockups/08-studiesett.svg)). |
 | Study set page | Fewer than 10 items | "Fewer items" notice under the label (FR-13). |
@@ -255,7 +256,7 @@ Behaviour. Visual specs are in DESIGN.md, Components; the names are the same in 
 | Flashcard round | Back | Answer, evidence card, "Neste kort" ([11](./mockups/11-kort-bakside.svg)). On the last card the button reads "Fullfør runden". |
 | Flashcard end | Done | Checkpoint reached, streak (+1 if it went up), no XP ([12](./mockups/12-kort-ferdig.svg)). |
 | Quiz | Question | Options pressable, hint "Velg ett svar. Du kan ikke endre det etterpå." ([13](./mockups/13-quiz.svg)). |
-| Quiz | Answered, wrong | Picked option "Feil – ditt svar" with X; correct option "Riktig svar" with check; third option locked; evidence card; "Neste spørsmål" ([14](./mockups/14-quiz-svar.svg); the mock shows mouse use, so no focus ring). |
+| Quiz | Answered, wrong | Picked option "Feil – ditt svar" with X; correct option "Riktig svar" with check; third option locked; evidence card; "Neste spørsmål" ([14](./mockups/14-quiz-svar.svg); the mockup shows mouse use, so no focus ring). |
 | Quiz | Answered, right | Picked option "Riktig – ditt svar" with check; other two locked; evidence card; "Neste spørsmål". |
 | Quiz | Last question answered | Button reads "Se resultatet". |
 | Quiz end | Done | Score, recap track, +XP tile with sum and new total, streak, checkpoint ([15](./mockups/15-quiz-resultat.svg)). |
@@ -322,7 +323,7 @@ Behaviour that meets NFR-9 (basic WCAG 2.1 AA). Colour contrast is in DESIGN.md,
 - **HUD for screen readers.** Each HUD (panel or pods) has one visually hidden sentence, for example "340 XP. 6 dager på rad. Dagens sjekkpunkt er ikke nådd."; the visible numbers and icons are `aria-hidden`. It is not a live region, because the values do not change while the page is open.
 - **Touch targets** at least `{spacing.touch-min}` (44 × 44 px) (NFR-9, stricter than AA), also for text-only controls such as "Hjem", "Lag en konto" and "Logg ut".
 - **200 % zoom and reflow.** All screens work at 200 % zoom and at 320 CSS px reflow with no sideways scroll. There is no CSS `min-width` on the page. Heights in DESIGN.md are minimums, so boxes grow with their text. Buttons stay in the page flow (not fixed), so nothing covers content. Text sizes use `rem`.
-- **Language.** `<html lang="nb">`. Items keep the notes' language (FR-12). The question, options, answer and quote carry `lang` from the study set's language choice: `nb`, `nn` or `en` (WCAG 3.1.2). The choice is a native `<select>` with the visible label «Språk i notatene» on add notes; the mocks do not show it, and the spine wins.
+- **Language.** `<html lang="nb">`. Items keep the notes' language (FR-12). The question, options, answer and quote carry `lang` from the study set's language choice: `nb`, `nn` or `en` (WCAG 3.1.2). The choice is the select «Språk i notatene» on add notes (Component Patterns). The mockups do not show it; this file wins.
 - **Checked by** an automated accessibility checker and a manual keyboard test, logged in the manual test log (NFR-9).
 
 ## Responsive & Platform
@@ -335,7 +336,7 @@ Widths, margins and column sizes are in DESIGN.md, Layout & Spacing. This table 
 | Tablet | One centred column. Same as phone otherwise. No flame strip. [ASSUMPTION] |
 | Desktop | Desktop top bar with logo, username and "Logg ut". Home: HUD column on the left with the **seven-day flame strip** (desktop only, FR-28 Should) and the streak rules in small text; study sets as wide rows on the right; "Legg til notater" as a primary button top right; the how-to-check strip under the list. Other pages: one centred column ([16](./mockups/16-hjem-desktop.svg)). |
 
-- Works in one current desktop and one current phone browser (Chrome on a laptop, Safari on an iPhone), with touch, mouse and keyboard (NFR-8).
+- Target browsers and input methods: NFR-8.
 - Phones reach the site over the same Wi-Fi as the computer that runs it (PRD 6.2). Nothing in the UX depends on being online beyond that local connection.
 - The "Space" hint on the flashcard front shows only when a hover-capable pointer is present (`@media (hover: hover)`); phones show "Trykk på kortet". [ASSUMPTION]
 
@@ -367,7 +368,7 @@ Journeys use the PRD names (section 2.3). Screen numbers point to the mockups.
 
 Failure: her next file is scanned. Add notes shows "Vi fant ingen tekst i PDF-en." with what to do and «Ingenting er lagret.» ([06](./mockups/06-legg-til-feil.svg)). The form keeps the name.
 
-Edge case: notes with only bullet points. When she taps "Lag studiesett", the quick check finds that no item can be made, so the making screen never opens. Add notes shows «Vi klarte ikke å lage noen kort fra disse notatene.» with what to do and «Ingenting er lagret.» (FR-9, FR-15). Because every check runs here, the making screen can only end in a study set.
+Edge case: notes with only bullet points. When she taps "Lag studiesett", the quick check finds that no item can be made, so the making screen never opens. Add notes shows «Vi klarte ikke å lage noen kort fra disse notatene.» with what to do and «Ingenting er lagret.» (FR-9, FR-15).
 
 Variant: her notes for another course are in a Google Doc. On add notes she picks "Lim inn tekst", pastes the text and leaves the name empty. The limits line says «Maks 15 000 ord.» and the name hint says the first five words are used (FR-6, FR-7). Her evidence cards show quotes without a page stamp (FR-11).
 
@@ -384,8 +385,8 @@ Failure: the bus arrives after question 8 and Jonas closes the browser. Nothing 
 
 ### UJ-3. Kari, an examiner, runs the site from the README.
 
-1. Kari starts the site in test mode with no key, following the README, and logs in as the test user on her laptop. The log-in mock ([01](./mockups/01-logg-inn.svg)) shows the phone layout; on a laptop the page is one centred column.
-2. Home on her laptop is the desktop layout ([16](./mockups/16-hjem-desktop.svg)); it lists only "Eksempelnotater" with "Laget uten KI – eksempelnotater." (the mocks show a fuller list than the test user has).
+1. Kari starts the site in test mode with no key, following the README, and logs in as the test user on her laptop. The log-in mockup ([01](./mockups/01-logg-inn.svg)) shows the phone layout; on a laptop the page is one centred column.
+2. Home on her laptop is the desktop layout ([16](./mockups/16-hjem-desktop.svg)); it lists only "Eksempelnotater" with "Laget uten KI – eksempelnotater." (the mockups show a fuller list than the test user has).
 3. She clicks "Legg til notater". Add notes shows the **test-mode** privacy notice: "Notatene sendes ikke til noen KI-tjeneste." She uploads the Nynorsk sample PDF.
 4. The making screen shows the test-mode text with no max wait. The study set page opens with "Laget uten KI (testmodus). Ingen KI-nøkkel er satt opp."
 5. In a flashcard round she opens the PDF beside the site and finds each quote on the page the evidence card names.
@@ -416,5 +417,5 @@ Failure: she changes her mind and presses Esc. The dialog closes, nothing change
 Resolved on 2026-12-14 and logged in [`.memlog.md`](./.memlog.md): routes, the 80-character name limit, the leave round dialog, the end-screen reload, unfinished sets hidden on home, the field border, the tablet and desktop widths, and all FR-9 checks before the making screen. Items that came from the agent rather than the PRD keep their [ASSUMPTION] tag so the source stays visible. The ones that change product rules are now in the PRD (FR-7, FR-15, NFR-11).
 
 1. **Norwegian copy read-through.** All [ASSUMPTION] copy in Voice and Tone was accepted as is; it gets one read-through by the user before the stories are written, mainly the generation labels and the upload errors.
-2. **Privacy notice in the mocks.** Mocks [05](./mockups/05-legg-til.svg) and [06](./mockups/06-legg-til-feil.svg) show a shorter text that leaves out "utenfor EØS", the abuse-retention caveat, other people's data and material you may not share (all required by FR-8). The spine copy wins; the notice box will be about three lines taller when built.
-3. **`lang` on item text: resolved 2026-12-14.** The user chose option (a); see Accessibility Floor and PRD FR-12. Original note: Whole sentences in English or Nynorsk inside an `nb` page fail WCAG 3.1.2, and the PRD has no language detection (FR-12). Options: (a) one optional choice on add notes, "Språk i notatene: Bokmål / Nynorsk / Engelsk" (default Bokmål), stored per study set and set as `lang` on the question, options, answer and quote; or (b) leave it out and record a known deviation from 3.1.2 in the PRD. (a) is small and is the accessibility reviewer's advice; either way the PRD needs a line.
+2. **Privacy notice in the mockups.** Mockups [05](./mockups/05-legg-til.svg) and [06](./mockups/06-legg-til-feil.svg) show a shorter text that leaves out "utenfor EØS", the abuse-retention caveat, other people's data and material you may not share (all required by FR-8). The spine copy wins; the notice box will be about three lines taller when built.
+3. **`lang` on item text: resolved 2026-12-14.** English or Nynorsk sentences inside an `nb` page fail WCAG 3.1.2, and the PRD has no language detection (FR-12). The options were (a) a language choice on add notes, stored per study set, or (b) a known deviation from 3.1.2 recorded in the PRD. The user chose (a), the accessibility reviewer's advice. See Component Patterns (Select), Accessibility Floor and PRD FR-12.

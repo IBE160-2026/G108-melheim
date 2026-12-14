@@ -1,7 +1,7 @@
 ---
 name: AI Study Buddy
 description: 'Lommearkade (concept B). A dark, game-like study website for Norwegian students: chunky pressable controls, an always-on HUD for XP and streak, and one calm paper card for the quote from the notes.'
-status: draft
+status: final
 created: 2026-12-14
 updated: 2026-12-14
 sources:
@@ -367,15 +367,15 @@ components:
 
 # AI Study Buddy — Design Spine
 
-> Concept B, "Lommearkade" (pocket arcade), chosen by the user on 2026-12-14. Dark only. This file owns how the site looks; [EXPERIENCE.md](./EXPERIENCE.md) owns how it works. The 16 mockups in [`mockups/`](./mockups/) show the look. **If a mockup and this file disagree, this file wins.**
+> Concept B, "Lommearkade" (pocket arcade), chosen by the user on 2026-12-14; A and C were rejected. Dark only. This file owns how the site looks; [EXPERIENCE.md](./EXPERIENCE.md) owns how it works. The 16 mockups in [`mockups/`](./mockups/) show the look. **If a mockup and this file disagree, this file wins.**
 >
-> **Process trail.** Round-1 concepts A, B and C are in [`.working/concepts.html`](./.working/concepts.html) (brief: [`.working/concept-brief.md`](./.working/concept-brief.md)). B was chosen on 2026-12-14; A and C were rejected. Decisions are in [`.memlog.md`](./.memlog.md); review findings and fixes in [`validation-report.md`](./validation-report.md).
+> **Process trail.** Round-1 concepts A, B and C: [`.working/concepts.html`](./.working/concepts.html) (brief: [`.working/concept-brief.md`](./.working/concept-brief.md)). Decisions: [`.memlog.md`](./.memlog.md). Review findings and fixes: [`validation-report.md`](./validation-report.md).
 
 ## Brand & Style
 
-AI Study Buddy competes with the phone in a five to ten minute gap on the bus. So it borrows the tools of a small mobile game: a dark "night" canvas, chunky toy-like buttons that sit on a hard shadow, and a HUD that always shows XP, the streak and today's checkpoint. XP and the streak are the main characters.
+AI Study Buddy competes with the phone in a five- to ten-minute gap on the bus, so it borrows the tools of a small mobile game: a dark "night" canvas, chunky toy-like buttons that sit on a hard shadow, and a HUD that always shows XP, the streak and today's checkpoint. XP and the streak are the main characters.
 
-The game frame is loud, but the evidence is quiet. The quote from the student's own notes always sits on one calm, light paper card, set in a serif with the page number as a stamp. It is the only light surface in the product. It never gets game colours, shadows or outlines. This split is the core of the brand: the game makes practice fun, and the paper card says "this is your notes, not the game".
+The game frame is loud, but the evidence is quiet. The quote from the student's own notes always sits on one calm, light paper card, set in a serif with the page number as a stamp. It is the only light surface in the product. It never gets game colours, shadows or outlines. This split is the core of the brand: the game makes practice fun, and the paper card says "these are your notes, not the game".
 
 Rules that follow from this:
 
@@ -416,7 +416,6 @@ All colours are tokens in the frontmatter. The hex column repeats them for readi
 |---|---|---|
 | `ink` on `bg` / `panel` / `panel-raised` | 16.4 / 14.1 / 11.9 | Main text |
 | `muted` on `bg` / `panel` / `panel-raised` | 9.7 / 8.3 / 7.0 | Secondary text |
-| `faint` on `panel` | 5.3 | Placeholders |
 | `bg` on `coin` | 12.0 | Primary button text, reward tile |
 | `bg` on `rose` | 7.4 | Danger button text |
 | `bg` on `flame` | 7.1 | "+1" badge |
@@ -427,17 +426,17 @@ All colours are tokens in the frontmatter. The hex column repeats them for readi
 | `paper-muted` on `paper` | 6.5 | "Stemmer ikke svaret? …" |
 | `focus` on `bg` / `panel` / `panel-raised` | 11.4 / 9.8 / 8.2 | Focus ring (UI, 3:1 needed) |
 | `field-border` on `bg` / `panel` | 6.2 / 5.3 | Field boundary (UI, 3:1 needed) |
-| `faint` on `panel` / `panel-raised` | 5.3 / 4.45 | Empty-day and to-do node borders (UI, 3:1 needed); never text on `panel-raised` |
+| `faint` on `panel` / `panel-raised` | 5.3 / 4.45 | Placeholders on `panel`; empty-day and to-do node borders (UI, 3:1 needed); never text on `panel-raised` |
 | `slate` on `bg` / `panel` | 2.7 / 2.3 | Edge of secondary pressables; allowed because every one has a visible text label |
 | `line` on `bg` / `panel` / `panel-raised` | 2.0 / 1.7 / 1.5 | Panel borders and edges of text-labelled utility controls only |
 
 **Rule for control edges (WCAG 1.4.11).** A control with a visible text label is identified by its label, so its edge may be `line` or `slate`. A form field needs a 3:1 edge (`field-border`). An icon-only control (close ✕, password eye) needs a 3:1 icon: it uses an `ink` or `muted` icon, which passes on every dark surface.
 
-[ASSUMPTION] Field borders use `field-border` instead of the mocks' original `line` (2.0:1), so a field's edge passes the 3:1 rule for UI parts (WCAG 1.4.11). The mockups were updated to match.
+[ASSUMPTION] Field borders use `field-border` instead of the mockups' original `line` (2.0:1), so a field's edge passes the 3:1 rule for UI parts (WCAG 1.4.11). The mockups were updated to match.
 
 ## Typography
 
-Two families, both **self-hosted** with the site (WOFF2 files served from the site itself, not from Google Fonts), so no student IP address is sent to Google (NFR-6).
+Two families, both **self-hosted**: the site serves the WOFF2 files itself instead of using Google Fonts, so no student IP address is sent to Google (NFR-6).
 
 - **Rubik** for all UI: 800 for headings, numbers, buttons and the HUD; 700 for labels; 500–600 for body and options. Fallback: `'Rubik', 'Avenir Next', 'Segoe UI', system-ui, sans-serif`.
 - **Source Serif 4** only for the quote on the evidence card, 400 weight. Fallback: `'Source Serif 4', Georgia, 'Times New Roman', serif`. The serif marks the text as "your notes".
@@ -456,13 +455,13 @@ Rules:
 
 4 px base scale: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48. Tight inside a group (4–12), 24–32 between groups.
 
-- **Phone (360–767 px).** One column. Page margin `{spacing.page-margin-phone}` (20 px). The mocks use a 390 px frame (`{spacing.phone-frame}`); every screen is designed down to 360 px (`{spacing.design-min-width}`). That token is a design target only: there is **no** CSS `min-width` on `html` or `body`, and every layout must reflow at 320 CSS px with no sideways scroll (WCAG 1.4.10). Main actions are full width and sit low on the screen, in the page flow (not fixed), so the thumb finds them and zoom does not hide content.
+- **Phone (360–767 px).** One column. Page margin `{spacing.page-margin-phone}` (20 px). The mockups use a 390 px frame (`{spacing.phone-frame}`), and every screen is designed down to 360 px (`{spacing.design-min-width}`). That token is a design target only. There is **no** CSS `min-width` on `html` or `body`, and every layout must reflow at 320 CSS px with no sideways scroll (WCAG 1.4.10). Main actions are full width and sit low on the screen, in the page flow (not fixed), so the thumb finds them and zoom does not hide content.
 - **Tablet (768–1023 px).** Still one column, centred, max width 640 px. [ASSUMPTION]
-- **Desktop (1024 px and up).** Mocked at 1440 × 900. Content width `{spacing.desktop-content}` (1200 px) centred, so the margin is `{spacing.page-margin-desktop}` at 1440. Home becomes two columns: the HUD column (`{spacing.hud-column-desktop}`, 360 px), a `{spacing.desktop-gutter}` (48 px) gap and the study set list (792 px). A top bar (84 px, `line` divider) holds the logo, username and "Logg ut". All other pages stay one centred column, max 640 px; flashcard and quiz pages max 600 px. [ASSUMPTION]
+- **Desktop (1024 px and up).** Mocked at 1440 × 900. Content width `{spacing.desktop-content}` (1200 px) centred, so the margin is `{spacing.page-margin-desktop}` at 1440. Home becomes two columns: the HUD column (`{spacing.hud-column-desktop}`, 360 px), a `{spacing.desktop-gutter}` (48 px) gap and the study set list (792 px). A top bar sits above every desktop page (see Components). All other pages stay one centred column, max 640 px; flashcard and quiz pages max 600 px. [ASSUMPTION]
 
 Touch targets are at least `{spacing.touch-min}` (44 × 44 px), also for text-only controls (padding gives the hit area). Main buttons are `{spacing.button-height}` (56 px), quiz options `{spacing.option-height}` (64 px); smaller pressables such as the desktop row buttons (48 px) and tab segments are never under `{spacing.touch-min}`.
 
-**Every height is a minimum.** Button, option, field, text area, action tile, PDF picker and flashcard heights in this file are built as `min-height` in `rem` with padding, so a box grows with its text at 200 % zoom or with user text spacing (WCAG 1.4.4, 1.4.12). Nothing clips.
+**Every height is a minimum.** Button, option, field, select, text area, action tile, PDF picker and flashcard heights in this file are built as `min-height` in `rem` with padding, so a box grows with its text at 200 % zoom or with user text spacing (WCAG 1.4.4, 1.4.12). Nothing clips.
 
 ## Elevation & Depth
 
@@ -473,7 +472,7 @@ There are no soft or blurred shadows. Depth is a **hard offset shadow**, and a h
 - **Danger pressable:** like primary, with `rose` fill.
 - **On press,** the element moves down and right onto its shadow (`{spacing.press-offset-x}` × `{spacing.press-offset-y}`) and the shadow disappears. See Motion in EXPERIENCE.md.
 - **Utility controls** (back link, close ✕, tabs, "Bytt", the small "Legg til" on phone home, "Slett studiesett", "Logg ut", password eye) are pressable but minor. They have a 2 px `line` outline or underline and **no** shadow, so they never compete with the main action. Each one has a visible text label, or an accessible name and a 3:1 icon (see the control-edge rule in Colors).
-- **Focus ring on pressables** sits outside the hard shadow, so it never crosses the cream `ink` shadow (1.4:1 against `focus`): `outline-offset` = shadow offset + `{spacing.focus-ring-gap}` (9 px on buttons and options, 12 px on the flashcard front).
+- **Focus ring on pressables** sits outside the hard shadow. The cream `ink` shadow has only 1.4:1 against `focus`, so the ring must never cross it: `outline-offset` = shadow offset + `{spacing.focus-ring-gap}` (9 px on buttons and options, 12 px on the flashcard front).
 - **Not pressable, so no shadow:** panels, the HUD, reward tiles, notices, the back of a flashcard and the evidence card. Quiz options lose their shadow once an answer is picked, so they read as locked.
 
 Layering is flat: page → panel → dialog (on the `scrim`). Never more than one dialog at a time.
@@ -497,19 +496,43 @@ Icons are simple line or filled shapes on a 24 px grid with round caps and joins
 
 ## Components
 
-Visual specs. Behaviour is in EXPERIENCE.md, Component Patterns.
+Visual specs only. Behaviour is in EXPERIENCE.md, Component Patterns, which uses the same names in the same order: buttons, home and HUD, forms, study screens, then feedback.
 
-**HUD.** On home (phone) it is a full `hud-panel`: coin + XP total (`hud-number`) on the left, flame + "dager på rad" on the right, a dotted divider, then the checkpoint flag with a one-line status. On inner pages it shrinks to three `hud-pod`s at the top right: XP, streak, flag. In a flashcard round only the streak pod shows; in a quiz only the XP pod shows. On desktop it becomes the left column with big numbers (`hud-number-desktop`) and the flame strip. The flag has two states: empty grey flag (`panel-raised` fill, `muted` stroke) for "not reached" and filled `mint` flag with a check for "reached". A streak of 0 shows an outline flame in `faint`. See [03](./mockups/03-hjem-tom.svg), [04](./mockups/04-hjem.svg), [05](./mockups/05-legg-til.svg), [16](./mockups/16-hjem-desktop.svg).
+**Pressable button.** Three variants: `button-primary` (coin), `button-secondary` (panel-raised) and `button-danger` (rose). Label in `button` type, an optional 20 px icon left of the label, an optional arrow right. Busy: the label changes (for example "Lager …") and the shadow goes away. Busy buttons are `aria-disabled`, never HTML `disabled`, so focus stays on them. Disabled: 50 % opacity of the fill, no shadow, `not-allowed` cursor. No v1 screen uses the disabled look; it is defined for completeness.
 
-**Study set card.** `study-set-card`: name (`card-title`), "15 kort · 9. des" (`meta`, `muted`), the generation label, then a row of two buttons: "Kort" (secondary, with a cards icon) and "Quiz" (primary, with a coin). Phone: stacked, buttons share the row 50/50. Desktop: a wide row, name and date on one line, buttons on the right at 130 × 48 px. See [04](./mockups/04-hjem.svg), [16](./mockups/16-hjem-desktop.svg).
+**Utility controls.** Two minor variants of the pressable button: `button-utility` (outlined, no shadow) and `button-quiet` (transparent, `muted` text, `line` outline; used for "Slett studiesett"). Text-only utility controls ("Hjem", "Lag en konto", desktop "Logg ut") get padding up to a 44 × 44 px hit area. Desktop "Logg ut" also gets the 2 px `line` outline.
 
-**Pressable button.** Three variants: `button-primary` (coin), `button-secondary` (panel-raised), `button-danger` (rose). Label in `button` type, optional 20 px icon left of the label, optional arrow right. Disabled: 50 % opacity of the fill, no shadow, `not-allowed` cursor. Busy: label changes (for example "Lager …") and the shadow is removed. Busy buttons are `aria-disabled`, never HTML `disabled`, so focus stays on them. The disabled look is defined for completeness; no v1 screen uses it.
+**Action tile.** A big pressable on the study set page: 104 px tall, icon left, `tile-title` plus a `meta` line, arrow right. "Start quiz" is primary (coin), "Start kortrunde" is secondary. See [08](./mockups/08-studiesett.svg).
 
-**Utility controls.** Two minor variants of the pressable button: `button-utility` (outlined, no shadow) and `button-quiet` (transparent with `muted` text and a `line` outline, used for "Slett studiesett"). Text-only utility controls ("Hjem", "Lag en konto", desktop "Logg ut") get padding up to a 44 × 44 px hit area; desktop "Logg ut" also gets the 2 px `line` outline.
+**HUD.** On phone home it is a full `hud-panel`: coin and XP total (`hud-number`) on the left, flame and "dager på rad" on the right, a dotted divider, then the checkpoint flag with a one-line status. On inner pages it shrinks to three `hud-pod`s at the top right: XP, streak, flag. A flashcard round shows only the streak pod; a quiz shows only the XP pod. On desktop it becomes the left column with big numbers (`hud-number-desktop`) and the flame strip. The flag has two states: an empty grey flag (`panel-raised` fill, `muted` stroke) for "not reached", and a filled `mint` flag with a check for "reached". A streak of 0 shows an outline flame in `faint`. See [03](./mockups/03-hjem-tom.svg), [04](./mockups/04-hjem.svg), [05](./mockups/05-legg-til.svg), [16](./mockups/16-hjem-desktop.svg).
 
-**Action tile.** Big version of a pressable on the study set page: 104 px tall, icon left, `tile-title` plus a `meta` line, arrow right. "Start quiz" is primary (coin), "Start kortrunde" is secondary. See [08](./mockups/08-studiesett.svg).
+**Desktop top bar.** 84 px tall across the content width, with a `line` divider below. Logo and product name on the left; username in `label` `muted` and "Logg ut" (utility control) on the right. Only at 1024 px and up. See [16](./mockups/16-hjem-desktop.svg).
 
-**Quiz option states.** Mocked in [13](./mockups/13-quiz.svg) and [14](./mockups/14-quiz-svar.svg).
+**Study set card.** `study-set-card`: name (`card-title`), "15 kort · 9. des" (`meta`, `muted`), the generation label, then a row of two buttons: "Kort" (secondary, with a cards icon) and "Quiz" (primary, with a coin). Phone: stacked, and the buttons share the row 50/50. Desktop: a wide row with name and date on one line and the buttons on the right at 130 × 48 px. See [04](./mockups/04-hjem.svg), [16](./mockups/16-hjem-desktop.svg).
+
+**Flame strip (desktop only).** `flame-strip`: seven 34 px circles in a row, labelled "ti on to fr lø sø i dag" below. A counting day shows a flame inside. A day without practice is an empty circle with a `faint` border (5.3:1 on `panel`). Today, not yet counted, is a dashed coin ring; today, counted, shows a flame. Caption: "Siste sju dager. Flamme = dagen teller." The strip has one text alternative for screen readers (EXPERIENCE.md). See [16](./mockups/16-hjem-desktop.svg).
+
+**How-to-check strip (desktop home).** Under the study set list: a `panel` box with a 2 px dashed `line` border, `rounded.lg`, a document icon and two `meta` lines in `muted` (copy in EXPERIENCE.md). Not pressable, so no shadow. See [16](./mockups/16-hjem-desktop.svg).
+
+**Field + error.** `field`: label above (`label`, `ink`), the field (56 px, `panel` fill, `field-border`) and an optional hint below (`meta`, `muted`). Focus: `field-focus` (ink border and a `focus` ring). Error: `field-error`, a rose border and, under the field, a warning triangle plus the message in `body-sm` 600 `ink`. The message is `ink`, not `rose`, so it stays easy to read. See [01](./mockups/01-logg-inn.svg), [02](./mockups/02-registrer.svg), [05](./mockups/05-legg-til.svg), [06](./mockups/06-legg-til-feil.svg).
+
+**Password toggle.** A show/hide eye button inside the right end of a password field: a 44 × 44 px utility control with a `muted` eye icon (open or crossed out) and no outline of its own.
+
+**Text area.** `text-area` for "Lim inn tekst". It looks like a field (`panel` fill, `field-border`, `rounded.md`), with the label "Notatene dine" above. `min-height` 240 px; it grows with the browser's resize handle. Text in `body`. The limits line sits below in `meta`, `muted`. Errors look like `field-error`. Not mocked; this entry is the spec.
+
+**Select.** The language choice «Språk i notatene» on add notes is a native `<select>` styled with the `field` tokens: `panel` fill, `field-border`, `rounded.md`, 56 px, label above in `label` type. A 20 px chevron icon in `ink` sits inside the right end, and the text never runs under it. Focus uses `field-focus`. The open list is the browser's own. Not mocked; this entry is the spec.
+
+**PDF picker.** A 72 px field with a file icon, the file name, "2,1 MB · 12 sider" and a "Bytt" utility button. See [05](./mockups/05-legg-til.svg).
+
+**Segmented tabs.** `segmented-tabs` on add notes: "PDF" and "Lim inn tekst", built as two radio buttons (EXPERIENCE.md). The selected segment is a coin block with an `edge` outline, so it has a visible shape and not only a colour; the other is plain `ink` text. Each segment is at least `{spacing.touch-min}` tall, and its whole half of the track is the hit area. The legend "Hvordan vil du legge til notatene?" sits above in `label` type. See [05](./mockups/05-legg-til.svg) (the mockup has no legend; this file wins).
+
+**Generation label.** `generation-label`: a 26 px outline badge plus two short lines. AI mode: badge text "KI". Made without AI: a document icon in the badge. Line 1 is `caption-strong` `ink`; line 2 is `meta` `muted` (14 px, a little larger because it carries the safety hint). It looks calm, like a fact, not an alert: no `rose`, no `coin`, no fill. At 360–390 px it wraps to two lines; the wording never changes to fit. The texts are in EXPERIENCE.md, Voice and Tone. Shown on home rows, the study set page and the top of every flashcard and quiz screen; **not** on end screens.
+
+**Level track.** `level-track`: one node per item on a 3 px rail, spread across the full width. The done part of the rail and done flashcard nodes are `ink`. To-do nodes have a `faint` border so they stand out at 3:1. The current node is a coin ring with a coin dot. Quiz nodes show a check (`mint`) or an X (`rose`) once answered. The quiz result repeats the full track as a recap. With 15 nodes at 360 px the nodes sit about 22 px apart, which is fine because the track is display only. See [10](./mockups/10-kort-forside.svg), [13](./mockups/13-quiz.svg), [15](./mockups/15-quiz-resultat.svg).
+
+**Flashcard.** Front: `flashcard-front`, full width, `min-height` about 450 px on phone, growing with the question. The whole front is one button with nothing focusable inside (no heading, no link). The set name sits top left and the card number top right (`meta`, `muted`). The question is centred in `flashcard-question`, followed by a dotted divider, then "Snu kortet" with a turn icon and the hint "Trykk på kortet eller [Space]" with a key chip. For screen readers, everything except the question is decoration (EXPERIENCE.md, Component Patterns). Back: `flashcard-back`, with the question small and `muted` at the top, a dotted divider, then the answer in `answer` type. The evidence card sits below the flashcard, and the primary "Neste kort" button is at the bottom. See [10](./mockups/10-kort-forside.svg), [11](./mockups/11-kort-bakside.svg).
+
+**Quiz option.** Shown in [13](./mockups/13-quiz.svg) and [14](./mockups/14-quiz-svar.svg).
 
 | State | Look |
 |---|---|
@@ -522,35 +545,17 @@ Visual specs. Behaviour is in EXPERIENCE.md, Component Patterns.
 
 The letters A–C are labels only, not keyboard shortcuts.
 
-**Flashcard.** Front: `flashcard-front`, full width, `min-height` about 450 px on phone, growing with the question. The whole front is one button with nothing focusable inside (no heading, no link). Set name top left and card number top right (`meta`, `muted`), the question centred in `flashcard-question`, a dotted divider, then "Snu kortet" with a turn icon and the hint "Trykk på kortet eller [Space]" with a key chip. Everything except the question is decoration for screen readers (EXPERIENCE.md, Component Patterns). Back: `flashcard-back` with the question small and `muted` at the top, a dotted divider, then the answer in `answer` type. The evidence card sits below the flashcard, and the primary "Neste kort" button is at the bottom. See [10](./mockups/10-kort-forside.svg), [11](./mockups/11-kort-bakside.svg).
-
-**Evidence card.** `evidence-card`: `paper` surface, no shadow, no outline, no game colour. Top row: document icon + "Sitat fra notatene dine" (`meta` 700, `paper-ink`) and the page stamp "side 6" at the right (outlined box). Then the quote in `quote` type inside «». Last line "Stemmer ikke svaret? Notatene dine gjelder." in `caption`, `paper-muted`. For pasted text there is no page number, so the stamp is left out. See [11](./mockups/11-kort-bakside.svg), [14](./mockups/14-quiz-svar.svg).
-
-**Generation label badge.** `generation-label`: a 26 px outline badge plus two short lines. AI mode: badge text "KI". Made without AI: a document icon in the badge. Line 1 in `caption-strong` `ink`, line 2 in `meta` `muted` (14 px, a little larger because it carries the safety hint). It looks calm, like a fact, not an alert: no `rose`, no `coin`, no fill. It wraps to two lines at 360–390 px; the wording never changes to fit. The exact texts are in EXPERIENCE.md, Voice and Tone. Shown on home rows, the study set page and the top of every flashcard and quiz screen; **not** on end screens.
-
-**Level track.** `level-track`: one node per item on a 3 px rail, spread across the full width. Done part of the rail and done flashcard nodes in `ink`; to-do nodes have a `faint` border so they stand out at 3:1. Current node: a coin ring with a coin dot. Quiz nodes show a check (`mint`) or an X (`rose`) once answered. The quiz result repeats the full track as a recap. With 15 nodes at 360 px the nodes sit about 22 px apart; this is fine because the track is display only. See [10](./mockups/10-kort-forside.svg), [13](./mockups/13-quiz.svg), [15](./mockups/15-quiz-resultat.svg).
-
-**Field + error.** `field`: label above (`label`, `ink`), the field (56 px, `panel` fill, `field-border`), and an optional hint below (`meta`, `muted`). Focus: `field-focus` (ink border and a `focus` ring). Error: `field-error`: rose border, and under the field a warning triangle plus the message in `body-sm` 600 `ink`. The message text is `ink`, not `rose`, so it stays easy to read. Password fields have a show/hide eye button: a 44 × 44 px utility control inside the right end of the field, `muted` eye icon (open or crossed out), no outline of its own. The PDF picker is a 72 px field with a file icon, file name, "2,1 MB · 12 sider" and a "Bytt" utility button.
-
-**Text area.** `text-area` for "Lim inn tekst": same look as a field (`panel` fill, `field-border`, `rounded.md`), label "Notatene dine" above, `min-height` 240 px and grows with the browser's resize handle. Text in `body`. The limits line sits below it in `meta`, `muted`. Errors look like `field-error`. Not mocked; this entry is the spec. See [01](./mockups/01-logg-inn.svg), [02](./mockups/02-registrer.svg), [05](./mockups/05-legg-til.svg), [06](./mockups/06-legg-til-feil.svg).
-
-**Segmented tabs.** `segmented-tabs` on add notes: "PDF" and "Lim inn tekst", built as two radio buttons (EXPERIENCE.md). The selected segment is a coin block with an `edge` outline, a visible shape and not only a colour; the other is plain `ink` text. Each segment is at least `{spacing.touch-min}` tall, and the whole half of the track is the hit area. The legend "Hvordan vil du legge til notatene?" sits above in `label` type. See [05](./mockups/05-legg-til.svg) (the mock has no legend; this file wins).
+**Evidence card.** `evidence-card`: `paper` surface, no shadow, no outline, no game colour. Top row: a document icon and "Sitat fra notatene dine" (`meta` 700, `paper-ink`), with the page stamp "side 6" at the right (outlined box). Then the quote in `quote` type inside «». The last line, "Stemmer ikke svaret? Notatene dine gjelder.", is `caption`, `paper-muted`. Pasted text has no page number, so the stamp is left out. See [11](./mockups/11-kort-bakside.svg), [14](./mockups/14-quiz-svar.svg).
 
 **Notice.** `notice`: a `panel` box with an icon and a bold title, then `meta` text in `muted`. Used for the privacy notice (lock icon, "Før du laster opp"), "Slik sjekker du et kort", the "you can leave" note while waiting (info icon in `mint`) and the "fewer items" message.
 
-**Dialog.** `dialog`: `scrim` over the page, a `panel` box 16 px from the screen edges on phone (max 440 px wide on desktop), a round icon badge, title in `question` type, body text, an inner `bg` box for "what you keep", then two buttons side by side: secondary "Avbryt" and danger "Slett". See [09](./mockups/09-slett.svg).
+**Dialog.** `dialog`: the `scrim` over the page, and a `panel` box 16 px from the screen edges on phone (max 440 px wide on desktop). Inside: a round icon badge, the title in `question` type, body text, an inner `bg` box for "what you keep", then two buttons side by side: secondary "Avbryt" and danger "Slett". See [09](./mockups/09-slett.svg).
 
-**Flame strip (desktop only).** `flame-strip`: seven 34 px circles in a row, labelled "ti on to fr lø sø i dag" below. A counting day shows a flame inside; a day without practice shows an empty circle with a `faint` border (5.3:1 on `panel`); today, not yet counted, is a dashed coin ring; today, counted, shows a flame. Caption: "Siste sju dager. Flamme = dagen teller." The strip has one text alternative for screen readers (EXPERIENCE.md). See [16](./mockups/16-hjem-desktop.svg).
+**Lost-connection message.** Appears under the button that failed: a warning triangle (`rose` fill, `edge` stroke), the message in `body-sm` 600 `ink`, and a `button-utility` "Prøv igjen". No box around it, like a field error.
 
-**Desktop top bar.** 84 px tall across the content width, `line` divider below. Logo and product name on the left; username in `label` `muted` and "Logg ut" (utility control) on the right. Only at 1024 px and up. See [16](./mockups/16-hjem-desktop.svg).
+**Making a study set.** A static fanned deck of three cards (flame, mint, paper) and a striped progress bar (coin/flame hatch) with no percentage. The hatch slides for the first 5 s and then stands still (EXPERIENCE.md, Motion). See [07](./mockups/07-lager.svg).
 
-**How-to-check strip (desktop home).** Under the study set list: a `panel` box with a 2 px dashed `line` border, `rounded.lg`, a document icon and two `meta` lines in `muted` (copy in EXPERIENCE.md). Not pressable, so no shadow. See [16](./mockups/16-hjem-desktop.svg).
-
-**Reward tile and streak badge (end screens).** `reward-tile`: coin block, not pressable, coin icon, "+90 XP" in `reward` type and the sum line "9 riktige × 10 XP · totalt 430 XP". `streak-badge`: a small flame-coloured pill with "+1" next to the streak number. Static confetti shapes (small squares, bars, coins in `mint`, `flame`, `coin`, `ink`, `rose` with `edge` outlines; no ray bursts) frame the end-screen header. See [12](./mockups/12-kort-ferdig.svg), [15](./mockups/15-quiz-resultat.svg).
-
-**Making a study set.** A static fanned deck of three cards (flame, mint, paper) and a striped progress bar (coin/flame hatch) without a percentage. The hatch slides for the first 5 s and then stands still (EXPERIENCE.md, Motion). See [07](./mockups/07-lager.svg).
-
-**Lost-connection message.** Appears under the button that failed: warning triangle (`rose` fill, `edge` stroke), the message in `body-sm` 600 `ink`, and a `button-utility` "Prøv igjen". No box around it, like a field error.
+**Reward tile and streak badge (end screens).** `reward-tile`: a coin block, not pressable, with a coin icon, "+90 XP" in `reward` type and the sum line "9 riktige × 10 XP · totalt 430 XP". `streak-badge`: a small flame-coloured pill with "+1" next to the streak number. Static confetti shapes frame the end-screen header: small squares, bars and coins in `mint`, `flame`, `coin`, `ink` and `rose` with `edge` outlines, and no ray bursts. See [12](./mockups/12-kort-ferdig.svg), [15](./mockups/15-quiz-resultat.svg).
 
 **Intro chips (log in only).** Three non-interactive pills ("XP", "Rekke", "Sjekkpunkt") with their icons, as a teaser of the game. They have no shadow and no values. See [01](./mockups/01-logg-inn.svg).
 
