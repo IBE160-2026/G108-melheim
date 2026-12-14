@@ -32,6 +32,7 @@ companions: []
 | Data | `backend/app/modules/<slice>/models.py`, `repo.py` | SQLAlchemy models and queries for the slice's own tables |
 | Shared core | `backend/app/core/` | settings, DB engine and session, error type and codes, clock |
 | Frontend | `frontend/src/app/` (routes), `frontend/src/modules/<slice>/` (views) | pages, components, CSS Modules |
+| Frontend shared | `frontend/src/components/ui/`, `frontend/src/lib/`, `frontend/src/styles/` | reusable UI components from DESIGN.md, API client, error texts, helpers, design tokens |
 
 ## Invariants & Rules
 
@@ -52,6 +53,8 @@ flowchart LR
 ```
 
 Arrows point from a slice to what it may call. A slice calls another slice only through that slice's `service.py`, never its `repo.py` or models. `core` depends on no slice. The `current_user` dependency lives in `identity`. No cycles.
+
+**Shared code (DRY) without breaking the slices.** Code that two or more slices need lives in a shared folder, never copied: `backend/app/core/` on the backend; `frontend/src/components/ui/` (UI components such as buttons, badges, cards and form fields from DESIGN.md), `frontend/src/lib/` (API client, error texts, helpers) and `frontend/src/styles/` on the frontend. Shared folders import from no slice. A frontend slice (`src/modules/<slice>/`) imports only from shared folders and its own folder, never from another slice's folder; when a second slice needs a component, the component moves to `components/ui/`. *Added 2026-12-14 at the epics step: Steffen asked for epics as vertical slices with code kept as isolated as possible, but with shared components reused through common folders.*
 
 ### AD-1: Three services in Docker Compose, single origin [ADOPTED]
 
@@ -107,8 +110,10 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 - **Rule:**
   1. **Create.** `POST /api/study-sets` (multipart) checks the input (AD-4) and runs a quick test-mode dry run. If either fails, it returns 4xx with an error code and saves nothing.
   2. **Save and answer.** On success, it creates the set with `status = making`, its `note_pages` and its `idempotency_key` in one transaction, and returns `202 {id}`.
-     - The key comes from the `Idempotency-Key` header. The add-notes page makes a new key each time it loads.
-     - `(owner_id, idempotency_key)` is unique, so a repeated key returns the same `202 {id}`.
+     - The key comes from the `Idempotency-Key` header. The add-notes page makes one key per submission and keeps it in `sessionStorage` until the set is created, so a reload and a second submit reuse the same key.
+     - `(owner_id, idempotency_key)` is unique, so a repeated key returns the same `202 {id}`, also when two requests with the same key arrive at the same time (the loser of the unique-key race returns the winner's set).
+
+     *Changed 2026-12-14 at the epics step: a new key on every page load would make a second set after a reload and resubmit (FR-15), and the concurrent case was not covered.*
   3. **Generate.** The route schedules a FastAPI `BackgroundTasks` job and passes it only the set id.
      - The job opens its own DB session and calls `generation.service.make_items`.
      - It saves the items and sets `status = ready`, with cause, model, prompt version and item count, in one transaction.
@@ -152,6 +157,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 - **Prevents:** a setting that loosens privacy; retries past the time budget; the key leaking; truncated answers that always fall back.
 - **Rule:**
   - **Client.** The adapter is a thin sync `httpx.Client`.
+  - **Model.** The model is the setting `OPENROUTER_MODEL`; the default in `.env.example` is `openai/gpt-6-luna` (PRD OQ-2, decided 2026-12-14; total OpenRouter spend for the project at most 50 NOK, kept by a credit limit of about $4 on the key). *Changed 2026-12-14 at the epics step: OQ-2 moved from Deferred to decided.*
   - **Request constants.** Every request sends these values, which are constants in code, not settings:
     - `response_format` `json_schema` with `strict: true`
     - `provider.require_parameters: true`
@@ -159,7 +165,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
     - `provider.data_collection: "deny"`
     - reasoning at low effort, or off
     - `max_tokens: 8000`
-  - **Time budget and retries.** The total deadline is 90 s, measured with `core.clock.monotonic()`. Retry once (with the backup model if one is set) only on timeout, 408, 429 or 5xx, and only if time remains; honour `Retry-After`. On 401 or 402, fall back at once.
+  - **Time budget and retries.** The total deadline is 90 s, measured with `core.clock.monotonic()`. Retry once (with the backup model if one is set) only on timeout, 408, 429 or 5xx, and only if time remains; honour `Retry-After`. On 401 or 402, fall back at once. A 400 or 404-style error, such as "no provider meets your privacy settings", is not retried and also falls back at once. *Changed 2026-12-14 at the epics step: these errors were not mapped, and with the fixed privacy constants they can happen for some models.*
   - **Bad answers.** An error object inside a 200, `finish_reason: "length"`, a refusal or unparseable JSON raises `GeneratorFailure("unusable")`.
   - **Prompt.** The prompt lives in one versioned file, `modules/generation/prompts/v<N>.md`. Its version is logged and stored on the set.
   - **Key.** Only this adapter reads the key. It is never logged, returned or sent to the frontend.
@@ -174,12 +180,12 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 | --- | --- |
 | AI mode returned ≥ 1 checked item | `ai` |
 | no key set (incl. startup recovery without a key) | `no_key` |
-| OpenRouter answered 401 or 402 | `ai_refused` |
+| OpenRouter answered 401 or 402, or any other 4xx except 408 and 429 (for example 400 or 404, such as "no provider meets your privacy settings") (*changed 2026-12-14 at the epics step: these errors were unmapped*) | `ai_refused` |
 | 90 s used up, or timeout/408/429/5xx after the retry (incl. startup recovery with a key) | `timeout` |
 | AI answered, but unusable output or 0 checked items | `no_usable_items` |
 | the seed's sample set | `sample` |
 
-  The frontend maps the cause to its label in one place, `modules/study_sets/labels.ts`. The "fewer items" notice shows when `item_count < 10`, with its text chosen by cause in the same file.
+  The frontend maps the cause to its label in one place, `components/ui/generation-label/labels.ts` (shared, since study set, flashcard and quiz views all show the label; moved from `modules/study_sets/` on 2026-12-14 under the shared-folder rule). The "fewer items" notice shows when `item_count < 10`, with its text chosen by cause in the same file.
 
 ### AD-10: Every data query is scoped to the owner
 
@@ -199,7 +205,8 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
   - **Log-in.** Log-in creates a random 32-byte token. The client gets it in the `session` cookie (HttpOnly, SameSite=Lax, Path=/, Max-Age 30 days). The DB stores only its SHA-256 hash and expiry. Log-out deletes the row.
   - **Passwords.** Hashed with `bcrypt`, used directly. A password over 72 UTF-8 bytes is rejected with `password_too_long`.
   - **Usernames.** Uniqueness is on `username_key = username.casefold()`, stored in its own column. There are no roles and no JWTs.
-  - **Expired session.** Any `401` from the backend also clears the cookie. The client then goes to `/logg-inn?utlopt=1`.
+  - **Failed log-in.** A wrong username or password gets `401` with code `invalid_credentials`, the same response for both.
+  - **Expired session.** Any `401` from the backend also clears the cookie. The client then goes to `/logg-inn?utlopt=1`. This rule does not apply to the log-in request (`POST /api/auth/login`), whose `401` is shown as the log-in error on the same page. *Changed 2026-12-14 at the epics step: a failed log-in also answers 401, so without this exception the log-in page would redirect to itself with the wrong message. The spine named no auth paths before; `POST /api/auth/login` is the name used from here on.*
   - **Frontend check.** `src/proxy.ts` (Next 16's name for middleware) only redirects protected pages to `/logg-inn` when there is no cookie. Its matcher excludes `/api`, `/_next` and `/fonts`. `/logg-inn` and `/registrer` call `GET /api/me` and go to `/` on 200.
 
 ### AD-12: Completions are idempotent, and progress is derived from them
@@ -212,6 +219,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
   - **Round.** A round `POST` carries the attempt id only, and gives 0 XP.
   - **Stored per row.** `completed_at` (UTC) and `oslo_day` (the `Europe/Oslo` date at that moment, from `core.clock.oslo_today()`). `set_id` is nullable with `ON DELETE SET NULL`.
   - **Derived values.** Total XP, counting days, the streak and the 7-day strip are computed from `completions` and never kept as counters.
+  - **Practice does not call progress.** The completion `POST` returns `CompletionResult` with no progress object. It carries `first_today: bool`, true when this is the student's first counting completion of the current `Europe/Oslo` day; practice owns `completions`, so it can tell this itself. The end screen calls `GET /api/progress` after the `POST` for total XP and streak, and shows the «+1» streak badge only when `first_today` is true. The frontend never computes the streak (AD-2). *Changed 2026-12-14 at the epics step: returning `Progress` from the completion would make practice call progress while progress reads practice's completions, a cycle in the slice graph.*
   - **End screen.** After a successful completion the page replaces its URL with `?fullfort=1`. Loading a round or quiz page with that flag redirects to `/studiesett/{id}`.
   - **Abandoned.** An abandoned quiz or round sends nothing.
 
@@ -275,12 +283,14 @@ Field names are binding; the code owns the rest of the endpoint list.
 | --- | --- |
 | `Me` (`GET /api/me`) | `id`, `username` |
 | `Mode` (`GET /api/mode`) | `ai_mode: bool` |
-| `SetStatus` | `id`, `status: making \| ready`, `ai_mode` |
+| `SetStatus` | `id`, `name`, `status: making \| ready`, `ai_mode` |
 | `SetSummary` (home list) | `id`, `name`, `created_at`, `item_count`, `cause` |
 | `SetDetail` | `SetSummary` + `lang`, `items[]` |
 | `Item` | `id`, `position`, `question`, `options: [str, str, str]`, `correct_index`, `quote`, `page_no: int \| null` |
 | `Progress` (`GET /api/progress`) | `total_xp`, `streak`, `today_counted`, `last_7_days: [{day, counted}]` |
-| `CompletionResult` | `kind: quiz \| round`, `correct`, `total`, `xp_earned`, `progress: Progress` |
+| `CompletionResult` | `kind: quiz \| round`, `correct`, `total`, `xp_earned`, `first_today: bool` |
+
+*Changed 2026-12-14 at the epics step: `SetStatus` gained `name`, because the making screen shows the set name and polls only this route. `CompletionResult` lost `progress` and gained `first_today` (AD-12), so practice does not call progress.*
 
 ## Stack
 
@@ -368,6 +378,7 @@ stateDiagram-v2
       proxy.ts              # cookie-presence redirect only
       app/                  # Norwegian routes
       modules/<slice>/      # views and components per slice
+      components/ui/        # shared UI components (used by 2+ slices)
       lib/api/              # client.ts + generated schema.d.ts
       lib/errors.ts
       styles/tokens.css
@@ -385,7 +396,7 @@ stateDiagram-v2
 | FR-8 privacy notice | frontend `legg-til` | AD-13 (`/api/mode`) |
 | FR-10, FR-11, FR-17 item rules, quotes, checker | `generation/checker` | AD-6, AD-7 |
 | FR-13, FR-15 counts, making screen | `study_sets`, `generation`, frontend `lager/[id]` | AD-5, AD-9 |
-| FR-14, FR-20 generation label | `study_sets.cause`, frontend `labels.ts` | AD-9 |
+| FR-14, FR-20 generation label | `study_sets.cause`, frontend `components/ui/generation-label/labels.ts` | AD-9 |
 | FR-16, FR-18 AI mode and fallback | `generation/service`, `generation/openrouter` | AD-6, AD-8, AD-9, AD-13 |
 | FR-19 test mode | `generation/test_mode` | AD-6, AD-7, AD-15 |
 | FR-21, FR-22 flashcards | frontend `studiesett/[id]/kort`, `practice` | AD-2, AD-12 |
@@ -402,7 +413,6 @@ stateDiagram-v2
 
 | Item | Why it can wait |
 | --- | --- |
-| Model choice (OQ-2) | It is a setting (`OPENROUTER_MODEL`), decided by testing before the AI-mode story. |
 | Legal points (OQ-3) | They do not change the architecture. Only own or made-up notes are used until they are answered. |
 | 800-word threshold (OQ-5) and exact test-mode rules (addendum §1.3) | Rule values, fixed in the test-mode story and its golden files. |
 | Exact compose mechanism for the one test command | The setup story picks it, within AD-15's rule. |

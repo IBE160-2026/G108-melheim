@@ -264,7 +264,7 @@ The site has two ways to make items behind the same interface: AI mode when an O
 When an OpenRouter API key is set in `.env`, the site makes study sets in AI mode with the model named in `.env`. (research P1)
 
 - The model is a setting, so changing it needs no code change.
-- The default model in `.env.example` is a low-cost paid model that has a zero-data-retention endpoint and supports structured output. The exact model is chosen under OQ-2.
+- The default model in `.env.example` is a low-cost paid model that has a zero-data-retention endpoint and supports structured output. The model is `openai/gpt-6-luna` (OQ-2, decided 2026-12-14).
 - Every request asks for structured output in the site's fixed format, and only providers that follow it may answer (research P3, addendum 1.1).
 - **Could:** a backup model can be set. It is used for the second try in FR-18.
 - The README explains how to create an OpenRouter key, how to add a small amount of credit, and where to put the key. It tells the reader to leave OpenRouter's account settings for prompt logging and training turned off. It says plainly that the site uses test mode when there is no key, or when the key has no credit (fallback, FR-18), so AI mode needs credit.
@@ -414,7 +414,7 @@ A person new to the project can start the site, log in as the test user and comp
 - No real API key or password, and no `.env` file, is in the repo or its history. The test user's password in the README is made up for local testing.
 - The database lives in a Docker volume and the logs go to the console, so neither is committed. README images and sample files are kept small.
 - With an empty or missing key, the site starts in test mode without an error.
-- The README recommends a credit limit on the key, because the default model is paid. (research P7)
+- The README recommends a credit limit on the key, because the default model is paid. (research P7) The limit is about $4, so the whole project stays under the 50 NOK cap (OQ-2).
 
 #### NFR-3 (Must): Automated tests without key or network
 
@@ -577,7 +577,7 @@ The v1 metrics check that the site works as specified. They do not test the bet 
 ## 8. Open questions
 
 1. **OQ-1: Free model, or paid model with zero data retention?** Decided: a low-cost paid model with zero data retention, see FR-16.
-2. **OQ-2: Which model, and how often does it misquote?** Test the shortlist (research P2) on the sample notes with a key, and log misquotes, token use and response time. The model must have a zero-retention endpoint with structured output (FR-16). Decide before the AI-mode story.
+2. **OQ-2: Which model, and how often does it misquote?** Decided 2026-12-14 (epics step): `openai/gpt-6-luna`, the cheapest model with the most stable price on the research shortlist (about $0.003–0.011 for a 30-page set). If OpenRouter does not offer it with a zero-retention endpoint and structured output when the AI-mode story is built, the cheapest shortlist model that does is used, and the reason is logged. Steffen set a cost cap: at most 50 NOK spent on OpenRouter for the whole project, including testing, so there is no comparison of several models. Misquotes and cost are logged when the chosen model is checked on the sample notes (Story 4.3).
 3. **OQ-3: Legal points.** Does OpenRouter's data processing agreement cover a student? Is OpenRouter on the EU–US Data Privacy Framework list? Does GDPR's household exemption cover a course project? What are the school's rules for uploading lecture material to AI services? Until these are answered, only own or made-up notes are used (NFR-6). This does not block building.
 4. **OQ-4: How well does PDF text extraction work on real lecture PDFs?** This is not researched yet (R3). Choose the library in the architecture step, and test it on the sample PDFs in the first upload story.
 5. **OQ-5: Is 800 words of running text the right promise for 10 items?** Check it with the sample notes in the test-mode story, and update FR-13.

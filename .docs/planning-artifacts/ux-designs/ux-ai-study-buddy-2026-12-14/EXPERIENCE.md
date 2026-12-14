@@ -179,12 +179,16 @@ Notice title «Før du laster opp», above «Lag studiesett».
 | Flashcard front, hint | Snu kortet · Trykk på kortet (with a hover pointer: Trykk på kortet eller [Space]) · Neste kommer når du har sett svaret. |
 | Delete dialog | Slette studiesettet? · «{navn}», notatene og de {n} kortene blir slettet for godt. · Du beholder XP og rekken. {xp} XP og {streak} dager på rad endres ikke. · [Avbryt] [Slett] |
 | Leave round dialog | Avslutte runden? · Ingenting blir lagret. Neste gang starter du på kort 1. (quiz: «…på spørsmål 1, og du får ingen XP for denne runden.») · [Fortsett] [Avslutt] |
-| Log in error (FR-2) | Feil brukernavn eller passord. |
+| Log in error (FR-2, code `invalid_credentials`) | Feil brukernavn eller passord. |
 | Log in, empty field | Skriv inn brukernavn og passord. |
 | Sign up, username taken | Brukernavnet er tatt. Velg et annet. |
 | Sign up, username invalid | Brukernavnet må ha 3–30 tegn: bokstaver, tall, - og _. |
 | Sign up, password short | Passordet må ha minst 8 tegn. |
-| Sign up, passwords differ | Passordene er ikke like. Skriv det samme passordet i begge feltene. |
+| Sign up, passwords differ (code `passwords_differ`) | Passordene er ikke like. Skriv det samme passordet i begge feltene. |
+| Sign up, password too long (code `password_too_long`; over 72 bytes) | Passordet er for langt. Bruk høyst 72 tegn. Æ, ø og å teller som to. |
+| Any form, other bad or missing field (code `invalid_input`) | Noe er ikke fylt ut riktig. Sjekk feltet og prøv igjen. |
+| Study set, round or quiz still being made (code `set_not_ready`; the page normally goes to `/lager/{id}` instead) | Studiesettet er ikke klart ennå. Vent litt, eller gå til hjem. |
+| Quiz end, answers not accepted (code `answers_mismatch`) | Vi fikk ikke med alle svarene dine. Ta quizen på nytt fra spørsmål 1. |
 | Logged out / session ended | Du er logget ut. Logg inn for å fortsette. |
 | Not found (NFR-11, FR-4) | Vi finner ikke denne siden. · Adressen finnes ikke, eller siden er ikke din. · [Til hjem] |
 | Crash fallback (NFR-11) | Noe gikk galt hos oss. · Det var ikke din feil. Prøv igjen, eller gå til hjem. · [Prøv igjen] [Til hjem] |
@@ -192,6 +196,8 @@ Notice title «Før du laster opp», above «Lag studiesett».
 | Quiz feedback, screen reader | Riktig. · Feil. Riktig svar er: {svar}. |
 | Flashcard end, no XP | Kortrunder gir ingen XP. Ta quizen for å samle XP på de samme kortene. |
 | End screens, streak line | Kom tilbake i morgen for dag {n+1}. |
+
+*Changed 2026-12-14 at the epics step: added texts for the backend codes `password_too_long`, `invalid_input`, `set_not_ready` and `answers_mismatch`, which the stories use and this file lacked, and named the codes for the log-in and passwords-differ texts. The frontend's `src/lib/errors.ts` must have a text for every code (architecture AD-14).*
 
 ## Component Patterns
 
@@ -222,7 +228,7 @@ Behaviour only. Visual specs are in DESIGN.md, Components, with the same names i
 | Dialog | Delete, leave round | Native `<dialog>` opened with `showModal()`. `aria-labelledby` points to the title and `aria-describedby` to the body text. Focus starts on the safe choice ("Avbryt" / "Fortsett"). Esc and the safe button close it with no change. Focus returns to the button that opened it. Never two dialogs at once. |
 | Lost-connection message | Under the button on flashcard and quiz pages | Inserted under the button that failed, with "Prøv igjen". `role="alert"` (announced once); focus moves to "Prøv igjen". The current card or answer stays on screen. |
 | Making a study set | Making screen | The bar moves without a percentage for the first 5 s, then stands still (WCAG 2.2.2); "Har ventet {m:ss}" keeps counting. The deck picture is static. Bar and counter are hidden from screen readers. |
-| Reward tile and streak badge | End screens | Display only. "+1" shows only when the streak went up with this round. |
+| Reward tile and streak badge | End screens | Display only. "+1" shows only when the streak went up with this round, which the server reports as `first_today` (architecture AD-12; *changed 2026-12-14 at the epics step*). |
 | Intro chips | Log in | Decorative teaser, not controls. Not focusable, `aria-hidden`. |
 
 ## State Patterns
@@ -240,7 +246,7 @@ Behaviour only. Visual specs are in DESIGN.md, Components, with the same names i
 | Add notes | Default | PDF chosen, privacy notice for the current mode ([05](./mockups/05-legg-til.svg)). |
 | Add notes | Text chosen | Text area instead of the PDF picker; name hint and limits line in their text version. No mockup; this file is the spec. |
 | Add notes | Checking | "Lag studiesett" busy ("Sjekker notatene …"). The server runs every FR-9 check, including a quick test-mode dry run that proves at least one item can be made (FR-15). In test mode this takes at most a few seconds (NFR-10). |
-| Add notes | Upload error | Shown here, never later. Field border rose, message with icon under the field, «Ingenting er lagret.», form keeps name and mode ([06](./mockups/06-legg-til-feil.svg)). The page is rendered again with the error, so focus goes to the field with the error and the message reaches the screen reader through `aria-describedby`. |
+| Add notes | Upload error | Shown here, never later. Field border rose, message with icon under the field, «Ingenting er lagret.», form keeps name and mode ([06](./mockups/06-legg-til-feil.svg)). Client code shows the error and moves focus to the field with the error, and the message reaches the screen reader through `aria-describedby`. *Changed 2026-12-14 at the epics step: pages are client components and the architecture has no server rendering.* |
 | Add notes | Checks passed | The making screen opens. |
 | Making | Waiting | Bar moves for 5 s, then stands still; time waited counts up each second ([07](./mockups/07-lager.svg)). |
 | Making | Long wait (after 2:00) | Adds «Det tar lengre tid enn vanlig. Du kan fortsatt gå fra siden.», announced once in a polite live region. "Gå til hjem" stays. |
@@ -316,7 +322,7 @@ Behaviour that meets NFR-9 (basic WCAG 2.1 AA). Colour contrast is in DESIGN.md,
   - Progress is part of what gets focus (above), never also announced in a live region.
   - Right or wrong: one polite live region on the quiz page says "Riktig." or "Feil. Riktig svar er: {svar}." right after the pick.
   - Making screen: the `<h1>` "Lager studiesettet" is enough on load; the long-wait line is announced once (polite). Nothing is announced every second, and there is no "ready" announcement (the new page's title says it).
-  - Errors on a page that was rendered again by the server: reached through focus and `aria-describedby`. `role="alert"` is used only for messages inserted without a page load (the lost-connection message), into a container that is already in the page.
+  - Form errors after submit: client code shows the message and moves focus to the first field with an error; the message is reached through focus and `aria-describedby`, not a live region, so it is not read twice. `role="alert"` is used only for the lost-connection message, in a container that is already in the page. *Changed 2026-12-14 at the epics step: pages are client components and the architecture has no server rendering, so no page is "rendered again by the server".*
 - **Labels tied to errors.** Every field has a visible `<label>`. Hints and errors are linked with `aria-describedby`, and a field with an error has `aria-invalid="true"`. The log-in error is tied to both fields (State Patterns).
 - **Not by colour alone.** Right, wrong, errors and the generation label always have an icon and a word. Track nodes have the text twin "Spørsmål 5 av 12".
 - **Icons.** Icon-only controls have an accessible name ("Avslutt runden"; the password toggle swaps "Vis passord" / "Skjul passord"). Decorative icons and confetti are `aria-hidden`. The KI badge has the label text next to it, so the badge itself is hidden from screen readers.
