@@ -2,7 +2,7 @@
 title: 'Story 3.2: Take a quiz'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
