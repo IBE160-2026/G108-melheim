@@ -101,3 +101,20 @@ Steffen ville finne startprompten, vite om han trenger en egen goal.md, og om na
 
 ### Åpne punkter
 - Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
+
+## 2026-12-15 kl. 01:33 — Steffen Melheim
+
+### Oppgave
+Steffens prompt, ordrett:
+- «Merget og grønn main. Sensor har dette som en egen betingelse (punkt 2). Din «Done when» ber bare agenten vise testkjøringen. Dette er den største forskjellen, og det viktigste å rette opp. Hva nødbremsen betyr. Hos sensor betyr stopp at målet ikke er nådd. Stoppet står i en egen liste og skal forklares i loggen. Hos deg regnes nødbremsen som ett av to måter målet kan nås på. Begge deler fungerer, men sensors variant er ærligere: et stopp er en feil, ikke en suksess. Du kan beholde din løsning hvis du bare vil sikre at kjøringen avsluttes, men da er det greit å vite at den er et bevisst valg. endre mine punkt i goal.md fila til mer like sensors sine»
+
+### Plan
+- Skrive om «Emergency brake» og «Done when» i `GOAL.md` etter sensors modell.
+
+### Resultat
+- **Done when:** målet er nådd bare når alle stories og sluttsjekken er merget til main via PR og står som done, testkommandoen (og e2e-nivået) er grønn på main etter siste merge, og Claude har vist testkjøringen og `sprint-status.yaml` før oppsummeringen. En blocked story, en åpen PR eller en nødbrems betyr at målet ikke er nådd.
+- **Nødbrems:** et stopp er nå en feil, ikke en måte å fullføre på. Oppsummeringen begynner med «GOAL NOT MET: STOPPED BY EMERGENCY BRAKE» og årsaken, blocked og ikke-startede stories står i en egen liste med grunn, og sesjonsloggen skal forklare stoppet.
+- Konsekvens Steffen bør kjenne til: siden dommeren aldri vil svare «met» etter et stopp, avsluttes ikke `/goal` av seg selv da. Steffen må stoppe med `/goal clear` (eller dommeren kan svare «impossible»).
+
+### Åpne punkter
+- Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
