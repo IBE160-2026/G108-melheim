@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     # SecretStr keeps it out of repr() and logs; read with .get_secret_value().
     openrouter_api_key: SecretStr = SecretStr("")
 
+    # Folder with the sample notes the seed reads (mounted read-only by Compose).
+    sample_notes_dir: str = "/sample-notes"
+
     # Python logging level for the backend, logged to stdout.
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 

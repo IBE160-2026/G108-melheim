@@ -891,7 +891,7 @@ So that I can try the site right after setup without making anything first.
 
 **Given** the backend starts (`alembic upgrade head` → `python -m app.seed` → `uvicorn`)
 **When** the seed runs on an empty database
-**Then** it creates the test user `testbruker` with the made-up password `testpassord` (both given in the README), and one study set made by test mode from `sample-notes/nb-eksempel.pdf`, saved through the same save path as the generation job, with cause `sample`.
+**Then** it creates the test user `testbruker` with the made-up password `testpassord` (both given in the README), and one study set made by test mode from `sample-notes/notat-nb.pdf` (the file made in Story 2.4; no `nb-eksempel.pdf` was ever made), saved through the same save path as the generation job, with cause `sample`.
 
 **Given** the seed has already run
 **When** the site is started again

@@ -58,4 +58,10 @@
     align-items: baseline;
     gap: var(--space-4);
   }
+
+  /* The date stays on one line; a long name wraps instead. */
+  .meta {
+    flex: none;
+    white-space: nowrap;
+  }
 }

@@ -9,7 +9,7 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epic 1 (stories 1.1 to 1.5) and Stories 2.1 to 2.3 are done. The site starts in the dark
+> Status: Epic 1 (stories 1.1 to 1.5) and Epic 2 (stories 2.1 to 2.7) are done. The site starts in the dark
 > "pocket arcade" look. You can make an account at `/registrer` (username and password, no
 > email), log in at `/logg-inn`, paste notes at `/legg-til` and get a study set made without AI,
 > and log out. Each student sees only their own data. Flashcards and quizzes arrive in the
@@ -54,7 +54,23 @@ bar shows your username. An unknown address shows «Vi finner ikke denne siden.�
 home. Press «Logg ut» at the top to log out; log in again on `/logg-inn` with the same username
 (letter case does not matter) and password. You stay logged in on that browser for 30 days.
 Accounts and sessions are stored in the database volume, so `docker compose down -v` deletes
-them. A ready-made test user arrives in Story 2.7.
+them. See the next section for the ready-made test user.
+
+**Test user (for the examiner).** The start-up has a seed step that makes a test user, so you can
+try the site at once without making an account. Log in at <http://localhost:3000/logg-inn> with:
+
+| Username | Password |
+| --- | --- |
+| `testbruker` | `testpassord` |
+
+The password is made up for local testing and protects nothing real. The test user has one study
+set, «Eksempel: fornybar energi i Norge», made by test mode (no AI, no key, no network) from the
+sample PDF `sample-notes/notat-nb.pdf` and labelled «Laget uten KI – eksempelnotater.». The seed
+runs every time the backend starts (`alembic upgrade head`, then `python -m app.seed`, then
+`uvicorn`) and is safe to run again: it never makes a second test user or a second sample set.
+After `docker compose down -v` and a new start both exist again. If the test user deletes all
+their study sets, the next start makes the sample set again. The sample notes were written for
+this project. Use only your own or made-up notes on the site, never anyone else's material.
 
 **Make a study set (test mode, no key).** On home press «Legg til notater», or open
 <http://localhost:3000/legg-til>. Paste some notes with whole sentences (the text area takes up
