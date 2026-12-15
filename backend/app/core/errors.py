@@ -105,7 +105,11 @@ def register_error_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(StarletteHTTPException)
     def _http_error(_request: Request, exc: StarletteHTTPException) -> JSONResponse:
-        return _error_response(exc.status_code, _code_for_http_status(exc.status_code))
+        response = _error_response(exc.status_code, _code_for_http_status(exc.status_code))
+        # Keep headers such as `Allow` (405) or `WWW-Authenticate` (401).
+        for name, value in (exc.headers or {}).items():
+            response.headers[name] = value
+        return response
 
     @app.exception_handler(Exception)
     def _unhandled_error(request: Request, exc: Exception) -> JSONResponse:

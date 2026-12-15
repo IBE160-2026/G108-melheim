@@ -72,3 +72,19 @@ def test_nfr3_network_is_blocked_in_tests() -> None:
 
     with pytest.raises(SocketBlockedError):
         socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+
+def test_nfr2_key_never_shows_in_settings_repr() -> None:
+    settings = Settings(openrouter_api_key="sk-or-v1-secret")
+    assert "sk-or-v1-secret" not in repr(settings)
+    assert settings.openrouter_api_key.get_secret_value() == "sk-or-v1-secret"
+
+
+def test_nfr2_empty_database_url_in_env_keeps_default(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "")
+    assert Settings().database_url == Settings.model_fields["database_url"].default
+
+
+def test_nfr1_docs_and_schema_are_under_api(client: TestClient) -> None:
+    assert client.get("/api/openapi.json").status_code == 200
+    assert client.get("/openapi.json").status_code == 404

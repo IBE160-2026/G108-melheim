@@ -1,6 +1,6 @@
 """The error contract (AD-14): one body shape, codes only, no traces."""
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
 
@@ -23,6 +23,14 @@ def _add_test_routes(app: FastAPI) -> None:
     @app.get("/api/_test/crash")
     def crash_route() -> None:
         raise RuntimeError("secret detail /app/core/db.py")
+
+    @app.get("/api/_test/http-401")
+    def http_401_route() -> None:
+        raise HTTPException(status_code=401)
+
+    @app.get("/api/_test/http-503")
+    def http_503_route() -> None:
+        raise HTTPException(status_code=503)
 
     @app.get("/api/_test/app-error")
     def app_error_route() -> None:
@@ -74,6 +82,7 @@ def test_ad14_wrong_method_gives_not_found_code(client: TestClient) -> None:
     response = client.post("/api/health")
     assert response.status_code == 405
     assert response.json()["error"]["code"] == "not_found"
+    assert response.headers["allow"] == "GET"
 
 
 def test_ad14_app_error_uses_its_code_and_status(app: FastAPI, client: TestClient) -> None:
@@ -101,3 +110,17 @@ def test_ad14_error_codes_are_in_openapi_schema(app: FastAPI) -> None:
     schema = app.openapi()["components"]["schemas"]
     assert set(schema["ErrorCode"]["enum"]) == {code.value for code in ErrorCode}
     assert "ErrorResponse" in schema
+
+
+def test_ad14_http_exception_401_gives_not_authenticated(app: FastAPI, client: TestClient) -> None:
+    _add_test_routes(app)
+    response = client.get("/api/_test/http-401")
+    assert response.status_code == 401
+    assert response.json()["error"]["code"] == "not_authenticated"
+
+
+def test_ad14_http_exception_503_gives_server_error(app: FastAPI, client: TestClient) -> None:
+    _add_test_routes(app)
+    response = client.get("/api/_test/http-503")
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "server_error"
