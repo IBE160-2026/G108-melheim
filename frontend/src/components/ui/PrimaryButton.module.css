@@ -1,0 +1,47 @@
+/* button-primary (DESIGN.md): coin fill, 3 px edge outline, 4 × 5 px ink
+   shadow. On press it moves onto its shadow (80 ms in, 120 ms out). */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--button-height);
+  padding: var(--space-3) var(--space-6);
+  border: 3px solid var(--color-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-coin);
+  box-shadow: var(--press-offset-x) var(--press-offset-y) 0 var(--color-ink);
+  color: var(--color-bg);
+  font: inherit;
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  line-height: var(--type-button-line);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+/* The ring sits outside the hard shadow: shadow offset + 4 px gap = 9 px. */
+.button:focus-visible {
+  outline-offset: calc(var(--press-offset-y) + var(--focus-ring-gap));
+}
+
+.button:active:not([aria-disabled="true"]) {
+  transform: translate(var(--press-offset-x), var(--press-offset-y));
+  box-shadow: none;
+  transition-duration: 80ms;
+}
+
+/* Busy: the shadow goes away and presses do nothing. */
+.button[aria-disabled="true"] {
+  box-shadow: none;
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not([aria-disabled="true"]) {
+    transform: none;
+  }
+}

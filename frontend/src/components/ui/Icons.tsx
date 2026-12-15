@@ -66,3 +66,67 @@ export function FlagIcon({ size = 20 }: IconProps) {
     </svg>
   );
 }
+
+/** Open eye: the password is hidden, pressing shows it. Colour from `currentColor`. */
+export function EyeIcon({ size = 24 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M-10 0 C-6 -6.5 6 -6.5 10 0 C6 6.5 -6 6.5 -10 0 Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle r="3" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Crossed-out eye: the password is shown, pressing hides it. */
+export function EyeOffIcon({ size = 24 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M-10 0 C-6 -6.5 6 -6.5 10 0 C6 6.5 -6 6.5 -10 0 Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle r="3" fill="currentColor" />
+      <path
+        d="M-9 -9 L9 9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Warning triangle next to a field error (rose fill, edge stroke). */
+export function WarningIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M0 -10.5 L11 9.5 H-11 Z"
+        fill="var(--color-rose)"
+        stroke="var(--color-edge)"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M0 -3.5 V3"
+        fill="none"
+        stroke="var(--color-edge)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      <circle cy="6.3" r="1.5" fill="var(--color-edge)" />
+    </svg>
+  );
+}

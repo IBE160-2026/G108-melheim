@@ -21,6 +21,11 @@ class ErrorCode(StrEnum):
     the frontend's `src/lib/errors.ts`, or its type check fails)."""
 
     INVALID_INPUT = "invalid_input"
+    USERNAME_TAKEN = "username_taken"
+    USERNAME_INVALID = "username_invalid"
+    PASSWORD_TOO_SHORT = "password_too_short"
+    PASSWORD_TOO_LONG = "password_too_long"
+    PASSWORDS_DIFFER = "passwords_differ"
     NOT_FOUND = "not_found"
     NOT_AUTHENTICATED = "not_authenticated"
     SERVER_ERROR = "server_error"

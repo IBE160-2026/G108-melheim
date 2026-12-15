@@ -243,6 +243,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
   - **Codes.** `ErrorCode` is a `StrEnum` in `core/errors.py` and appears in the OpenAPI schema. The frontend's `src/lib/errors.ts` is a `Record<ErrorCode, string>` of EXPERIENCE.md texts, so the type check fails if a text is missing.
   - **Validation errors.** FastAPI validation errors map to `invalid_input` with `field` set.
   - **No prose.** The backend never returns user-facing prose, paths or traces.
+  - **Sign-up codes** (Story 1.3, `POST /api/auth/register`): `username_invalid`, `password_too_short`, `password_too_long` and `passwords_differ` with status 422, and `username_taken` with 409, each with the form `field` it belongs to. Checks stop at the first problem, in form order. *Added 2026-12-15 in Story 1.3: the epics named the codes but not their status.*
   - **Generic codes.** `not_authenticated` (401 without a valid session; text = the session-ended text «Du er logget ut. Logg inn for å fortsette.»), `server_error` (500, any unhandled exception, logged to stdout; text = the crash-page text), `not_found` (404, also 405) and `invalid_input` (validation errors). *Added 2026-12-15 in Story 1.1: readiness finding M4 left the 401 and 500 names open; the architecture review drafts' `internal` was renamed `server_error` to say what it is.*
 
 ### AD-15: Tests never touch the network or the real database

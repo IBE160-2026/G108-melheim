@@ -22,8 +22,10 @@ describe("errorTexts", () => {
   });
 
   it("NFR-12: texts never show a code, the word error or AI", () => {
-    for (const text of Object.values(errorTexts)) {
-      expect(text).not.toMatch(/_|\berror\b|\bAI\b/i);
+    for (const [code, text] of Object.entries(errorTexts)) {
+      // A code looks like word_word; a lone "_" (as in «- og _») is fine.
+      expect(text, code).not.toMatch(/[a-z]_[a-z]|\berror\b|\bAI\b/i);
+      expect(text, code).not.toContain(code);
     }
   });
 });

@@ -10,3 +10,9 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-1-start-the-site-with-docker-compose.md`
   summary: Add an automated check against Postgres (not only SQLite) once feature tables exist.
   evidence: Postgres path is verified only by the manual `docker compose up`.
+
+## Deferred from: code review of spec-1-3-sign-up (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-1-3-sign-up.md`
+  summary: The `password_too_long` text «Bruk høyst 72 tegn. Æ, ø og å teller som to.» is only exact for a–z plus æ, ø, å; é counts two and an emoji four bytes.
+  evidence: Approved EXPERIENCE.md copy; changing it belongs to Steffen's open copy read-through (readiness M6).

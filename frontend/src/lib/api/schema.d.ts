@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register */
+        post: operations["register_api_auth_register_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -48,7 +65,7 @@ export interface components {
          *     the frontend's `src/lib/errors.ts`, or its type check fails).
          * @enum {string}
          */
-        ErrorCode: "invalid_input" | "not_found" | "not_authenticated" | "server_error";
+        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "not_found" | "not_authenticated" | "server_error";
         /** ErrorDetail */
         ErrorDetail: {
             code: components["schemas"]["ErrorCode"];
@@ -71,10 +88,32 @@ export interface components {
              */
             status: "ok";
         };
+        /**
+         * Me
+         * @description The signed-in student (architecture: Shared API shapes).
+         */
+        Me: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Username */
+            username: string;
+        };
         /** Mode */
         Mode: {
             /** Ai Mode */
             ai_mode: boolean;
+        };
+        /** RegisterIn */
+        RegisterIn: {
+            /** Username */
+            username: string;
+            /** Password */
+            password: string;
+            /** Confirm Password */
+            confirm_password: string;
         };
     };
     responses: never;
@@ -139,6 +178,48 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Mode"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    register_api_auth_register_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Me"];
                 };
             };
             /** @description Client error */
