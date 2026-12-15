@@ -1,6 +1,6 @@
 """Idempotent seed data, run on every backend start after the migrations (FR-3, AD-9).
 
-Creates the test user and, when that user has no study set, one sample set made by test
+Creates the test user and, when that user has no ready study set, one sample set made by test
 mode from a sample notes PDF through the same save path as the background job, with cause
 `sample`. No key and no network are used. The username and password are made up and are
 also given in the README.
@@ -58,10 +58,20 @@ def run(factory: sessionmaker[Session], sample_dir: Path) -> None:
     if has_sets:
         logger.info("Seed: test user %s and its study set exist", "created" if user else "found")
         return
-    data = (sample_dir / SAMPLE_FILE).read_bytes()
-    study_sets.create_ready_set(
-        factory, found.id, SAMPLE_NAME, SAMPLE_LANG, Upload(SAMPLE_FILE, data), "sample"
-    )
+    try:
+        data = (sample_dir / SAMPLE_FILE).read_bytes()
+    except OSError:
+        # A missing mount must not stop the site from starting: log it and go on.
+        logger.exception("Seed: cannot read %s in %s; no sample set made", SAMPLE_FILE, sample_dir)
+        return
+    try:
+        study_sets.create_ready_set(
+            factory, found.id, SAMPLE_NAME, SAMPLE_LANG, Upload(SAMPLE_FILE, data), "sample"
+        )
+    except Exception:
+        # Sample data is optional: a failure must not stop the site from starting.
+        logger.exception("Seed: the sample study set could not be made")
+        return
     logger.info("Seed: made the sample study set for the test user")
 
 

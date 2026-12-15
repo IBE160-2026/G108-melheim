@@ -51,9 +51,13 @@ def list_ready(db: Session, owner_id: uuid.UUID) -> list[tuple[StudySet, int]]:
 
 
 def count_sets(db: Session, owner_id: uuid.UUID) -> int:
-    """How many sets the student has, in any status (the seed asks this)."""
+    """How many `ready` sets the student has (the seed asks this)."""
     return int(
-        db.scalar(select(func.count()).select_from(StudySet).where(StudySet.owner_id == owner_id))
+        db.scalar(
+            select(func.count())
+            .select_from(StudySet)
+            .where(StudySet.owner_id == owner_id, StudySet.status == "ready")
+        )
         or 0
     )
 

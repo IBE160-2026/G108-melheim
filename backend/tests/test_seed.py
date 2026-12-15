@@ -96,3 +96,34 @@ def test_nfr2_the_seed_uses_no_network_and_no_key(engine: Engine, monkeypatch) -
     monkeypatch.setattr(socket.socket, "connect", refuse)
     run_seed(engine)
     assert counts(engine)[1] == 1
+
+
+def test_fr3_a_missing_sample_folder_does_not_stop_the_seed(engine: Engine, tmp_path) -> None:
+    seed.run(sessionmaker(bind=engine, expire_on_commit=False), tmp_path)
+    assert counts(engine)[0:2] == (1, 0)
+    run_seed(engine)  # the next start with the folder in place makes the set
+    assert counts(engine)[0:2] == (1, 1)
+
+
+def test_fr3_a_sample_set_left_in_making_is_finished_with_the_sample_cause(engine: Engine) -> None:
+    from app.modules.study_sets import service as study_sets
+    from app.modules.study_sets.service import Upload
+
+    factory = sessionmaker(bind=engine, expire_on_commit=False)
+    seed._test_user(factory)  # the user, with no set yet
+    with factory() as db:
+        owner = db.scalars(select(User)).one().id
+        data = (SAMPLE_DIR / seed.SAMPLE_FILE).read_bytes()
+        study_sets.create_study_set(
+            db,
+            owner,
+            seed.SAMPLE_NAME,
+            "nb",
+            "",
+            upload=Upload(seed.SAMPLE_FILE, data),
+            idempotency_key=study_sets.SAMPLE_SET_KEY,
+        )  # saved as `making`, as if the start stopped here
+    run_seed(engine)
+    with sessionmaker(bind=engine)() as db:
+        study_set = db.scalars(select(StudySet)).one()
+        assert (study_set.status, study_set.cause) == ("ready", "sample")
