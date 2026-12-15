@@ -9,8 +9,9 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Story 1.1 is done. The site starts and shows a plain start page. Sign-up, notes,
-> flashcards and quizzes arrive in the next stories (see the [epics](.docs/planning-artifacts/epics.md)).
+> Status: Stories 1.1 and 1.2 are done. The site starts and shows a styled start page in the
+> dark "pocket arcade" look. Sign-up, notes, flashcards and quizzes arrive in the next stories
+> (see the [epics](.docs/planning-artifacts/epics.md)).
 
 ## Prerequisites
 
@@ -108,6 +109,26 @@ The test containers stay behind (stopped) after the run. Remove them with:
 docker compose -f compose.test.yml down
 ```
 
+### Browser and accessibility tests (e2e)
+
+A second command starts the whole site in its own Compose project (empty AI key, no `.env`,
+no published ports, no internet access) and runs the browser tests against it with
+[Playwright](https://playwright.dev/) and the [axe](https://github.com/dequelabs/axe-core)
+accessibility checker (WCAG 2.1 A and AA rules) in the official Playwright image:
+
+```bash
+docker compose -f compose.e2e.yml up --build --exit-code-from e2e
+```
+
+It exits with code 0 when every browser test passes and with the test runner's code otherwise.
+The first run downloads the Playwright image (about 1 GB). The tests save screenshots at
+phone width (360 px and 320 px) and desktop width (1280 px) in `.screenshots/`, a folder that
+git ignores. Clean up afterwards (this also deletes the e2e database):
+
+```bash
+docker compose -f compose.e2e.yml down -v
+```
+
 Manual checks that the automated tests cannot do are recorded in the
 [manual test log](.docs/testing/manual-test-log.md).
 
@@ -143,6 +164,7 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ├── docker-compose.yml     # the three services: db, backend, frontend
 ├── compose.dev.yml        # dev mode override (mounts, reload, next dev)
 ├── compose.test.yml       # the one test command
+├── compose.e2e.yml        # browser and accessibility tests (Playwright + axe)
 ├── .env.example           # every setting with a working default
 ├── sample-notes/          # sample lecture notes (added in Epic 2), mounted into the backend
 ├── backend/               # FastAPI, Python 3.13, uv
@@ -153,11 +175,14 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 │   ├── migrations/        # Alembic database migrations
 │   └── tests/             # pytest
 ├── frontend/              # Next.js 16 (App Router), TypeScript
+│   ├── public/fonts/      # self-hosted fonts (Rubik, Source Serif 4) and their licences
 │   └── src/
 │       ├── app/           # pages (Norwegian routes)
 │       ├── components/ui/ # shared UI components
 │       ├── modules/       # one folder per feature slice
-│       └── lib/           # API client, generated API types, error texts
+│       ├── lib/           # API client, generated API types, error texts
+│       └── styles/        # design tokens (tokens.css) and global styles
+├── e2e/                   # Playwright + axe browser tests
 ├── .docs/                 # planning and process documents
 └── .logs/                 # AI session logs
 ```
