@@ -17,8 +17,8 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className" | 
 
 /**
  * Text field with a visible label above, an optional hint and an error below
- * (DESIGN.md, Field + error). The error has a warning icon and ink text, so it
- * is never shown by colour alone.
+ * (DESIGN.md, Field + error). The error sits right under the field, before the
+ * hint, with a warning icon and ink text, so it is never shown by colour alone.
  */
 export function TextField({ label, hint, error, trailing, ref, ...inputProps }: TextFieldProps) {
   const id = useId();
@@ -42,15 +42,15 @@ export function TextField({ label, hint, error, trailing, ref, ...inputProps }: 
         />
         {trailing}
       </div>
-      {hint ? (
-        <p id={hintId} className={styles.hint}>
-          {hint}
-        </p>
-      ) : null}
       {error ? (
         <p id={errorId} className={styles.error}>
           <WarningIcon />
           <span>{error}</span>
+        </p>
+      ) : null}
+      {hint ? (
+        <p id={hintId} className={styles.hint}>
+          {hint}
         </p>
       ) : null}
     </div>

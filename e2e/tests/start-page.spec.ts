@@ -1,24 +1,10 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
-
-// Screenshots go to the repo's gitignored .screenshots/ folder (bind mount).
-const screenshotDir = process.env.SCREENSHOT_DIR ?? "/screenshots";
-
-const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-
-/** Width of content that sticks out past the viewport, in CSS px (0 = no sideways scroll). */
-async function sidewaysOverflow(page: Page): Promise<number> {
-  return page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-}
-
-async function expectNoAxeViolations(page: Page) {
-  const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
-  // Print the rule ids and targets so a failure says what to fix.
-  const summary = results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target)}`);
-  expect(summary).toEqual([]);
-}
+import { expect, test } from "@playwright/test";
+import {
+  expectMainFitsWidth,
+  expectNoAxeViolations,
+  screenshotDir,
+  sidewaysOverflow,
+} from "./helpers";
 
 for (const width of [360, 1280]) {
   test(`NFR-9, UX-DR65: start page at ${width} px has 0 axe violations`, async ({ page }) => {
@@ -32,6 +18,7 @@ for (const width of [360, 1280]) {
     await expect(page.locator("main")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI Study Buddy");
     expect(await sidewaysOverflow(page)).toBe(0);
+    await expect(page.getByRole("link", { name: "Lag en konto" })).toBeVisible();
 
     await expectNoAxeViolations(page);
     await page.screenshot({ path: `${screenshotDir}/1-2-start-${width}.png`, fullPage: true });
@@ -47,15 +34,6 @@ test("UX-DR1, NFR-12: start page uses the tokens on bg with ink text", async ({ 
     page.getByText("Notatene dine blir kort og quiz. Øv fem minutter, samle XP."),
   ).toBeVisible();
 });
-
-/** Every block in <main> ends inside the viewport, so no text is cut off at the right. */
-async function expectMainFitsWidth(page: Page, width: number) {
-  const rightEdges = await page
-    .locator("main > *")
-    .evaluateAll((elements) => elements.map((el) => el.getBoundingClientRect().right));
-  expect(rightEdges.length).toBeGreaterThan(0);
-  for (const right of rightEdges) expect(right).toBeLessThanOrEqual(width);
-}
 
 test("NFR-8: reflows at 320 CSS px with no sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
@@ -111,4 +89,11 @@ test("UX-DR2, NFR-6: fonts load from the site itself, with no outside requests",
   );
   expect(loaded).toEqual(expect.arrayContaining(["Rubik 500", "Rubik 800"]));
   expect([...origins]).toEqual([new URL(baseURL!).origin]);
+});
+
+test("FR-1: the start page links to sign-up", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Lag en konto" }).click();
+  await expect(page).toHaveURL(/\/registrer$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lag en konto");
 });
