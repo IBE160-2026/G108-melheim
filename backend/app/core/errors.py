@@ -34,6 +34,7 @@ class ErrorCode(StrEnum):
     TEXT_TOO_LONG = "text_too_long"
     NAME_TOO_LONG = "name_too_long"
     NO_ITEMS = "no_items"
+    SET_NOT_READY = "set_not_ready"
     NOT_AUTHENTICATED = "not_authenticated"
     SERVER_ERROR = "server_error"
 

@@ -1,20 +1,26 @@
 """Creating and reading study sets (FR-4, FR-6, FR-7, FR-13, AD-5, AD-10).
 
-Story 2.1 makes the set synchronously in one transaction; Story 2.3 moves
-generation to a background job.
+The set is saved as `making` and a background job fills in its items (Story 2.3).
 """
 
+import logging
 import uuid
 from dataclasses import dataclass
 
-from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.core import clock
 from app.core.errors import AppError, ErrorCode
 from app.modules.generation import service as generation
+from app.modules.generation.types import Cause, GenerationResult
 from app.modules.notes import service as notes
 from app.modules.study_sets import repo
 from app.modules.study_sets.models import Item, StudySet
+
+logger = logging.getLogger(__name__)
+
+MAX_KEY_CHARS = 100
 
 
 @dataclass(frozen=True)
@@ -31,31 +37,11 @@ def parse_set_id(raw: str) -> uuid.UUID:
         raise AppError(ErrorCode.NOT_FOUND, 404) from None
 
 
-def create_from_text(db: Session, owner_id: uuid.UUID, name: str, lang: str, text: str) -> StudySet:
-    """Check the input, make the items in test mode and save everything together.
-
-    Nothing is saved when a check fails or no item can be made.
-    """
-    checked = notes.check_pasted(name, text)
-    pages = [notes.PageText(page_no=None, text=checked.text)]
-    seed = generation.seed_for(pages)
-    result = generation.make_items(pages, lang, seed)
-    if not result.items:
-        raise AppError(ErrorCode.NO_ITEMS, 422)
-
-    study_set = StudySet(
-        id=uuid.uuid4(),
-        owner_id=owner_id,
-        name=checked.name,
-        lang=lang,
-        cause=result.cause,
-        seed=seed,
-        created_at=clock.now(),
-    )
-    items = [
+def _item_rows(set_id: uuid.UUID, result: GenerationResult) -> list[Item]:
+    return [
         Item(
             id=uuid.uuid4(),
-            set_id=study_set.id,
+            set_id=set_id,
             position=position,
             question=item.question,
             option_0=item.options[0],
@@ -67,16 +53,132 @@ def create_from_text(db: Session, owner_id: uuid.UUID, name: str, lang: str, tex
         )
         for position, item in enumerate(result.items)
     ]
-    # The set row must exist before its note page (foreign key), so add it first.
-    repo.add_set(db, study_set)
-    notes.add_pasted_page(db, study_set.id, checked.text)
-    repo.add_items(db, items)
-    db.commit()
+
+
+def create_from_text(
+    db: Session,
+    owner_id: uuid.UUID,
+    name: str,
+    lang: str,
+    text: str,
+    idempotency_key: str | None = None,
+) -> tuple[StudySet, bool]:
+    """Check the input, prove with a dry run that an item can be made, then save the
+    set as `making` with its page. Returns the set and whether it is new (AD-5).
+
+    The same key from the same student returns the stored set and makes no second
+    one, also when two requests race for the key. Nothing is saved when a check
+    fails or no item can be made. The caller schedules `finish_set` for a new set.
+    """
+    key = _clean_key(idempotency_key)
+    # Checks first, so a replayed key never skips validation of what was sent.
+    checked = notes.check_pasted(name, text)
+    if key is not None:
+        existing = repo.get_set_by_key(db, owner_id, key)
+        if existing is not None:
+            return existing, False
+
+    pages = [notes.PageText(page_no=None, text=checked.text)]
+    seed = generation.seed_for(pages)
+    # The dry run: if it finds nothing, the student hears it now, on add notes.
+    if not generation.make_items(pages, lang, seed).items:
+        raise AppError(ErrorCode.NO_ITEMS, 422)
+
+    study_set = StudySet(
+        id=uuid.uuid4(),
+        owner_id=owner_id,
+        name=checked.name,
+        lang=lang,
+        cause=None,
+        status="making",
+        idempotency_key=key,
+        seed=seed,
+        created_at=clock.now(),
+    )
+    try:
+        # The set row must exist before its note page (foreign key), so add it first.
+        repo.add_set(db, study_set)
+        notes.add_pasted_page(db, study_set.id, checked.text)
+        db.commit()
+    except IntegrityError:
+        # Lost the race for the unique key: answer with the winner's set, never a 500.
+        db.rollback()
+        winner = repo.get_set_by_key(db, owner_id, key) if key is not None else None
+        if winner is None:
+            raise
+        return winner, False
+    return study_set, True
+
+
+def _clean_key(raw: str | None) -> str | None:
+    if raw is None:
+        return None
+    key = raw.strip()
+    if not key:
+        return None
+    if len(key) > MAX_KEY_CHARS:
+        raise AppError(ErrorCode.INVALID_INPUT, 422, field="idempotency_key")
+    return key
+
+
+def finish_set(
+    factory: sessionmaker[Session], set_id: uuid.UUID, cause: Cause | None = None
+) -> None:
+    """The background job: make the items of a `making` set and mark it `ready`.
+
+    Given only the set id; opens its own session. Items, status and cause are saved
+    in one transaction. If the set is gone by then, nothing is saved. Never raises:
+    an unexpected failure is logged and the set stays `making` for startup recovery.
+    A set for which no item can be made is removed (the dry run makes that very rare).
+    """
+    with factory() as db:
+        try:
+            study_set = repo.get_set_for_job(db, set_id)
+            if study_set is None or study_set.status != "making":
+                return
+            pages = notes.pages_of(db, set_id)
+            result = generation.make_items(pages, study_set.lang, study_set.seed)
+            if not result.items:
+                logger.error("Study set %s: no items in the background job; removing it", set_id)
+                repo.delete_set_for_job(db, set_id)
+                db.commit()
+                return
+            if not repo.mark_ready(db, set_id, cause or result.cause):
+                db.rollback()
+                return
+            repo.add_items(db, _item_rows(set_id, result))
+            db.commit()
+        except Exception:
+            # Leave the set `making`: a transient error must not delete the student's
+            # notes, and startup recovery finishes it at the next start (AD-5).
+            db.rollback()
+            logger.exception("Study set %s: the background job failed", set_id)
+
+
+def recover_making(factory: sessionmaker[Session], key_is_set: bool) -> int:
+    """At startup: finish sets left in `making` by a stopped backend (AD-5).
+
+    They are made in test mode, with cause `no_key` when no key is set and
+    `timeout` otherwise. Returns how many were found.
+    """
+    with factory() as db:
+        ids = repo.making_set_ids(db)
+    cause: Cause = "timeout" if key_is_set else "no_key"
+    for set_id in ids:
+        finish_set(factory, set_id, cause)
+    return len(ids)
+
+
+def get_status(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> StudySet:
+    study_set = repo.get_set(db, owner_id, set_id)
+    if study_set is None:
+        raise AppError(ErrorCode.NOT_FOUND, 404)
     return study_set
 
 
 def get_set(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> SetView:
-    study_set = repo.get_set(db, owner_id, set_id)
-    if study_set is None:
-        raise AppError(ErrorCode.NOT_FOUND, 404)
+    study_set = get_status(db, owner_id, set_id)
+    if study_set.status != "ready":
+        # Never shown half-made; the frontend goes to the making screen (AD-5).
+        raise AppError(ErrorCode.SET_NOT_READY, 409)
     return SetView(study_set=study_set, items=repo.items_of(db, owner_id, set_id))

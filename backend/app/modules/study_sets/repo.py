@@ -2,7 +2,7 @@
 
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from app.modules.study_sets.models import Item, StudySet
@@ -32,3 +32,36 @@ def items_of(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> list[Item]:
         .order_by(Item.position)
     )
     return list(db.scalars(stmt))
+
+
+def get_set_by_key(db: Session, owner_id: uuid.UUID, key: str) -> StudySet | None:
+    """The student's set made with this idempotency key, if any (AD-5)."""
+    return db.scalar(
+        select(StudySet).where(StudySet.owner_id == owner_id, StudySet.idempotency_key == key)
+    )
+
+
+# The functions below are for the background job, which is given only a set id and
+# acts for the system, not for a student. They are never called from a route.
+
+
+def get_set_for_job(db: Session, set_id: uuid.UUID) -> StudySet | None:
+    return db.scalar(select(StudySet).where(StudySet.id == set_id))
+
+
+def making_set_ids(db: Session) -> list[uuid.UUID]:
+    return list(db.scalars(select(StudySet.id).where(StudySet.status == "making")))
+
+
+def mark_ready(db: Session, set_id: uuid.UUID, cause: str) -> bool:
+    """`making` -> `ready` with its cause. False if the set is gone or already finished."""
+    result = db.execute(
+        update(StudySet)
+        .where(StudySet.id == set_id, StudySet.status == "making")
+        .values(status="ready", cause=cause)
+    )
+    return result.rowcount == 1
+
+
+def delete_set_for_job(db: Session, set_id: uuid.UUID) -> None:
+    db.execute(delete(StudySet).where(StudySet.id == set_id))

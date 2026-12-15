@@ -67,7 +67,7 @@ def test_fr12_items_are_sentences_from_the_notes_in_their_language(
 ) -> None:
     client = two_students.a.client
     created = create(client, text, lang=lang)
-    assert created.status_code == 201, created.text
+    assert created.status_code == 202, created.text
     detail = client.get(f"/api/study-sets/{created.json()['id']}").json()
     assert detail["lang"] == lang
     assert detail["item_count"] >= 3
@@ -111,14 +111,14 @@ def test_fr6_word_limit_15000_is_ok_and_15001_is_refused(two_students) -> None:
 
 def test_fr7_name_limit_80_is_ok_and_81_is_refused(two_students) -> None:
     client = two_students.a.client
-    assert create(client, name="a" * 80).status_code == 201
+    assert create(client, name="a" * 80).status_code == 202
     over = create(client, name="a" * 81)
     assert over.status_code == 422
     assert over.json()["error"] == {"code": "name_too_long", "field": "name", "params": None}
 
 
 def test_fr7_name_is_trimmed_before_counting(two_students) -> None:
-    assert create(two_students.a.client, name="  " + "a" * 80 + "  ").status_code == 201
+    assert create(two_students.a.client, name="  " + "a" * 80 + "  ").status_code == 202
 
 
 def test_fr7_empty_or_spaces_name_becomes_the_first_five_words(two_students) -> None:
@@ -220,7 +220,7 @@ def test_fr13_a_key_does_not_change_test_mode(two_students, monkeypatch) -> None
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-v1-fake")
     get_settings.cache_clear()
     response = create(two_students.a.client)
-    assert response.status_code == 201
+    assert response.status_code == 202
     set_id = response.json()["id"]
     assert two_students.a.client.get(f"/api/study-sets/{set_id}").json()["cause"] == "no_key"
 
@@ -233,7 +233,7 @@ def test_nfr11_nul_and_lone_surrogate_never_give_a_server_error(two_students) ->
         response = client.post(
             "/api/study-sets", content=body, headers={"Content-Type": "application/json"}
         )
-        assert response.status_code == 201, response.text
+        assert response.status_code == 202, response.text
         detail = client.get(f"/api/study-sets/{response.json()['id']}").json()
         assert detail["name"] == "ab"
 

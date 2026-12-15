@@ -175,7 +175,7 @@ test("FR-4, NFR-11: another student's set and an unknown id give the not-found p
   const created = await request.post("/api/study-sets", {
     data: { name: "", lang: "nb", text: NOTES },
   });
-  expect(created.status()).toBe(201);
+  expect(created.status()).toBe(202);
   const { id } = await created.json();
 
   const b = newUsername();
@@ -199,4 +199,136 @@ test("FR-4: a logged-out visitor opening /legg-til or a set is sent to log in", 
     await page.goto(address);
     await expect(page).toHaveURL(/\/logg-inn/);
   }
+});
+
+// Story 2.3: the making screen /lager/{id}.
+
+async function newSetViaApi(page: Page): Promise<string> {
+  startedAt = new Date().toISOString();
+  // Registering through the page's own request context also logs the browser in.
+  await createAccount(page.request, newUsername(), PASSWORD);
+  const created = await page.request.post("/api/study-sets", {
+    data: { name: "Cellebiologi", lang: "nb", text: NOTES },
+  });
+  expect(created.status()).toBe(202);
+  return (await created.json()).id;
+}
+
+// Set when each test starts, so the mocked wait counts from there.
+let startedAt = new Date().toISOString();
+
+function statusBody(id: string, status: "making" | "ready") {
+  return JSON.stringify({
+    id,
+    name: "Cellebiologi",
+    status,
+    ai_mode: false,
+    created_at: startedAt,
+  });
+}
+
+test("FR-15, NFR-9: the making screen shows the wait, passes axe, then opens the set by itself", async ({
+  page,
+}) => {
+  const id = await newSetViaApi(page);
+  let polls = 0;
+  await page.route(`**/api/study-sets/${id}/status`, (route) => {
+    polls += 1;
+    return route.fulfill({
+      contentType: "application/json",
+      body: statusBody(id, polls <= 2 ? "making" : "ready"),
+    });
+  });
+
+  await page.goto(`/lager/${id}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
+  await expect(page).toHaveTitle("Lager studiesettet – AI Study Buddy");
+  await expect(page.getByText("«Cellebiologi»")).toBeVisible();
+  await expect(page.getByText(/^Har ventet \d+:\d\d$/)).toBeVisible();
+  await expect(page.getByText("Vi lager kort og quiz fra setninger i notatene.")).toBeVisible();
+  await expect(page.getByText("Du kan gå fra siden.")).toBeVisible();
+  await expect(
+    page.getByText("Studiesettet dukker opp på hjemsiden når det er klart."),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Gå til hjem" })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 1280]) await checkLayout(page, width, "lager");
+
+  // The poll then answers `ready`: the set page opens by itself.
+  await expect(page).toHaveURL(new RegExp(`/studiesett/${id}$`), { timeout: 15_000 });
+  await expect(page.getByRole("heading", { level: 1, name: "Cellebiologi" })).toBeVisible();
+});
+
+test("FR-15: after 2:00 the long-wait line is added once, and a reload shows the same wait", async ({
+  page,
+}) => {
+  const id = await newSetViaApi(page);
+  await page.route(`**/api/study-sets/${id}/status`, (route) =>
+    route.fulfill({ contentType: "application/json", body: statusBody(id, "making") }),
+  );
+  await page.clock.install();
+  await page.goto(`/lager/${id}`);
+  await expect(page.getByText("Vi lager kort og quiz fra setninger i notatene.")).toBeVisible();
+  await expect(page.getByText("Det tar lengre tid enn vanlig.")).toHaveCount(0);
+  await page.clock.runFor(125_000);
+  await expect(
+    page.getByText("Det tar lengre tid enn vanlig. Du kan fortsatt gå fra siden."),
+  ).toHaveCount(1);
+  await expect(page.getByText("Har ventet 2:05")).toBeVisible();
+  await checkLayout(page, 360, "lager-lang-ventetid");
+
+  // A reload shows the same wait: it counts from the set's creation, not from the page load.
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
+  await page.clock.runFor(1000);
+  await expectNoAxeViolations(page);
+  await expect(page.getByText(/^Har ventet 2:\d\d$/)).toBeVisible();
+  await expect(page.getByText("Det tar lengre tid enn vanlig.")).toHaveCount(1);
+});
+
+test("FR-15: the set page of a set still being made sends the student to the making screen", async ({
+  page,
+}) => {
+  const id = await newSetViaApi(page);
+  await page.route(`**/api/study-sets/${id}/status`, (route) =>
+    route.fulfill({ contentType: "application/json", body: statusBody(id, "making") }),
+  );
+  await page.route(`**/api/study-sets/${id}`, (route) =>
+    route.fulfill({
+      status: 409,
+      contentType: "application/json",
+      body: JSON.stringify({ error: { code: "set_not_ready", field: null, params: null } }),
+    }),
+  );
+  await page.goto(`/studiesett/${id}`);
+  await expect(page).toHaveURL(new RegExp(`/lager/${id}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
+});
+
+test("FR-4, NFR-11: another student's making screen gives the not-found page", async ({
+  page,
+  request,
+}) => {
+  await createAccount(request, newUsername(), PASSWORD);
+  const created = await request.post("/api/study-sets", {
+    data: { name: "", lang: "nb", text: NOTES },
+  });
+  const { id } = await created.json();
+  await createAccount(page.request, newUsername(), PASSWORD);
+  await page.goto(`/lager/${id}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vi finner ikke denne siden.");
+  await expect(page.locator("body")).not.toContainText("Lager studiesettet");
+});
+
+test("FR-15: a repeated submit with the same key makes one set", async ({ page, request }) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  const body = { name: "Dobbel", lang: "nb", text: NOTES };
+  const headers = { "Idempotency-Key": "e2e-" + name };
+  const first = await page.request.post("/api/study-sets", { data: body, headers });
+  const second = await page.request.post("/api/study-sets", { data: body, headers });
+  expect(first.status()).toBe(202);
+  expect(second.status()).toBe(202);
+  expect((await second.json()).id).toBe((await first.json()).id);
 });

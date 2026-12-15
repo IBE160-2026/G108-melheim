@@ -271,23 +271,93 @@
         ],
         "summary": "Create Study Set",
         "operationId": "create_study_set_api_study_sets_post",
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateSetIn"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
-          "201": {
+          "202": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SetCreated"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/study-sets/{set_id}/status": {
+      "get": {
+        "tags": [
+          "study_sets"
+        ],
+        "summary": "Get Study Set Status",
+        "operationId": "get_study_set_status_api_study_sets__set_id__status_get",
+        "parameters": [
+          {
+            "name": "set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Set Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetStatus"
                 }
               }
             }
@@ -411,6 +481,7 @@
           "text_too_long",
           "name_too_long",
           "no_items",
+          "set_not_ready",
           "not_authenticated",
           "server_error"
         ],
@@ -676,6 +747,46 @@
           "items"
         ],
         "title": "SetDetail"
+      },
+      "SetStatus": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "making",
+              "ready"
+            ],
+            "title": "Status"
+          },
+          "ai_mode": {
+            "type": "boolean",
+            "title": "Ai Mode"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "ai_mode",
+          "created_at"
+        ],
+        "title": "SetStatus",
+        "description": "What the making screen polls (AD-5)."
       }
     }
   }

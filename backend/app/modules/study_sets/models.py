@@ -17,6 +17,9 @@ class StudySet(Base):
             "cause IN ('ai', 'no_key', 'ai_refused', 'timeout', 'no_usable_items', 'sample')",
             name="ck_study_sets_cause",
         ),
+        CheckConstraint("status IN ('making', 'ready')", name="ck_study_sets_status"),
+        # Several NULL keys are allowed on both databases, so a missing header means no dedup.
+        UniqueConstraint("owner_id", "idempotency_key", name="uq_study_sets_owner_key"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
@@ -26,7 +29,11 @@ class StudySet(Base):
     name: Mapped[str] = mapped_column(String(80))
     lang: Mapped[str] = mapped_column(String(2))
     # The closed AD-9 enum; set once by generation (no `item_count` column: items are counted).
-    cause: Mapped[str] = mapped_column(String(20))
+    # NULL while the set is `making`.
+    cause: Mapped[str | None] = mapped_column(String(20), default=None)
+    # `making` until the background job has saved the items, then `ready` (AD-5).
+    status: Mapped[str] = mapped_column(String(10), default="ready")
+    idempotency_key: Mapped[str | None] = mapped_column(String(100), default=None)
     seed: Mapped[str] = mapped_column(String(64))
     created_at: Mapped[datetime] = mapped_column(UtcDateTime)
 

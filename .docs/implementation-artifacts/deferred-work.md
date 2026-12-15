@@ -52,3 +52,15 @@
 - source_spec: `.docs/implementation-artifacts/spec-2-2-test-mode-rules-and-the-shared-checker.md`
   summary: In Story 2.4, add the sample PDFs (nb, nn, en) and the problem files (scanned, password-protected, damaged, too short) with their expected output or message (NFR-4).
   evidence: Story 2.2 has no PDF reader; only the three text samples are made here.
+
+## Deferred from: Story 2.3 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-2-3-make-the-set-in-the-background.md`
+  summary: A set whose job failed with an unexpected error stays `making` until the next backend start; consider a visible failed state or a retry, and a grace period before startup recovery.
+  evidence: Test-mode jobs are deterministic and the dry run passed, so this is rare; Story 4.1 (AI mode, fallback) and 2.6 (home list) are the places to decide it.
+- source_spec: `.docs/implementation-artifacts/spec-2-3-make-the-set-in-the-background.md`
+  summary: The list, completion and DELETE routes (Stories 2.6, 3.1, 2.6) must check `status == ready` (409 `set_not_ready`) and use owner-scoped repo functions; the job-only repo functions (`get_set_for_job`, `mark_ready`, ...) must never be called from a route.
+  evidence: Only the detail route exists in 2.3; no shared helper yet.
+- source_spec: `.docs/implementation-artifacts/spec-2-3-make-the-set-in-the-background.md`
+  summary: Add the AI-mode making text («Opptil 1:30 med KI») once the adapter exists.
+  evidence: `MakingScreen` already switches its line on `SetStatus.ai_mode`; the max-wait line belongs to Story 4.1.

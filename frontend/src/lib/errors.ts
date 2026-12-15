@@ -43,6 +43,7 @@ export const errorTexts: Record<ErrorCode, string> = {
   name_too_long: "Navnet er for langt. Bruk høyst 80 tegn.",
   no_items:
     "Vi klarte ikke å lage noen kort fra disse notatene. Bruk notater med hele setninger, ikke bare stikkord. Minst 800 ord gir best resultat.",
+  set_not_ready: "Studiesettet er ikke klart ennå. Vent litt, eller gå til hjem.",
   not_authenticated: "Du er logget ut. Logg inn for å fortsette.",
   server_error: `${crashPage.title} ${crashPage.body}`,
 };
