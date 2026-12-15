@@ -43,6 +43,10 @@ export const errorTexts: Record<ErrorCode, string> = {
   name_too_long: "Navnet er for langt. Bruk høyst 80 tegn.",
   no_items:
     "Vi klarte ikke å lage noen kort fra disse notatene. Bruk notater med hele setninger, ikke bare stikkord. Minst 800 ord gir best resultat.",
+  file_too_large:
+    "Filen er for stor. Grensen er 10 MB. Lagre PDF-en i mindre størrelse, eller del den opp.",
+  too_many_pages:
+    "PDF-en har for mange sider. Grensen er 30 sider. Del notatene opp i flere filer og last opp én om gangen.",
   set_not_ready: "Studiesettet er ikke klart ennå. Vent litt, eller gå til hjem.",
   not_authenticated: "Du er logget ut. Logg inn for å fortsette.",
   server_error: `${crashPage.title} ${crashPage.body}`,
@@ -60,6 +64,18 @@ export const emptyLogInText = "Skriv inn brukernavn og passord.";
 
 /** The last line of every add-notes error (EXPERIENCE.md, Upload errors). */
 export const nothingSavedText = "Ingenting er lagret.";
+
+/**
+ * A PDF that cannot be read (not a PDF, damaged, password-protected or without text).
+ * One text for now; Story 2.5 gives each case its own code and text.
+ */
+export const pdfUnusableLines = [
+  "Vi klarte ikke å bruke PDF-en.",
+  "Sjekk at den har tekst og ikke er låst med passord eller skadet.",
+] as const;
+
+/** No file chosen in the PDF tab; caught by the form, no request. */
+export const noFileLines = ["Du har ikke valgt en fil.", "Velg en PDF-fil først."] as const;
 
 /** 15001 -> «15 001» with a no-break space, so the number never splits over two lines. */
 export function formatCount(n: number): string {
@@ -85,6 +101,16 @@ export function notesErrorLines(
       ];
     case "name_too_long":
       return ["Navnet er for langt.", "Bruk høyst 80 tegn."];
+    case "file_too_large":
+      return [
+        "Filen er for stor. Grensen er 10 MB.",
+        "Lagre PDF-en i mindre størrelse, eller del den opp.",
+      ];
+    case "too_many_pages":
+      return [
+        `PDF-en har ${params?.n ?? 31} sider. Grensen er 30 sider.`,
+        "Del notatene opp i flere filer og last opp én om gangen.",
+      ];
     case "no_items":
       return [
         "Vi klarte ikke å lage noen kort fra disse notatene.",

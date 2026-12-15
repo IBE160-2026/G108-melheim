@@ -1,0 +1,70 @@
+/* segmented-tabs (DESIGN.md): a panel track with a 2 px line edge; the selected
+   segment is a coin block with an edge outline, so it has a shape and not only a colour. */
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+}
+
+.segment {
+  position: relative;
+  display: flex;
+}
+
+/* Visually hidden but still the focusable, native radio. */
+.radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.face {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  border: 2.5px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+  text-align: center;
+}
+
+.radio:checked + .face {
+  border-color: var(--color-edge);
+  background: var(--color-coin);
+  color: var(--color-bg);
+  font-weight: 800;
+}
+
+.radio:focus-visible + .face {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-gap);
+}

@@ -161,8 +161,8 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** CreateSetIn */
-        CreateSetIn: {
+        /** Body_create_study_set_api_study_sets_post */
+        Body_create_study_set_api_study_sets_post: {
             /**
              * Name
              * @default
@@ -179,6 +179,8 @@ export interface components {
              * @default
              */
             text: string;
+            /** File */
+            file?: string | null;
         };
         /**
          * ErrorCode
@@ -186,7 +188,7 @@ export interface components {
          *     the frontend's `src/lib/errors.ts`, or its type check fails).
          * @enum {string}
          */
-        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "set_not_ready" | "not_authenticated" | "server_error";
+        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "file_too_large" | "too_many_pages" | "set_not_ready" | "not_authenticated" | "server_error";
         /** ErrorDetail */
         ErrorDetail: {
             code: components["schemas"]["ErrorCode"];
@@ -572,9 +574,9 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
-                "application/json": components["schemas"]["CreateSetIn"];
+                "multipart/form-data": components["schemas"]["Body_create_study_set_api_study_sets_post"];
             };
         };
         responses: {

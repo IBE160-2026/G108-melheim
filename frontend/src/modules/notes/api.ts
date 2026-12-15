@@ -1,8 +1,10 @@
 import { apiFetch } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 
-export type CreateSetIn = components["schemas"]["CreateSetIn"];
-export type Lang = CreateSetIn["lang"];
+export type Lang = "nb" | "nn" | "en";
+
+/** What the add-notes form sends: the PDF if there is one, otherwise the pasted text. */
+export type NewSet = { name: string; lang: Lang; text: string; file: File | null };
 
 /** GET /api/mode: whether notes would be sent to an AI service (FR-8). */
 export function getMode(): Promise<components["schemas"]["Mode"]> {
@@ -10,16 +12,22 @@ export function getMode(): Promise<components["schemas"]["Mode"]> {
 }
 
 /**
- * POST /api/study-sets (FR-6, FR-15): checks the notes and answers `202 {id}` while the
- * set is made in the background. The same `Idempotency-Key` returns the same id (AD-5).
+ * POST /api/study-sets (FR-5, FR-6, FR-15): sends a multipart form, checks the notes and
+ * answers `202 {id}` while the set is made in the background. The same `Idempotency-Key`
+ * returns the same id (AD-5). The browser sets the multipart Content-Type itself.
  */
 export function createStudySet(
-  body: CreateSetIn,
+  set: NewSet,
   idempotencyKey: string,
 ): Promise<components["schemas"]["SetCreated"]> {
+  const form = new FormData();
+  form.set("name", set.name);
+  form.set("lang", set.lang);
+  if (set.file) form.set("file", set.file);
+  else form.set("text", set.text);
   return apiFetch("/study-sets", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "Idempotency-Key": idempotencyKey },
-    body: JSON.stringify(body),
+    headers: { "Idempotency-Key": idempotencyKey },
+    body: form,
   });
 }

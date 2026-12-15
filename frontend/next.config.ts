@@ -11,6 +11,9 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
   .filter(Boolean);
 
 const nextConfig: NextConfig = {
+  // The rewrite proxy cuts a request body at 10 MB by default. A PDF just over the limit must
+  // still reach the backend, which answers `file_too_large` itself (Story 2.4).
+  experimental: { proxyClientMaxBodySize: "15mb" },
   poweredByHeader: false,
   ...(allowedDevOrigins.length > 0 ? { allowedDevOrigins } : {}),
   async rewrites() {

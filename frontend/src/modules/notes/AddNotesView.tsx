@@ -10,8 +10,10 @@ import { AddNotesForm } from "./AddNotesForm";
 import {
   emptyValues,
   errorsFor,
+  fingerprint,
   firstErrorField,
   noErrors,
+  noFileErrors,
   type AddNotesErrors,
   type AddNotesValues,
 } from "./addNotesState";
@@ -23,6 +25,8 @@ export function AddNotesView() {
   const [values, setValues] = useState<AddNotesValues>(emptyValues);
   const [errors, setErrors] = useState<AddNotesErrors>(noErrors);
   const [busy, setBusy] = useState(false);
+  // The chosen PDF stays in state when the student switches to pasted text and back.
+  const [file, setFile] = useState<File | null>(null);
   const [aiMode, setAiMode] = useState<boolean | null>(null);
   // Counts answered errors, so focus moves again even when the same field fails twice.
   const [errorRound, setErrorRound] = useState(0);
@@ -30,6 +34,7 @@ export function AddNotesView() {
   const sending = useRef(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -46,22 +51,32 @@ export function AddNotesView() {
     if (errorRound === 0) return;
     const field = firstErrorField(errors);
     if (field === "name") nameRef.current?.focus();
+    if (field === "file") fileRef.current?.focus();
     if (field === "text") textRef.current?.focus();
   }, [errorRound, errors]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
+    if (values.mode === "pdf" && !file) {
+      // Nothing to send: say so here, no request (the server checks the rest).
+      setErrors(noFileErrors());
+      setErrorRound((round) => round + 1);
+      return;
+    }
     sending.current = true;
     setBusy(true);
     setErrors(noErrors);
     try {
       // One key per submission, kept until the set exists, so a reload and a new submit
       // cannot make a second set (FR-15).
-      const created = await createStudySet(
-        values,
-        currentKey(browserStorage(), JSON.stringify(values)),
-      );
+      const sent = {
+        name: values.name,
+        lang: values.lang,
+        text: values.text,
+        file: values.mode === "pdf" ? file : null,
+      };
+      const created = await createStudySet(sent, currentKey(browserStorage(), fingerprint(sent)));
       clearKey(browserStorage());
       // Stay busy while the browser moves on, so a double click makes no second set.
       router.push(`/lager/${created.id}`);
@@ -72,7 +87,7 @@ export function AddNotesView() {
         clearKey(browserStorage());
       }
       // The name and language stay; so does the text, so nothing has to be pasted again.
-      setErrors(errorsFor(error));
+      setErrors(errorsFor(error, values.mode));
       setErrorRound((round) => round + 1);
       sending.current = false;
       setBusy(false);
@@ -87,9 +102,12 @@ export function AddNotesView() {
         values={values}
         errors={errors}
         busy={busy}
+        file={file}
         aiMode={aiMode}
         nameRef={nameRef}
         textRef={textRef}
+        fileRef={fileRef}
+        onFile={setFile}
         onChange={(field, value) => setValues((current) => ({ ...current, [field]: value }))}
         onSubmit={handleSubmit}
       />

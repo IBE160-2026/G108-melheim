@@ -43,6 +43,8 @@ services:
     networks: [e2e]
     volumes:
       - ./.screenshots:/screenshots
+      # Sample PDFs and problem files for the upload tests (NFR-4).
+      - ./sample-notes:/sample-notes:ro
     depends_on:
       frontend:
         condition: service_healthy

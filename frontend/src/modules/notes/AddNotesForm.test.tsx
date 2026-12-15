@@ -3,14 +3,27 @@ import { describe, expect, it } from "vitest";
 import { ApiError } from "@/lib/api/client";
 import { describedBy, inputNamed, submitButton, tags, textById, textOf } from "@/test/markup";
 import { AddNotesForm, type AddNotesFormProps } from "./AddNotesForm";
-import { emptyValues, errorsFor, firstErrorField, noErrors, privacyTextFor } from "./addNotesState";
+import {
+  emptyValues,
+  errorsFor,
+  fingerprint,
+  firstErrorField,
+  formatFileSize,
+  noErrors,
+  noFileErrors,
+  privacyTextFor,
+} from "./addNotesState";
+
+const textValues = { ...emptyValues, mode: "text" } as const;
 
 const base: AddNotesFormProps = {
   values: emptyValues,
   errors: noErrors,
   busy: false,
+  file: null,
   aiMode: false,
   onChange: () => {},
+  onFile: () => {},
   onSubmit: () => {},
 };
 
@@ -20,7 +33,7 @@ function render(props: Partial<AddNotesFormProps> = {}): string {
 
 describe("add notes form", () => {
   it("FR-6, FR-7, FR-12: has the labelled name, language and text fields and the button", () => {
-    const html = render();
+    const html = render({ values: textValues });
     expect(textOf(html)).toContain("Navn på studiesettet");
     expect(textOf(html)).toContain("Språk i notatene");
     expect(textOf(html)).toContain("Notatene dine");
@@ -35,7 +48,7 @@ describe("add notes form", () => {
   });
 
   it("FR-6: the text area has its limits line and no live word counter", () => {
-    const html = render();
+    const html = render({ values: textValues });
     const area = tags(html, "textarea")[0];
     expect(area.name).toBe("text");
     const hintId = area["aria-describedby"];
@@ -69,7 +82,7 @@ describe("add notes form", () => {
     const errors = errorsFor(
       new ApiError(422, { code: "text_empty", field: "text", params: null }),
     );
-    const html = render({ errors });
+    const html = render({ errors, values: textValues });
     expect(firstErrorField(errors)).toBe("text");
     const area = tags(html, "textarea")[0];
     expect(area["aria-invalid"]).toBe("true");
@@ -78,6 +91,123 @@ describe("add notes form", () => {
       "Tekstfeltet er tomt.Lim inn notatene dine først.Ingenting er lagret.",
     );
     expect(inputNamed(html, "name")["aria-invalid"]).toBeUndefined();
+  });
+});
+
+describe("add notes: PDF and pasted text (Story 2.4)", () => {
+  it("FR-5, UX-DR21: a fieldset with the legend and two radios, PDF chosen by default", () => {
+    const html = render();
+    expect(html).toContain("<fieldset");
+    expect(html).toContain("Hvordan vil du legge til notatene?");
+    const radios = tags(html, "input").filter((attrs) => attrs.type === "radio");
+    expect(radios.map((r) => r.value)).toEqual(["pdf", "text"]);
+    expect(radios.map((r) => "checked" in r)).toEqual([true, false]);
+    expect(textOf(html)).toContain("PDFLim inn tekst");
+  });
+
+  it("FR-5, UX-DR22: the PDF tab shows the file picker, its limits line and the name hint", () => {
+    const html = render();
+    const picker = tags(html, "input").find((attrs) => attrs.type === "file");
+    expect(picker?.accept).toBe(".pdf");
+    expect(picker?.name).toBe("file");
+    expect(tags(html, "textarea")).toHaveLength(0);
+    expect(textById(html, picker!["aria-describedby"])).toBe(
+      "PDF med tekst, maks 30 sider og 10 MB.",
+    );
+    expect(textOf(html)).toContain("PDF: Tomt navn? Da bruker vi filnavnet.");
+    expect(textOf(html)).toContain("Velg fil");
+  });
+
+  it("FR-5: a chosen file shows its name and size and the «Bytt» button, but no page count", () => {
+    const file = new File([new Uint8Array(2_200_000)], "forelesning-3.pdf", {
+      type: "application/pdf",
+    });
+    const text = textOf(render({ file }));
+    expect(text).toContain("forelesning-3.pdf");
+    expect(text).toContain("2,1 MB");
+    expect(text).toContain("Bytt");
+    expect(text).not.toMatch(/sider\b.*sider/);
+    expect(text).not.toContain("1 side");
+  });
+
+  it("FR-6: switching to text keeps the name and the pasted text, and the privacy notice stays", () => {
+    const values = {
+      ...emptyValues,
+      name: "Mitt navn",
+      text: "Limt inn tekst.",
+      mode: "text",
+    } as const;
+    const text = render({ values });
+    expect(inputNamed(text, "name").value).toBe("Mitt navn");
+    expect(text).toContain("Limt inn tekst.");
+    expect(tags(text, "input").some((attrs) => attrs.type === "file")).toBe(false);
+    expect(textOf(text)).toContain("Tekst: Tomt navn?");
+    // The same text is still in the state when the student is back on the PDF tab.
+    const back = render({ values: { ...values, mode: "pdf" } });
+    expect(inputNamed(back, "name").value).toBe("Mitt navn");
+    for (const html of [text, back]) expect(textOf(html)).toContain("Før du laster opp");
+  });
+
+  it("FR-5: file_too_large and too_many_pages are shown under the picker with «Ingenting er lagret.»", () => {
+    const big = errorsFor(
+      new ApiError(413, { code: "file_too_large", field: "file", params: null }),
+      "pdf",
+    );
+    expect(big.file).toEqual([
+      "Filen er for stor. Grensen er 10 MB.",
+      "Lagre PDF-en i mindre størrelse, eller del den opp.",
+      "Ingenting er lagret.",
+    ]);
+    const pages = errorsFor(
+      new ApiError(422, { code: "too_many_pages", field: "file", params: { n: 41 } }),
+      "pdf",
+    );
+    expect(pages.file?.[0]).toBe("PDF-en har 41 sider. Grensen er 30 sider.");
+    expect(firstErrorField(pages)).toBe("file");
+    const html = render({ errors: pages });
+    const picker = tags(html, "input").find((attrs) => attrs.type === "file");
+    expect(picker?.["aria-invalid"]).toBe("true");
+    expect(picker?.["aria-describedby"]).toContain("-error");
+    expect(textOf(html)).toContain("Del notatene opp i flere filer");
+  });
+
+  it("FR-9: an unreadable PDF and a PDF without items are shown under the picker", () => {
+    const unusable = errorsFor(
+      new ApiError(422, { code: "invalid_input", field: "file", params: null }),
+      "pdf",
+    );
+    expect(unusable.file?.at(-1)).toBe("Ingenting er lagret.");
+    expect(
+      errorsFor(new ApiError(422, { code: "no_items", field: null, params: null }), "pdf").file,
+    ).not.toBeNull();
+    expect(
+      errorsFor(new ApiError(422, { code: "no_items", field: null, params: null }), "text").text,
+    ).not.toBeNull();
+  });
+
+  it("FR-9: no file chosen gives a message under the picker and no request", () => {
+    expect(noFileErrors().file).toEqual([
+      "Du har ikke valgt en fil.",
+      "Velg en PDF-fil først.",
+      "Ingenting er lagret.",
+    ]);
+  });
+
+  it("FR-15: the idempotency fingerprint covers the file as well as the text", () => {
+    const a = new File(["x"], "a.pdf", { lastModified: 1 });
+    const b = new File(["xy"], "a.pdf", { lastModified: 1 });
+    const base = { name: "", lang: "nb", text: "", file: a };
+    expect(fingerprint(base)).toBe(fingerprint({ ...base }));
+    expect(fingerprint(base)).not.toBe(fingerprint({ ...base, file: b }));
+    expect(fingerprint({ ...base, file: null, text: "ett" })).not.toBe(
+      fingerprint({ ...base, file: null, text: "to" }),
+    );
+  });
+
+  it("FR-5: file sizes use a decimal comma", () => {
+    expect(formatFileSize(2_200_000)).toBe("2,1 MB");
+    expect(formatFileSize(10_485_760)).toBe("10,0 MB");
+    expect(formatFileSize(340_000)).toBe("332 KB");
   });
 });
 
