@@ -3,16 +3,16 @@
 import { useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { UtilityButton } from "@/components/ui/UtilityButton";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, isNetworkError } from "@/lib/api/client";
 import { errorText, networkErrorText } from "@/lib/errors";
-import { isNetworkError } from "@/lib/api/client";
 import { deleteStudySet } from "./api";
 import { rememberDeletedName } from "./deletedName";
 import styles from "./StudySetPage.module.css";
 
 /** The dialog body (FR-29): the set, its notes and its cards go for good. */
 export function deleteBodyText(name: string, itemCount: number): string {
-  return `«${name}», notatene og de ${itemCount} kortene blir slettet for godt.`;
+  const cards = itemCount === 1 ? "kortet" : `de ${itemCount} kortene`;
+  return `«${name}», notatene og ${cards} blir slettet for godt.`;
 }
 
 type Props = {
@@ -45,6 +45,8 @@ export function DeleteSetControl({ id, name, itemCount, onDeleted }: Props) {
       await deleteStudySet(id);
     } catch (caught) {
       // Gone already (a second tab, a double press): the end result is the one wanted.
+      // 401: apiFetch is already sending the browser to the log-in page.
+      if (caught instanceof ApiError && caught.status === 401) return;
       if (!(caught instanceof ApiError && caught.code === "not_found")) {
         setError(
           isNetworkError(caught)

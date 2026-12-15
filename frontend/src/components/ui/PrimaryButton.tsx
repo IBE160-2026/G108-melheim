@@ -42,7 +42,7 @@ export function PrimaryButton({
     <button
       {...buttonProps}
       type={type}
-      className={`${styles.button} ${tone === "primary" ? "" : styles[tone]}`}
+      className={tone === "primary" ? styles.button : `${styles.button} ${styles[tone]}`}
       aria-disabled={busy ? true : undefined}
       onClick={handleClick}
     >

@@ -216,5 +216,7 @@ def delete_set(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> None:
     if study_set.status != "ready":
         raise AppError(ErrorCode.SET_NOT_READY, 409)
     if not repo.delete_set(db, owner_id, set_id):
+        # Gone since the check above (a second tab), or it went back to `making`.
+        db.rollback()
         raise AppError(ErrorCode.NOT_FOUND, 404)
     db.commit()

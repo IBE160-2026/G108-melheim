@@ -40,3 +40,10 @@ context:
 
 - 2026-12-15: dialog keeps Tab inside itself with a small key handler (Chromium lets Tab leave a native modal dialog for the browser UI).
 - 2026-12-15: home keeps its `<h1>Hjem</h1>` while loading, so focus after «Prøv igjen» in the shell has a target.
+- 2026-12-15: the list heading is always «Studiesettene dine»; the «· {n} studiesett. Nyeste først.» part shows on desktop only (as in the story), so a phone gets the shorter heading.
+
+## Code review (bmad-code-review, 4 parallel reviewers)
+
+Fixed: (1) «Avbryt» closed the dialog while «Slett» was running, so a set could be deleted after «Avbryt»; (2) the DELETE did not repeat `status = ready` in the statement (check then delete); (3) one ready row with NULL `cause` would make the whole list a 500; (4) the Tab trap missed focus on the dialog itself; (5) 401 on delete showed an error flash during the redirect; (6) «de 1 kortene» grammar; (7) `onDeleted` default hid wiring mistakes; (8) double import and a trailing space in the class name; (9) no test for a failed list load, and the double-click test could not fail (now counts DELETE requests); new tests for the first six.
+
+Deferred (not fixed, with reasons): a set stuck in `making` cannot be deleted (decided above, Story 4.1); no pagination on the list (demo scale); stale «er slettet» notice if navigation fails (rare); a guard for another open `<dialog>` (only one dialog type exists); Esc-while-busy covered by the new e2e only.

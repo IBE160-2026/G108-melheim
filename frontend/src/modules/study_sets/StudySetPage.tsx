@@ -26,11 +26,11 @@ export function itemCountText(n: number): string {
  */
 export function StudySetPage({
   detail,
-  onDeleted = () => {},
+  onDeleted,
 }: {
   detail: SetDetail;
   /** Called after «Slett studiesett» worked; the view sends the browser home. */
-  onDeleted?: () => void;
+  onDeleted: () => void;
 }) {
   return (
     <div className={styles.view}>

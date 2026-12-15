@@ -71,10 +71,13 @@ export function ConfirmDialog({
         const buttons = [...event.currentTarget.querySelectorAll<HTMLElement>("button")];
         const first = buttons[0];
         const last = buttons[buttons.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        const active = document.activeElement as HTMLElement | null;
+        const inside = active !== null && buttons.includes(active);
+        if (!inside || (event.shiftKey && active === first)) {
+          // Focus is on the dialog itself, or at the start going back.
           event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+          (event.shiftKey ? last : first).focus();
+        } else if (!event.shiftKey && active === last) {
           event.preventDefault();
           first.focus();
         }
@@ -101,7 +104,13 @@ export function ConfirmDialog({
           {error}
         </div>
         <div className={styles.buttons}>
-          <SecondaryButton data-safe="true" onClick={onCancel}>
+          <SecondaryButton
+            data-safe="true"
+            onClick={() => {
+              // Like Esc: no cancel while the action runs, so a set is never deleted after «Avbryt».
+              if (!busy) onCancel();
+            }}
+          >
             {cancelLabel}
           </SecondaryButton>
           <DangerButton busy={busy} busyLabel={confirmBusyLabel} onClick={onConfirm}>

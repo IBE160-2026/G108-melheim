@@ -158,8 +158,13 @@ test("FR-29, NFR-9, NFR-11: delete a set from its page with the dialog, keyboard
 
   // Confirm: a double click still deletes once.
   await open.click();
+  let deleteRequests = 0;
+  page.on("request", (r) => {
+    if (r.method() === "DELETE") deleteRequests += 1;
+  });
   await dialog.getByRole("button", { name: "Slett", exact: true }).dblclick();
   await expect(page).toHaveURL(/\/$/);
+  expect(deleteRequests).toBe(1);
   const notice = page.getByRole("status").filter({ hasText: "er slettet." });
   await expect(notice).toHaveText("«Notater som skal bort» er slettet.");
   await expect(notice).toBeFocused();
@@ -231,4 +236,53 @@ test("NFR-11: a server error on delete shows a message in the dialog and keeps t
   await expect(dialog).toBeVisible();
   await expect(page).toHaveURL(new RegExp(`/studiesett/${id}$`));
   await expectNoAxeViolations(page);
+});
+
+test("NFR-11: if the list cannot be loaded, home shows a message and «Prøv igjen» loads it", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await makeSet(page, "Kommer tilbake");
+  await page.route("**/api/study-sets", (route) =>
+    route.request().method() === "GET"
+      ? route.fulfill({
+          status: 500,
+          json: { error: { code: "server_error", field: null, params: null } },
+        })
+      : route.fallback(),
+  );
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Noe gikk galt hos oss.");
+  await expectNoAxeViolations(page);
+  await page.unroute("**/api/study-sets");
+  await page.getByRole("button", { name: "Prøv igjen" }).click();
+  await expect(page.getByRole("heading", { level: 3, name: "Kommer tilbake" })).toBeVisible();
+});
+
+test("NFR-11: «Avbryt» and Esc do nothing while the delete runs", async ({ page, request }) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  const id = await makeSet(page, "Treg sletting");
+  await page.goto(`/studiesett/${id}`);
+  let release: () => void = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(`**/api/study-sets/${id}`, async (route) => {
+    if (route.request().method() !== "DELETE") return route.fallback();
+    await held;
+    return route.fallback();
+  });
+  await page.getByRole("button", { name: "Slett studiesett" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Slett", exact: true }).click();
+  await expect(dialog.getByRole("button", { name: "Sletter …" })).toBeVisible();
+  await dialog.getByRole("button", { name: "Avbryt" }).click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  release();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByText("«Treg sletting» er slettet.")).toBeVisible();
 });

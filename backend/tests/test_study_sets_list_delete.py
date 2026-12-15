@@ -108,3 +108,29 @@ def test_fr29_a_set_in_making_cannot_be_deleted(two_students: TwoStudents, engin
     assert response.status_code == 409
     assert response.json()["error"]["code"] == "set_not_ready"
     assert counts(engine)[0] == 1
+
+
+def test_fr29_the_delete_statement_itself_skips_a_set_in_making(
+    two_students: TwoStudents, engine
+) -> None:
+    """The status check is part of the DELETE, so a set that flips back cannot be removed."""
+    from app.modules.study_sets import repo
+
+    owner = owner_id_of(engine, "student_a")
+    set_id = insert_making(engine, owner)
+    with sessionmaker(bind=engine)() as db:
+        assert repo.delete_set(db, owner, set_id) is False
+        db.rollback()
+    assert counts(engine)[0] == 1
+
+
+def test_fr28_a_ready_set_without_a_cause_is_not_listed(two_students: TwoStudents, engine) -> None:
+    """A damaged row must not turn the whole home list into a 500."""
+    set_id = make(two_students.a.client, "Skadet")
+    make(two_students.a.client, "Hel")
+    with sessionmaker(bind=engine)() as db:
+        db.get(StudySet, uuid.UUID(set_id)).cause = None
+        db.commit()
+    response = two_students.a.client.get("/api/study-sets")
+    assert response.status_code == 200
+    assert [r["name"] for r in response.json()] == ["Hel"]

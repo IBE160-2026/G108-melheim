@@ -40,17 +40,24 @@ def list_ready(db: Session, owner_id: uuid.UUID) -> list[tuple[StudySet, int]]:
     stmt = (
         select(StudySet, func.coalesce(counts.c.n, 0))
         .outerjoin(counts, counts.c.set_id == StudySet.id)
-        .where(StudySet.owner_id == owner_id, StudySet.status == "ready")
+        .where(
+            StudySet.owner_id == owner_id,
+            StudySet.status == "ready",
+            StudySet.cause.is_not(None),
+        )
         .order_by(StudySet.created_at.desc(), StudySet.id)
     )
     return [(row[0], int(row[1])) for row in db.execute(stmt)]
 
 
 def delete_set(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> bool:
-    """Delete the student's own set; its items and note pages go with it (ON DELETE CASCADE).
-    False if there was no such set for this student."""
+    """Delete the student's own `ready` set; its items and note pages go with it (ON DELETE
+    CASCADE). The status is part of the statement, so a set still in `making` is never removed
+    from under the background job. False if no such set matched."""
     result = db.execute(
-        delete(StudySet).where(StudySet.id == set_id, StudySet.owner_id == owner_id)
+        delete(StudySet).where(
+            StudySet.id == set_id, StudySet.owner_id == owner_id, StudySet.status == "ready"
+        )
     )
     return result.rowcount == 1
 

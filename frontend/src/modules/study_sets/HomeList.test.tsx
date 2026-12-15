@@ -97,6 +97,10 @@ describe("deleted name through sessionStorage (FR-29)", () => {
     expect(deletedText("x")).toBe("«x» er slettet.");
   });
 
+  it("the dialog body says «kortet» for a set with one card", () => {
+    expect(deleteBodyText("Kort", 1)).toBe("«Kort», notatene og kortet blir slettet for godt.");
+  });
+
   it("the dialog body names the set and the card count", () => {
     expect(deleteBodyText("Cellebiologi", 15)).toBe(
       "«Cellebiologi», notatene og de 15 kortene blir slettet for godt.",
