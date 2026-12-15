@@ -98,6 +98,10 @@ describe("the quiz end screen (FR-24, FR-25, UX-DR30)", () => {
     expect(host.textContent).toContain("4 dager på rad");
     expect(host.textContent).toContain("+1");
     expect(host.textContent).toContain("Kom tilbake i morgen for dag 5.");
+    // The badge pops 150 ms after the XP tile.
+    expect(
+      host.querySelector<HTMLElement>("span[style*='animation-delay']")?.style.animationDelay,
+    ).toBe("150ms");
   });
 
   it("a second quiz the same day shows the streak but no «+1»", async () => {

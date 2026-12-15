@@ -154,6 +154,13 @@ describe("flashcard round end screen with progress", () => {
     expect(host.textContent).not.toContain("+1");
   });
 
+  it("the badge has no delay on a round (it pops on its own)", async () => {
+    vi.mocked(getProgress).mockResolvedValue(progress({ streak: 1, today_counted: true }));
+    await show(true);
+    const badge = host.querySelector<HTMLElement>("span[style*='animation-delay']");
+    expect(badge?.style.animationDelay).toBe("0ms");
+  });
+
   it("without progress the screen still shows", async () => {
     vi.mocked(getProgress).mockRejectedValue(new Error("down"));
     await show(true);

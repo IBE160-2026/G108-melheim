@@ -1,10 +1,5 @@
 import type { Progress } from "./api";
 
-/** «dag» is not used: the streak always reads «dager på rad», as in the texts of the UX spec. */
-export function streakText(streak: number): string {
-  return `${streak} dager på rad`;
-}
-
 /**
  * The one status line under the checkpoint flag on home (UX-DR11). `{n+1}` is display
  * arithmetic on the streak the server sent; the browser never works out a streak itself (AD-2).

@@ -113,7 +113,7 @@ shows the correct answer and the quote from your notes, and «Neste spørsmål»
 «Quiz fullført!», your score («7 av 10»), the XP earned (10 XP per right answer) and your total XP.
 «Ta quizen igjen» starts a new attempt at question 1 and gives XP again, but per study set only the
 first 3 quizzes each day give XP (the fourth shows «+0 XP» and says why). If the connection is lost,
-«Prøv igjen» sends the same answers and never gives XP twice. 
+«Prøv igjen» sends the same answers and never gives XP twice.
 
 Home shows your XP, your streak («dager på rad») and whether today counts. A day counts when you
 finish at least one quiz or flashcard round that day (Norwegian time); the streak is the number of

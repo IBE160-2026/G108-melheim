@@ -95,11 +95,12 @@ def test_fr27_two_quizzes_on_monday_count_once(
 
 
 def test_fr26_a_quiz_counts_on_the_day_it_is_completed_not_the_day_after(
-    two_students: TwoStudents, fake_clock: FakeClock
+    two_students: TwoStudents, engine: Engine, fake_clock: FakeClock
 ) -> None:
     a = two_students.a
     set_id = make(a.client, "Biologi")
-    complete(a, set_id, fake_clock, at(2026, 12, 14, 22, 59))  # Mon 23:59
+    fake_clock.set(at(2026, 12, 14, 22, 59))  # Mon 23:59 Oslo
+    assert a.client.post(url(set_id), json=quiz(given=answers(engine, set_id))).status_code == 200
     result = progress(a, fake_clock, at(2026, 12, 14, 23, 1))  # Tue 00:01
     assert result["streak"] == 1
     assert result["today_counted"] is False  # Tuesday has not counted yet
