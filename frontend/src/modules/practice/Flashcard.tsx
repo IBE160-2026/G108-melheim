@@ -65,33 +65,39 @@ export function Flashcard({
 
   return (
     <>
-      <button
-        ref={frontRef}
-        type="button"
-        className={styles.front}
-        aria-labelledby={questionId}
-        aria-describedby={`${progressId} ${hintId}`}
-        onClick={onTurn}
-      >
-        <span className={styles.corner} aria-hidden="true">
-          <span className={styles.setName}>{setName}</span>
-          <span className={styles.number}>{number}</span>
-        </span>
-        <span id={questionId} className={styles.question} lang={lang}>
-          {question}
-        </span>
-        <span className={styles.hint} aria-hidden="true">
-          <span className={styles.turn}>
-            <TurnIcon size={22} />
-            Snu kortet
+      {/* The decoration is a sibling layer over the button (pointer events pass through), so the
+          button's visible text is only the question and its name matches it (WCAG 2.5.3). */}
+      <div className={styles.frontWrap}>
+        <button
+          ref={frontRef}
+          type="button"
+          className={styles.front}
+          aria-labelledby={questionId}
+          aria-describedby={`${progressId} ${hintId}`}
+          onClick={onTurn}
+        >
+          <span id={questionId} className={styles.question} lang={lang}>
+            {question}
           </span>
-          <span className={styles.press}>Trykk på kortet</span>
-          <span className={styles.pressHover}>
-            Trykk på kortet eller <kbd className={styles.key}>Space</kbd>
-          </span>
-          <span className={styles.later}>Neste kommer når du har sett svaret.</span>
-        </span>
-      </button>
+        </button>
+        <div className={styles.decor} aria-hidden="true">
+          <div className={styles.corner}>
+            <span className={styles.setName}>{setName}</span>
+            <span className={styles.number}>{number}</span>
+          </div>
+          <div className={styles.hint}>
+            <span className={styles.turn}>
+              <TurnIcon size={22} />
+              Snu kortet
+            </span>
+            <span className={styles.press}>Trykk på kortet</span>
+            <span className={styles.pressHover}>
+              Trykk på kortet eller <kbd className={styles.key}>Space</kbd>
+            </span>
+            <span className={styles.later}>Neste kommer når du har sett svaret.</span>
+          </div>
+        </div>
+      </div>
       {/* What a screen reader hears after the name: the progress, then «Snu kortet». */}
       <span id={progressId} hidden>
         {progress}
