@@ -44,7 +44,7 @@ export function Logo({ size = 32, style }: { size?: number; style?: CSSPropertie
         stroke="var(--color-edge)"
         strokeWidth="2.5"
       />
-      <circle cx="27" cy="27" r="3.6" fill="none" stroke="var(--color-edge)" strokeWidth="1.8" />
+      <circle cx="27" cy="27" r="3.6" fill="none" stroke="var(--color-edge)" strokeWidth="2.2" />
     </svg>
   );
 }

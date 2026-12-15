@@ -1,5 +1,6 @@
-/* Start page. Phone first: one column with a 20 px margin; a centred column
-   of at most 640 px from tablet up; header across 1200 px on desktop. */
+/* Start page. Phone first: one column with a 20 px margin. The main column
+   stops growing at 640 px and is centred (tablet and up, by max-width); the
+   header spans up to 1200 px. */
 .page {
   display: flex;
   flex-direction: column;
@@ -89,11 +90,8 @@
   .header {
     display: flex;
     align-items: center;
+    /* 84 px: the desktop top bar height from DESIGN.md (no token). */
     min-height: 5.25rem;
-  }
-
-  .main {
-    padding-top: var(--space-12);
   }
 
   .title {

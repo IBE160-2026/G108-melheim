@@ -12,7 +12,7 @@ export function CoinIcon({ size = 20 }: IconProps) {
   return (
     <svg {...common} width={size} height={size}>
       <circle r="10.5" fill="var(--color-coin)" stroke="var(--color-edge)" strokeWidth="2.5" />
-      <circle r="5.5" fill="none" stroke="var(--color-edge)" strokeWidth="2" />
+      <circle r="5.5" fill="none" stroke="var(--color-edge)" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -52,14 +52,14 @@ export function FlagIcon({ size = 20 }: IconProps) {
         d="M-6 -10.5 H8 L4.5 -5 L8 0.5 H-6 Z"
         fill="var(--color-mint)"
         stroke="var(--color-edge)"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinejoin="round"
       />
       <path
         d="M-2.2 -5 L0.3 -2.6 L4.4 -7.4"
         fill="none"
         stroke="var(--color-edge)"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

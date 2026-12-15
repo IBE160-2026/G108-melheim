@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CoinIcon, FlagIcon, FlameIcon } from "@/components/ui/icons";
+import { CoinIcon, FlagIcon, FlameIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import styles from "./page.module.css";
 
