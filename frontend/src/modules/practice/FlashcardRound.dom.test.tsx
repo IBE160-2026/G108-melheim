@@ -25,6 +25,7 @@ vi.mock("@/modules/study_sets/api", () => ({
 
 function detail(count = 2): SetDetail {
   const items = Array.from({ length: count }, (_, i) => ({
+    id: `item-${i + 1}`,
     position: i + 1,
     question: `Spørsmål ${i + 1}?`,
     options: ["A", `Svar ${i + 1}`, "B"],

@@ -4,16 +4,18 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { causeLabels } from "@/components/ui/generation-label/labels";
 import type { SetDetail } from "@/modules/study_sets/api";
-import { completeRound } from "./api";
+import { completeQuiz, completeRound } from "./api";
+import { ApiError } from "@/lib/api/client";
 import { FlashcardRound } from "./FlashcardRound";
 import { QuizRound } from "./QuizRound";
 
-vi.mock("./api", () => ({ completeRound: vi.fn() }));
+vi.mock("./api", () => ({ completeRound: vi.fn(), completeQuiz: vi.fn() }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 function detail(count = 3, cause: SetDetail["cause"] = "no_key"): SetDetail {
   const items = Array.from({ length: count }, (_, i) => ({
+    id: `item-${i + 1}`,
     position: i + 1,
     question: `Spørsmål ${i + 1}?`,
     // The right answer is option B (index 1) on every question.
@@ -70,9 +72,20 @@ function click(el: HTMLElement) {
   act(() => el.click());
 }
 
-function quiz(onFinished = vi.fn(), onLeave = vi.fn(), d = detail()) {
-  render(<QuizRound detail={d} onFinished={onFinished} onLeave={onLeave} />);
-  return { onFinished, onLeave };
+const RESULT = { kind: "quiz", correct: 1, total: 2, xp_earned: 10, first_today: true } as const;
+
+function quiz(onDone = vi.fn(), onLeave = vi.fn(), d = detail(), onRetake = vi.fn()) {
+  const onGone = vi.fn();
+  render(
+    <QuizRound detail={d} onDone={onDone} onGone={onGone} onLeave={onLeave} onRetake={onRetake} />,
+  );
+  return { onDone, onLeave, onGone, onRetake };
+}
+
+async function flush() {
+  await act(async () => {
+    await Promise.resolve();
+  });
 }
 
 describe("a question (FR-23, UX-DR26)", () => {
@@ -191,16 +204,78 @@ describe("the answered level track (UX-DR26)", () => {
 });
 
 describe("the last question and leaving", () => {
-  it("the last question reads «Se resultatet» and sends every pick once, even on a double click", () => {
-    const { onFinished } = quiz(vi.fn(), vi.fn(), detail(2));
+  beforeEach(() => vi.mocked(completeQuiz).mockReset());
+
+  it("«Se resultatet» sends the picks once, even on a double click, and hands on the result", async () => {
+    vi.mocked(completeQuiz).mockResolvedValue(RESULT);
+    const { onDone } = quiz(vi.fn(), vi.fn(), detail(2));
     click(options()[0]);
     click(button("Neste spørsmål")!);
     click(options()[1]);
     const done = button("Se resultatet")!;
     click(done);
     click(done);
-    expect(onFinished).toHaveBeenCalledTimes(1);
-    expect(onFinished).toHaveBeenCalledWith([0, 1]);
+    await flush();
+    expect(completeQuiz).toHaveBeenCalledTimes(1);
+    const [setId, attemptId, answers] = vi.mocked(completeQuiz).mock.calls[0];
+    expect(setId).toBe("set-1");
+    expect(attemptId).toMatch(/^[0-9a-f-]{36}$/);
+    expect(answers).toEqual([
+      { item_id: "item-1", picked_index: 0 },
+      { item_id: "item-2", picked_index: 1 },
+    ]);
+    expect(onDone).toHaveBeenCalledWith(RESULT);
+  });
+
+  it("a lost connection keeps the answers, shows the alert and «Prøv igjen» resends the same attempt", async () => {
+    vi.mocked(completeQuiz).mockRejectedValueOnce(
+      new ApiError(0, { code: "server_error", field: null, params: null }),
+    );
+    vi.mocked(completeQuiz).mockResolvedValueOnce(RESULT);
+    const { onDone } = quiz(vi.fn(), vi.fn(), detail(1));
+    click(options()[2]);
+    click(button("Se resultatet")!);
+    await flush();
+    const alert = host.querySelector('[role="alert"]')!;
+    expect(alert.textContent).toBe("Fikk ikke kontakt med nettstedet. Sjekk nettet og prøv igjen.");
+    expect(document.activeElement?.textContent).toBe("Prøv igjen");
+    expect(onDone).not.toHaveBeenCalled();
+    click(button("Prøv igjen")!);
+    await flush();
+    expect(completeQuiz).toHaveBeenCalledTimes(2);
+    const [first, second] = vi.mocked(completeQuiz).mock.calls;
+    expect(second[1]).toBe(first[1]);
+    expect(second[2]).toEqual(first[2]);
+    expect(onDone).toHaveBeenCalledWith(RESULT);
+  });
+
+  it("answers_mismatch shows the text and «Ta quizen igjen», not «Prøv igjen»", async () => {
+    vi.mocked(completeQuiz).mockRejectedValueOnce(
+      new ApiError(400, { code: "answers_mismatch", field: null, params: null }),
+    );
+    const { onRetake } = quiz(vi.fn(), vi.fn(), detail(1));
+    click(options()[0]);
+    click(button("Se resultatet")!);
+    await flush();
+    expect(host.querySelector('[role="alert"]')?.textContent).toBe(
+      "Vi fikk ikke med alle svarene dine. Ta quizen på nytt fra spørsmål 1.",
+    );
+    expect(button("Prøv igjen")).toBeUndefined();
+    expect(button("Se resultatet")).toBeUndefined();
+    expect(document.activeElement?.textContent).toBe("Ta quizen igjen");
+    click(button("Ta quizen igjen")!);
+    expect(onRetake).toHaveBeenCalledTimes(1);
+  });
+
+  it("the close button does nothing while the result is on its way", async () => {
+    let release: (value: typeof RESULT) => void = () => {};
+    vi.mocked(completeQuiz).mockReturnValueOnce(new Promise((resolve) => (release = resolve)));
+    quiz(vi.fn(), vi.fn(), detail(1));
+    click(options()[0]);
+    click(button("Se resultatet")!);
+    click(host.querySelector<HTMLElement>('button[aria-label="Avslutt runden"]')!);
+    expect(document.querySelector("dialog")).toBeNull();
+    await act(async () => release(RESULT));
   });
 
   it("✕ opens the quiz leave dialog with focus on «Fortsett»; «Avslutt» leaves", () => {
@@ -233,11 +308,23 @@ describe("one set, two views (FR-20)", () => {
 
   it("the quiz renders a test-mode and an AI set with the same components; only the label differs", () => {
     const noKey = withoutLabel(
-      <QuizRound detail={detail(3, "no_key")} onFinished={() => {}} onLeave={() => {}} />,
+      <QuizRound
+        detail={detail(3, "no_key")}
+        onDone={() => {}}
+        onGone={() => {}}
+        onLeave={() => {}}
+        onRetake={() => {}}
+      />,
       "no_key",
     );
     const ai = withoutLabel(
-      <QuizRound detail={detail(3, "ai")} onFinished={() => {}} onLeave={() => {}} />,
+      <QuizRound
+        detail={detail(3, "ai")}
+        onDone={() => {}}
+        onGone={() => {}}
+        onLeave={() => {}}
+        onRetake={() => {}}
+      />,
       "ai",
     );
     expect(noKey.labelText).not.toBe(ai.labelText);

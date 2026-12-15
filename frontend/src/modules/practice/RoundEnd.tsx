@@ -6,7 +6,7 @@ import { LevelTrack } from "./LevelTrack";
 import styles from "./RoundEnd.module.css";
 
 /** Static confetti around the header (DESIGN.md `reward`): shapes in game colours, no motion. */
-function Confetti() {
+export function Confetti({ className }: { className?: string }) {
   const pieces = [
     { x: 8, y: 14, kind: "square", color: "mint", turn: 20 },
     { x: 88, y: 8, kind: "bar", color: "flame", turn: -30 },
@@ -18,7 +18,7 @@ function Confetti() {
     { x: 66, y: 6, kind: "bar", color: "mint", turn: 15 },
   ] as const;
   return (
-    <div className={styles.confetti} aria-hidden="true">
+    <div className={`${styles.confetti} ${className ?? ""}`.trim()} aria-hidden="true">
       {pieces.map((p) => (
         <span
           key={`${p.x}-${p.y}`}

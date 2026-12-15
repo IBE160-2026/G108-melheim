@@ -14,3 +14,22 @@ export function completeRound(setId: string, attemptId: string): Promise<Complet
     body: JSON.stringify({ attempt_id: attemptId, kind: "round" }),
   });
 }
+
+export type QuizAnswer = components["schemas"]["AnswerIn"];
+
+/**
+ * The quiz completion (FR-24): one answer per item in set order. The server scores them and
+ * sets the XP; a repeat with the same `attemptId` returns the stored result, so a retry after a
+ * lost connection never gives XP twice.
+ */
+export function completeQuiz(
+  setId: string,
+  attemptId: string,
+  answers: QuizAnswer[],
+): Promise<CompletionResult> {
+  return apiFetch(`/study-sets/${encodeURIComponent(setId)}/completions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ attempt_id: attemptId, kind: "quiz", answers }),
+  });
+}

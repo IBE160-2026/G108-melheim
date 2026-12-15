@@ -69,3 +69,20 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.alert {
+  color: var(--color-rose);
+  font-size: var(--type-meta-size);
+  font-weight: 600;
+  line-height: var(--type-meta-line);
+}
+
+/* Empty, it stays in the accessibility tree (a live region must exist before its text) but
+   takes no room. */
+.alert:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -24,6 +24,7 @@ import {
 
 function detail(overrides: Partial<SetDetail> = {}): SetDetail {
   const items = [1, 2, 3].map((n) => ({
+    id: `item-${n}`,
     position: n,
     question: `Spørsmål ${n}?`,
     options: ["Feil A", `Svar ${n}`, "Feil B", "Feil C"],
