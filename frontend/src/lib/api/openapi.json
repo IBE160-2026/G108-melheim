@@ -776,6 +776,25 @@
         ],
         "title": "CompletionResult"
       },
+      "DayOut": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "counted": {
+            "type": "boolean",
+            "title": "Counted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "counted"
+        ],
+        "title": "DayOut"
+      },
       "ErrorCode": {
         "type": "string",
         "enum": [
@@ -979,11 +998,29 @@
           "total_xp": {
             "type": "integer",
             "title": "Total Xp"
+          },
+          "streak": {
+            "type": "integer",
+            "title": "Streak"
+          },
+          "today_counted": {
+            "type": "boolean",
+            "title": "Today Counted"
+          },
+          "last_7_days": {
+            "items": {
+              "$ref": "#/components/schemas/DayOut"
+            },
+            "type": "array",
+            "title": "Last 7 Days"
           }
         },
         "type": "object",
         "required": [
-          "total_xp"
+          "total_xp",
+          "streak",
+          "today_counted",
+          "last_7_days"
         ],
         "title": "Progress"
       },

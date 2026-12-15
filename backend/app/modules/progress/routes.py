@@ -1,5 +1,6 @@
 """HTTP routes of the progress slice: GET /api/progress."""
 
+from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
@@ -14,9 +15,17 @@ from app.modules.progress import service
 router = APIRouter(prefix="/api/progress", tags=["progress"])
 
 
+class DayOut(BaseModel):
+    day: date
+    counted: bool
+
+
 class Progress(BaseModel):
-    # Streak fields are added in Story 3.4.
     total_xp: int
+    streak: int
+    today_counted: bool
+    # The last seven Oslo days, oldest first, today last.
+    last_7_days: list[DayOut]
 
 
 @router.get("")
@@ -24,4 +33,10 @@ def get_progress(
     user: Annotated[User, Depends(current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> Progress:
-    return Progress(total_xp=service.get_progress(db, user.id).total_xp)
+    progress = service.get_progress(db, user.id)
+    return Progress(
+        total_xp=progress.total_xp,
+        streak=progress.streak,
+        today_counted=progress.today_counted,
+        last_7_days=[DayOut(day=d.day, counted=d.counted) for d in progress.last_7_days],
+    )

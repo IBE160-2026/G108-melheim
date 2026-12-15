@@ -258,6 +258,16 @@ export interface components {
             /** First Today */
             first_today: boolean;
         };
+        /** DayOut */
+        DayOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Counted */
+            counted: boolean;
+        };
         /**
          * ErrorCode
          * @description Every error code the API can return. Add new codes here (and a text in
@@ -336,6 +346,12 @@ export interface components {
         Progress: {
             /** Total Xp */
             total_xp: number;
+            /** Streak */
+            streak: number;
+            /** Today Counted */
+            today_counted: boolean;
+            /** Last 7 Days */
+            last_7_days: components["schemas"]["DayOut"][];
         };
         /** RegisterIn */
         RegisterIn: {

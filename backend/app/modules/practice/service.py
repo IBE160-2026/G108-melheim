@@ -5,6 +5,7 @@ Practice calls study_sets and identity, never progress.
 
 import uuid
 from dataclasses import dataclass
+from datetime import date
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -70,6 +71,11 @@ def _stored(
 def total_xp(db: Session, owner_id: uuid.UUID) -> int:
     """The student's XP: the sum over their completions, never a stored counter (FR-25)."""
     return repo.sum_xp(db, owner_id)
+
+
+def counting_days(db: Session, owner_id: uuid.UUID) -> set[date]:
+    """The student's counting days (FR-26), read from the completions, never stored."""
+    return repo.counting_days(db, owner_id)
 
 
 def _score(items: list[Item], answers: list[tuple[str, int]] | None) -> int:
