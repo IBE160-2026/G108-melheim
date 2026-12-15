@@ -2,8 +2,9 @@
 title: 'Story 3.3: Quiz result and XP'
 type: 'feature'
 created: '2026-12-15'
-status: 'draft'
+status: 'in-progress'
 route: 'dispatch'
+baseline_commit: '7d286796fc56b7cee939ca38d531d07b3823fb04'
 review_loop_iteration: 0
 context:
   - '{project-root}/.docs/implementation-artifacts/epic-3-context.md'
