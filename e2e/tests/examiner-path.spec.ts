@@ -31,7 +31,7 @@ async function checkScreen(page: Page, shot: string) {
 }
 
 /** Answer every quiz question through the page (the first `right` correctly) and finish. */
-async function takeQuiz(page: Page, right: "all" | number) {
+async function takeQuiz(page: Page, right: "all" | number, shot?: string) {
   const options = page.getByRole("group").getByRole("button");
   const heading = page.locator("main h2");
   await expect(heading).toContainText("Spørsmål 1 av");
@@ -41,7 +41,11 @@ async function takeQuiz(page: Page, right: "all" | number) {
   for (let i = 0; i < total; i += 1) {
     await expect(heading).toContainText(`Spørsmål ${i + 1} av ${total}`);
     // The page hides the right option until a pick, so ask the set for it.
-    await options.nth(i < correct ? await rightIndex(page) : await wrongIndex(page)).click();
+    const item = await currentItem(page);
+    const pick = i < correct ? item.correct_index : (item.correct_index + 1) % item.options.length;
+    await options.nth(pick).click();
+    // The answered state (locked options, «Riktig» or «Feil», the quote) gets axe once.
+    if (shot && i === 0) await checkScreen(page, shot);
     await page
       .getByRole("button", { name: i === total - 1 ? "Se resultatet" : "Neste spørsmål" })
       .click();
@@ -55,21 +59,16 @@ async function takeQuiz(page: Page, right: "all" | number) {
 type Item = { question: string; options: string[]; correct_index: number };
 async function currentItem(page: Page): Promise<Item> {
   const id = /\/studiesett\/([0-9a-f-]{36})\//.exec(page.url())?.[1];
+  if (!id) throw new Error("No set id in the URL");
   const detail = (await (await page.request.get(`/api/study-sets/${id}`)).json()) as {
     items: Item[];
   };
   const text = (await page.locator("main h2[tabindex='-1']").first().textContent()) ?? "";
-  const item = detail.items.find((it) => text.includes(it.question));
-  if (!item) throw new Error("The shown question is not in the set");
-  return item;
+  const matches = detail.items.filter((it) => text.includes(it.question));
+  if (matches.length !== 1)
+    throw new Error(`Expected one matching question, got ${matches.length}`);
+  return matches[0];
 }
-async function rightIndex(page: Page) {
-  return (await currentItem(page)).correct_index;
-}
-async function wrongIndex(page: Page) {
-  return ((await currentItem(page)).correct_index + 1) % 3;
-}
-
 test("UJ-1, FR-1, FR-6, FR-13, FR-21, NFR-1: sign up, paste notes, get a set, do a flashcard round", async ({
   page,
 }) => {
@@ -103,14 +102,33 @@ test("UJ-1, FR-1, FR-6, FR-13, FR-21, NFR-1: sign up, paste notes, get a set, do
   await page.getByLabel("Notatene dine").fill(NOTES);
   await page.getByLabel(/Navn på studiesettet/).fill("x".repeat(81));
   await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Navnet er for langt.")).toBeVisible();
   await expect(page.getByText("Noe gikk galt")).toHaveCount(0);
   await expect(page).toHaveURL(/\/legg-til$/);
   await checkScreen(page, "uj1-legg-til-langt-navn");
 
+  // The README sample PDF: switch to the PDF tab (name is kept) and upload it.
   await page.getByLabel(/Navn på studiesettet/).fill("Fornybar energi");
+  await page.getByRole("radio", { name: "PDF" }).check();
+  await page.getByLabel("PDF-fil").setInputFiles("/sample-notes/notat-nb.pdf");
+  await expect(page.getByText("notat-nb.pdf")).toBeVisible();
+
+  // Test mode is too quick to see the making screen, so the first two status polls say
+  // «making» (the real response with the status changed) and the screen gets its axe check.
+  let polls = 0;
+  await page.route("**/api/study-sets/*/status", async (route) => {
+    polls += 1;
+    const response = await route.fetch();
+    if (polls > 2) return route.fulfill({ response });
+    const body = (await response.json()) as Record<string, unknown>;
+    return route.fulfill({ response, json: { ...body, status: "making" } });
+  });
   await page.getByRole("button", { name: "Lag studiesett" }).click();
-  // The making screen may be too quick to see in test mode; the set page always follows.
-  await expect(page).toHaveURL(/\/studiesett\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Gå til hjem" })).toBeVisible();
+  await checkScreen(page, "uj1-lager");
+  await expect(page).toHaveURL(/\/studiesett\/[0-9a-f-]{36}$/, { timeout: 20_000 });
+  await page.unroute("**/api/study-sets/*/status");
   await expect(page.getByRole("heading", { level: 1, name: "Fornybar energi" })).toBeVisible();
   await expect(page.getByText("Laget uten KI (testmodus).")).toBeVisible();
   await expect(page.getByText(/^\d+ kort · \d+\. \w+ 20\d\d$/)).toBeVisible();
@@ -162,15 +180,16 @@ test("UJ-2, FR-23, FR-24, FR-25, FR-26, FR-29: take a quiz, see result and XP, s
   await expect(page.getByRole("dialog", { name: "Avslutte runden?" })).toBeVisible();
   await checkScreen(page, "uj2-avslutt-dialog");
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
   await page.reload();
   await expect(page.locator("main h2")).toContainText("Spørsmål 1 av");
   await page.goBack();
   await expect(page.getByText("Noe gikk galt")).toHaveCount(0);
-  await expect(page).toHaveURL(new RegExp(setUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  await expect(page).toHaveURL(setUrl);
   await page.getByRole("link", { name: /Start quiz/ }).click();
 
-  // The whole quiz: all but the last answer right. One answer is checked with axe on screen.
-  const { total } = await takeQuiz(page, "all");
+  // The whole quiz with every answer right; the first answered state gets an axe check.
+  const { total } = await takeQuiz(page, "all", "uj2-riktig");
   const xp = total * 10;
   await expect(page.getByText(`${total} av ${total}`, { exact: true })).toBeVisible();
   await expect(page.getByText(`+${xp} XP`, { exact: true })).toBeVisible();
@@ -200,13 +219,13 @@ test("UJ-2, FR-23, FR-24, FR-25, FR-26, FR-29: take a quiz, see result and XP, s
 
   // Addresses that do not exist give the not-found page with a way home, also for a set
   // that was just deleted (NFR-11).
-  for (const address of ["/finnes-ikke", setUrl.replace(/^https?:\/\/[^/]+/, "")]) {
+  for (const [n, address] of ["/finnes-ikke", setUrl.replace(/^https?:\/\/[^/]+/, "")].entries()) {
     await page.goto(address);
     await expect(
       page.getByRole("heading", { level: 1, name: "Vi finner ikke denne siden." }),
     ).toBeVisible();
     await expect(page.getByRole("link", { name: "Til hjem" })).toBeVisible();
-    await checkScreen(page, "uj2-ikke-funnet");
+    await checkScreen(page, `uj2-ikke-funnet-${n}`);
   }
 });
 
@@ -229,14 +248,14 @@ test("UJ-3, FR-3, FR-24, NFR-1: log in as the test user and complete a quiz", as
 
   // The quiz on the sample set. It adds one completion for the test user and changes no set.
   await card.getByRole("link", { name: /^Quiz/ }).click();
-  const { total } = await takeQuiz(page, 3);
+  const { total } = await takeQuiz(page, 3, "uj3-feil-svar");
   await expect(page.getByText(`3 av ${total}`, { exact: true })).toBeVisible();
   await expect(page.getByText("+30 XP", { exact: true })).toBeVisible();
   await checkScreen(page, "uj3-resultat");
 
   await page.getByRole("link", { name: "Til hjem" }).click();
   await expect(page.getByRole("complementary", { name: "Din fremgang" })).toContainText(
-    /\d+ XP\. 1 dag på rad\./,
+    /\d+ XP\. \d+ dag(er)? på rad\./,
   );
   await expect(card).toHaveCount(1);
 });

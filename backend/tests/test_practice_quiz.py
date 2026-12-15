@@ -43,7 +43,7 @@ def quiz(attempt: str | None = None, given: list[dict] | None = None) -> dict:
 
 
 def test_fr24_quiz_is_scored_on_the_server_and_gives_ten_xp_per_right_answer(
-    two_students: TwoStudents, engine: Engine
+    two_students: TwoStudents, engine: Engine, fake_clock: FakeClock
 ) -> None:
     client = two_students.a.client
     set_id = make(client, "Biologi")

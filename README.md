@@ -18,13 +18,14 @@ then made by simple rules instead of an AI model.
 
 ## Quick path for the examiner
 
-1. Install Docker Desktop and git (see Prerequisites), then run `git clone`, `cd G108-melheim` and
-   `docker compose up --build` (see "Start the site"). The first build takes a few minutes.
+1. Install Docker Desktop and git (see Prerequisites), then follow "Start the site" below (`git clone`, `cd G108-melheim`, `docker compose up --build`). The first build takes a few minutes.
 2. When `docker compose ps` shows `db`, `backend` and `frontend` as `(healthy)`, open
    <http://localhost:3000> and log in as `testbruker` / `testpassord`.
 3. Home shows the ready-made set «Eksempel: fornybar energi i Norge». Press «Quiz», answer every
    question, press «Se resultatet»: you see your score, XP and streak. «Til hjem» shows the progress.
-4. Run the tests with the commands in "Run the tests". No AI key, paid account or help is needed.
+4. Run the tests with the commands in "Run the tests" (the e2e image is about 1 GB on the first run). No AI key, paid account or help is needed.
+
+The quiz on the test user adds XP and a counted day to that account only; use your own account for experiments.
 
 <img src=".docs/images/study-set-phone.png" alt="A study set page on a phone, made in test mode: the set name, the label «Laget uten KI (testmodus).», the number of cards and the buttons for a flashcard round and a quiz" width="240">
 
