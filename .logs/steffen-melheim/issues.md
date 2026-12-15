@@ -61,3 +61,6 @@
 - [ ] 2026-12-15 [story-1-1-start-med-docker-compose](989-2026-12-15-04-06-06-story-1-1-start-med-docker-compose.md) — kjør README fra en ren maskin (NFR-1) og fyll inn resultatet i `.docs/testing/manual-test-log.md`
 - [ ] 2026-12-15 [story-1-1-start-med-docker-compose](989-2026-12-15-04-06-06-story-1-1-start-med-docker-compose.md) — gi HTTP 403/413/429 egne feilkoder når auth (1.3/1.4) og opplasting (2.4) lager slike svar
 - [ ] 2026-12-15 [story-1-2-stilet-startside-og-tilgjengelighet](988-2026-12-15-04-18-32-story-1-2-stilet-startside-og-tilgjengelighet.md) — tastaturtest av startsiden og 360 px-sjekk på ekte mobil (og 200 % zoom), fyll inn radene i `.docs/testing/manual-test-log.md`
+- [ ] 2026-12-15 [story-1-3-registrering](987-2026-12-15-04-37-45-story-1-3-registrering.md) — tastaturtest av `/registrer` og sjekk på ekte mobil og ved 200 % zoom, fyll inn radene i `.docs/testing/manual-test-log.md`
+- [ ] 2026-12-15 [story-1-3-registrering](987-2026-12-15-04-37-45-story-1-3-registrering.md) — teksten for `password_too_long` («Æ, ø og å teller som to») stemmer ikke for é eller emoji; ta det med i gjennomlesingen av teksten (M6)
+- [ ] 2026-12-15 [story-1-3-registrering](987-2026-12-15-04-37-45-story-1-3-registrering.md) — story 1.4: innloggingen må NFC-normalisere passordet (`normalize_password`) før `bcrypt.checkpw`
