@@ -1,0 +1,52 @@
+"""Tables owned by the study_sets slice (AD-3). Created only by Alembic."""
+
+import uuid
+from datetime import datetime
+
+from sqlalchemy import CheckConstraint, ForeignKey, String, Text, UniqueConstraint, Uuid
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.core.db import Base, UtcDateTime
+
+
+class StudySet(Base):
+    __tablename__ = "study_sets"
+    __table_args__ = (
+        CheckConstraint("lang IN ('nb', 'nn', 'en')", name="ck_study_sets_lang"),
+        CheckConstraint(
+            "cause IN ('ai', 'no_key', 'ai_refused', 'timeout', 'no_usable_items', 'sample')",
+            name="ck_study_sets_cause",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    name: Mapped[str] = mapped_column(String(80))
+    lang: Mapped[str] = mapped_column(String(2))
+    # The closed AD-9 enum; set once by generation (no `item_count` column: items are counted).
+    cause: Mapped[str] = mapped_column(String(20))
+    seed: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+
+class Item(Base):
+    __tablename__ = "items"
+    __table_args__ = (
+        UniqueConstraint("set_id", "position", name="uq_items_set_position"),
+        CheckConstraint("correct_index IN (0, 1, 2)", name="ck_items_correct_index"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    set_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("study_sets.id", ondelete="CASCADE"), index=True
+    )
+    position: Mapped[int]
+    question: Mapped[str] = mapped_column(Text)
+    option_0: Mapped[str] = mapped_column(Text)
+    option_1: Mapped[str] = mapped_column(Text)
+    option_2: Mapped[str] = mapped_column(Text)
+    correct_index: Mapped[int]
+    quote: Mapped[str] = mapped_column(Text)
+    page_no: Mapped[int | None] = mapped_column(default=None)

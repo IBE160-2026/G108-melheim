@@ -263,10 +263,139 @@
           }
         }
       }
+    },
+    "/api/study-sets": {
+      "post": {
+        "tags": [
+          "study_sets"
+        ],
+        "summary": "Create Study Set",
+        "operationId": "create_study_set_api_study_sets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSetIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetCreated"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/study-sets/{set_id}": {
+      "get": {
+        "tags": [
+          "study_sets"
+        ],
+        "summary": "Get Study Set",
+        "operationId": "get_study_set_api_study_sets__set_id__get",
+        "parameters": [
+          {
+            "name": "set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Set Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CreateSetIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "nb",
+              "nn",
+              "en"
+            ],
+            "title": "Lang",
+            "default": "nb"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "CreateSetIn"
+      },
       "ErrorCode": {
         "type": "string",
         "enum": [
@@ -278,6 +407,10 @@
           "passwords_differ",
           "invalid_credentials",
           "not_found",
+          "text_empty",
+          "text_too_long",
+          "name_too_long",
+          "no_items",
           "not_authenticated",
           "server_error"
         ],
@@ -346,6 +479,54 @@
           "status"
         ],
         "title": "Health"
+      },
+      "ItemOut": {
+        "properties": {
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "correct_index": {
+            "type": "integer",
+            "title": "Correct Index"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          },
+          "page_no": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page No"
+          }
+        },
+        "type": "object",
+        "required": [
+          "position",
+          "question",
+          "options",
+          "correct_index",
+          "quote",
+          "page_no"
+        ],
+        "title": "ItemOut"
       },
       "LoginIn": {
         "properties": {
@@ -420,6 +601,81 @@
           "confirm_password"
         ],
         "title": "RegisterIn"
+      },
+      "SetCreated": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "SetCreated"
+      },
+      "SetDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "nb",
+              "nn",
+              "en"
+            ],
+            "title": "Lang"
+          },
+          "cause": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "no_key",
+              "ai_refused",
+              "timeout",
+              "no_usable_items",
+              "sample"
+            ],
+            "title": "Cause"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "lang",
+          "cause",
+          "created_at",
+          "item_count",
+          "items"
+        ],
+        "title": "SetDetail"
       }
     }
   }
