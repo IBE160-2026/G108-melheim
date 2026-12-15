@@ -131,14 +131,35 @@ describe("tokens.css", () => {
   });
 
   it("UX-DR7, NFR-8: no CSS min-width on html or body", () => {
+    // Each piece before a `{` is a selector list (or an @media line), and the
+    // text up to the next `{` or `}` is that rule's body. Splitting this way
+    // checks every rule, also rules inside @media blocks.
     for (const css of [tokensCss, globalCss]) {
-      for (const rule of css.matchAll(/(^|\})\s*([^{}]*)\{([^}]*)\}/g)) {
-        const selectors = rule[2].split(",").map((s) => s.trim());
+      const parts = css.split("{");
+      let checked = 0;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const selectors = parts[i]
+          .split("}")
+          .pop()!
+          .split(",")
+          .map((s) => s.trim());
+        const body = parts[i + 1].split("}")[0];
         if (selectors.some((s) => s === "html" || s === "body")) {
-          expect(rule[3]).not.toMatch(/min-width/);
+          checked++;
+          expect(body).not.toMatch(/min-width/);
         }
       }
+      if (css === globalCss) expect(checked).toBe(2);
     }
+  });
+
+  it("UX-DR58: motion is switched off under prefers-reduced-motion", () => {
+    const block = globalCss.match(
+      /@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\}\s*\}/,
+    );
+    expect(block).not.toBeNull();
+    expect(block![1]).toMatch(/animation-duration:\s*0\.01ms !important/);
+    expect(block![1]).toMatch(/transition-duration:\s*0\.01ms !important/);
   });
 
   it("UX-DR58: the global focus ring is 3 px `focus` with a 4 px gap on :focus-visible", () => {
