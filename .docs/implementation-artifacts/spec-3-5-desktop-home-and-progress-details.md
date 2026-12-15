@@ -2,7 +2,7 @@
 title: 'Story 3.5: Desktop home and progress details'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 baseline_commit: '0c0bf04'
 context:
@@ -41,6 +41,24 @@ context:
 - [x] HudPods on add notes, making, study set, round, quiz; numbers in the delete dialog
 - [x] Vitest, e2e + axe + screenshots `3-5-*` at 360, 800, 1024, 1280, 1440
 - [x] Docs and manual-test rows
+
+## Review Triage Log
+
+Four parallel reviewers (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor).
+
+| Finding | Verdict | Handling |
+|---|---|---|
+| Phone status line lost its `.status` typography when the long desktop copy exists | real bug | Fixed: the line keeps `status` and adds `phoneOnly` |
+| Strip key built from label+text; a bad or missing weekday would print «undefined» | low | Fixed: index key and `?? ""` guards in `stripDays` |
+| `.main:only-child` full-width fallback breaks if a sibling is added | low | Fixed: explicit `mainFull` class when there is no HUD |
+| Making page pods wired through `MakingView` had no test | medium | Fixed: e2e test with a mocked «making» status |
+| `daysText` in `HudPods` duplicates `streakText` | low | Kept: `ui` must not import from a module; comment now says so |
+| `aside` nested in `main` could fail axe | false | axe passes at all widths in e2e |
+| Pods read before the page heading | low | Kept: logged in deferred-work |
+| No Vitest for round and quiz pods, end screens and 200 % zoom | low | Kept: e2e covers the pods and end screens; zoom is a manual row |
+| Exact pixel widths in e2e (360, 792, 48, 130) | low | Kept: they are the AC numbers; a token change should fail them |
+| Long-wait fix is tolerant, not fully deterministic | low | Kept: the regex covers 14 s of drift; logged |
+| Inconsistent server data (streak above 0, no counted day) | false | Server derives both from the same rows |
 
 ## Verification
 
