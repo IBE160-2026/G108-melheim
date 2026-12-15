@@ -40,6 +40,8 @@ class SetStatus(BaseModel):
     name: str
     status: Literal["making", "ready"]
     ai_mode: bool
+    # Start of the wait, so a reload shows the same «Har ventet» time.
+    created_at: datetime
 
 
 class ItemOut(BaseModel):
@@ -103,6 +105,7 @@ def get_study_set_status(
         name=study_set.name,
         status=study_set.status,  # type: ignore[arg-type]
         ai_mode=ai_mode_on(settings),
+        created_at=study_set.created_at,
     )
 
 

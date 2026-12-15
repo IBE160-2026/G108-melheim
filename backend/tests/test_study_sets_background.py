@@ -65,7 +65,8 @@ def test_fr15_create_answers_202_and_the_set_is_ready_after_the_job(two_students
     assert response.status_code == 202
     set_id = response.json()["id"]
     status = client.get(f"/api/study-sets/{set_id}/status").json()
-    assert status == {"id": set_id, "name": status["name"], "status": "ready", "ai_mode": False}
+    assert set(status) == {"id", "name", "status", "ai_mode", "created_at"}
+    assert status["status"] == "ready" and status["ai_mode"] is False
     detail = client.get(f"/api/study-sets/{set_id}").json()
     assert detail["item_count"] >= 3 and detail["cause"] == "no_key"
 
@@ -195,13 +196,23 @@ def test_fr15_the_app_recovers_making_sets_when_it_starts(app, engine, monkeypat
         assert second.get(f"/api/study-sets/{set_id}/status").json()["status"] == "ready"
 
 
-def test_fr15_a_key_in_settings_changes_the_recovery_cause_not_test_mode(
-    two_students, monkeypatch
-) -> None:
+def test_fr15_a_key_in_settings_does_not_change_test_mode(two_students, monkeypatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-v1-fake")
     get_settings.cache_clear()
-    set_id = post(two_students.a.client).json()["id"]
-    assert two_students.a.client.get(f"/api/study-sets/{set_id}").json()["cause"] == "no_key"
+    try:
+        set_id = post(two_students.a.client).json()["id"]
+        detail = two_students.a.client.get(f"/api/study-sets/{set_id}").json()
+        assert detail["cause"] == "no_key"
+    finally:
+        get_settings.cache_clear()
+
+
+def test_nfr11_a_replayed_key_still_validates_the_body(two_students) -> None:
+    client = two_students.a.client
+    post(client, key="same")
+    response = post(client, key="same", text="")
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "text_empty"
 
 
 def test_nfr11_a_set_removed_mid_job_saves_nothing_and_does_not_crash(
@@ -228,15 +239,29 @@ def test_nfr11_a_set_that_is_not_there_is_ignored(engine) -> None:
     service.finish_set(factory_for(engine), uuid.uuid4())
 
 
-def test_nfr11_a_job_that_fails_removes_the_set_and_logs(two_students, engine, monkeypatch, caplog):
+def test_nfr11_a_job_that_fails_keeps_the_set_for_startup_recovery(
+    two_students, engine, monkeypatch, caplog
+) -> None:
     owner = owner_id_of(engine, "student_a")
     set_id = insert_making(engine, owner)
+    real_make = generation.make_items
 
     def boom(*args, **kwargs):
         raise RuntimeError("generator broke")
 
     monkeypatch.setattr(generation, "make_items", boom)
-    service.finish_set(factory_for(engine), set_id)
+    service.finish_set(factory_for(engine), set_id)  # must not raise
     assert "the background job failed" in caplog.text
+    with factory_for(engine)() as db:
+        assert db.get(StudySet, set_id).status == "making"
+    monkeypatch.setattr(generation, "make_items", real_make)
+    service.recover_making(factory_for(engine), key_is_set=False)
+    assert two_students.a.client.get(f"/api/study-sets/{set_id}").status_code == 200
+
+
+def test_nfr11_a_job_that_finds_no_items_removes_the_set(two_students, engine) -> None:
+    owner = owner_id_of(engine, "student_a")
+    set_id = insert_making(engine, owner, text="stikkord en to tre")
+    service.finish_set(factory_for(engine), set_id)
     with factory_for(engine)() as db:
         assert db.get(StudySet, set_id) is None

@@ -33,7 +33,9 @@ describe("making screen", () => {
 
   it("FR-15: after 2:00 the long-wait line is in the polite live region", () => {
     const html = render({ longWait: true, seconds: 121 });
-    const live = html.match(/<div role="status" aria-live="polite">([\s\S]*?)<\/div>/);
+    const live = html.match(
+      /<div role="status" aria-live="polite" aria-atomic="true">([\s\S]*?)<\/div>/,
+    );
     expect(textOf(live?.[1] ?? "")).toBe(
       "Det tar lengre tid enn vanlig. Du kan fortsatt gå fra siden.",
     );

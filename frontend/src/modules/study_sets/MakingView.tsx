@@ -31,14 +31,28 @@ export function MakingView() {
   // Counts retries, so the effect starts again after «Prøv igjen».
   const [attempt, setAttempt] = useState(0);
 
+  // Set from the first status answer, so the wait counts from the set's creation.
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+
   useEffect(() => {
-    return startWaitClock({ onSecond: setSeconds, onLongWait: () => setLongWait(true) });
-  }, []);
+    if (startedAt === null) return;
+    return startWaitClock({ onSecond: setSeconds, onLongWait: () => setLongWait(true), startedAt });
+  }, [startedAt]);
 
   useEffect(() => {
     return startPolling({
       fetchStatus: () => getSetStatus(id),
-      onStatus: (status) => setState({ kind: "making", name: status.name, aiMode: status.ai_mode }),
+      onStatus: (status) => {
+        setStartedAt((current) => current ?? Date.parse(status.created_at));
+        // Same name and mode: keep the state, so the screen does not re-render every poll.
+        setState((current) =>
+          current.kind === "making" &&
+          current.name === status.name &&
+          current.aiMode === status.ai_mode
+            ? current
+            : { kind: "making", name: status.name, aiMode: status.ai_mode },
+        );
+      },
       // No «ready» announcement: the new page's title and <h1> say where the student is.
       onReady: () => router.replace(`/studiesett/${id}`),
       onError: (error) => {

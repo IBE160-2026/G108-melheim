@@ -19,13 +19,22 @@ function newKey(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
 }
 
-/** The stored key, or a new one that is stored first. Never throws. */
-export function currentKey(storage: KeyStorage | null): string {
+/**
+ * The stored key, or a new one that is stored first. Never throws.
+ *
+ * `fingerprint` describes what is sent (name, language, text). The key is stored together
+ * with it, so the same notes after a lost response reuse the key, while changed notes get a
+ * new key and never return the old set.
+ */
+export function currentKey(storage: KeyStorage | null, fingerprint = ""): string {
   try {
     const stored = storage?.getItem(IDEMPOTENCY_STORAGE_KEY);
-    if (stored) return stored;
+    if (stored) {
+      const sep = stored.indexOf("|");
+      if (sep > 0 && stored.slice(sep + 1) === fingerprint) return stored.slice(0, sep);
+    }
     const key = newKey();
-    storage?.setItem(IDEMPOTENCY_STORAGE_KEY, key);
+    storage?.setItem(IDEMPOTENCY_STORAGE_KEY, `${key}|${fingerprint}`);
     return key;
   } catch {
     // Storage blocked (private mode): the key then lives only for this submit.
@@ -49,4 +58,9 @@ export function browserStorage(): KeyStorage | null {
   } catch {
     return null;
   }
+}
+
+/** An answered 4xx saved nothing, so the key is forgotten; a lost answer or a 5xx keeps it. */
+export function shouldClearKey(status: number): boolean {
+  return status >= 400 && status < 500;
 }

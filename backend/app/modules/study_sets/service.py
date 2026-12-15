@@ -71,12 +71,13 @@ def create_from_text(
     fails or no item can be made. The caller schedules `finish_set` for a new set.
     """
     key = _clean_key(idempotency_key)
+    # Checks first, so a replayed key never skips validation of what was sent.
+    checked = notes.check_pasted(name, text)
     if key is not None:
         existing = repo.get_set_by_key(db, owner_id, key)
         if existing is not None:
             return existing, False
 
-    checked = notes.check_pasted(name, text)
     pages = [notes.PageText(page_no=None, text=checked.text)]
     seed = generation.seed_for(pages)
     # The dry run: if it finds nothing, the student hears it now, on add notes.
@@ -127,8 +128,8 @@ def finish_set(
 
     Given only the set id; opens its own session. Items, status and cause are saved
     in one transaction. If the set is gone by then, nothing is saved. Never raises:
-    an unexpected failure is logged and the half-made set is removed, so no student
-    waits on a set that can never finish.
+    an unexpected failure is logged and the set stays `making` for startup recovery.
+    A set for which no item can be made is removed (the dry run makes that very rare).
     """
     with factory() as db:
         try:
@@ -148,14 +149,10 @@ def finish_set(
             repo.add_items(db, _item_rows(set_id, result))
             db.commit()
         except Exception:
+            # Leave the set `making`: a transient error must not delete the student's
+            # notes, and startup recovery finishes it at the next start (AD-5).
             db.rollback()
             logger.exception("Study set %s: the background job failed", set_id)
-            try:
-                repo.delete_set_for_job(db, set_id)
-                db.commit()
-            except Exception:
-                db.rollback()
-                logger.exception("Study set %s: could not remove the failed set", set_id)
 
 
 def recover_making(factory: sessionmaker[Session], key_is_set: bool) -> int:

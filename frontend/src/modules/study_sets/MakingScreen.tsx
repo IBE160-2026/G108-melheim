@@ -31,7 +31,6 @@ export type MakingScreenProps = {
 export function MakingScreen({ name, seconds, longWait, aiMode }: MakingScreenProps) {
   return (
     <div className={styles.view}>
-      <title>Lager studiesettet – AI Study Buddy</title>
       <div className={styles.head}>
         <Deck />
         <h1 className={styles.title}>{makingTexts.title}</h1>
@@ -48,7 +47,7 @@ export function MakingScreen({ name, seconds, longWait, aiMode }: MakingScreenPr
       <div>
         <p className={styles.mode}>{aiMode ? makingTexts.ai : makingTexts.test}</p>
         {/* Always in the page, so the one long-wait line is announced when it is added. */}
-        <div role="status" aria-live="polite">
+        <div role="status" aria-live="polite" aria-atomic="true">
           {longWait ? <p className={styles.long}>{makingTexts.longWait}</p> : null}
         </div>
       </div>

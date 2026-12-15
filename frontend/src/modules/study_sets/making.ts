@@ -22,6 +22,9 @@ export function formatWaited(totalSeconds: number): string {
   return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+/** A lost connection or a 5xx (for example a restart) is waited out this many polls in a row. */
+export const MAX_FAILED_POLLS = 5;
+
 export type PollOptions = {
   fetchStatus: () => Promise<SetStatus>;
   /** Every answer that says `making`, for example to show the set name. */
@@ -45,6 +48,7 @@ export function startPolling({
 }: PollOptions): () => void {
   let stopped = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let failedInARow = 0;
 
   async function poll() {
     try {
@@ -55,12 +59,15 @@ export function startPolling({
         onReady(status);
         return;
       }
+      failedInARow = 0;
       onStatus(status);
     } catch (error) {
       if (stopped) return;
-      // 401 is already sending the browser to log in; everything else but a lost
-      // connection ends the wait.
-      if (!isNetworkError(error)) {
+      // 401 is already sending the browser to log in. A lost connection or a 5xx is waited
+      // out (a few times in a row); everything else, such as not found, ends the wait.
+      failedInARow += 1;
+      const transient = isNetworkError(error) || (error instanceof ApiError && error.status >= 500);
+      if (!transient || failedInARow >= MAX_FAILED_POLLS) {
         stopped = true;
         if (!(error instanceof ApiError && error.status === 401)) onError(error);
         return;
@@ -80,14 +87,22 @@ export type WaitClockOptions = {
   onSecond: (seconds: number) => void;
   /** Called once, when the wait reaches `LONG_WAIT_SECONDS`. */
   onLongWait: () => void;
+  /** Start of the wait in ms since 1970; default now. */
+  startedAt?: number;
 };
 
-/** Count the seconds waited, each second, from now. Returns `stop`. */
-export function startWaitClock({ onSecond, onLongWait }: WaitClockOptions): () => void {
-  const started = Date.now();
+/**
+ * Count the seconds waited, each second, from `startedAt` (milliseconds; the set's creation
+ * time, so a reload shows the same wait). Returns `stop`.
+ */
+export function startWaitClock({
+  onSecond,
+  onLongWait,
+  startedAt = Date.now(),
+}: WaitClockOptions): () => void {
+  const started = Math.min(startedAt, Date.now());
   let told = false;
-  onSecond(0);
-  const timer = setInterval(() => {
+  const tick = () => {
     // From the clock, not a counter, so a background tab that slept still shows the truth.
     const seconds = Math.floor((Date.now() - started) / 1000);
     onSecond(seconds);
@@ -95,6 +110,8 @@ export function startWaitClock({ onSecond, onLongWait }: WaitClockOptions): () =
       told = true;
       onLongWait();
     }
-  }, 1000);
+  };
+  tick();
+  const timer = setInterval(tick, 1000);
   return () => clearInterval(timer);
 }

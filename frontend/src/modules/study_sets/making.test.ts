@@ -3,7 +3,13 @@ import { ApiError } from "@/lib/api/client";
 import type { SetStatus } from "./api";
 import { formatWaited, LONG_WAIT_SECONDS, startPolling, startWaitClock } from "./making";
 
-const making: SetStatus = { id: "s1", name: "Cellebiologi", status: "making", ai_mode: false };
+const making: SetStatus = {
+  id: "s1",
+  name: "Cellebiologi",
+  status: "making",
+  ai_mode: false,
+  created_at: "2026-12-15T10:00:00Z",
+};
 const ready: SetStatus = { ...making, status: "ready" };
 
 beforeEach(() => vi.useFakeTimers());
@@ -35,6 +41,36 @@ describe("making screen timing", () => {
     const count = seconds.length;
     vi.advanceTimersByTime(5000);
     expect(seconds.length).toBe(count);
+  });
+
+  it("FR-15: a reload counts from the set's creation, so the wait is the same", () => {
+    const seconds: number[] = [];
+    const onLongWait = vi.fn();
+    // The set was created 130 s ago: the clock starts at 2:10 and the long-wait line is due.
+    startWaitClock({
+      onSecond: (s) => seconds.push(s),
+      onLongWait,
+      startedAt: Date.now() - 130_000,
+    });
+    expect(seconds[0]).toBe(130);
+    expect(onLongWait).toHaveBeenCalledTimes(1);
+  });
+
+  it("NFR-11: a 5xx is waited out a few times, then ends the wait", async () => {
+    const onError = vi.fn();
+    startPolling({
+      fetchStatus: async () => {
+        throw new ApiError(502, { code: "server_error" });
+      },
+      onStatus: vi.fn(),
+      onReady: vi.fn(),
+      onError,
+      intervalMs: 1000,
+    });
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(onError).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(onError).toHaveBeenCalledTimes(1);
   });
 
   it("FR-15: polling goes from making to ready and stops", async () => {

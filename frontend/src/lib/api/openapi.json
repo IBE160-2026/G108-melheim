@@ -770,6 +770,11 @@
           "ai_mode": {
             "type": "boolean",
             "title": "Ai Mode"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
           }
         },
         "type": "object",
@@ -777,7 +782,8 @@
           "id",
           "name",
           "status",
-          "ai_mode"
+          "ai_mode",
+          "created_at"
         ],
         "title": "SetStatus",
         "description": "What the making screen polls (AD-5)."

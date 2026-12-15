@@ -204,6 +204,7 @@ test("FR-4: a logged-out visitor opening /legg-til or a set is sent to log in", 
 // Story 2.3: the making screen /lager/{id}.
 
 async function newSetViaApi(page: Page): Promise<string> {
+  startedAt = new Date().toISOString();
   // Registering through the page's own request context also logs the browser in.
   await createAccount(page.request, newUsername(), PASSWORD);
   const created = await page.request.post("/api/study-sets", {
@@ -213,8 +214,17 @@ async function newSetViaApi(page: Page): Promise<string> {
   return (await created.json()).id;
 }
 
+// Set when each test starts, so the mocked wait counts from there.
+let startedAt = new Date().toISOString();
+
 function statusBody(id: string, status: "making" | "ready") {
-  return JSON.stringify({ id, name: "Cellebiologi", status, ai_mode: false });
+  return JSON.stringify({
+    id,
+    name: "Cellebiologi",
+    status,
+    ai_mode: false,
+    created_at: startedAt,
+  });
 }
 
 test("FR-15, NFR-9: the making screen shows the wait, passes axe, then opens the set by itself", async ({
@@ -267,9 +277,13 @@ test("FR-15: after 2:00 the long-wait line is added once, and a reload shows the
   await expect(page.getByText("Har ventet 2:05")).toBeVisible();
   await checkLayout(page, 360, "lager-lang-ventetid");
 
+  // A reload shows the same wait: it counts from the set's creation, not from the page load.
   await page.reload();
   await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
-  await expect(page.getByText("Det tar lengre tid enn vanlig.")).toHaveCount(0);
+  await page.clock.runFor(1000);
+  await expectNoAxeViolations(page);
+  await expect(page.getByText(/^Har ventet 2:\d\d$/)).toBeVisible();
+  await expect(page.getByText("Det tar lengre tid enn vanlig.")).toHaveCount(1);
 });
 
 test("FR-15: the set page of a set still being made sends the student to the making screen", async ({

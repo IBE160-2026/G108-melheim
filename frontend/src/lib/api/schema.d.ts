@@ -314,6 +314,11 @@ export interface components {
             status: "making" | "ready";
             /** Ai Mode */
             ai_mode: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
     };
     responses: never;
