@@ -13,7 +13,9 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U studybuddy -d studybuddy"]
+      # -h 127.0.0.1: check TCP, so the temporary init server (socket only)
+      # on a first start does not count as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U studybuddy -d studybuddy"]
       interval: 2s
       timeout: 5s
       retries: 30
@@ -51,7 +53,8 @@ services:
       backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      # Goes through the /api rewrite, so it also checks the link to the backend.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
       interval: 3s
       timeout: 5s
       retries: 20
