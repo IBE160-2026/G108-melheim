@@ -9,9 +9,9 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epic 1 (stories 1.1 to 1.5), Epic 2 (stories 2.1 to 2.7) and Story 3.1 (flashcard round) are done. The site starts in the dark
+> Status: Epic 1 (stories 1.1 to 1.5), Epic 2 (stories 2.1 to 2.7) and Story 3.1 (flashcard round, built and in review) are done. The site starts in the dark
 > "pocket arcade" look. You can make an account at `/registrer` (username and password, no
-> email), log in at `/logg-inn`, paste notes at `/legg-til` and get a study set made without AI,
+> email), log in at `/logg-inn`, paste notes or upload a PDF at `/legg-til` and get a study set made without AI,
 > and log out, then go through the cards one at a time in a flashcard round. Each student sees only their
 > own data. The quiz, XP and the streak arrive in the next stories (see the
 > [epics](.docs/planning-artifacts/epics.md)).

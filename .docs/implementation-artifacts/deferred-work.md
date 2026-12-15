@@ -105,3 +105,15 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
   summary: New shared pieces: `SecondaryLink` (a link styled as the secondary button, for «Kort» on the cards) and `ActionTile` (the «Start kortrunde» tile). `CloseIcon` and `TurnIcon` are added to `Icons.tsx`.
   evidence: No existing component fits a link-shaped secondary button or the tile; both are reused by Story 3.2 (quiz).
+
+## Deferred from the Story 3.1 code review (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: Cap completions per student before Story 3.3 adds XP, so repeated POSTs with new `attempt_id`s cannot farm XP.
+  evidence: Rounds give 0 XP now, so there is nothing to farm; quizzes (3.3) will. Needs a rule (for example one XP-earning quiz per set and attempt window) in the 3.3 spec.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: `study_sets.service.get_set` loads every item just to count them for `total`.
+  evidence: Sets have at most a few dozen items, so the cost is small; a `count` query in the repo would be cleaner once quiz scoring needs the items anyway.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: Two concurrent requests that commit out of order could make `first_today` ambiguous for a moment (both read as earliest, or neither).
+  evidence: Single student, one browser, and the derived order is by `(completed_at, attempt_id)`, so the stored data is consistent. Accepted for this project.

@@ -2,7 +2,7 @@
 title: 'Story 3.1: Flashcard round'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: 'bcc5bc7cf3e2c7719e190801530d88155e8e75f5'
 route: 'dispatch'
 context:
@@ -45,12 +45,12 @@ context:
 ## Tasks & Acceptance
 
 **Backend (phase 1)**
-- [ ] Migration 0006, model, repo, service, routes, tests as above; openapi.json and schema.d.ts regenerated.
+- [x] Migration 0006, model, repo, service, routes, tests as above; openapi.json and schema.d.ts regenerated.
 **Frontend (phase 2)**
-- [ ] Round page, end screen, leave dialog, tile and card button, Vitest (absence of «Neste kort» before turn, focus moves, `lang` attributes, retry with the same `attempt_id`).
-- [ ] E2E: complete a round by keyboard, axe on round, dialog and end screen; screenshots at 360 and 1280 px, looked at and fixed.
+- [x] Round page, end screen, leave dialog, tile and card button, Vitest (absence of «Neste kort» before turn, focus moves, `lang` attributes, retry with the same `attempt_id`).
+- [x] E2E: complete a round by keyboard, axe on round, dialog and end screen; screenshots at 360 and 1280 px, looked at and fixed.
 **Docs (phase 3)**
-- [ ] README, manual-test-log rows, spec/PRD/architecture notes for deviations.
+- [x] README, manual-test-log rows, spec/PRD/architecture notes for deviations.
 
 ## Verification
 

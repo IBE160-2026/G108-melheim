@@ -221,10 +221,7 @@ test("FR-26, NFR-11: a lost connection keeps the card and «Prøv igjen» sends 
   expect(JSON.parse(bodies[1]).kind).toBe("round");
 });
 
-test("FR-4, AD-5: another student's round is not found, and a deleted set too", async ({
-  page,
-  request,
-}) => {
+test("FR-4, AD-5: another student's round is not found", async ({ page, request }) => {
   const a = newUsername();
   const b = newUsername();
   await createAccount(request, a, PASSWORD);
@@ -245,4 +242,59 @@ test("FR-4, AD-5: another student's round is not found, and a deleted set too", 
   expect((await page.request.post(`/api/study-sets/${id}/completions`, completion)).status()).toBe(
     404,
   );
+});
+
+test("FR-4: a deleted set's round address gives not found, and a retry of a stored round still works", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  const { id } = await makeSet(page, "Snart borte");
+  const completion = {
+    data: { attempt_id: "0b7d6c1e-3a9f-4c55-8f0e-5d2a7b9c1e22", kind: "round" },
+  };
+  const first = await page.request.post(`/api/study-sets/${id}/completions`, completion);
+  expect(first.status()).toBe(200);
+  expect((await page.request.delete(`/api/study-sets/${id}`)).status()).toBe(204);
+  // The same round sent again after the delete returns the stored result.
+  const again = await page.request.post(`/api/study-sets/${id}/completions`, completion);
+  expect(again.status()).toBe(200);
+  expect(await again.json()).toEqual(await first.json());
+
+  await page.goto(`/studiesett/${id}/kort`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vi finner ikke denne siden.");
+});
+
+test("AD-5: a set still being made sends the round address to the making screen", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  const { id } = await makeSet(page, "Lages fortsatt");
+  await page.route(`**/api/study-sets/${id}/status`, (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        id,
+        name: "Lages fortsatt",
+        status: "making",
+        ai_mode: false,
+        created_at: new Date().toISOString(),
+      }),
+    }),
+  );
+  await page.route(`**/api/study-sets/${id}`, (route) =>
+    route.fulfill({
+      status: 409,
+      contentType: "application/json",
+      body: JSON.stringify({ error: { code: "set_not_ready", field: null, params: null } }),
+    }),
+  );
+  await page.goto(`/studiesett/${id}/kort`);
+  await expect(page).toHaveURL(new RegExp(`/lager/${id}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
 });
