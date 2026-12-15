@@ -16,7 +16,7 @@ export const GUEST_PAGES = ["/logg-inn", "/registrer"] as const;
  * every address below it: `/studiesett/*` covers `/studiesett` and
  * `/studiesett/1/quiz`, but not `/studiesettx`.
  */
-export const PROTECTED_PAGES: readonly string[] = ["/"];
+export const PROTECTED_PAGES: readonly string[] = ["/", "/legg-til", "/studiesett/*"];
 
 export function isProtectedPage(
   pathname: string,

@@ -8,8 +8,8 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className" | 
   label: string;
   /** Short rule shown under the field, tied to it with aria-describedby. */
   hint?: string;
-  /** Error text from the server; sets aria-invalid and the rose border. */
-  error?: string | null;
+  /** Error text from the server (or lines, each on its own row); sets aria-invalid and the rose border. */
+  error?: string | readonly string[] | null;
   /** A control inside the right end of the field (the password toggle). */
   trailing?: ReactNode;
   ref?: Ref<HTMLInputElement>;
@@ -59,7 +59,15 @@ export function TextField({
       {error ? (
         <p id={errorId} className={styles.error}>
           <WarningIcon />
-          <span>{error}</span>
+          {typeof error === "string" ? (
+            <span>{error}</span>
+          ) : (
+            <span className={styles.errorLines}>
+              {error.map((line, index) => (
+                <span key={index}>{line}</span>
+              ))}
+            </span>
+          )}
         </p>
       ) : null}
       {hint ? (

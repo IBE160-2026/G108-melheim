@@ -30,6 +30,10 @@ class ErrorCode(StrEnum):
     PASSWORDS_DIFFER = "passwords_differ"
     INVALID_CREDENTIALS = "invalid_credentials"
     NOT_FOUND = "not_found"
+    TEXT_EMPTY = "text_empty"
+    TEXT_TOO_LONG = "text_too_long"
+    NAME_TOO_LONG = "name_too_long"
+    NO_ITEMS = "no_items"
     NOT_AUTHENTICATED = "not_authenticated"
     SERVER_ERROR = "server_error"
 

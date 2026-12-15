@@ -36,8 +36,14 @@ describe("home empty state", () => {
     expect(tags(html, "ol")[0].role).toBe("list");
   });
 
-  it("FR-28: no button, link or number the server did not send yet", () => {
-    expect(tags(html, "a")).toHaveLength(0);
+  it("FR-6, UX-DR19: the primary button «Legg til notater» links to /legg-til", () => {
+    const links = tags(html, "a");
+    expect(links).toHaveLength(1);
+    expect(links[0].href).toBe("/legg-til");
+    expect(textOfTag("a")).toEqual(["Legg til notater"]);
+  });
+
+  it("FR-28: no other button and no number the server did not send yet", () => {
     expect(tags(html, "button")).toHaveLength(0);
     expect(textOf(html)).not.toMatch(/\b0 XP\b|dager på rad/);
   });

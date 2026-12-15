@@ -146,3 +146,41 @@ export function ChevronLeftIcon({ size = 20 }: IconProps) {
     </svg>
   );
 }
+
+const stroke = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2.2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+/** Padlock, for the privacy notice (mockup 05). */
+export function LockIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <rect x="-7" y="-2" width="14" height="11" rx="2.5" {...stroke} />
+      <path d="M-4 -2 V-5 A4 4 0 0 1 4 -5 V-2" {...stroke} />
+    </svg>
+  );
+}
+
+/** Page with a folded corner and two lines: notes, and «made without AI». */
+export function DocumentIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path d="M-7 -10 H3 L8 -5 V10 H-7 Z M3 -10 V-5 H8 M-3.5 0 H4.5 M-3.5 4.5 H4.5" {...stroke} />
+    </svg>
+  );
+}
+
+/** Round «i», for notices that only inform. */
+export function InfoIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <circle r="10" {...stroke} />
+      <path d="M0 -1 V6" {...stroke} />
+      <circle cy="-5.5" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}

@@ -88,3 +88,8 @@
   font-weight: var(--type-meta-weight);
   line-height: var(--type-meta-line);
 }
+
+/* The button sits in the page flow under the steps, never fixed. */
+.cta {
+  margin-top: var(--space-6);
+}

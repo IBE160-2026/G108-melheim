@@ -1,0 +1,42 @@
+/* generation-label: 26 px outline badge + two lines; no rose, no coin, no fill. */
+.label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.625rem;
+  height: 1.625rem;
+  padding: 0 0.1875rem;
+  border: 1.8px solid var(--color-ink);
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--type-badge-size);
+  font-weight: var(--type-badge-weight);
+  line-height: 1;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.line1 {
+  font-size: var(--type-caption-strong-size);
+  font-weight: var(--type-caption-strong-weight);
+  line-height: var(--type-caption-strong-line);
+}
+
+.line2 {
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}

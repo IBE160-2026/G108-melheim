@@ -1,0 +1,50 @@
+import { BackLink } from "@/components/ui/BackLink";
+import { InfoIcon } from "@/components/ui/Icons";
+import { Notice } from "@/components/ui/Notice";
+import { GenerationLabel } from "@/components/ui/generation-label/GenerationLabel";
+import { fewerItemsText, showsFewerItems } from "@/components/ui/generation-label/labels";
+import type { SetDetail } from "./api";
+import styles from "./StudySetPage.module.css";
+
+const dateFormat = new Intl.DateTimeFormat("nb-NO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Oslo",
+});
+
+/** «12 kort» / «1 kort»: the item count as shown under the name. */
+export function itemCountText(n: number): string {
+  return `${n} kort`;
+}
+
+/**
+ * The study set page (FR-13, FR-14): name, count and date, the generation
+ * label, the «fewer items» notice and «Slik sjekker du et kort». The name is
+ * plain text: React escapes it (NFR-7). Practice buttons arrive in Epic 3.
+ */
+export function StudySetPage({ detail }: { detail: SetDetail }) {
+  return (
+    <div className={styles.view}>
+      {/* React puts it in <head>, over the page's own title. */}
+      <title>{`${detail.name} – AI Study Buddy`}</title>
+      <BackLink />
+      <div className={styles.head}>
+        <h1 className={styles.title}>{detail.name}</h1>
+        <p className={styles.meta}>
+          {itemCountText(detail.item_count)} · {dateFormat.format(new Date(detail.created_at))}
+        </p>
+      </div>
+      <GenerationLabel cause={detail.cause} />
+      {showsFewerItems(detail.item_count) ? (
+        <Notice icon={<InfoIcon />} title="Færre kort enn vanlig">
+          {fewerItemsText(detail.cause, detail.item_count)}
+        </Notice>
+      ) : null}
+      <Notice icon={<InfoIcon />} title="Slik sjekker du et kort">
+        Hvert kort og spørsmål viser et sitat fra notatene dine, med sidetall når notatene er en
+        PDF. Ser noe rart ut? Les sitatet. Notatene dine gjelder.
+      </Notice>
+    </div>
+  );
+}

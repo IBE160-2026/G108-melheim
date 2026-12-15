@@ -10,6 +10,7 @@ from app.core.logging import configure_logging
 from app.core.settings import Settings, get_settings
 from app.modules.identity.routes import me_router
 from app.modules.identity.routes import router as identity_router
+from app.modules.study_sets.routes import router as study_sets_router
 
 # Story 4.1 adds the OpenRouter adapter. Until then AI mode is never on,
 # even when a key is set.
@@ -52,6 +53,7 @@ def create_app() -> FastAPI:
     app.include_router(system_router)
     app.include_router(identity_router)
     app.include_router(me_router)
+    app.include_router(study_sets_router)
     return app
 
 
