@@ -64,3 +64,13 @@
 - source_spec: `.docs/implementation-artifacts/spec-2-3-make-the-set-in-the-background.md`
   summary: Add the AI-mode making text («Opptil 1:30 med KI») once the adapter exists.
   evidence: `MakingScreen` already switches its line on `SetStatus.ai_mode`; the max-wait line belongs to Story 4.1.
+
+## Deferred from: code review of spec-2-5-clear-errors-for-bad-notes (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-2-5-clear-errors-for-bad-notes.md`
+  summary: A PDF with junk bytes before `%PDF-` (some viewers and pypdf accept up to 1024) answers `not_pdf`.
+  evidence: The story says a file that does not start with `%PDF-` gives `not_pdf`; rare in practice, so the rule was kept as written.
+- source_spec: `.docs/implementation-artifacts/spec-2-5-clear-errors-for-bad-notes.md`
+  summary: E2e screenshots of the 2.5 error states are saved with the `2-4-` prefix because they reuse `checkPdfLayout`.
+  evidence: Cosmetic; the files are in the gitignored `.screenshots/`.
+

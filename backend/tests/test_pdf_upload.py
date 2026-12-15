@@ -362,7 +362,7 @@ def test_fr9_ad14_the_checks_run_in_order_and_only_the_first_failure_is_returned
         data={"name": too_long, "source": "pdf"},
     )
     assert response.json()["error"]["code"] == "name_too_long"
-    # file chosen beats a not-a-PDF file: no file, text present -> text is used, not the PDF check
+    # a chosen file is needed before any text rule: the PDF tab with text but no file is no_file
     response = client.post("/api/study-sets", data={"source": "pdf", "text": "x"})
     assert response.json()["error"]["code"] == "no_file"
     # size beats the PDF type (an oversized non-PDF is file_too_large)
@@ -374,7 +374,7 @@ def test_fr9_ad14_the_checks_run_in_order_and_only_the_first_failure_is_returned
         upload(client, b"x" + (PROBLEMS / "passord.pdf").read_bytes()).json()["error"]["code"]
         == "not_pdf"
     )
-    # encryption beats page count, page count beats text
+    # page count beats text content (31 pages is refused before the text is read)
     assert (
         upload(client, (PROBLEMS / "for-mange-sider.pdf").read_bytes()).json()["error"]["code"]
         == "too_many_pages"
