@@ -116,5 +116,7 @@ Steffens prompt, ordrett:
 - **Nødbrems:** et stopp er nå en feil, ikke en måte å fullføre på. Oppsummeringen begynner med «GOAL NOT MET: STOPPED BY EMERGENCY BRAKE» og årsaken, blocked og ikke-startede stories står i en egen liste med grunn, og sesjonsloggen skal forklare stoppet.
 - Konsekvens Steffen bør kjenne til: siden dommeren aldri vil svare «met» etter et stopp, avsluttes ikke `/goal` av seg selv da. Steffen må stoppe med `/goal clear` (eller dommeren kan svare «impossible»).
 
+- **«Real effort» → tall** (prompt: «LEgg også inn dette [Image #2]», skjermbildet sier: «Hvis du legger til «merget til main og testene grønne på main» som et eget krav, og bytter ut «real effort» med et tall, har du det samme målet som sensor»): kravet om merget og grønn main var allerede lagt inn (`ee8b60a`). Claude byttet «after a real effort» med «still red after five attempts to fix it». Tallet fem er valgt for å matche regelen for main.
+
 ### Åpne punkter
 - Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
