@@ -19,8 +19,8 @@ then made by simple rules instead of an AI model.
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | any current version with **Docker Compose v2.24 or newer** (check with `docker compose version`) |
 | [git](https://git-scm.com/) | any current version |
 
-Nothing else is needed on your machine: Python, Node.js and PostgreSQL run inside Docker. You do
-not need an AI key, a paid account or a cloud service.
+Nothing else is needed on your machine. Python, uv, Node.js and PostgreSQL run only inside Docker,
+so you do not install them yourself. You do not need an AI key, a paid account or a cloud service.
 
 ## Start the site
 
@@ -30,9 +30,20 @@ cd G108-melheim
 docker compose up --build
 ```
 
-The first build downloads images and packages and takes a few minutes. When the log shows the
-`frontend` service as started, open <http://localhost:3000>. You should see the start page
-«AI Study Buddy».
+The first build downloads images and packages and takes a few minutes. To check that the site is
+ready, run this in a second terminal in the same folder:
+
+```bash
+docker compose ps
+```
+
+When all three services (`db`, `backend`, `frontend`) show `(healthy)` in the STATUS column,
+open <http://localhost:3000>. You should see the start page «AI Study Buddy».
+
+**Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
+Stop the other program that uses port 3000 (often another dev server), then run
+`docker compose up --build` again. On macOS or Linux, `lsof -i :3000` shows which program it is;
+on Windows, use `netstat -ano | findstr :3000`.
 
 Three services start in this order, each waiting until the one before is healthy:
 
@@ -90,6 +101,15 @@ in-memory SQLite database), and for the frontend, ESLint, Prettier, the TypeScri
 (`tsc --noEmit`) and the tests (Vitest). It exits with code 0 when everything passes and
 non-zero when any check fails (see it with `echo $?`). Every test name contains the
 requirement ID it covers, for example `test_nfr1_health_returns_200_ok`.
+
+The test containers stay behind (stopped) after the run. Remove them with:
+
+```bash
+docker compose -f compose.test.yml down
+```
+
+Manual checks that the automated tests cannot do are recorded in the
+[manual test log](.docs/testing/manual-test-log.md).
 
 ## Development mode (for the group)
 
@@ -150,4 +170,5 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 - Architecture: [.docs/planning-artifacts/architecture/](.docs/planning-artifacts/architecture/)
 - Epics and stories: [.docs/planning-artifacts/epics.md](.docs/planning-artifacts/epics.md)
 - Sprint status and story specs: [.docs/implementation-artifacts/](.docs/implementation-artifacts/)
+- Manual test log: [.docs/testing/manual-test-log.md](.docs/testing/manual-test-log.md)
 - AI session logs (prompts, decisions, reviews): [.logs/](.logs/)

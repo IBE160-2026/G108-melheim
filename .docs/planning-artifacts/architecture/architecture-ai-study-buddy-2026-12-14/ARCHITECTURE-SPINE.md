@@ -239,7 +239,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 - **Binds:** FR-1, FR-9, NFR-7, NFR-9, NFR-11, NFR-12
 - **Prevents:** the same error shown with two texts; a missing text for a new code; stack traces reaching the user.
 - **Rule:**
-  - **Body.** Every 4xx or 5xx body is `{"error": {"code": ErrorCode, "field": str | null, "params": {str: number} | null}}`, set by one exception handler in `core`. `field` names the form field. `params` carries only numbers, such as limits and counts.
+  - **Body.** Every 4xx or 5xx body is `{"error": {"code": ErrorCode, "field": str | null, "params": {str: number} | null}}`, set in one place in `core` (`register_error_handlers` in `core/errors.py`). `field` names the form field. `params` carries only numbers, such as limits and counts.
   - **Codes.** `ErrorCode` is a `StrEnum` in `core/errors.py` and appears in the OpenAPI schema. The frontend's `src/lib/errors.ts` is a `Record<ErrorCode, string>` of EXPERIENCE.md texts, so the type check fails if a text is missing.
   - **Validation errors.** FastAPI validation errors map to `invalid_input` with `field` set.
   - **No prose.** The backend never returns user-facing prose, paths or traces.
@@ -256,7 +256,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
   - **Clock.** Time comes only from `core/clock.py` (`now()`, `monotonic()`, `oslo_today()`), which a `fake_clock` fixture swaps.
   - **Portable models.** Models use only types that behave the same on Postgres and SQLite. A UTC-aware `DateTime` type is used, and there are no `JSONB`, `ARRAY`, `citext` or Postgres-only functions. A test checks that there is exactly one Alembic head.
   - **Second tier.** End-to-end and automated accessibility checks (Playwright + axe, NFR-9) run in the official Playwright image against a separate compose project with an empty key. They run for UI stories and before submission.
-  - **Traceability.** Every test names the FR or NFR it covers.
+  - **Traceability.** Every test names the FR, NFR or AD it covers. *Changed 2026-12-15 in the Story 1.1 code review: tests of core rules (error contract, clock, migrations) have no FR or NFR, so they name their AD; AD-14's "one exception handler" became "one place in `core`", because FastAPI needs one handler function per exception type.*
   - **The one test command** is `docker compose -f compose.test.yml up --build --abort-on-container-failure`: its own Compose project with two services, `backend-test` and `frontend-test`, both with `network_mode: none`. It exits non-zero if either container fails. *Decided 2026-12-15 in Story 1.1.*
   - **Linters and formatters** run inside the same command: ruff (lint and format check) for the backend, ESLint (`eslint-config-next`) and Prettier (`--check`) for the frontend, next to `tsc --noEmit`. *Decided 2026-12-15 in Story 1.1: readiness finding M2 said no linter or formatter was chosen.*
 
