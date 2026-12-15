@@ -21,6 +21,7 @@ from app.modules.study_sets.models import Item, StudySet
 logger = logging.getLogger(__name__)
 
 MAX_KEY_CHARS = 100
+SAMPLE_SET_KEY = "seed-sample-set"
 
 
 @dataclass(frozen=True)
@@ -170,6 +171,36 @@ def finish_set(
             # notes, and startup recovery finishes it at the next start (AD-5).
             db.rollback()
             logger.exception("Study set %s: the background job failed", set_id)
+
+
+def create_ready_set(
+    factory: sessionmaker[Session],
+    owner_id: uuid.UUID,
+    name: str,
+    lang: str,
+    upload: Upload,
+    cause: Cause,
+) -> uuid.UUID:
+    """Make a set in-line, through the same save path as the background job (AD-5, Seeding).
+
+    Used by the seed: the set is saved as `making`, then `finish_set` fills it in with the
+    given cause (`sample`). Raises if the set is not `ready` afterwards.
+    """
+    with factory() as db:
+        study_set, _ = create_study_set(
+            db, owner_id, name, lang, "", upload=upload, idempotency_key=SAMPLE_SET_KEY
+        )
+        set_id = study_set.id
+    finish_set(factory, set_id, cause)
+    with factory() as db:
+        made = repo.get_set(db, owner_id, set_id)
+        if made is None or made.status != "ready":
+            raise RuntimeError(f"Study set {set_id} was not made")
+    return set_id
+
+
+def count_sets(db: Session, owner_id: uuid.UUID) -> int:
+    return repo.count_sets(db, owner_id)
 
 
 def recover_making(factory: sessionmaker[Session], key_is_set: bool) -> int:

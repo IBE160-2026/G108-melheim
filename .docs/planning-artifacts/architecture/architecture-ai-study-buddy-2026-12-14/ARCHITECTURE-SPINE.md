@@ -282,7 +282,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 | Dates | Timestamps in ISO 8601 UTC with `Z`. Calendar days as `YYYY-MM-DD` in Europe/Oslo. |
 | Language | `nb`, `nn` or `en`, stored per set, default `nb`. The frontend uses it for `lang`. The backend fills in the default name (FR-7). |
 | DB changes | Only through Alembic migrations in `backend/migrations/`. The backend container runs `alembic upgrade head`, then the seed, then `uvicorn`. No `create_all` outside tests. |
-| Seeding | `python -m app.seed` is idempotent. It creates the test user, and the sample set through the same save path as the job, with cause `sample`, reading from `/sample-notes`. |
+| Seeding | `python -m app.seed` is idempotent. It creates the test user, and the sample set through the same save path as the job, with cause `sample`, reading from `/sample-notes` (setting `SAMPLE_NOTES_DIR`). The sample set is made when the test user has no study set, so a deleted sample set comes back at the next start (accepted, review L-10) and a half-finished start repairs itself. The test app never runs the seed. |
 | Sample notes | One `sample-notes/` folder at the repo root (NFR-4), mounted read-only into the backend at `/sample-notes`. Seed and tests use it. |
 | Styling | Plain CSS: CSS Modules per component, plus one `src/styles/tokens.css` that mirrors the DESIGN.md frontmatter tokens as custom properties. No Tailwind and no UI library. Native elements come first. Fonts are self-hosted WOFF2 files in `public/fonts/`. |
 | Text | All UI text in Norwegian Bokmål, in the frontend. User content is rendered as plain text, never as HTML. |

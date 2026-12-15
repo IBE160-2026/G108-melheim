@@ -1,0 +1,173 @@
+{
+  "file": "notat-nn.pdf",
+  "lang": "nn",
+  "seed": "5199d83041ce1d2ecb4af35df73605610acecaf5ce3bb9ec3aac13c61a088849",
+  "prompt_version": "test-mode-2",
+  "items": [
+    {
+      "question": "Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som _____.",
+      "options": [
+        "Bergen",
+        "Tromsø",
+        "Hordaland"
+      ],
+      "correct_index": 0,
+      "quote": "Tørrfisk frå Lofoten vart seld til Sør-Europa alt i\nmellomalderen, og handelen bygde opp rike handelsstader som Bergen.",
+      "page_no": 1
+    },
+    {
+      "question": "I 1950 var det over 100 000 fiskarar i _____, mens talet i dag ligg under 10 000.",
+      "options": [
+        "Lofoten",
+        "Nord",
+        "Noreg"
+      ],
+      "correct_index": 2,
+      "quote": "I 1950 var\ndet over 100 000 fiskarar i Noreg, mens talet i dag ligg under 10 000.",
+      "page_no": 2
+    },
+    {
+      "question": "til at _____ er ein felles ressurs som skal tene alle.",
+      "options": [
+        "talet",
+        "havet",
+        "fastset"
+      ],
+      "correct_index": 1,
+      "quote": "til at havet er ein felles ressurs som skal tene alle.",
+      "page_no": 3
+    },
+    {
+      "question": "Torskefisket i _____ er framleis eit av dei store fiskeria i landet.",
+      "options": [
+        "Lofoten",
+        "Italia",
+        "Bergen"
+      ],
+      "correct_index": 0,
+      "quote": "Torskefisket i Lofoten er framleis eit av dei store fiskeria i landet.",
+      "page_no": 1
+    },
+    {
+      "question": "I 2022 selde Noreg sjømat for omtrent _____ milliardar kroner, og laks stod for det meste av dette.",
+      "options": [
+        "14",
+        "10 000",
+        "150"
+      ],
+      "correct_index": 2,
+      "quote": "I 2022 selde Noreg sjømat for omtrent 150 milliardar kroner, og laks stod for det meste av dette.",
+      "page_no": 2
+    },
+    {
+      "question": "Kvart år kjem skreien, som er gytetorsk, frå Barentshavet til kysten av _____.",
+      "options": [
+        "Hordaland",
+        "Nord-Noreg",
+        "Russland"
+      ],
+      "correct_index": 1,
+      "quote": "Kvart år kjem\nskreien, som er gytetorsk, frå Barentshavet til kysten av Nord-Noreg.",
+      "page_no": 1
+    },
+    {
+      "question": "Etter 2022 har samarbeidet vore vanskeleg, men fagleg kontakt mellom _____ held fram.",
+      "options": [
+        "rømmingane",
+        "dyrking",
+        "forskarane"
+      ],
+      "correct_index": 2,
+      "quote": "Etter 2022 har samarbeidet vore\nvanskeleg, men fagleg kontakt mellom forskarane held fram.",
+      "page_no": 2
+    },
+    {
+      "question": "Tørrfisken blir sendt til _____, der han blir brukt i tradisjonelle rettar.",
+      "options": [
+        "Italia",
+        "Nord",
+        "Tromsø"
+      ],
+      "correct_index": 0,
+      "quote": "Tørrfisken blir sendt til Italia, der han blir brukt i tradisjonelle rettar.",
+      "page_no": 1
+    },
+    {
+      "question": "FN har _____ opp berekraftsmål, og mål nummer 14 handlar om liv i havet.",
+      "options": [
+        "eksport",
+        "reglar",
+        "sett"
+      ],
+      "correct_index": 2,
+      "quote": "FN\nhar sett opp berekraftsmål, og mål nummer 14 handlar om liv i havet.",
+      "page_no": 2
+    },
+    {
+      "question": "Kvotesystemet fastset kor mykje _____ kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.",
+      "options": [
+        "fisk",
+        "folk",
+        "falle"
+      ],
+      "correct_index": 0,
+      "quote": "Kvotesystemet fastset\nkor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd\nfrå forskarar ved Havforskingsinstituttet.",
+      "page_no": 1
+    },
+    {
+      "question": "Mykje av fisken blir sendt med fly til Asia og USA, medan resten blir frakta med bil til _____.",
+      "options": [
+        "Europa",
+        "Nord",
+        "Tromsø"
+      ],
+      "correct_index": 0,
+      "quote": "Mykje av fisken blir sendt med\nfly til Asia og USA, medan resten blir frakta med bil til Europa.",
+      "page_no": 2
+    },
+    {
+      "question": "Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i _____.",
+      "options": [
+        "Sør-Europa",
+        "Hordaland",
+        "Lofoten"
+      ],
+      "correct_index": 1,
+      "quote": "Dei første oppdrettsanlegga\nfor laks vart sette ut på 1970-talet i Hordaland.",
+      "page_no": 1
+    },
+    {
+      "question": "Torskebestanden i _____ blir forvalta saman med Russland, og dei to landa møtest kvart år i ein felles fiskerikommisjon.",
+      "options": [
+        "Barentshavet",
+        "Mattilsynet",
+        "Hordaland"
+      ],
+      "correct_index": 0,
+      "quote": "Torskebestanden i Barentshavet blir forvalta saman med Russland, og dei to landa\nmøtest kvart år i ein felles fiskerikommisjon.",
+      "page_no": 2
+    },
+    {
+      "question": "I dag produserer norske _____ meir enn éin million tonn laks i året, og Noreg er den største eksportøren av atlantisk laks i verda.",
+      "options": [
+        "talet",
+        "driv",
+        "selskap"
+      ],
+      "correct_index": 2,
+      "quote": "I dag produserer norske selskap meir enn éin million tonn laks i\nåret, og Noreg er den største eksportøren av atlantisk laks i verda.",
+      "page_no": 1
+    },
+    {
+      "question": "Makrell, som tidlegare var sjeldan i _____, blir no fanga langt _____ i Barentshavet.",
+      "options": [
+        "ordning",
+        "siste",
+        "nord"
+      ],
+      "correct_index": 2,
+      "quote": "Makrell, som tidlegare var sjeldan i nord, blir no fanga langt nord i\nBarentshavet.",
+      "page_no": 2
+    }
+  ]
+}

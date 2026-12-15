@@ -1,0 +1,173 @@
+{
+  "file": "notat-en.pdf",
+  "lang": "en",
+  "seed": "ba51e979fa13788b71fd2fbff2771c3c7f5f0b85eff56682021507a7e3900287",
+  "prompt_version": "test-mode-2",
+  "items": [
+    {
+      "question": "On _____ October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute.",
+      "options": [
+        "29",
+        "1",
+        "56"
+      ],
+      "correct_index": 0,
+      "quote": "On 29 October 1969, the first message was\nsent between a machine at UCLA and one at the Stanford Research Institute.",
+      "page_no": 1
+    },
+    {
+      "question": "The first popular web browser, Mosaic, was released in _____ and could show images together with text.",
+      "options": [
+        "1993",
+        "2000",
+        "2023"
+      ],
+      "correct_index": 0,
+      "quote": "The first popular web browser, Mosaic, was released in 1993 and could show images\ntogether with text.",
+      "page_no": 2
+    },
+    {
+      "question": "New protocols such as IPv6 provide a vastly larger address space, because the old IPv4 system had only about _____ billion addresses.",
+      "options": [
+        "29",
+        "1",
+        "4.3"
+      ],
+      "correct_index": 2,
+      "quote": "New protocols such\nas IPv6 provide a vastly larger address space, because the old IPv4 system had only\nabout 4.3 billion addresses.",
+      "page_no": 3
+    },
+    {
+      "question": "The protocols were adopted by ARPANET on 1 January _____, and this date is often described as the birthday of the internet.",
+      "options": [
+        "1989",
+        "1983",
+        "2007"
+      ],
+      "correct_index": 1,
+      "quote": "The\nprotocols were adopted by ARPANET on 1 January 1983, and this date is often\ndescribed as the birthday of the internet.",
+      "page_no": 1
+    },
+    {
+      "question": "Netscape Navigator followed in _____, and Microsoft released Internet Explorer a year later.",
+      "options": [
+        "1994",
+        "1989",
+        "1993"
+      ],
+      "correct_index": 0,
+      "quote": "Netscape Navigator followed in 1994, and Microsoft released Internet\nExplorer a year later.",
+      "page_no": 2
+    },
+    {
+      "question": "Encryption protects traffic between browsers and servers, and the padlock symbol shows that a connection uses _____.",
+      "options": [
+        "CERN",
+        "HTTPS",
+        "ARPANET"
+      ],
+      "correct_index": 1,
+      "quote": "Encryption protects traffic between\nbrowsers and servers, and the padlock symbol shows that a connection uses HTTPS.",
+      "page_no": 3
+    },
+    {
+      "question": "Email appeared in _____, when Ray Tomlinson sent a message between two computers and chose the @ symbol to separate the user name from the machine name.",
+      "options": [
+        "1993",
+        "1971",
+        "2006"
+      ],
+      "correct_index": 1,
+      "quote": "Email appeared in 1971, when Ray Tomlinson sent a message between two computers and\nchose the @ symbol to separate the user name from the machine name.",
+      "page_no": 1
+    },
+    {
+      "question": "The bubble burst in _____, and many firms disappeared.",
+      "options": [
+        "2004",
+        "2000",
+        "1971"
+      ],
+      "correct_index": 1,
+      "quote": "The bubble burst in 2000, and many firms\ndisappeared.",
+      "page_no": 2
+    },
+    {
+      "question": "Many devices, from thermostats to cars, now connect to the network, and this idea is called the _____ of Things.",
+      "options": [
+        "Sergey",
+        "Internet",
+        "Donald"
+      ],
+      "correct_index": 1,
+      "quote": "Many devices, from thermostats to cars, now connect\nto the network, and this idea is called the Internet of Things.",
+      "page_no": 3
+    },
+    {
+      "question": "The _____ Name System was introduced in 1983 to make addresses easier to remember.",
+      "options": [
+        "Domain",
+        "Defense",
+        "Tomlinson"
+      ],
+      "correct_index": 0,
+      "quote": "The Domain Name System was introduced in 1983 to make addresses easier to remember.",
+      "page_no": 1
+    },
+    {
+      "question": "Google was founded in _____ by Larry Page and Sergey Brin, who were students at Stanford University.",
+      "options": [
+        "1998",
+        "1969",
+        "2005"
+      ],
+      "correct_index": 0,
+      "quote": "Google was founded\nin 1998 by Larry Page and Sergey Brin, who were students at Stanford University.",
+      "page_no": 2
+    },
+    {
+      "question": "Today, attackers steal _____, spread malware and demand ransom from hospitals and companies.",
+      "options": [
+        "changed",
+        "traffic",
+        "passwords"
+      ],
+      "correct_index": 2,
+      "quote": "Today, attackers steal passwords, spread malware\nand demand ransom from hospitals and companies.",
+      "page_no": 3
+    },
+    {
+      "question": "The web is a service that runs on top of the internet, and it was invented by Tim Berners-Lee at CERN in _____.",
+      "options": [
+        "1998",
+        "1989",
+        "2023"
+      ],
+      "correct_index": 1,
+      "quote": "The web is a service that runs on top of the internet, and it was\ninvented by Tim Berners-Lee at CERN in 1989.",
+      "page_no": 1
+    },
+    {
+      "question": "Dial-up modems transferred about _____ kilobits per second, which made it slow to load even a simple picture.",
+      "options": [
+        "4.3",
+        "56",
+        "1"
+      ],
+      "correct_index": 1,
+      "quote": "Dial-up modems transferred about 56\nkilobits per second, which made it slow to load even a simple picture.",
+      "page_no": 2
+    },
+    {
+      "question": "Users should choose long, unique passwords and enable two-factor authentication where _____.",
+      "options": [
+        "rules",
+        "possible",
+        "second"
+      ],
+      "correct_index": 1,
+      "quote": "Users should choose long, unique passwords and enable two-factor authentication\nwhere possible.",
+      "page_no": 3
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "file": "notat-nb.pdf",
+  "lang": "nb",
+  "seed": "7924c7da5da8fe5eeaf6f52b9feb679a8a70fbfb26d4c1c051864316b96a272e",
+  "prompt_version": "test-mode-2",
+  "items": [
+    {
+      "question": "I et normalt år produserer norske kraftverk omtrent _____ terawattimer strøm.",
+      "options": [
+        "2",
+        "16 000",
+        "150"
+      ],
+      "correct_index": 2,
+      "quote": "I et normalt år produserer norske kraftverk omtrent 150 terawattimer\nstrøm.",
+      "page_no": 1
+    },
+    {
+      "question": "Bygninger står for omtrent _____ prosent av energibruken i Europa, og mye av dette kan spares med bedre isolasjon og varmepumper.",
+      "options": [
+        "40",
+        "12",
+        "6"
+      ],
+      "correct_index": 0,
+      "quote": "Bygninger står for omtrent\n40 prosent av energibruken i Europa, og mye av dette kan spares med bedre isolasjon\nog varmepumper.",
+      "page_no": 2
+    },
+    {
+      "question": "En ovn på _____ kilowatt som står på i tre timer, bruker altså 6 kilowattimer.",
+      "options": [
+        "150",
+        "2",
+        "55"
+      ],
+      "correct_index": 1,
+      "quote": "En ovn på 2 kilowatt som står på i tre timer, bruker\naltså 6 kilowattimer.",
+      "page_no": 3
+    },
+    {
+      "question": "Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i _____.",
+      "options": [
+        "2000",
+        "1990",
+        "1911"
+      ],
+      "correct_index": 2,
+      "quote": "Rjukan ble et av de\nviktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i\n1911.",
+      "page_no": 1
+    },
+    {
+      "question": "Klimaavtalen i Paris ble vedtatt 12. desember _____, og landene ble enige om å begrense oppvarmingen til godt under 2 grader.",
+      "options": [
+        "2000",
+        "2015",
+        "1911"
+      ],
+      "correct_index": 1,
+      "quote": "Klimaavtalen i Paris ble vedtatt 12. desember 2015, og landene ble enige om å\nbegrense oppvarmingen til godt under 2 grader.",
+      "page_no": 2
+    },
+    {
+      "question": "Naturinngrep er en kostnad som ofte _____ oversett.",
+      "options": [
+        "altså",
+        "blir",
+        "tappes"
+      ],
+      "correct_index": 1,
+      "quote": "Naturinngrep er en kostnad som ofte blir oversett.",
+      "page_no": 3
+    },
+    {
+      "question": "De første store vindparkene ble satt i drift etter _____, og i dag står det flere hundre vindturbiner langs kysten og på fjellet.",
+      "options": [
+        "2022",
+        "1990",
+        "2000"
+      ],
+      "correct_index": 2,
+      "quote": "De første store vindparkene ble\nsatt i drift etter 2000, og i dag står det flere hundre vindturbiner langs kysten og\npå fjellet.",
+      "page_no": 1
+    },
+    {
+      "question": "Norge har meldt inn et mål om å kutte utslippene med minst _____ prosent innen 2030, sammenlignet med nivået i 1990.",
+      "options": [
+        "6",
+        "2",
+        "55"
+      ],
+      "correct_index": 2,
+      "quote": "Norge har meldt inn et mål om å kutte\nutslippene med minst 55 prosent innen 2030, sammenlignet med nivået i 1990.",
+      "page_no": 2
+    },
+    {
+      "question": "Mange _____ elver er regulert, og laksen har fått vanskeligere forhold i flere vassdrag.",
+      "options": [
+        "utslipp",
+        "kraftverk",
+        "norske"
+      ],
+      "correct_index": 2,
+      "quote": "Mange norske elver er regulert, og laksen har fått\nvanskeligere forhold i flere vassdrag.",
+      "page_no": 3
+    },
+    {
+      "question": "En vanlig husholdning bruker omtrent 16 000 _____ i året, og et stort takanlegg kan dekke en tredel av dette.",
+      "options": [
+        "prioriteringer",
+        "kilowattimer",
+        "støtteordninger"
+      ],
+      "correct_index": 1,
+      "quote": "En\nvanlig husholdning bruker omtrent 16 000 kilowattimer i året, og et stort takanlegg\nkan dekke en tredel av dette.",
+      "page_no": 1
+    },
+    {
+      "question": "Nettet er delt inn i flere prisområder, og prisene kan derfor være ulike i Sør-Norge og _____.",
+      "options": [
+        "Storbritannia",
+        "Nord-Norge",
+        "Danmark"
+      ],
+      "correct_index": 1,
+      "quote": "Nettet er delt inn i flere prisområder, og prisene kan derfor være\nulike i Sør-Norge og Nord-Norge.",
+      "page_no": 2
+    },
+    {
+      "question": "Moderne konsesjonsvilkår krever _____ minstevannføring og fiskepassasjer, og kraftselskapene må ofte gjennomføre tiltak for å bøte på skadene.",
+      "options": [
+        "selskapet",
+        "derfor",
+        "omstridt"
+      ],
+      "correct_index": 1,
+      "quote": "Moderne konsesjonsvilkår krever derfor minstevannføring og fiskepassasjer, og kraftselskapene må ofte gjennomføre tiltak for å\nbøte på skadene.",
+      "page_no": 3
+    },
+    {
+      "question": "I 2022 var mer enn _____ prosent av alle nye personbiler som ble solgt, helelektriske.",
+      "options": [
+        "80",
+        "12",
+        "2"
+      ],
+      "correct_index": 0,
+      "quote": "I\n2022 var mer enn 80 prosent av alle nye personbiler som ble solgt, helelektriske.",
+      "page_no": 1
+    },
+    {
+      "question": "Kabler til andre land gjør at _____ kan handle strøm med nabolandene.",
+      "options": [
+        "Hydro",
+        "Vemork",
+        "Norge"
+      ],
+      "correct_index": 2,
+      "quote": "Kabler til andre land gjør at Norge kan handle strøm med nabolandene.",
+      "page_no": 2
+    },
+    {
+      "question": "Kunnskap om _____ er viktig for å kunne delta i den offentlige debatten.",
+      "options": [
+        "olje",
+        "rundt",
+        "energi"
+      ],
+      "correct_index": 2,
+      "quote": "Kunnskap om energi er viktig for å kunne delta i den offentlige debatten.",
+      "page_no": 3
+    }
+  ]
+}
