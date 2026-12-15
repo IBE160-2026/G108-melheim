@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ApiError } from "@/lib/api/client";
 import { errorTexts, networkErrorText, type ErrorCode } from "@/lib/errors";
+import { alertText, describedBy, inputNamed, submitButton, tags } from "@/test/markup";
 import { SignUpForm } from "./SignUpForm";
 import {
   emptyValues,
@@ -17,11 +18,7 @@ import {
 
 const typed: SignUpValues = { username: "sara_n", password: "hemmelig1", confirm_password: "x" };
 
-/**
- * The form rendered to static HTML. Vitest runs in Node without a DOM, so the
- * small helpers below read the markup; it is plain React output, with no
- * nested elements of the same tag inside the ones read here.
- */
+/** The form rendered to static HTML (read with the helpers in src/test/markup.ts). */
 function render(values: SignUpValues, errors: SignUpErrors, busy = false): string {
   return renderToStaticMarkup(
     <SignUpForm
@@ -38,47 +35,7 @@ function render(values: SignUpValues, errors: SignUpErrors, busy = false): strin
   );
 }
 
-type Attrs = Record<string, string>;
-
-function attrsOf(tag: string): Attrs {
-  return Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
-}
-
-function tags(html: string, name: string): Attrs[] {
-  return [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "g"))].map((m) => attrsOf(m[0]));
-}
-
-function input(html: string, name: SignUpField): Attrs {
-  const found = tags(html, "input").find((attrs) => attrs.name === name);
-  if (!found) throw new Error(`no input ${name}`);
-  return found;
-}
-
-function textOf(inner: string): string {
-  return inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
-}
-
-function textById(html: string, id: string): string {
-  const match = html.match(new RegExp(`<(\\w+)[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)</\\1>`));
-  return match ? textOf(match[2]) : `missing #${id}`;
-}
-
-function alertText(html: string): string {
-  const match = html.match(/<div role="alert"[^>]*>([\s\S]*?)<\/div>/);
-  return match ? textOf(match[1]) : "missing alert";
-}
-
-function submitButton(html: string): { attrs: Attrs; text: string } {
-  const match = html.match(/(<button[^>]*type="submit"[^>]*>)([\s\S]*?)<\/button>/);
-  if (!match) throw new Error("no submit button");
-  return { attrs: attrsOf(match[1]), text: textOf(match[2]) };
-}
-
-/** Texts that aria-describedby points at, in order. */
-function describedBy(html: string, name: SignUpField): string[] {
-  const ids = input(html, name)["aria-describedby"]?.split(" ") ?? [];
-  return ids.map((id) => textById(html, id));
-}
+const input = (html: string, name: SignUpField) => inputNamed(html, name);
 
 const fieldErrors: [ErrorCode, SignUpField][] = [
   ["username_taken", "username"],

@@ -1,0 +1,8 @@
+/* No gap while empty; a message gets its own space below. */
+.alert:not(:empty) {
+  margin-bottom: var(--space-6);
+  color: var(--color-ink);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  line-height: var(--type-body-sm-line);
+}

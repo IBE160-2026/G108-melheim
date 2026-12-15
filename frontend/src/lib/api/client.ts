@@ -50,6 +50,23 @@ export function isNetworkError(error: unknown): boolean {
   return error instanceof ApiError && error.status === 0;
 }
 
+/** Where any 401 sends the student (AD-11, UX-DR53). */
+export const SESSION_ENDED_URL = "/logg-inn?utlopt=1";
+
+/** The one request whose 401 is a wrong password, shown on the log-in page. */
+function isLogInRequest(path: string, method: string | undefined): boolean {
+  return path === "/auth/login" && (method ?? "GET").toUpperCase() === "POST";
+}
+
+export type ApiFetchInit = RequestInit & {
+  /**
+   * Send the browser to the log-in page on a 401 (default true). The log-in
+   * and sign-up pages turn it off for their "already logged in?" check, so a
+   * visitor who never logged in is not told the session ended.
+   */
+  redirectOn401?: boolean;
+};
+
 function isAbortError(error: unknown): boolean {
   return error instanceof Error && error.name === "AbortError";
 }
@@ -59,8 +76,13 @@ function isAbortError(error: unknown): boolean {
  * JSON body (undefined for an empty body), or throws ApiError for any 4xx/5xx
  * answer, an unreadable body, or a network failure (status 0, see
  * `isNetworkError`). An abort through `init.signal` is rethrown unchanged.
+ *
+ * A 401 (session missing or ended) sends the browser to `SESSION_ENDED_URL`;
+ * the backend has already cleared the cookie. Not for `POST /auth/login`,
+ * whose 401 means a wrong username or password, or with `redirectOn401: false`.
  */
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function apiFetch<T>(path: string, options: ApiFetchInit = {}): Promise<T> {
+  const { redirectOn401 = true, ...init } = options;
   const headers = new Headers(init.headers);
   if (!headers.has("Accept")) headers.set("Accept", "application/json");
 
@@ -74,6 +96,11 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null);
+    if (response.status === 401 && redirectOn401 && !isLogInRequest(path, init.method)) {
+      // A full page load on purpose: it drops every student data kept in memory.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign(SESSION_ENDED_URL);
+    }
     throw parseErrorBody(response.status, body);
   }
 

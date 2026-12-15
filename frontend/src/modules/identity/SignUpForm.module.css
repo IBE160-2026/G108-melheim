@@ -26,3 +26,12 @@
   flex: none;
   margin-top: 0.0625rem;
 }
+
+.loginNote {
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-line);
+  text-align: center;
+}

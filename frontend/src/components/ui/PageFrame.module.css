@@ -14,6 +14,17 @@
   margin: 0 auto;
   padding: var(--space-3) var(--page-margin-phone);
   border-bottom: 2px solid var(--color-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .brand {
@@ -44,8 +55,6 @@
 
 @media (min-width: 1024px) {
   .header {
-    display: flex;
-    align-items: center;
     /* 84 px: the desktop top bar height from DESIGN.md (no token). */
     min-height: 5.25rem;
   }

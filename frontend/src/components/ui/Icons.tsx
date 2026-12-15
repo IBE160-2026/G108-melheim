@@ -130,3 +130,19 @@ export function WarningIcon({ size = 20 }: IconProps) {
     </svg>
   );
 }
+
+/** Chevron pointing left, for back links (mockup 02). */
+export function ChevronLeftIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M3.5 -7 L-3.5 0 L3.5 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
