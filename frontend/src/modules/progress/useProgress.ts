@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getProgress, type Progress } from "./api";
 
 /**
- * Loads `GET /api/progress` once, for an end screen after its completion `POST` succeeded
+ * Loads `GET /api/progress` once (end screens after their completion `POST`; the pods at the start of a page)
  * (AD-12). `null` while loading and when the call fails: the end screen then shows without
  * the numbers from progress.
  */

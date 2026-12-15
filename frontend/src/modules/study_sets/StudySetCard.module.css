@@ -45,18 +45,29 @@
 }
 
 @media (min-width: 1024px) {
-  /* A wide row: room on the right for two 130 × 48 px buttons. */
+  /* A wide row in the 792 px list: name, date and label on the left, two 130 px buttons right. */
   .card {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "main actions"
+      "label actions";
     align-items: center;
-    justify-content: space-between;
+    column-gap: var(--space-6);
+    row-gap: var(--space-2);
     min-height: 5rem;
   }
 
-  /* Name over date: two buttons and the label leave little room, so the name wraps by words. */
   .main {
-    flex: 1 1 9rem;
-    min-width: 9rem;
+    grid-area: main;
+  }
+
+  .label {
+    grid-area: label;
+  }
+
+  .actions {
+    grid-area: actions;
   }
 }
 
@@ -77,7 +88,6 @@
 
 @media (min-width: 1024px) {
   .actions {
-    flex: none;
     padding-bottom: 0;
   }
 

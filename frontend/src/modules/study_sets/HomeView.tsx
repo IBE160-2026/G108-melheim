@@ -40,43 +40,50 @@ export function HomeView({
           </>
         ) : null}
       </div>
-      {progress !== null && sets !== null ? (
-        <HudPanel progress={progress} hasSets={sets.length > 0} />
-      ) : null}
-      {deletedName !== null ? <DeletedNotice name={deletedName} /> : null}
-      {sets === null ? (
-        <p role="status" className={styles.loading}>
-          Henter studiesettene dine …
-        </p>
-      ) : sets.length === 0 ? (
-        <EmptyState />
-      ) : (
-        <>
-          <section className={styles.list} aria-labelledby="set-list-title">
-            <h2 id="set-list-title" className={styles.listTitle}>
-              Studiesettene dine
-              <span className={styles.desktopOnly}> · {sets.length} studiesett. Nyeste først.</span>
-            </h2>
-            <ul className={styles.cards} role="list">
-              {sets.map((summary) => (
-                <li key={summary.id}>
-                  <StudySetCard summary={summary} />
-                </li>
-              ))}
-            </ul>
-          </section>
-          <p className={styles.strip}>
-            <span className={styles.stripIcon} aria-hidden="true">
-              <DocumentIcon size={20} />
-            </span>
-            <span>
-              Hvert kort viser et sitat fra notatene dine, med sidetall når notatene er en PDF.
-              <br />
-              Laget av KI? Sjekk sitatet før du stoler på svaret.
-            </span>
-          </p>
-        </>
-      )}
+      <div className={styles.columns}>
+        {progress !== null && sets !== null ? (
+          <HudPanel progress={progress} hasSets={sets.length > 0} />
+        ) : null}
+        <div className={styles.main}>
+          {deletedName !== null ? <DeletedNotice name={deletedName} /> : null}
+          {sets === null ? (
+            <p role="status" className={styles.loading}>
+              Henter studiesettene dine …
+            </p>
+          ) : sets.length === 0 ? (
+            <EmptyState />
+          ) : (
+            <>
+              <section className={styles.list} aria-labelledby="set-list-title">
+                <h2 id="set-list-title" className={styles.listTitle}>
+                  Studiesettene dine
+                  <span className={styles.desktopOnly}>
+                    {" "}
+                    · {sets.length} studiesett. Nyeste først.
+                  </span>
+                </h2>
+                <ul className={styles.cards} role="list">
+                  {sets.map((summary) => (
+                    <li key={summary.id}>
+                      <StudySetCard summary={summary} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              <p className={styles.strip}>
+                <span className={styles.stripIcon} aria-hidden="true">
+                  <DocumentIcon size={20} />
+                </span>
+                <span>
+                  Hvert kort viser et sitat fra notatene dine, med sidetall når notatene er en PDF.
+                  <br />
+                  Laget av KI? Sjekk sitatet før du stoler på svaret.
+                </span>
+              </p>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

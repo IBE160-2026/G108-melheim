@@ -60,7 +60,7 @@ describe("HUD panel (FR-28, NFR-9)", () => {
     expect(html).toContain('aria-label="Din fremgang"');
     expect(html).not.toContain("aria-live");
     // The visible numbers sit inside an aria-hidden block.
-    expect(html).toMatch(/aria-hidden="true"[^>]*><div[^>]*><svg/);
+    expect(html).toMatch(/aria-hidden="true"[^>]*><div[^>]*><span[^>]*><svg/);
     expect(textOf(html)).toContain("dager på rad");
   });
 

@@ -1,3 +1,4 @@
+import { HudPods, type PodNumbers } from "@/components/ui/HudPods";
 import { InfoIcon } from "@/components/ui/Icons";
 import { Notice } from "@/components/ui/Notice";
 import { UtilityLink } from "@/components/ui/UtilityLink";
@@ -20,6 +21,8 @@ export type MakingScreenProps = {
   seconds: number;
   longWait: boolean;
   aiMode: boolean;
+  /** For the HUD pods at the top right; `null` shows none. */
+  progress?: PodNumbers | null;
 };
 
 /**
@@ -28,9 +31,16 @@ export type MakingScreenProps = {
  * counter are hidden from screen readers; the only live text is the one-time long-wait
  * line, so nothing is announced every second.
  */
-export function MakingScreen({ name, seconds, longWait, aiMode }: MakingScreenProps) {
+export function MakingScreen({
+  name,
+  seconds,
+  longWait,
+  aiMode,
+  progress = null,
+}: MakingScreenProps) {
   return (
     <div className={styles.view}>
+      <HudPods progress={progress} />
       <div className={styles.head}>
         <Deck />
         <h1 className={styles.title}>{makingTexts.title}</h1>

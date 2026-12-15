@@ -1,8 +1,10 @@
+import { HudPods } from "@/components/ui/HudPods";
 import { BackLink } from "@/components/ui/BackLink";
 import { InfoIcon } from "@/components/ui/Icons";
 import { Notice } from "@/components/ui/Notice";
 import { GenerationLabel } from "@/components/ui/generation-label/GenerationLabel";
 import { fewerItemsText, showsFewerItems } from "@/components/ui/generation-label/labels";
+import type { Progress } from "@/modules/progress/api";
 import type { SetDetail } from "./api";
 import { ActionTile } from "./ActionTile";
 import { DeleteSetControl } from "./DeleteSetControl";
@@ -28,9 +30,12 @@ export function itemCountText(n: number): string {
  */
 export function StudySetPage({
   detail,
+  progress = null,
   onDeleted,
 }: {
   detail: SetDetail;
+  /** For the HUD pods and the numbers in the delete dialog; `null` when not loaded. */
+  progress?: Progress | null;
   /** Called after «Slett studiesett» worked; the view sends the browser home. */
   onDeleted: () => void;
 }) {
@@ -38,6 +43,7 @@ export function StudySetPage({
     <div className={styles.view}>
       {/* React puts it in <head>, over the page's own title. */}
       <title>{`${detail.name} – AI Study Buddy`}</title>
+      <HudPods progress={progress} />
       <BackLink />
       <div className={styles.head}>
         <h1 className={styles.title}>{detail.name}</h1>
@@ -70,6 +76,7 @@ export function StudySetPage({
         id={detail.id}
         name={detail.name}
         itemCount={detail.item_count}
+        progress={progress}
         onDeleted={onDeleted}
       />
     </div>

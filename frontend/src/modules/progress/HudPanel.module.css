@@ -66,3 +66,129 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Phone and tablet show the short status line, desktop the longer copy and the strip. */
+.desktopOnly {
+  display: none;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.notYet {
+  color: var(--color-coin);
+  font-weight: 800;
+}
+
+.rules {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}
+
+.stripBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 2px dotted var(--color-line);
+}
+
+.strip {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* A day without practice: an empty circle with a faint border (5.3:1 on panel). */
+.circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 2px solid var(--color-faint);
+  border-radius: var(--radius-full);
+}
+
+.counted {
+  border-color: var(--color-flame);
+  background: var(--color-panel-raised);
+}
+
+/* Today, not yet counted: a dashed coin ring. */
+.pending {
+  border-style: dashed;
+  border-color: var(--color-coin);
+}
+
+.dayLabel {
+  color: var(--color-muted);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-line);
+}
+
+.stripCaption {
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}
+
+@media (max-width: 1023px) {
+  .phoneOnly {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .phoneOnly {
+    display: none;
+  }
+
+  span.desktopOnly {
+    display: inline;
+  }
+
+  div.desktopOnly {
+    display: block;
+  }
+
+  .panel {
+    gap: var(--space-6);
+  }
+
+  .numbers {
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .stat {
+    gap: var(--space-4);
+  }
+
+  .number {
+    font-size: var(--type-hud-number-desktop-size);
+    font-weight: var(--type-hud-number-desktop-weight);
+    line-height: var(--type-hud-number-desktop-line);
+  }
+}

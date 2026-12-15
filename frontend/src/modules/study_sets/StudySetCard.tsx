@@ -40,7 +40,9 @@ export function StudySetCard({ summary }: { summary: SetSummary }) {
         </h3>
         <p className={styles.meta}>{metaText(summary.item_count, summary.created_at)}</p>
       </div>
-      <GenerationLabel cause={summary.cause} />
+      <div className={styles.label}>
+        <GenerationLabel cause={summary.cause} />
+      </div>
       <div className={styles.actions}>
         <PrimaryLink href={`/studiesett/${summary.id}/quiz`} aria-label={`Quiz: ${summary.name}`}>
           Quiz

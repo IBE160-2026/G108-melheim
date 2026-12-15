@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 // student's study sets (Story 2.6).
 export default function HomePage() {
   return (
-    <LoggedInShell>
+    <LoggedInShell wide>
       <HomeLoader />
     </LoggedInShell>
   );

@@ -3,7 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BackLink } from "@/components/ui/BackLink";
+import { HudPods } from "@/components/ui/HudPods";
 import { ApiError } from "@/lib/api/client";
+import { useProgress } from "@/modules/progress/useProgress";
 import { createStudySet, getMode } from "./api";
 import { browserStorage, clearKey, currentKey, shouldClearKey } from "./idempotencyKey";
 import { AddNotesForm } from "./AddNotesForm";
@@ -24,6 +26,7 @@ import styles from "./AddNotesView.module.css";
 /** The /legg-til screen (FR-6, FR-7, FR-8): paste notes and make a study set. */
 export function AddNotesView() {
   const router = useRouter();
+  const progress = useProgress();
   const [values, setValues] = useState<AddNotesValues>(emptyValues);
   const [errors, setErrors] = useState<AddNotesErrors>(noErrors);
   const [busy, setBusy] = useState(false);
@@ -105,6 +108,7 @@ export function AddNotesView() {
 
   return (
     <div className={styles.view}>
+      <HudPods progress={progress} />
       <BackLink />
       <h1 className={styles.title}>Legg til notater</h1>
       <AddNotesForm
