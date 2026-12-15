@@ -37,7 +37,10 @@ describe("home with study sets", () => {
 
   it("FR-28: lists each set with its name as a link to the set page, meta and label", () => {
     const links = tags(html, "a").filter(
-      (a) => a.href?.startsWith("/studiesett/") && !a.href.endsWith("/kort"),
+      (a) =>
+        a.href?.startsWith("/studiesett/") &&
+        !a.href.endsWith("/kort") &&
+        !a.href.endsWith("/quiz"),
     );
     expect(links.map((a) => a.href)).toEqual([
       "/studiesett/11111111-1111-4111-8111-111111111111",
@@ -64,6 +67,14 @@ describe("home with study sets", () => {
     expect(links.map((a) => [a.href, a["aria-label"]])).toEqual([
       ["/studiesett/11111111-1111-4111-8111-111111111111/kort", "Kort: Cellebiologi"],
       ["/studiesett/22222222-2222-4222-8222-222222222222/kort", "Kort: Fysikk"],
+    ]);
+  });
+
+  it("FR-23: each card has a primary «Quiz» button named «Quiz: {navn}» that opens the quiz", () => {
+    const links = tags(html, "a").filter((a) => a.href?.endsWith("/quiz"));
+    expect(links.map((a) => [a.href, a["aria-label"]])).toEqual([
+      ["/studiesett/11111111-1111-4111-8111-111111111111/quiz", "Quiz: Cellebiologi"],
+      ["/studiesett/22222222-2222-4222-8222-222222222222/quiz", "Quiz: Fysikk"],
     ]);
   });
 

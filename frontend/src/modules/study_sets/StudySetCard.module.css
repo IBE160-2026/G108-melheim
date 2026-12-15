@@ -66,7 +66,7 @@
   }
 }
 
-/* The practice buttons: full width on a phone, 130 px wide on a desktop row. */
+/* The practice buttons: side by side, each half the width on a phone, 130 px on a desktop row. */
 .actions {
   display: flex;
   gap: var(--space-3);
@@ -74,10 +74,22 @@
   padding-bottom: var(--press-offset-y);
 }
 
+.actions > * {
+  flex: 1 1 0;
+  min-width: 0;
+  /* The hard shadow of the right-hand button must not be clipped by the card edge. */
+  padding-inline: var(--space-2);
+}
+
 @media (min-width: 1024px) {
   .actions {
     flex: none;
-    width: 8.125rem;
     padding-bottom: 0;
+  }
+
+  /* Two buttons side by side, 130 px wide each. */
+  .actions > * {
+    flex: none;
+    width: 8.125rem;
   }
 }

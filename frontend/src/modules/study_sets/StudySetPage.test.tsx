@@ -32,6 +32,12 @@ describe("study set page", () => {
     expect(textOf(html)).not.toContain("Vi laget");
   });
 
+  it("FR-23: the «Start quiz» tile opens the quiz and states the reward rule", () => {
+    const html = renderToStaticMarkup(<StudySetPage detail={detail()} onDeleted={() => {}} />);
+    expect(html).toContain('href="/studiesett/00000000-0000-4000-8000-000000000000/quiz"');
+    expect(textOf(html)).toContain("Start quiz12 spørsmål · 10 XP per riktig svar");
+  });
+
   it("FR-13: under 10 items adds the «fewer items» notice", () => {
     const html = renderToStaticMarkup(
       <StudySetPage detail={detail({ item_count: 6 })} onDeleted={() => {}} />,

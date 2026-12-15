@@ -63,3 +63,23 @@
   background: var(--color-coin);
   transform: translate(-50%, -50%);
 }
+
+/* Quiz: an answered node is 18 px with a check (mint) or an X (rose). */
+.right,
+.wrong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid var(--color-edge);
+  color: var(--color-edge);
+}
+
+.right {
+  background: var(--color-mint);
+}
+
+.wrong {
+  background: var(--color-rose);
+}

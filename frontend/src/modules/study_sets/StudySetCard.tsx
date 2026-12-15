@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PrimaryLink } from "@/components/ui/PrimaryLink";
 import { SecondaryLink } from "@/components/ui/SecondaryLink";
 import { GenerationLabel } from "@/components/ui/generation-label/GenerationLabel";
 import type { SetSummary } from "./api";
@@ -25,8 +26,8 @@ export function metaText(itemCount: number, createdAt: string): string {
 
 /**
  * A study set on home (UX-DR8): the name links to the set page, then the meta line and the
- * generation label. Stacked on a phone, a wide row on desktop with the «Kort» button on the
- * right (the «Quiz» button comes in Story 3.2). The name is plain text (NFR-7).
+ * generation label. Stacked on a phone, a wide row on desktop with the «Quiz» and «Kort»
+ * buttons on the right. The name is plain text (NFR-7).
  */
 export function StudySetCard({ summary }: { summary: SetSummary }) {
   return (
@@ -41,6 +42,9 @@ export function StudySetCard({ summary }: { summary: SetSummary }) {
       </div>
       <GenerationLabel cause={summary.cause} />
       <div className={styles.actions}>
+        <PrimaryLink href={`/studiesett/${summary.id}/quiz`} aria-label={`Quiz: ${summary.name}`}>
+          Quiz
+        </PrimaryLink>
         <SecondaryLink href={`/studiesett/${summary.id}/kort`} aria-label={`Kort: ${summary.name}`}>
           Kort
         </SecondaryLink>
