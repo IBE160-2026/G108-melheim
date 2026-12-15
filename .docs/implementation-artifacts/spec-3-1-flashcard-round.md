@@ -2,7 +2,7 @@
 title: 'Story 3.1: Flashcard round'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'bcc5bc7cf3e2c7719e190801530d88155e8e75f5'
 route: 'dispatch'
 context:
