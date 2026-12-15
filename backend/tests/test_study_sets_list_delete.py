@@ -23,7 +23,8 @@ def counts(engine: Engine) -> tuple[int, int, int]:
     """Rows in study_sets, items and note_pages."""
     with sessionmaker(bind=engine)() as db:
         sets, items, pages = (
-            db.scalar(select(func.count()).select_from(model)) for model in (StudySet, Item, NotePage)
+            db.scalar(select(func.count()).select_from(model))
+            for model in (StudySet, Item, NotePage)
         )
     return sets, items, pages
 

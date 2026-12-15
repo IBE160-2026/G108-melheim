@@ -65,7 +65,10 @@ export function HomeLoader() {
   // Loading: the heading is already there, so focus after «Prøv igjen» has a place to go.
   return (
     <div className={homeStyles.view}>
-      <h1 className={homeStyles.title}>Hjem</h1>
+      {/* Same structure as HomeView, so the <h1> stays the same element (and keeps focus). */}
+      <div className={homeStyles.top}>
+        <h1 className={homeStyles.title}>Hjem</h1>
+      </div>
       <p role="status" className={styles.loading}>
         Henter studiesettene dine …
       </p>
