@@ -992,6 +992,8 @@ So that I can practise and keep today counting for my streak.
 **Then** all text is Bokmål except item text in the set's language (NFR-12), keyboard use works with a visible focus ring offset 12 px on the card front (NFR-9), and nothing scrolls sideways (NFR-8)
 **And** double clicks, reload and back never show a crash page (NFR-11).
 
+> Implementation notes (Story 3.1 build): the set name, card number and hint on the front sit in an aria-hidden layer over the front button so its name matches its visible text (axe `label-content-name-mismatch`); the turn is an entrance animation of the back; «Avslutt» leaves to the set page. See `.docs/implementation-artifacts/deferred-work.md`, «Decided in Story 3.1 build».
+
 ### Story 3.2: Take a quiz
 
 As a student,

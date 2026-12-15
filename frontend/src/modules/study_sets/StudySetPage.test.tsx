@@ -54,3 +54,12 @@ describe("study set page", () => {
     expect(html).toContain("<title>Cellebiologi – AI Study Buddy</title>");
   });
 });
+
+describe("practice entry points (Story 3.1)", () => {
+  it("FR-21: the set page has the tile «Start kortrunde» with the card count to /kort", () => {
+    const html = renderToStaticMarkup(<StudySetPage detail={detail()} onDeleted={() => {}} />);
+    expect(textOf(html)).toContain("Start kortrunde");
+    expect(textOf(html)).toContain("12 kort · teller for rekken");
+    expect(html).toContain('href="/studiesett/00000000-0000-4000-8000-000000000000/kort"');
+  });
+});

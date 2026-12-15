@@ -83,3 +83,37 @@
 - source_spec: `.docs/implementation-artifacts/spec-2-6-study-sets-on-the-home-page-and-deleting-them.md`
   summary: A `next` parameter after log-in (back to the page asked for) is not built.
   evidence: No story, PRD requirement or UX flow asks for it; leaving it out keeps log-in simple and avoids an open-redirect risk.
+
+
+## Decided in Story 3.1 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: The set name, the card number and the hint «Snu kortet · Trykk på kortet …» are a decoration layer over the front button (aria-hidden, pointer events pass through), not text inside it. The button's own text is only the question.
+  evidence: Putting them inside the button made axe fail `label-content-name-mismatch` (WCAG 2.5.3): the name is the question, the visible text had more. The look is the same as mockup 10; a screen reader still hears the question, the progress and «Snu kortet».
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: The 300 ms turn is an entrance animation of the back (rotateY 90 to 0), not a two-sided 3D flip; instant with reduced motion.
+  evidence: The front and back are never in the page together (the front is the one button, the back replaces it), which keeps the DOM simple for screen readers and focus.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: «Avslutt» in the leave dialog goes to the set page `/studiesett/{id}`, and the shared `ConfirmDialog` shows «Avslutt» as the rose danger button.
+  evidence: The story only says «Avslutt» leaves and saves nothing; the set page is a stable place whether the student came from home or the set page. The shared dialog has only one confirm style.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: The streak pod in the round header and the streak numbers on the end screen are not built (Story 3.4); the end screen shows the checkpoint line «Sjekkpunkt nådd: i dag teller for rekken.» and no «Ta quizen» button (Story 3.2).
+  evidence: The story text says so; the progress slice does not exist yet.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: `first_today` is derived (earliest `(completed_at, attempt_id)` of the owner and `oslo_day`), not stored, so a repeat POST returns the same value (readiness M3).
+  evidence: Spec decision; the epic lists the `completions` columns without a `first_today` column.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: New shared pieces: `SecondaryLink` (a link styled as the secondary button, for «Kort» on the cards) and `ActionTile` (the «Start kortrunde» tile). `CloseIcon` and `TurnIcon` are added to `Icons.tsx`.
+  evidence: No existing component fits a link-shaped secondary button or the tile; both are reused by Story 3.2 (quiz).
+
+## Deferred from the Story 3.1 code review (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: Cap completions per student before Story 3.3 adds XP, so repeated POSTs with new `attempt_id`s cannot farm XP.
+  evidence: Rounds give 0 XP now, so there is nothing to farm; quizzes (3.3) will. Needs a rule (for example one XP-earning quiz per set and attempt window) in the 3.3 spec.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: `study_sets.service.get_set` loads every item just to count them for `total`.
+  evidence: Sets have at most a few dozen items, so the cost is small; a `count` query in the repo would be cleaner once quiz scoring needs the items anyway.
+- source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
+  summary: Two concurrent requests that commit out of order could make `first_today` ambiguous for a moment (both read as earliest, or neither).
+  evidence: Single student, one browser, and the derived order is by `(completed_at, attempt_id)`, so the stored data is consistent. Accepted for this project.

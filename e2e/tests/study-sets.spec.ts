@@ -81,7 +81,7 @@ test("FR-28, UX-DR8: home lists the student's sets, newest first, with name, met
   await expect(page.getByRole("link", { name: "Legg til", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Legg til notater" })).toBeHidden();
 
-  await cards.nth(1).getByRole("link", { name: "Eldste notater" }).click();
+  await cards.nth(1).getByRole("link", { name: "Eldste notater", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/studiesett/${first}$`));
 });
 

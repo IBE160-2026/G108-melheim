@@ -1,0 +1,187 @@
+/* flashcard-front (DESIGN.md): a pressable card with a 6 × 8 px ink shadow. At least 28 rem
+   tall on a phone and growing with the question, so nothing clips at 200 % zoom. The button
+   and the decoration share one grid cell; the button reserves room for the decoration. */
+.frontWrap {
+  display: grid;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.front,
+.decor {
+  grid-area: 1 / 1;
+}
+
+.front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 28rem;
+  padding: 3.5rem var(--space-6) 10rem;
+  border: 3px solid var(--color-edge);
+  border-radius: var(--radius-3xl);
+  background: var(--color-panel-raised);
+  box-shadow: 0.375rem 0.5rem 0 var(--color-ink);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* The ring sits outside the hard shadow: shadow offset + 4 px gap = 12 px. */
+.front:focus-visible {
+  outline-offset: calc(0.5rem + var(--focus-ring-gap));
+}
+
+.frontWrap:has(.front:active) {
+  transform: translate(0.375rem, 0.5rem);
+}
+
+.frontWrap:has(.front:active) .front {
+  box-shadow: none;
+}
+
+.decor {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  pointer-events: none;
+}
+
+.corner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: 700;
+  line-height: var(--type-meta-line);
+  text-align: left;
+}
+
+.setName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  flex: none;
+  font-weight: 800;
+}
+
+.question {
+  font-size: var(--type-flashcard-question-size);
+  font-weight: var(--type-flashcard-question-weight);
+  line-height: var(--type-flashcard-question-line);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 2px dotted var(--color-line);
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}
+
+.turn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  line-height: var(--type-button-line);
+}
+
+/* «eller [Space]» only where there is a keyboard and a pointer that hovers. */
+.pressHover {
+  display: none;
+}
+
+@media (hover: hover) {
+  .press {
+    display: none;
+  }
+
+  .pressHover {
+    display: inline;
+  }
+}
+
+.key {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1.8px solid var(--color-muted);
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--type-caption-size);
+  font-weight: 800;
+}
+
+.later {
+  margin-top: var(--space-2);
+}
+
+/* flashcard-back: the question small, a dotted divider, then the answer. No shadow:
+   the back is not pressable. The 300 ms turn plays when it appears. */
+.back {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 2.5px solid var(--color-slate);
+  border-radius: var(--radius-3xl);
+  background: var(--color-panel-raised);
+  animation: turn-in 300ms ease-out;
+}
+
+@keyframes turn-in {
+  from {
+    transform: perspective(60rem) rotateY(90deg);
+  }
+
+  to {
+    transform: perspective(60rem) rotateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back {
+    animation: none;
+  }
+
+  .front {
+    transition: none;
+  }
+}
+
+.smallQuestion {
+  padding-bottom: var(--space-4);
+  border-bottom: 2px dotted var(--color-line);
+  color: var(--color-muted);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  line-height: var(--type-body-sm-line);
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  font-size: var(--type-answer-size);
+  font-weight: var(--type-answer-weight);
+  line-height: var(--type-answer-line);
+  overflow-wrap: anywhere;
+}
