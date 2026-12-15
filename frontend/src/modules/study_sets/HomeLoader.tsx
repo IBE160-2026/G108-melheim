@@ -9,6 +9,7 @@ import { crashPage, networkPage } from "@/lib/errors";
 import { listStudySets, type SetSummary } from "./api";
 import { takeDeletedName } from "./deletedName";
 import { HomeView } from "./HomeView";
+import homeStyles from "./HomeView.module.css";
 import styles from "./StudySetPage.module.css";
 
 type State =
@@ -61,9 +62,13 @@ export function HomeLoader() {
       </>
     );
   }
+  // Loading: the heading is already there, so focus after «Prøv igjen» has a place to go.
   return (
-    <p role="status" className={styles.loading}>
-      Henter studiesettene dine …
-    </p>
+    <div className={homeStyles.view}>
+      <h1 className={homeStyles.title}>Hjem</h1>
+      <p role="status" className={styles.loading}>
+        Henter studiesettene dine …
+      </p>
+    </div>
   );
 }
