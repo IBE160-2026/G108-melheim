@@ -167,6 +167,17 @@ describe("evidence card", () => {
 });
 
 describe("level track", () => {
+  it("UX-DR26: a quiz node is a mint check when right, a rose X when wrong, the next is current", () => {
+    const html = renderToStaticMarkup(<LevelTrack total={4} done={0} marks={[true, false]} />);
+    expect(html.match(/<svg/g) ?? []).toHaveLength(2);
+    expect(html.match(/style="left:/g) ?? []).toHaveLength(4);
+    expect(html).toContain('aria-hidden="true"');
+    // Two answered, one current, one to do.
+    expect(html.match(/class="[^"]*(?:right)[^"]*"/g) ?? []).toHaveLength(1);
+    expect(html.match(/class="[^"]*(?:wrong)[^"]*"/g) ?? []).toHaveLength(1);
+    expect(html.match(/class="[^"]*(?:current)[^"]*"/g) ?? []).toHaveLength(1);
+  });
+
   it("UX-DR30: one node per card, hidden from screen readers, all done on the end screen", () => {
     const html = renderToStaticMarkup(<LevelTrack total={5} done={5} finished />);
     expect(html).toContain('aria-hidden="true"');
@@ -176,7 +187,7 @@ describe("level track", () => {
 
 describe("end screen", () => {
   const html = renderToStaticMarkup(
-    <RoundEnd name="Cellebiologi" total={15} focusHeading={false} />,
+    <RoundEnd id="set-9" name="Cellebiologi" total={15} focusHeading={false} />,
   );
 
   it("FR-22, UX-DR27: heading, checkpoint, XP note and «Til hjem», no label and no streak numbers", () => {
@@ -188,6 +199,9 @@ describe("end screen", () => {
     expect(tags(html, "a").some((a) => a.href === "/")).toBe(true);
     expect(textOf(html)).toContain("Til hjem");
     expect(textOf(html)).not.toContain("Laget");
+    // FR-23: «Ta quizen» opens the quiz of the same set.
+    expect(tags(html, "a").some((a) => a.href === "/studiesett/set-9/quiz")).toBe(true);
+    expect(textOf(html)).toContain("Ta quizen");
     expect(html).toContain('aria-hidden="true"');
   });
 });

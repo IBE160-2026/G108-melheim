@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { FlagIcon } from "@/components/ui/Icons";
 import { PrimaryLink } from "@/components/ui/PrimaryLink";
+import { SecondaryLink } from "@/components/ui/SecondaryLink";
 import { LevelTrack } from "./LevelTrack";
 import styles from "./RoundEnd.module.css";
 
@@ -36,14 +37,17 @@ function Confetti() {
 
 /**
  * The end screen of a flashcard round (FR-22, UX-DR27): «Runden er ferdig!» with focus, the
- * full level track, the checkpoint reached, the note about XP and «Til hjem». No generation
- * label and no HUD. The streak number and «+1» come in Story 3.4, «Ta quizen» in Story 3.2.
+ * full level track, the checkpoint reached, the note about XP and «Ta quizen» and «Til hjem». No
+ * generation label and no HUD. The streak number and «+1» come in Story 3.4.
  */
 export function RoundEnd({
+  id,
   name,
   total,
   focusHeading = true,
 }: {
+  /** The study set's id, for «Ta quizen». */
+  id: string;
   name: string;
   total: number;
   /** Off in static markup tests; the browser always moves focus to the heading. */
@@ -77,7 +81,8 @@ export function RoundEnd({
       <p className={styles.note}>
         Kortrunder gir ingen XP. Ta quizen for å samle XP på de samme kortene.
       </p>
-      <PrimaryLink href="/">Til hjem</PrimaryLink>
+      <PrimaryLink href={`/studiesett/${id}/quiz`}>Ta quizen</PrimaryLink>
+      <SecondaryLink href="/">Til hjem</SecondaryLink>
     </div>
   );
 }

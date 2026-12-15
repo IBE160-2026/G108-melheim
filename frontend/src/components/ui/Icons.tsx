@@ -209,3 +209,12 @@ export function TurnIcon({ size = 20 }: IconProps) {
     </svg>
   );
 }
+
+/** Check mark (right answer); colour from `currentColor`. */
+export function CheckIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path d="M-6 0 L-2 4.5 L6.5 -5" {...stroke} strokeWidth={3} />
+    </svg>
+  );
+}

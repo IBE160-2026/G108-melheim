@@ -87,3 +87,6 @@
 - [ ] 2026-12-15 [story-3-1-flashcard-round](2026-12-15-15-00-00-story-3-1-flashcard-round.md) — manuell test av kortrunden (tastatur, VoiceOver, ekte mobil 360 px, 200 % zoom); to rader i manual-test-log.md, resultat ikke fylt inn
 - [ ] 2026-12-15 [story-3-1-flashcard-round](2026-12-15-15-00-00-story-3-1-flashcard-round.md) — story 3.4 legger til streak-pod i rundehodet og streaktall/«+1» på sluttskjermen; story 3.2 legger til «Ta quizen»
 - [x] 2026-12-15 [story-2-3-lag-settet-i-bakgrunnen](982-2026-12-15-10-14-03-story-2-3-lag-settet-i-bakgrunnen.md) — fullføringsruten sjekker status == ready (løst 2026-12-15 i story 3.1)
+- [ ] 2026-12-15 [story-3-2-take-a-quiz](2026-12-15-16-00-00-story-3-2-take-a-quiz.md) — manuell test av quizen (tastatur, VoiceOver, ekte mobil 360 px, 200 % zoom); to rader i manual-test-log.md, resultat ikke fylt inn
+- [ ] 2026-12-15 [story-3-2-take-a-quiz](2026-12-15-16-00-00-story-3-2-take-a-quiz.md) — story 3.3: sett en regel mot XP-farming (tak) i specen før XP gis
+- [x] 2026-12-15 [story-3-1-flashcard-round](2026-12-15-15-00-00-story-3-1-flashcard-round.md) — «Ta quizen» på sluttskjermen (løst 2026-12-15 i story 3.2)

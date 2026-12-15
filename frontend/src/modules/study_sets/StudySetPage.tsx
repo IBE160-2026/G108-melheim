@@ -23,8 +23,8 @@ export function itemCountText(n: number): string {
 /**
  * The study set page (FR-13, FR-14): name, count and date, the generation
  * label, the «fewer items» notice and «Slik sjekker du et kort». The name is
- * plain text: React escapes it (NFR-7). «Start kortrunde» opens the flashcard round (FR-21);
- * the quiz tile arrives in Story 3.2.
+ * plain text: React escapes it (NFR-7). «Start quiz» and «Start kortrunde» open the quiz and the
+ * flashcard round (FR-21, FR-23).
  */
 export function StudySetPage({
   detail,
@@ -46,6 +46,12 @@ export function StudySetPage({
         </p>
       </div>
       <GenerationLabel cause={detail.cause} />
+      <ActionTile
+        href={`/studiesett/${detail.id}/quiz`}
+        title="Start quiz"
+        meta={`${detail.item_count} spørsmål · 10 XP per riktig svar`}
+        tone="primary"
+      />
       <ActionTile
         href={`/studiesett/${detail.id}/kort`}
         title="Start kortrunde"

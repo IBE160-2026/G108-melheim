@@ -38,3 +38,15 @@
   font-weight: var(--type-meta-weight);
   line-height: var(--type-meta-line);
 }
+
+/* action-tile, primary: the coin fill with an ink shadow; the meta line is dark on coin. */
+.primary {
+  border: 3px solid var(--color-edge);
+  background: var(--color-coin);
+  box-shadow: var(--press-offset-x) var(--press-offset-y) 0 var(--color-ink);
+  color: var(--color-bg);
+}
+
+.primary .meta {
+  color: var(--color-bg);
+}

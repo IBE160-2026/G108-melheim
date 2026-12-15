@@ -1047,6 +1047,8 @@ So that I learn from my mistakes straight away.
 **Then** all text is Bokmål except item text (NFR-12), options are at least 64 px tall with a focus ring outside the shadow (NFR-9), and nothing scrolls sideways (NFR-8)
 **And** double clicks on an option or «Neste spørsmål», reload and back never show a crash page (NFR-11).
 
+> Implementation notes (Story 3.2 build): frontend only; the quiz header has no XP pod and the completion route is untouched (the quiz POST, scoring and the XP-cap rule come in Story 3.3); a shared `PracticeLoader` serves both practice pages; on the flashcard end screen «Til hjem» became the secondary button next to the primary «Ta quizen». See `.docs/implementation-artifacts/deferred-work.md`, «Decided in Story 3.2 build».
+
 ### Story 3.3: Quiz result and XP
 
 As a student,
