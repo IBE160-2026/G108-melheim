@@ -70,8 +70,17 @@ ABBREVIATIONS = frozenset(
     ).split()
 )
 
-# A word is a run of letters with inner hyphens or apostrophes; a number may have . or , inside.
-WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*|\d+(?:[.,]\d+)*")
+# A token is a number (with spaces between thousands, or . or , inside) or a run of letters
+# and digits with inner hyphens or apostrophes. "1900-tallet", "1960s" and "CO2" are one
+# token each, so they are never mistaken for a number.
+TOKEN = re.compile(
+    r"(?<!\d)\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)"
+    r"|\d+(?:[.,]\d+)*(?![^\W_]|-[^\W_])"
+    r"|[^\W_]+(?:['’-][^\W_]+)*"
+)
+_NUMBER = re.compile(r"[\d \u00a0\u202f.,]+")
+_YEAR = re.compile(r"1\d{3}|20\d{2}")
+_ORDINAL = re.compile(r"\b\d{1,2}\.(?=\s+[a-zæøå])")
 _URL = re.compile(r"https?://|www\.|\S+@\S+\.\S+|\b\w+\.(?:com|org|no|net|edu)\b", re.IGNORECASE)
 _BULLET = re.compile(r"^\s*(?:[-*•–]\s|\d{1,2}[.)]\s)")
 _PARAGRAPH = re.compile(r"\n\s*\n")
@@ -81,7 +90,14 @@ _OPENERS = "\"'(«“‘"
 
 
 def _is_number(word: str) -> bool:
-    return word[0].isdigit()
+    return word[0].isdigit() and _NUMBER.fullmatch(word) is not None
+
+
+def _kind(word: str) -> str:
+    """'year', 'number', 'name' (capitalised) or 'word'; wrong options match the kind."""
+    if _is_number(word):
+        return "year" if _YEAR.fullmatch(word) else "number"
+    return "name" if word[0].isupper() else "word"
 
 
 def _starts_sentence(rest: str, after_date: bool) -> bool:
@@ -120,8 +136,9 @@ def split_sentences(text: str) -> list[str]:
             ends_with_dot = bare.endswith(".")
             if ends_with_dot and (
                 bare.casefold() in ABBREVIATIONS
-                or re.fullmatch(r"[^\W\d_]\.", bare)  # an initial: J.
-                or re.search(r"(?:^|\.)[^\W\d_]{1,2}\.$", bare)  # f.eks. style
+                or re.fullmatch(r"[^\W\d_]\.", bare)
+                and bare[0].isupper()  # an initial: J.
+                or re.fullmatch(r"(?:[^\W\d_]{1,4}\.){2,}", bare)  # f.eks. and e.g. style
             ):
                 continue
             after_date = ends_with_dot and re.fullmatch(r"\d{1,2}\.", bare) is not None
@@ -138,7 +155,7 @@ def split_sentences(text: str) -> list[str]:
 
 
 def _words(sentence: str) -> list[str]:
-    return WORD.findall(sentence)
+    return TOKEN.findall(sentence)
 
 
 def _is_reference(sentence: str) -> bool:
@@ -174,6 +191,8 @@ def _tier(word: str, mid_sentence_capital: bool, count: int) -> int | None:
     """Score of an answer word: 0 number, 1 capitalised, 2 frequent, 3 other. None: not allowed."""
     if _is_number(word):
         return 0
+    if any(c.isdigit() for c in word):
+        return None
     if len(word) < MIN_ANSWER_LETTERS or word.casefold() in STOPWORDS:
         return None
     if word[0].isupper() and mid_sentence_capital:
@@ -226,13 +245,17 @@ class TestModeGenerator:
         wrong options by kind ('number', 'name', 'word'), each sorted by code point."""
         counts: Counter[str] = Counter()
         capitals: set[str] = set()
-        found: dict[str, set[str]] = {"number": set(), "name": set(), "word": set()}
+        found: dict[str, set[str]] = {"year": set(), "number": set(), "name": set(), "word": set()}
         for sentence in sentences:
             for index, word in enumerate(sentence.words):
                 counts[word.casefold()] += 1
                 if _is_number(word):
-                    found["number"].add(word)
-                elif len(word) >= MIN_ANSWER_LETTERS and word.casefold() not in STOPWORDS:
+                    found[_kind(word)].add(word)
+                elif (
+                    len(word) >= MIN_ANSWER_LETTERS
+                    and word.casefold() not in STOPWORDS
+                    and not any(c.isdigit() for c in word)
+                ):
                     if word[0].isupper() and index > 0:
                         capitals.add(word.casefold())
                         found["name"].add(word)
@@ -279,7 +302,11 @@ class TestModeGenerator:
         first = sentence.words[0].casefold()
         in_sentence = {w.casefold() for w in sentence.words}
         by_tier: dict[int, list[str]] = {}
-        for word in dict.fromkeys(sentence.words[1:]):
+        # A number before a month name is a date ("12. mars"), not a good answer.
+        answerable = _words(_ORDINAL.sub(" ", sentence.text))
+        if answerable[:1] == sentence.words[:1]:
+            answerable = answerable[1:]  # never the first word
+        for word in dict.fromkeys(answerable):
             key = word.casefold()
             if key == first or key in used:
                 continue
@@ -293,13 +320,15 @@ class TestModeGenerator:
                 wrong = self._wrong_options(answer, in_sentence, pool, rng)
                 if wrong is None:
                     continue
-                used.add(answer.casefold())
                 blanked = re.sub(
                     rf"(?<![\w'’-])(?<!\d[.,]){re.escape(answer)}(?![\w'’-])(?![.,]\d)",
                     BLANK,
                     sentence.text,
                     flags=re.IGNORECASE,
                 )
+                if BLANK not in blanked or blanked.startswith(BLANK):
+                    continue
+                used.add(answer.casefold())
                 return CandidateItem(
                     question=blanked,
                     options=[answer, *wrong],
@@ -312,12 +341,7 @@ class TestModeGenerator:
     def _wrong_options(
         answer: str, in_sentence: set[str], pool: dict[str, list[str]], rng: random.Random
     ) -> list[str] | None:
-        if _is_number(answer):
-            kind = "number"
-        elif answer[0].isupper() and answer.casefold() in {w.casefold() for w in pool["name"]}:
-            kind = "name"
-        else:
-            kind = "word"
+        kind = _kind(answer)
         fits = [
             w
             for w in pool[kind]
