@@ -9,7 +9,7 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epic 1 (stories 1.1 to 1.5) and Story 2.1 are done. The site starts in the dark
+> Status: Epic 1 (stories 1.1 to 1.5) and Stories 2.1 to 2.3 are done. The site starts in the dark
 > "pocket arcade" look. You can make an account at `/registrer` (username and password, no
 > email), log in at `/logg-inn`, paste notes at `/legg-til` and get a study set made without AI,
 > and log out. Each student sees only their own data. Flashcards and quizzes arrive in the
@@ -61,8 +61,12 @@ them. A ready-made test user arrives in Story 2.7.
 to 15 000 words), optionally give the set a name and pick the language, then press «Lag
 studiesett». The site picks sentences from your notes (8 to 30 words, no links or back-pointing
 «Dette ...» openers), hides one word or number in each and offers three options; every item is
-checked against your notes before it is saved, and the quote is the original text. It opens the study set page with the name, the number of cards and a label saying the
-set was made without AI. The same notes always give the same set. Empty notes, more than 15 000
+checked against your notes before it is saved, and the quote is the original text. The site then shows a "Lager studiesettet" page while the set is made in the background
+(`/lager/{id}`, it counts the wait, and you can go home meanwhile); the study set page opens by
+itself when the set is ready, with the name, the number of cards and a label saying the set was
+made without AI. A double click or a reload never makes a second set (the form sends an
+`Idempotency-Key`). A set that is still being made is not shown anywhere else; if the backend is
+stopped and started again, it finishes such sets on start. The same notes always give the same set. Empty notes, more than 15 000
 words, a name over 80 characters, or notes without usable sentences give a message under the
 field and save nothing. Sets saved before Story 2.2 came from simpler rules and are only
 development data; reset them with `docker compose down -v`. Notes of about 800 words or more of
