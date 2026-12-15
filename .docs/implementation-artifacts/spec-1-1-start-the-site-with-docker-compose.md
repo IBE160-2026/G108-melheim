@@ -1,0 +1,84 @@
+---
+title: 'Story 1.1: Start the site with Docker Compose'
+type: 'feature'
+created: '2026-12-15'
+status: 'in-progress'
+baseline_commit: '4dbe45dceafdb73f3d1b9795d1230929a19cd9f0'
+route: 'dispatch'
+review_loop_iteration: 0
+context:
+  - '{project-root}/.docs/implementation-artifacts/epic-1-context.md'
+  - '{project-root}/.docs/planning-artifacts/architecture/architecture-ai-study-buddy-2026-12-14/ARCHITECTURE-SPINE.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** The repo has only planning documents. A newcomer (examiner or group member) cannot start the site or run any tests, and later stories have no scaffold, error convention, linter or test command to build on.
+
+**Approach:** Build the Structural Seed from the architecture spine (AD-1): a three-service Docker Compose setup (db → backend → frontend), a FastAPI backend with `core/` (settings, db, errors, clock) and a system router (`/api/health`, `/api/mode`), a Next.js 16 frontend with a plain start page, and one container-based test command that also runs the linters/formatters. Story 1.1 in `.docs/planning-artifacts/epics.md` is the binding acceptance list.
+
+## Boundaries & Constraints
+
+**Always:**
+- Versions from the spine's Stack table (FastAPI 0.168, Next 16.5, React 19.3, TypeScript 5.9, Vitest 5.1, pytest 9.2, pytest-socket 0.8, SQLAlchemy 2.1 sync, psycopg 3.3, Alembic 1.20, pydantic-settings 2.16, openapi-typescript 7.13; images `postgres:18.7`, `python:3.13-slim`, `node:24-alpine`).
+- Only port 3000 published; `/api/*` rewritten to `http://backend:8000/api/*`; no CORS; `.env` optional (`env_file` `required: false`), passed to backend only.
+- Every 4xx/5xx body is `{"error": {"code", "field", "params"}}` from one handler in `core`; no prose, path or trace.
+- Every test name includes the FR/NFR/AD ID it covers.
+- Delegated decision M2 (readiness): ruff (lint + format) for the backend; ESLint (`eslint-config-next`) + Prettier for the frontend; all run as checks inside the one test command.
+- Delegated decision M4 (readiness): codes `not_authenticated` (401, text = UX-DR53 «Du er logget ut. Logg inn for å fortsette.») and `server_error` (500, text = UX-DR52 crash text). Also `not_found` (unknown route, AD-10 name, UX-DR52 not-found text) and `invalid_input`.
+- Delegated decision (test mechanism, AD-15): `compose.test.yml` as its own compose project with `backend-test` and `frontend-test` services, run by one `docker compose -f compose.test.yml up --build --abort-on-container-failure` command (exact flags verified during implementation).
+
+**Never:**
+- No feature tables, no slice modules, no styling/tokens/fonts/e2e (Story 1.2), no auth (1.3/1.4).
+- Never read, print or commit the real `.env`; tests run with an empty key and no network.
+- No `async def` in modules, no Server Actions, no hand-written API types, no Tailwind/UI library.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Health | `GET /api/health` | `200 {"status": "ok"}` | N/A |
+| Mode, no key | no `.env` or `.env.example` copied | `200 {"ai_mode": false}` | no network call |
+| Mode, key set | `OPENROUTER_API_KEY=sk-or-v1-x` | `200 {"ai_mode": false}` (until 4.1) | N/A |
+| Validation error | bad request body/query | `422 {"error": {"code": "invalid_input", "field": "<name>", "params": null}}` | handler in core |
+| Unknown route | `GET /api/nope` | `404` with code `not_found` | handler in core |
+| Unhandled exception | route raises | `500` with code `server_error`, no trace in body | logged to stdout |
+
+</frozen-after-approval>
+
+## Code Map
+
+- Repo is empty apart from docs: `README.md` (stub, rewrite), `.gitignore` (extend: screenshots folder), no code yet.
+- `.docs/planning-artifacts/epics.md` lines 331–378 -- Story 1.1 ACs (binding).
+- Spine "Structural Seed" -- folder layout to create.
+- Process rule (CLAUDE.md): commit in small steps on the current branch, messages like `Story 1.1: add backend core`, each ending with a blank line and `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Never push. Never read or commit `.env` (it holds a real key). Docker is available locally; actually run the compose stack and the test command.
+- Screenshots of the start page at 360 px and 1280 px go in a gitignored `.screenshots/` folder at the repo root (one-off `mcr.microsoft.com/playwright` container is fine; the e2e tier itself is Story 1.2).
+
+## Tasks & Acceptance
+
+**Execution:**
+- [ ] `docker-compose.yml`, `compose.dev.yml`, `.env.example`, `sample-notes/README.md` -- three services with healthchecks and `depends_on: service_healthy`; dev override -- AD-1, AD-13.
+- [ ] `backend/` (`pyproject.toml`, `uv.lock`, `Dockerfile`, `alembic.ini`, `migrations/`, `app/main.py`, `app/seed.py`, `app/export_openapi.py`, `app/core/{settings,db,errors,clock}.py`, `app/modules/__init__.py`) -- seed app; system router; error handler; ErrorCode StrEnum -- AD-1, AD-13, AD-14.
+- [ ] `backend/tests/` (`conftest.py` with SQLite StaticPool + FK pragma, `fake_clock`, empty key; tests for health, mode, `.env.example` defaults, error shape/mapping, single Alembic head, OpenAPI file up to date) -- NFR-1/2/3, AD-14, AD-15.
+- [ ] `frontend/` (`package.json`, lockfile, `Dockerfile`, `next.config.ts` with rewrite, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`, `src/app/{layout,page}.tsx`, `src/lib/api/{client.ts,openapi.json,schema.d.ts}`, `src/lib/errors.ts`, empty `src/components/ui/`, `src/modules/`) -- plain start page, generated types, error texts.
+- [ ] `frontend` tests -- Vitest: every ErrorCode has a non-empty text; `schema.d.ts` equals fresh openapi-typescript output of `openapi.json`; client parses error body.
+- [ ] `compose.test.yml` -- one test command running ruff, pytest, eslint, prettier --check, tsc --noEmit, vitest.
+- [ ] `README.md` -- all items in the README AC + NFR-1.
+
+**Acceptance Criteria:**
+- Given a clean clone with no `.env`, when `docker compose up --build` runs, then db, backend, frontend become healthy in order and `http://localhost:3000` shows `<html lang="nb">`, title «Start – AI Study Buddy», h1 «AI Study Buddy».
+- Given the test command, when run with no key and no network, then it exits 0, and non-zero if any check fails.
+
+## Implementation Notes
+
+## Spec Change Log
+
+## Review Triage Log
+
+## Verification
+
+**Commands:**
+- `docker compose -f compose.test.yml up --build --abort-on-container-failure` -- expected: exit 0, all checks green.
+- `docker compose up --build -d` then `curl localhost:3000`, `curl localhost:3000/api/health`, `curl localhost:3000/api/mode` -- expected: start page, `{"status":"ok"}`, `{"ai_mode":false}`.
