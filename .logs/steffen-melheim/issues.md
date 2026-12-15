@@ -90,3 +90,6 @@
 - [ ] 2026-12-15 [story-3-2-take-a-quiz](2026-12-15-16-00-00-story-3-2-take-a-quiz.md) — manuell test av quizen (tastatur, VoiceOver, ekte mobil 360 px, 200 % zoom); to rader i manual-test-log.md, resultat ikke fylt inn
 - [ ] 2026-12-15 [story-3-2-take-a-quiz](2026-12-15-16-00-00-story-3-2-take-a-quiz.md) — story 3.3: sett en regel mot XP-farming (tak) i specen før XP gis
 - [x] 2026-12-15 [story-3-1-flashcard-round](2026-12-15-15-00-00-story-3-1-flashcard-round.md) — «Ta quizen» på sluttskjermen (løst 2026-12-15 i story 3.2)
+- [ ] 2026-12-15 [story-3-3-quiz-result-and-xp](2026-12-15-17-00-00-story-3-3-quiz-result-and-xp.md) — manuell test av quizresultatet (tastatur, VoiceOver, ekte mobil 360 px, XP-tak-note); to rader i manual-test-log.md, resultat ikke fylt inn
+- [ ] 2026-12-15 [story-3-3-quiz-result-and-xp](2026-12-15-17-00-00-story-3-3-quiz-result-and-xp.md) — story 3.4: bruk `first_today` på sluttskjermene («+1», streak-pod) og erstatt sjekkpunktteksten
+- [x] 2026-12-15 [story-3-2-take-a-quiz](2026-12-15-16-00-00-story-3-2-take-a-quiz.md) — story 3.3: sett en regel mot XP-farming (tak) i specen før XP gis (løst 2026-12-15 i story 3.3: maks tre XP-quizer per sett per Oslo-dag)
