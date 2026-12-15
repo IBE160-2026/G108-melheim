@@ -43,3 +43,27 @@ Steffen vil bygge alle epics og stories automatisk med `/goal` og `--dangerously
 - Bestem før kjøringen: merge hver PR etter grønne tester (anbefalt), rett M1–M5 i storyen som berører dem (anbefalt), og eventuelt legg ekte forelesnings-PDF-er i en gitignorert mappe for story 2.4.
 - Bekreft hvordan `/goal` virker i denne Claude Code-versjonen før kjøringen starter.
 - Fjern seksjonen «Autonomous build run (temporary)» fra `CLAUDE.md` når kjøringen er ferdig.
+
+## 2026-12-15 kl. 01:01 — Steffen Melheim
+
+### Oppgave
+Steffens prompter, ordrett:
+- «/bmad-help»
+- «I want to use the goal command so it can run overnight and to all the implementation locally»
+- «but dont dnt start it yet, i will tell you when to start@»
+
+Steffen vil kjøre hele implementeringen over natten med `/goal` på sin egen Mac, men starter den selv.
+
+### Plan
+- `bmad-help`: alle 21 stories står som `backlog`, så neste steg er `bmad-build` for story 1.1.
+- Sjekke hvordan `/goal` virker (offisiell dokumentasjon: code.claude.com/docs/en/goal) og tilpasse startprompten.
+- Avklare hva «locally» betyr for GitHub-flyten.
+
+### Resultat
+- **Beslutning (Steffen):** «Push + PR + merge (Recommended)». Koden bygges og testes lokalt, og hver story får fortsatt branch, PR og merge på GitHub som før.
+- **`/goal`:** etter hver tur leser en liten modell betingelsen og samtalen og avgjør om den er «met», «not yet met» eller «impossible». Den kan ikke kjøre kommandoer eller lese filer. Det finnes ikke noe innebygd tak på turer, tid eller kostnad. Bruksgrenser setter målet på pause, og kjøringen fortsetter når grensen nullstilles. Betingelsen kan være maks 4 000 tegn. Stoppes med `/goal clear`. Dokumentasjonen sier ikke noe om `--dangerously-skip-permissions`, men `/goal` endrer ikke tillatelsesmodusen.
+- **Startprompten** (`.docs/implementation-artifacts/autonomous-run-prompt.md`, commit `e5f8389`, ikke pushet) har fått en bruksanvisning: `caffeinate -i claude --dangerously-skip-permissions`, deretter `/goal ` og den innlimte teksten (3 136 tegn). Promptteksten har fått en sjekkbar sluttbetingelse: hver story står som done, eller som blocked med logget grunn og et åpent punkt, og Claude viser siste testkjøring på main og `sprint-status.yaml` før oppsummeringen.
+- Kjøringen ble **ikke** startet, etter Steffens ønske.
+
+### Åpne punkter
+- Start nattkjøringen når Steffen sier fra (se bruksanvisningen i startprompten).
