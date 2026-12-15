@@ -35,7 +35,7 @@ Decisions already made (do not ask):
 
 Work that needs a person (golden files read once in 2.2, the review of 30 AI items in 4.3, the manual keyboard test and 360 px check, the clean-machine README run): prepare everything (files, review sheet, rows in .docs/testing/manual-test-log.md), add an open item to issues.md, and carry on. Do not fill in results on Steffen's behalf.
 
-If a story cannot be made green after a real effort, or needs a decision nothing records: do not merge it. Leave the PR open, mark the story "blocked" in the session log and add an open item to issues.md. Continue only with stories that do not depend on it; otherwise stop.
+If a story is still red after five attempts to fix it, or needs a decision nothing records: do not merge it. Leave the PR open, mark the story "blocked" in the session log and add an open item to issues.md. Continue only with stories that do not depend on it; otherwise stop.
 
 Never force-push, rewrite history, commit .env or merge a PR with failing tests. Do not remove the temporary section from CLAUDE.md; Steffen does that.
 
