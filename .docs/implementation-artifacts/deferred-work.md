@@ -132,3 +132,12 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-2-take-a-quiz.md`
   summary: On the desktop home row the name now sits over the date (no longer on one line) because two buttons and the label take the width; Story 3.5 redoes the desktop home.
   evidence: Screenshot at 1280 px showed the name wrapping letter by letter beside the two buttons.
+
+## Decided in Story 3.3 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-3-quiz-result-and-xp.md`
+  summary: XP cap against farming (delegated decision): per set per Oslo day only the first 3 quiz completions earn XP; the 4th and later store the score with 0 XP and the end screen shows «Du har allerede fått XP for denne quizen tre ganger i dag. Ny XP fra i morgen.»
+  evidence: FR-24 says a retake gives XP, so a ban was not possible; a cap keeps retakes useful for learning and stops a script from posting new `attempt_id`s for unlimited XP. Written into PRD FR-24/FR-25 and the architecture spine (AD-12). The limit is a constant (`XP_COMPLETIONS_PER_SET_DAY`) in `practice/service.py`. A set deleted and remade gets a fresh count; accepted for this project.
+- source_spec: `.docs/implementation-artifacts/spec-3-3-quiz-result-and-xp.md`
+  summary: `ItemOut` gained `id`, `QuizRound` now sends the completion itself (like `FlashcardRound`), `sendCompletion` outcome `failed` carries the error `code`, and `Confetti` is exported from `RoundEnd` for the quiz end screen.
+  evidence: The answers name items by id, so the set payload must expose it. The mismatch case needs the code to show «Ta quizen igjen» instead of «Prøv igjen».

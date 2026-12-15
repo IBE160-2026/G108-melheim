@@ -108,9 +108,13 @@ account for experiments: a round only adds a completion for that account.
 after a flashcard round (all open `/studiesett/{id}/quiz`). The quiz starts at question 1 with three
 answer options in the stored order. Pick one: it locks, the site says «Riktig» or «Feil» in words,
 shows the correct answer and the quote from your notes, and «Neste spørsmål» appears. The ✕ asks
-«Avslutte runden?»; leaving, reloading or going back saves nothing. For now «Se resultatet» after
-the last question takes you back to the study set page: the score, XP and the streak numbers come
-in the next stories.
+«Avslutte runden?»; leaving, reloading or going back saves nothing. After the last question press
+«Se resultatet»: the server scores the answers and stores the quiz, and the end screen shows
+«Quiz fullført!», your score («7 av 10»), the XP earned (10 XP per right answer) and your total XP.
+«Ta quizen igjen» starts a new attempt at question 1 and gives XP again, but per study set only the
+first 3 quizzes each day give XP (the fourth shows «+0 XP» and says why). If the connection is lost,
+«Prøv igjen» sends the same answers and never gives XP twice. The streak numbers come in the next
+story. The total XP is also available as `GET /api/progress` (log in first).
 
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
@@ -243,7 +247,7 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start
 │   ├── app/core/          # shared code: settings, db, errors, clock, session cookie
-│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions; notes = pasted text; generation = test-mode generator; study_sets = sets and items; practice = completed rounds)
+│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions; notes = pasted text; generation = test-mode generator; study_sets = sets and items; practice = completed rounds and quizzes; progress = total XP)
 │   ├── migrations/        # Alembic database migrations
 │   └── tests/             # pytest (conftest.py has the two-student fixture for own-data tests)
 ├── frontend/              # Next.js 16 (App Router), TypeScript

@@ -82,7 +82,7 @@ test("FR-23, NFR-9: a whole quiz by keyboard, right and wrong, with the entry po
   await expect(page).toHaveTitle("Quiz-notater – AI Study Buddy");
 
   await page.setViewportSize({ width: 360, height: 780 });
-  // The quiz stores nothing in this story: no completion request may be sent.
+  // Nothing is sent before «Se resultatet»; the one POST comes after the last question.
   const posts: string[] = [];
   page.on("request", (r) => {
     if (r.method() === "POST" && r.url().endsWith("/completions")) posts.push(r.url());
@@ -152,10 +152,9 @@ test("FR-23, NFR-9: a whole quiz by keyboard, right and wrong, with the entry po
     await page.keyboard.press("Enter");
   }
 
-  // Story 3.3 adds the result: for now «Se resultatet» returns to the set page.
-  await expect(page).toHaveURL(new RegExp(`/studiesett/${id}$`));
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quiz-notater");
-  expect(posts).toHaveLength(0);
+  // «Se resultatet» stores the quiz (Story 3.3) and shows the end screen.
+  await expect(page.getByRole("heading", { level: 1, name: "Quiz fullført!" })).toBeFocused();
+  expect(posts).toHaveLength(1);
 });
 
 test("FR-23, UX-DR26: the level track marks answered questions", async ({ page, request }) => {
