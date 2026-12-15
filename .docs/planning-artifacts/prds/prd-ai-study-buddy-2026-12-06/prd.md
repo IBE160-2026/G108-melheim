@@ -123,7 +123,7 @@ A student signs up with a username and a password and stays logged in on that br
 
 A visitor can create an account with a username and a password. Realizes UJ-1.
 
-- The username has 3 to 30 characters (letters, digits, `-` and `_`) and is unique, ignoring case. A username is used instead of an email, to store less personal data.
+- The username has 3 to 30 characters (letters, digits, `-` and `_`) and is unique, ignoring case. "Letters" means a–z and æ, ø, å in either case; other letters such as «é» or «ü» are refused, and surrounding spaces are removed. A username is used instead of an email, to store less personal data.
 - The password has at least 8 characters.
 - A taken username or invalid input gives a message next to the field, and the form keeps the username.
 - After signing up, the student is logged in and sees the home page.
@@ -589,3 +589,4 @@ The v1 metrics check that the site works as specified. They do not test the bet 
 - 2026-12-14: rules added from the UX step, each with its reason: an 80-character name limit (FR-7), all FR-9 checks before the making screen (FR-15), and a leave-round dialog and end-screen reload behaviour (NFR-11).
 - 2026-12-14: FR-12 gets an optional language choice on the add-notes page, so item text is marked with the notes' language (WCAG 3.1.2).
 - 2026-12-14: NFR-1 changed from "no Docker, no separate database server" to Docker Compose with PostgreSQL, chosen by Steffen in the architecture step. UJ-3, NFR-2, section 6 and SM-2 updated to match.
+- 2026-12-15: FR-1 says which letters a username may use (a–z, æ, ø, å), as built in Story 1.3 and set in the epics (readiness finding N1). The rule is narrower than "letters", so names such as «René» are refused; the reason is one simple, testable rule that matches the hint text.
