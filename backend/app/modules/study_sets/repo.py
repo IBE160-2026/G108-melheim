@@ -36,9 +36,7 @@ def items_of(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> list[Item]:
 
 def list_ready(db: Session, owner_id: uuid.UUID) -> list[tuple[StudySet, int]]:
     """The student's `ready` sets with their item counts, newest first (FR-4, FR-28)."""
-    counts = (
-        select(Item.set_id, func.count(Item.id).label("n")).group_by(Item.set_id).subquery()
-    )
+    counts = select(Item.set_id, func.count(Item.id).label("n")).group_by(Item.set_id).subquery()
     stmt = (
         select(StudySet, func.coalesce(counts.c.n, 0))
         .outerjoin(counts, counts.c.set_id == StudySet.id)
