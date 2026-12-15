@@ -16,14 +16,15 @@ export function HomeView({
   sets,
   deletedName = null,
 }: {
-  sets: SetSummary[];
+  /** `null` while the list is loading: the heading shows and the rest follows. */
+  sets: SetSummary[] | null;
   deletedName?: string | null;
 }) {
   return (
     <div className={styles.view}>
       <div className={styles.top}>
         <h1 className={styles.title}>Hjem</h1>
-        {sets.length > 0 ? (
+        {sets !== null && sets.length > 0 ? (
           <>
             <UtilityLink href="/legg-til" className={styles.addSmall}>
               Legg til
@@ -35,7 +36,11 @@ export function HomeView({
         ) : null}
       </div>
       {deletedName !== null ? <DeletedNotice name={deletedName} /> : null}
-      {sets.length === 0 ? (
+      {sets === null ? (
+        <p role="status" className={styles.loading}>
+          Henter studiesettene dine …
+        </p>
+      ) : sets.length === 0 ? (
         <EmptyState />
       ) : (
         <>

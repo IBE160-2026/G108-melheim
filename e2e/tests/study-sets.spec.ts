@@ -87,24 +87,22 @@ test("FR-28, UX-DR8: home lists the student's sets, newest first, with name, met
 
 test("FR-4: another student's sets are not on home, and their page is not found", async ({
   page,
-  browser,
-  baseURL,
   request,
 }) => {
   const a = newUsername();
+  const b = newUsername();
   await createAccount(request, a, PASSWORD);
+  await createAccount(request, b, PASSWORD);
   await logIn(page, a);
   const setId = await makeSet(page, "Bare for A");
 
-  const other = await browser.newContext({ baseURL });
-  const pageB = await other.newPage();
-  const b = newUsername();
-  await createAccount(other.request, b, PASSWORD);
-  await logIn(pageB, b);
-  await expect(pageB.getByText("Bare for A")).toHaveCount(0);
-  const answer = await pageB.request.delete(`/api/study-sets/${setId}`);
-  expect(answer.status()).toBe(404);
-  await other.close();
+  // Log A out by dropping the cookie, then log in as B in the same browser.
+  await page.context().clearCookies();
+  await logIn(page, b);
+  await expect(page.getByText("Bare for A")).toHaveCount(0);
+  await page.goto(`/studiesett/${setId}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vi finner ikke denne siden.");
+  expect((await page.request.delete(`/api/study-sets/${setId}`)).status()).toBe(404);
 });
 
 test("FR-29, NFR-9, NFR-11: delete a set from its page with the dialog, keyboard and axe", async ({

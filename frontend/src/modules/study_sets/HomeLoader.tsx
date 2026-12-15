@@ -9,8 +9,6 @@ import { crashPage, networkPage } from "@/lib/errors";
 import { listStudySets, type SetSummary } from "./api";
 import { takeDeletedName } from "./deletedName";
 import { HomeView } from "./HomeView";
-import homeStyles from "./HomeView.module.css";
-import styles from "./StudySetPage.module.css";
 
 type State =
   | { kind: "loading" }
@@ -62,16 +60,6 @@ export function HomeLoader() {
       </>
     );
   }
-  // Loading: the heading is already there, so focus after «Prøv igjen» has a place to go.
-  return (
-    <div className={homeStyles.view}>
-      {/* Same structure as HomeView, so the <h1> stays the same element (and keeps focus). */}
-      <div className={homeStyles.top}>
-        <h1 className={homeStyles.title}>Hjem</h1>
-      </div>
-      <p role="status" className={styles.loading}>
-        Henter studiesettene dine …
-      </p>
-    </div>
-  );
+  // Loading: the same view with no list yet, so the <h1> stays one element and keeps focus.
+  return <HomeView sets={null} />;
 }
