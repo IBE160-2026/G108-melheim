@@ -250,7 +250,8 @@ def test_ad3_first_migrations_create_only_the_users_table(tmp_path: Path) -> Non
     url = f"sqlite:///{tmp_path / 'migrate.db'}"
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     config.set_main_option("sqlalchemy.url", url)
-    command.upgrade(config, "head")
+    # Up to the users migration; Story 1.4 adds sessions in 0003.
+    command.upgrade(config, "0002")
     engine = create_engine(url)
     try:
         inspector = inspect(engine)

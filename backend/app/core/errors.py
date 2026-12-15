@@ -13,6 +13,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.core.cookies import clear_session_cookie
+
 logger = logging.getLogger(__name__)
 
 
@@ -26,6 +28,7 @@ class ErrorCode(StrEnum):
     PASSWORD_TOO_SHORT = "password_too_short"
     PASSWORD_TOO_LONG = "password_too_long"
     PASSWORDS_DIFFER = "passwords_differ"
+    INVALID_CREDENTIALS = "invalid_credentials"
     NOT_FOUND = "not_found"
     NOT_AUTHENTICATED = "not_authenticated"
     SERVER_ERROR = "server_error"
@@ -74,7 +77,12 @@ def _error_response(
     params: dict[str, float] | None = None,
 ) -> JSONResponse:
     body = ErrorResponse(error=ErrorDetail(code=code, field=field, params=params))
-    return JSONResponse(status_code=status_code, content=body.model_dump(mode="json"))
+    response = JSONResponse(status_code=status_code, content=body.model_dump(mode="json"))
+    if status_code == 401:
+        # AD-11: any 401 also clears the session cookie, so a stale cookie
+        # cannot keep a browser in a redirect loop.
+        clear_session_cookie(response)
+    return response
 
 
 def _field_from_validation(exc: RequestValidationError) -> str | None:
