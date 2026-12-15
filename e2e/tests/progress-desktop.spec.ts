@@ -98,7 +98,7 @@ test("FR-28, UX-DR7: desktop home has the HUD column left, the list right and th
   await expect(strip).toBeVisible();
   await expect(aside).toContainText("Siste sju dager. Flamme = dagen teller.");
   // Seven circles, today last and counted.
-  await expect(strip.locator("[aria-hidden='true']")).toHaveCount(7);
+  await expect(strip.locator("> [aria-hidden='true']")).toHaveCount(7);
 
   // Each card: the name does not wrap letter by letter, both buttons are 130 px wide.
   const quiz = page.getByRole("link", { name: "Quiz: Kolonner A" });
@@ -151,13 +151,13 @@ test("FR-28, UX-DR12: pods on add notes, the study set page and the rounds, none
 
   // A quiz shows the XP pod only, frozen at the start, and none on the end screen.
   await page.goto(`/studiesett/${id}/quiz`);
-  await expect(pods).toHaveText("0 XP.");
+  await expect(pods.locator("p")).toHaveText("0 XP.");
   await checkWidths(page, "quiz-pod", [360, 1280]);
   const options = page.getByRole("group").getByRole("button");
   for (let i = 0; i < items.length; i += 1) {
     await expect(page.locator("main h2")).toContainText(`Spørsmål ${i + 1} av ${items.length}`);
     await options.nth(items[i].correct_index).click();
-    await expect(pods).toHaveText("0 XP.");
+    await expect(pods.locator("p")).toHaveText("0 XP.");
     const last = i === items.length - 1;
     await page.getByRole("button", { name: last ? "Se resultatet" : "Neste spørsmål" }).click();
   }

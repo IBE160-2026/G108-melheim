@@ -40,7 +40,7 @@ export function HudPods({
   return (
     <div className={styles.pods} data-testid="hud-pods">
       <p className={styles.srOnly}>{podsSentence(progress, show)}</p>
-      <div className={styles.row} aria-hidden="true">
+      <span className={styles.row} aria-hidden="true">
         {show.includes("xp") ? (
           <span className={styles.pod}>
             <CoinIcon size={20} />
@@ -58,7 +58,7 @@ export function HudPods({
             <FlagIcon size={20} reached={progress.today_counted} />
           </span>
         ) : null}
-      </div>
+      </span>
     </div>
   );
 }
