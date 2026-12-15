@@ -1,0 +1,51 @@
+/* evidence-card: plain paper, no shadow, no outline, no game colour. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--type-meta-size);
+  font-weight: 700;
+  line-height: var(--type-meta-line);
+}
+
+.stamp {
+  flex: none;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--color-paper-ink);
+  border-radius: var(--radius-xs);
+  font-size: var(--type-meta-size);
+  font-weight: 800;
+  line-height: var(--type-meta-line);
+}
+
+.quote {
+  font-family: var(--font-quote);
+  font-size: var(--type-quote-size);
+  font-weight: var(--type-quote-weight);
+  line-height: var(--type-quote-line);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--color-paper-muted);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-line);
+}

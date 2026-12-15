@@ -184,3 +184,28 @@ export function InfoIcon({ size = 20 }: IconProps) {
     </svg>
   );
 }
+
+/** Cross, for the close button of the round and quiz pages (mockup 10). */
+export function CloseIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path d="M-5 -5 L5 5 M5 -5 L-5 5" {...stroke} strokeWidth={3} />
+    </svg>
+  );
+}
+
+/** Circular arrow in coin colour: «Snu kortet» (mockup 10). */
+export function TurnIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M8.5 -1.5 A8.5 8.5 0 1 0 6 6 M9.5 -8 V-1 H2.5"
+        fill="none"
+        stroke="var(--color-coin)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

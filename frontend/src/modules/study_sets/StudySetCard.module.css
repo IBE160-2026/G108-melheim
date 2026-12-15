@@ -65,3 +65,19 @@
     white-space: nowrap;
   }
 }
+
+/* The practice buttons: full width on a phone, 130 px wide on a desktop row. */
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  /* Room for the hard shadow of the buttons. */
+  padding-bottom: var(--press-offset-y);
+}
+
+@media (min-width: 1024px) {
+  .actions {
+    flex: none;
+    width: 8.125rem;
+    padding-bottom: 0;
+  }
+}

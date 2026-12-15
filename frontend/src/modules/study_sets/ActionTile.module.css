@@ -1,0 +1,40 @@
+/* action-tile, secondary: panel-raised fill, slate edge and slate hard shadow. */
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: var(--button-height);
+  padding: var(--space-4) var(--space-5);
+  border: 2.5px solid var(--color-slate);
+  border-radius: var(--radius-xl);
+  background: var(--color-panel-raised);
+  box-shadow: var(--press-offset-x) var(--press-offset-y) 0 var(--color-slate);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.tile:focus-visible {
+  outline-offset: calc(var(--press-offset-y) + var(--focus-ring-gap));
+}
+
+.tile:active {
+  transform: translate(var(--press-offset-x), var(--press-offset-y));
+  box-shadow: none;
+  transition-duration: 80ms;
+}
+
+.title {
+  font-size: var(--type-tile-title-size);
+  font-weight: var(--type-tile-title-weight);
+  line-height: var(--type-tile-title-line);
+}
+
+.meta {
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}

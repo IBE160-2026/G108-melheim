@@ -1,0 +1,83 @@
+import { useEffect, useRef } from "react";
+import { FlagIcon } from "@/components/ui/Icons";
+import { PrimaryLink } from "@/components/ui/PrimaryLink";
+import { LevelTrack } from "./LevelTrack";
+import styles from "./RoundEnd.module.css";
+
+/** Static confetti around the header (DESIGN.md `reward`): shapes in game colours, no motion. */
+function Confetti() {
+  const pieces = [
+    { x: 8, y: 14, kind: "square", color: "mint", turn: 20 },
+    { x: 88, y: 8, kind: "bar", color: "flame", turn: -30 },
+    { x: 20, y: 62, kind: "bar", color: "coin", turn: 40 },
+    { x: 80, y: 56, kind: "square", color: "ink", turn: -15 },
+    { x: 6, y: 90, kind: "square", color: "rose", turn: 35 },
+    { x: 94, y: 88, kind: "square", color: "mint", turn: -25 },
+    { x: 32, y: 4, kind: "square", color: "flame", turn: -25 },
+    { x: 66, y: 6, kind: "bar", color: "mint", turn: 15 },
+  ] as const;
+  return (
+    <div className={styles.confetti} aria-hidden="true">
+      {pieces.map((p) => (
+        <span
+          key={`${p.x}-${p.y}`}
+          className={`${styles.piece} ${p.kind === "bar" ? styles.bar : styles.square}`}
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            background: `var(--color-${p.color})`,
+            transform: `rotate(${p.turn}deg)`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/**
+ * The end screen of a flashcard round (FR-22, UX-DR27): «Runden er ferdig!» with focus, the
+ * full level track, the checkpoint reached, the note about XP and «Til hjem». No generation
+ * label and no HUD. The streak number and «+1» come in Story 3.4, «Ta quizen» in Story 3.2.
+ */
+export function RoundEnd({
+  name,
+  total,
+  focusHeading = true,
+}: {
+  name: string;
+  total: number;
+  /** Off in static markup tests; the browser always moves focus to the heading. */
+  focusHeading?: boolean;
+}) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (focusHeading) heading.current?.focus();
+  }, [focusHeading]);
+  return (
+    <div className={styles.end}>
+      <header className={styles.head}>
+        <Confetti />
+        <span className={styles.flag} aria-hidden="true">
+          <FlagIcon size={72} />
+        </span>
+        <h1 ref={heading} tabIndex={-1} className={styles.title}>
+          Runden er ferdig!
+        </h1>
+        <p className={styles.meta}>
+          {name} · {total} av {total} kort
+        </p>
+      </header>
+      <LevelTrack total={total} done={total} finished />
+      <section className={styles.checkpoint}>
+        <span className={styles.check} aria-hidden="true">
+          <FlagIcon size={26} />
+        </span>
+        <p className={styles.checkText}>Sjekkpunkt nådd: i dag teller for rekken.</p>
+      </section>
+      <p className={styles.note}>
+        Kortrunder gir ingen XP. Ta quizen for å samle XP på de samme kortene.
+      </p>
+      <PrimaryLink href="/">Til hjem</PrimaryLink>
+    </div>
+  );
+}

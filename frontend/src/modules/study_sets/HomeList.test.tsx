@@ -36,7 +36,9 @@ describe("home with study sets", () => {
   const html = renderToStaticMarkup(<HomeView sets={sets} />);
 
   it("FR-28: lists each set with its name as a link to the set page, meta and label", () => {
-    const links = tags(html, "a").filter((a) => a.href?.startsWith("/studiesett/"));
+    const links = tags(html, "a").filter(
+      (a) => a.href?.startsWith("/studiesett/") && !a.href.endsWith("/kort"),
+    );
     expect(links.map((a) => a.href)).toEqual([
       "/studiesett/11111111-1111-4111-8111-111111111111",
       "/studiesett/22222222-2222-4222-8222-222222222222",
@@ -55,6 +57,14 @@ describe("home with study sets", () => {
     );
     expect(textOf(html)).toContain("Laget av KI? Sjekk sitatet før du stoler på svaret.");
     expect(textOf(html)).not.toContain("Første steg");
+  });
+
+  it("FR-21: each card has a «Kort» button named «Kort: {navn}» that opens the round", () => {
+    const links = tags(html, "a").filter((a) => a.href?.endsWith("/kort"));
+    expect(links.map((a) => [a.href, a["aria-label"]])).toEqual([
+      ["/studiesett/11111111-1111-4111-8111-111111111111/kort", "Kort: Cellebiologi"],
+      ["/studiesett/22222222-2222-4222-8222-222222222222/kort", "Kort: Fysikk"],
+    ]);
   });
 
   it("NFR-7: a set name with markup is escaped", () => {

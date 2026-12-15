@@ -4,6 +4,7 @@ import { Notice } from "@/components/ui/Notice";
 import { GenerationLabel } from "@/components/ui/generation-label/GenerationLabel";
 import { fewerItemsText, showsFewerItems } from "@/components/ui/generation-label/labels";
 import type { SetDetail } from "./api";
+import { ActionTile } from "./ActionTile";
 import { DeleteSetControl } from "./DeleteSetControl";
 import styles from "./StudySetPage.module.css";
 
@@ -22,7 +23,8 @@ export function itemCountText(n: number): string {
 /**
  * The study set page (FR-13, FR-14): name, count and date, the generation
  * label, the «fewer items» notice and «Slik sjekker du et kort». The name is
- * plain text: React escapes it (NFR-7). Practice buttons arrive in Epic 3.
+ * plain text: React escapes it (NFR-7). «Start kortrunde» opens the flashcard round (FR-21);
+ * the quiz tile arrives in Story 3.2.
  */
 export function StudySetPage({
   detail,
@@ -44,6 +46,11 @@ export function StudySetPage({
         </p>
       </div>
       <GenerationLabel cause={detail.cause} />
+      <ActionTile
+        href={`/studiesett/${detail.id}/kort`}
+        title="Start kortrunde"
+        meta={`${itemCountText(detail.item_count)} · teller for rekken`}
+      />
       {showsFewerItems(detail.item_count) ? (
         <Notice icon={<InfoIcon />} title="Færre kort enn vanlig">
           {fewerItemsText(detail.cause, detail.item_count)}
