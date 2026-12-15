@@ -123,6 +123,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/study-sets/{set_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Study Set Status */
+        get: operations["get_study_set_status_api_study_sets__set_id__status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/study-sets/{set_id}": {
         parameters: {
             query?: never;
@@ -169,7 +186,7 @@ export interface components {
          *     the frontend's `src/lib/errors.ts`, or its type check fails).
          * @enum {string}
          */
-        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "not_authenticated" | "server_error";
+        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "set_not_ready" | "not_authenticated" | "server_error";
         /** ErrorDetail */
         ErrorDetail: {
             code: components["schemas"]["ErrorCode"];
@@ -277,6 +294,26 @@ export interface components {
             item_count: number;
             /** Items */
             items: components["schemas"]["ItemOut"][];
+        };
+        /**
+         * SetStatus
+         * @description What the making screen polls (AD-5).
+         */
+        SetStatus: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "making" | "ready";
+            /** Ai Mode */
+            ai_mode: boolean;
         };
     };
     responses: never;
@@ -524,7 +561,9 @@ export interface operations {
     create_study_set_api_study_sets_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -535,12 +574,52 @@ export interface operations {
         };
         responses: {
             /** @description Successful Response */
-            201: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": components["schemas"]["SetCreated"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_study_set_status_api_study_sets__set_id__status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetStatus"];
                 };
             };
             /** @description Client error */

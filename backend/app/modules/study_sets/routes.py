@@ -4,11 +4,13 @@ import uuid
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, status
 from pydantic import BaseModel
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
-from app.core.db import get_db
+from app.core.db import get_db, get_session_factory
+from app.core.settings import Settings, get_settings
+from app.modules.generation.service import ai_mode_on
 from app.modules.generation.types import Cause
 from app.modules.identity.deps import current_user
 from app.modules.identity.models import User
@@ -29,6 +31,15 @@ class CreateSetIn(BaseModel):
 
 class SetCreated(BaseModel):
     id: uuid.UUID
+
+
+class SetStatus(BaseModel):
+    """What the making screen polls (AD-5)."""
+
+    id: uuid.UUID
+    name: str
+    status: Literal["making", "ready"]
+    ai_mode: bool
 
 
 class ItemOut(BaseModel):
@@ -61,14 +72,38 @@ def _item_out(item: Item) -> ItemOut:
     )
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post("", status_code=status.HTTP_202_ACCEPTED)
 def create_study_set(
     body: CreateSetIn,
+    background: BackgroundTasks,
     user: Annotated[User, Depends(current_user)],
     db: Annotated[Session, Depends(get_db)],
+    factory: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+    idempotency_key: Annotated[str | None, Header()] = None,
 ) -> SetCreated:
-    study_set = service.create_from_text(db, user.id, body.name, body.lang, body.text)
+    study_set, is_new = service.create_from_text(
+        db, user.id, body.name, body.lang, body.text, idempotency_key
+    )
+    if is_new:
+        # The job gets only the set id and opens its own session (AD-5).
+        background.add_task(service.finish_set, factory, study_set.id)
     return SetCreated(id=study_set.id)
+
+
+@router.get("/{set_id}/status")
+def get_study_set_status(
+    set_id: str,
+    user: Annotated[User, Depends(current_user)],
+    db: Annotated[Session, Depends(get_db)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> SetStatus:
+    study_set = service.get_status(db, user.id, service.parse_set_id(set_id))
+    return SetStatus(
+        id=study_set.id,
+        name=study_set.name,
+        status=study_set.status,  # type: ignore[arg-type]
+        ai_mode=ai_mode_on(settings),
+    )
 
 
 @router.get("/{set_id}")

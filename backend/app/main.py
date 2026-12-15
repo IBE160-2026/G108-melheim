@@ -1,20 +1,24 @@
 """FastAPI app: core setup plus the small system router (health and mode)."""
 
+import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, FastAPI
 from pydantic import BaseModel
 
+from app.core.db import get_session_factory
 from app.core.errors import ERROR_RESPONSES, register_error_handlers
 from app.core.logging import configure_logging
 from app.core.settings import Settings, get_settings
+from app.modules.generation import service as generation
 from app.modules.identity.routes import me_router
 from app.modules.identity.routes import router as identity_router
+from app.modules.study_sets import service as study_sets
 from app.modules.study_sets.routes import router as study_sets_router
 
-# Story 4.1 adds the OpenRouter adapter. Until then AI mode is never on,
-# even when a key is set.
-AI_ADAPTER_AVAILABLE = False
+logger = logging.getLogger(__name__)
 
 
 class Health(BaseModel):
@@ -35,8 +39,22 @@ def health() -> Health:
 
 @system_router.get("/mode")
 def mode(settings: Annotated[Settings, Depends(get_settings)]) -> Mode:
-    has_key = bool(settings.openrouter_api_key.get_secret_value().strip())
-    return Mode(ai_mode=has_key and AI_ADAPTER_AVAILABLE)
+    return Mode(ai_mode=generation.ai_mode_on(settings))
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """On start, finish study sets a stopped backend left in `making` (AD-5)."""
+    factory = app.dependency_overrides.get(get_session_factory, get_session_factory)()
+    settings = app.dependency_overrides.get(get_settings, get_settings)()
+    try:
+        found = study_sets.recover_making(factory, generation.has_key(settings))
+        if found:
+            logger.info("Finished %d study sets left in making", found)
+    except Exception:
+        # A missing table or database must not stop the site from starting.
+        logger.exception("Could not finish study sets left in making")
+    yield
 
 
 def create_app() -> FastAPI:
@@ -48,6 +66,7 @@ def create_app() -> FastAPI:
         docs_url="/api/docs",
         redoc_url="/api/redoc",
         openapi_url="/api/openapi.json",
+        lifespan=lifespan,
     )
     register_error_handlers(app)
     app.include_router(system_router)

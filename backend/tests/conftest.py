@@ -17,7 +17,7 @@ from sqlalchemy.pool import StaticPool
 os.environ["OPENROUTER_API_KEY"] = ""
 
 from app.core import clock  # noqa: E402
-from app.core.db import Base, get_db, make_engine  # noqa: E402
+from app.core.db import Base, get_db, get_session_factory, make_engine  # noqa: E402
 from app.core.settings import Settings, get_settings  # noqa: E402
 from app.main import create_app  # noqa: E402
 
@@ -66,6 +66,10 @@ def app(engine: Engine, settings: Settings) -> FastAPI:
             yield session
 
     application.dependency_overrides[get_db] = _db
+    # The background job and startup recovery open their own sessions on the test engine.
+    application.dependency_overrides[get_session_factory] = lambda: sessionmaker(
+        bind=engine, expire_on_commit=False
+    )
     application.dependency_overrides[get_settings] = lambda: settings
     return application
 

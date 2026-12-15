@@ -175,7 +175,7 @@ test("FR-4, NFR-11: another student's set and an unknown id give the not-found p
   const created = await request.post("/api/study-sets", {
     data: { name: "", lang: "nb", text: NOTES },
   });
-  expect(created.status()).toBe(201);
+  expect(created.status()).toBe(202);
   const { id } = await created.json();
 
   const b = newUsername();

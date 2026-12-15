@@ -70,3 +70,8 @@ def check_pasted(raw_name: str, raw_text: str) -> CheckedNotes:
 def add_pasted_page(db: Session, set_id: uuid.UUID, text: str) -> None:
     """Store pasted text as its one page (inside the caller's transaction)."""
     repo.add_page(db, set_id, None, text)
+
+
+def pages_of(db: Session, set_id: uuid.UUID) -> list[PageText]:
+    """The stored pages of a set as the generator reads them."""
+    return [PageText(page_no=row.page_no, text=row.text) for row in repo.pages_of(db, set_id)]

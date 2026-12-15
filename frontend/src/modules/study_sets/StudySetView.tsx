@@ -1,6 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { MessageView } from "@/components/ui/MessageView";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
@@ -23,6 +23,7 @@ type State =
  * (also for another student's set, FR-4) or a crash message with «Prøv igjen».
  */
 export function StudySetView() {
+  const router = useRouter();
   const params = useParams<{ id: string }>();
   const id = params.id;
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -33,13 +34,18 @@ export function StudySetView() {
       .catch((error: unknown) => {
         // 401: apiFetch is already sending the browser to the log-in page.
         if (error instanceof ApiError && error.status === 401) return;
+        // Still being made: the set is never shown half-made (AD-5).
+        if (error instanceof ApiError && error.code === "set_not_ready") {
+          router.replace(`/lager/${id}`);
+          return;
+        }
         if (error instanceof ApiError && error.code === "not_found") {
           setState({ kind: "not_found" });
           return;
         }
         setState({ kind: "failed", network: isNetworkError(error) });
       });
-  }, [id]);
+  }, [id, router]);
 
   useEffect(() => {
     fetchSet();
