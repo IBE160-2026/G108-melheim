@@ -113,8 +113,13 @@ shows the correct answer and the quote from your notes, and «Neste spørsmål»
 «Quiz fullført!», your score («7 av 10»), the XP earned (10 XP per right answer) and your total XP.
 «Ta quizen igjen» starts a new attempt at question 1 and gives XP again, but per study set only the
 first 3 quizzes each day give XP (the fourth shows «+0 XP» and says why). If the connection is lost,
-«Prøv igjen» sends the same answers and never gives XP twice. The streak numbers come in the next
-story. The total XP is also available as `GET /api/progress` (log in first).
+«Prøv igjen» sends the same answers and never gives XP twice. 
+
+Home shows your XP, your streak («dager på rad») and whether today counts. A day counts when you
+finish at least one quiz or flashcard round that day (Norwegian time); the streak is the number of
+counting days in a row, ending today or yesterday. Both end screens show the streak, with a «+1»
+on the first round or quiz of the day. The numbers are also available as `GET /api/progress`
+(log in first): `total_xp`, `streak`, `today_counted` and `last_7_days`.
 
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
@@ -247,7 +252,7 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start
 │   ├── app/core/          # shared code: settings, db, errors, clock, session cookie
-│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions; notes = pasted text; generation = test-mode generator; study_sets = sets and items; practice = completed rounds and quizzes; progress = total XP)
+│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions; notes = pasted text; generation = test-mode generator; study_sets = sets and items; practice = completed rounds and quizzes; progress = XP, counting days and streak)
 │   ├── migrations/        # Alembic database migrations
 │   └── tests/             # pytest (conftest.py has the two-student fixture for own-data tests)
 ├── frontend/              # Next.js 16 (App Router), TypeScript

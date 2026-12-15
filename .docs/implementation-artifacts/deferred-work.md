@@ -141,3 +141,12 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-3-quiz-result-and-xp.md`
   summary: `ItemOut` gained `id`, `QuizRound` now sends the completion itself (like `FlashcardRound`), `sendCompletion` outcome `failed` carries the error `code`, and `Confetti` is exported from `RoundEnd` for the quiz end screen.
   evidence: The answers name items by id, so the set payload must expose it. The mismatch case needs the code to show «Ta quizen igjen» instead of «Prøv igjen».
+
+## Decided in Story 3.4 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-4-streak-and-counting-days.md`
+  summary: «No sets and no completions» (first-step line on home) is judged from `Progress` only: no XP, streak 0 and no counted day in the last 7 days. A student whose only activity is flashcard rounds older than 7 days, who then deleted every set, sees the line again.
+  evidence: The documented `Progress` has no `has_completions` field; adding one would deviate from the spine for a rare case. Accepted for this project.
+- source_spec: `.docs/implementation-artifacts/spec-3-4-streak-and-counting-days.md`
+  summary: The HUD panel is a single column on desktop too; the two-column home, flame strip and pods on inner pages are Story 3.5.
+  evidence: The 3.4 criteria name only the phone/tablet HUD.
