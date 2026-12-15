@@ -42,6 +42,7 @@ class ErrorCode(StrEnum):
     PDF_NO_TEXT = "pdf_no_text"
     NO_FILE = "no_file"
     SET_NOT_READY = "set_not_ready"
+    ANSWERS_MISMATCH = "answers_mismatch"
     NOT_AUTHENTICATED = "not_authenticated"
     SERVER_ERROR = "server_error"
 

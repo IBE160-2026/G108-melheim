@@ -167,16 +167,6 @@ def test_fr12_a_set_in_making_gives_409_set_not_ready(
     assert completions(engine) == []
 
 
-def test_fr12_quiz_kind_is_refused_for_now_with_422(
-    two_students: TwoStudents, engine: Engine
-) -> None:
-    set_id = make(two_students.a.client, "Biologi")
-    response = two_students.a.client.post(url(set_id), json=body(kind="quiz"))
-    assert response.status_code == 422
-    assert response.json()["error"]["code"] == "invalid_input"
-    assert completions(engine) == []
-
-
 @pytest.mark.parametrize(
     "payload",
     [{}, {"kind": "round"}, {"attempt_id": "x", "kind": "round"}, body(kind="annet")],

@@ -16,11 +16,18 @@ from app.modules.study_sets.service import parse_set_id
 router = APIRouter(prefix="/api/study-sets", tags=["practice"])
 
 
+class AnswerIn(BaseModel):
+    # Plain str and int: a wrong id or index is `answers_mismatch` from the service, not a 422.
+    item_id: str
+    picked_index: int
+
+
 class CompletionRequest(BaseModel):
     # Made by the frontend at the start of the round or quiz.
     attempt_id: uuid.UUID
-    # Only `round` is accepted until the quiz stories; the enum is final.
     kind: Literal["quiz", "round"]
+    # A quiz sends one answer per item; a round ignores it. Never a score or XP (NFR-7).
+    answers: list[AnswerIn] | None = None
 
 
 class CompletionResult(BaseModel):
@@ -38,7 +45,14 @@ def create_completion(
     user: Annotated[User, Depends(current_user)],
     db: Annotated[Session, Depends(get_db)],
 ) -> CompletionResult:
-    result = service.complete(db, user.id, parse_set_id(set_id), body.attempt_id, body.kind)
+    result = service.complete(
+        db,
+        user.id,
+        parse_set_id(set_id),
+        body.attempt_id,
+        body.kind,
+        [(a.item_id, a.picked_index) for a in body.answers] if body.answers is not None else None,
+    )
     return CompletionResult(
         kind=result.kind,  # type: ignore[arg-type]
         correct=result.correct,

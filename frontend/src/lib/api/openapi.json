@@ -583,10 +583,69 @@
           }
         }
       }
+    },
+    "/api/progress": {
+      "get": {
+        "tags": [
+          "progress"
+        ],
+        "summary": "Get Progress",
+        "operationId": "get_progress_api_progress_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Progress"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AnswerIn": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "picked_index": {
+            "type": "integer",
+            "title": "Picked Index"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "picked_index"
+        ],
+        "title": "AnswerIn"
+      },
       "Body_create_study_set_api_study_sets_post": {
         "properties": {
           "name": {
@@ -655,6 +714,20 @@
               "round"
             ],
             "title": "Kind"
+          },
+          "answers": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AnswerIn"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
           }
         },
         "type": "object",
@@ -724,6 +797,7 @@
           "pdf_no_text",
           "no_file",
           "set_not_ready",
+          "answers_mismatch",
           "not_authenticated",
           "server_error"
         ],
@@ -795,6 +869,11 @@
       },
       "ItemOut": {
         "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
           "position": {
             "type": "integer",
             "title": "Position"
@@ -832,6 +911,7 @@
         },
         "type": "object",
         "required": [
+          "id",
           "position",
           "question",
           "options",
@@ -891,6 +971,19 @@
           "ai_mode"
         ],
         "title": "Mode"
+      },
+      "Progress": {
+        "properties": {
+          "total_xp": {
+            "type": "integer",
+            "title": "Total Xp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_xp"
+        ],
+        "title": "Progress"
       },
       "RegisterIn": {
         "properties": {
