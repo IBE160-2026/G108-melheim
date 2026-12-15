@@ -574,6 +574,7 @@ So that I know how to start and can trust that nobody else sees my data.
 **When** they are used on a 360 px phone and on desktop, by touch, mouse and keyboard
 **Then** all text is Bokmål (NFR-12), keyboard use works with a visible focus ring (NFR-9), and nothing scrolls sideways (NFR-8)
 **And** reloads, back and non-existent addresses give a page with a way home, never a crash page (NFR-11).
+*Built 2026-12-15 in Story 1.5: the empty state is `HomeView`/`EmptyState` in `src/modules/study_sets/`, wrapped by `LoggedInShell` in `src/app/page.tsx`. The shared header (`PageFrame` with `headerActions`) shows the username only at ≥ 1024 px, as on mockup 03 (no username on the phone). Not-found (`src/app/not-found.tsx`, title «Fant ikke siden – AI Study Buddy») and the crash fallback (`src/app/error.tsx` and the failed `/api/me` state in `LoggedInShell`, title «Noe gikk galt – AI Study Buddy») share `MessageView` in `src/components/ui/`. A lost connection on a logged-in page uses the same layout with the lost-connection text. `src/proxy.ts` now protects only the pages listed in `src/lib/routes.ts`, so a logged-out visitor reaches the not-found page (spine AD-11). The two-student fixture is `two_students` in `backend/tests/conftest.py`.*
 
 ## Epic 2: Turn notes into a study set (test mode)
 

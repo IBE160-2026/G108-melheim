@@ -2,7 +2,7 @@
 title: 'Story 1.5: Home page with empty state, and own data only'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: 'da9197e57adddf3ebba3df2cb060d8dd6283edf6'
 route: 'dispatch'
 review_loop_iteration: 0

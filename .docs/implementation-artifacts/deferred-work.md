@@ -28,3 +28,9 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-4-log-in-and-log-out.md`
   summary: Let `src/proxy.ts` pass future `public/` files and the logged-out not-found page, and consider a `next` parameter so deep links survive log-in.
   evidence: The matcher only skips `api/`, `_next/`, `fonts/`, `favicon.ico`; Story 1.5 adds not-found and later stories add deep links.
+
+## Deferred from: Story 1.5 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-1-5-home-page-with-empty-state-and-own-data-only.md`
+  summary: Add a `next` parameter so a deep link opened while logged out returns to that page after log-in.
+  evidence: Only `/` is protected so far; the first deep links (study set pages) arrive in Epic 2. Story 1.5 handled the other half of the 1.4 entry (the proxy now lets unknown addresses through to the not-found page) and the retry on a failed `/api/me`.
