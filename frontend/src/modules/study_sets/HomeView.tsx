@@ -1,6 +1,8 @@
 import { DocumentIcon } from "@/components/ui/Icons";
 import { PrimaryLink } from "@/components/ui/PrimaryLink";
 import { UtilityLink } from "@/components/ui/UtilityLink";
+import type { Progress } from "@/modules/progress/api";
+import { HudPanel } from "@/modules/progress/HudPanel";
 import type { SetSummary } from "./api";
 import { DeletedNotice } from "./DeletedNotice";
 import { EmptyState } from "./EmptyState";
@@ -9,15 +11,18 @@ import styles from "./HomeView.module.css";
 
 /**
  * The home page content (FR-28): the student's study sets, newest first, or the empty
- * state when there are none. The HUD comes in Story 3.4, so this page shows no number the
- * server did not send. `deletedName` is the set just deleted (FR-29).
+ * state when there are none, under the HUD panel (Story 3.4) with the numbers from
+ * `GET /api/progress`. `deletedName` is the set just deleted (FR-29).
  */
 export function HomeView({
   sets,
+  progress = null,
   deletedName = null,
 }: {
   /** `null` while the list is loading: the heading shows and the rest follows. */
   sets: SetSummary[] | null;
+  /** `null` while loading or when the progress call failed: no HUD then. */
+  progress?: Progress | null;
   deletedName?: string | null;
 }) {
   return (
@@ -35,6 +40,9 @@ export function HomeView({
           </>
         ) : null}
       </div>
+      {progress !== null && sets !== null ? (
+        <HudPanel progress={progress} hasSets={sets.length > 0} />
+      ) : null}
       {deletedName !== null ? <DeletedNotice name={deletedName} /> : null}
       {sets === null ? (
         <p role="status" className={styles.loading}>

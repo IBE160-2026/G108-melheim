@@ -28,7 +28,7 @@ function RoundSession({ detail }: { detail: SetDetail }) {
     return (
       <>
         <title>{`${detail.name} – AI Study Buddy`}</title>
-        <RoundEnd id={id} name={detail.name} total={result.total} />
+        <RoundEnd id={id} name={detail.name} total={result.total} firstToday={result.first_today} />
       </>
     );
   }

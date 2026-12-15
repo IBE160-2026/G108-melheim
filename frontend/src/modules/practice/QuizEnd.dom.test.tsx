@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getProgress } from "@/modules/progress/api";
+import { getProgress, type Progress } from "@/modules/progress/api";
 import type { CompletionResult } from "./api";
 import { QuizEnd, rewardLine } from "./QuizEnd";
 
@@ -17,6 +17,13 @@ const result = (over: Partial<CompletionResult> = {}): CompletionResult => ({
   xp_earned: 70,
   first_today: true,
   ...over,
+});
+
+const progress = (xp: number, streak = 3): Progress => ({
+  total_xp: xp,
+  streak,
+  today_counted: true,
+  last_7_days: [],
 });
 
 let host: HTMLDivElement;
@@ -43,7 +50,7 @@ async function show(res: CompletionResult, onRetake = vi.fn()) {
 
 describe("the quiz end screen (FR-24, FR-25, UX-DR30)", () => {
   it("shows only the numbers from the responses, with focus on the heading", async () => {
-    vi.mocked(getProgress).mockResolvedValue({ total_xp: 250 });
+    vi.mocked(getProgress).mockResolvedValue(progress(250));
     await show(result());
     const h1 = host.querySelector("h1")!;
     expect(h1.textContent).toBe("Quiz fullført!");
@@ -58,7 +65,7 @@ describe("the quiz end screen (FR-24, FR-25, UX-DR30)", () => {
   });
 
   it("0 correct shows «+0 XP» and no cap note", async () => {
-    vi.mocked(getProgress).mockResolvedValue({ total_xp: 0 });
+    vi.mocked(getProgress).mockResolvedValue(progress(0));
     await show(result({ correct: 0, xp_earned: 0 }));
     expect(host.textContent).toContain("0 av 10");
     expect(host.textContent).toContain("+0 XP");
@@ -67,7 +74,7 @@ describe("the quiz end screen (FR-24, FR-25, UX-DR30)", () => {
   });
 
   it("past the daily limit shows the note and no «× 10 XP» line", async () => {
-    vi.mocked(getProgress).mockResolvedValue({ total_xp: 90 });
+    vi.mocked(getProgress).mockResolvedValue(progress(90));
     await show(result({ correct: 5, xp_earned: 0 }));
     expect(host.textContent).toContain("+0 XP");
     expect(host.textContent).toContain(
@@ -85,8 +92,30 @@ describe("the quiz end screen (FR-24, FR-25, UX-DR30)", () => {
     expect(host.textContent).not.toContain("totalt");
   });
 
+  it("shows the streak from progress, with «+1» only when first_today is true (UX-DR32)", async () => {
+    vi.mocked(getProgress).mockResolvedValue(progress(70, 4));
+    await show(result({ first_today: true }));
+    expect(host.textContent).toContain("4 dager på rad");
+    expect(host.textContent).toContain("+1");
+    expect(host.textContent).toContain("Kom tilbake i morgen for dag 5.");
+  });
+
+  it("a second quiz the same day shows the streak but no «+1»", async () => {
+    vi.mocked(getProgress).mockResolvedValue(progress(140, 4));
+    await show(result({ first_today: false }));
+    expect(host.textContent).toContain("4 dager på rad");
+    expect(host.textContent).not.toContain("+1");
+  });
+
+  it("if the progress call fails there is no streak and no crash", async () => {
+    vi.mocked(getProgress).mockRejectedValue(new Error("down"));
+    await show(result());
+    expect(host.textContent).not.toContain("dager på rad");
+    expect(host.querySelector("h1")?.textContent).toBe("Quiz fullført!");
+  });
+
   it("«Ta quizen igjen» calls onRetake", async () => {
-    vi.mocked(getProgress).mockResolvedValue({ total_xp: 70 });
+    vi.mocked(getProgress).mockResolvedValue(progress(70));
     const onRetake = await show(result());
     const again = [...host.querySelectorAll("button")].find(
       (b) => b.textContent === "Ta quizen igjen",

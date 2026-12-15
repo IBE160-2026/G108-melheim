@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { FlagIcon } from "@/components/ui/Icons";
 import { PrimaryLink } from "@/components/ui/PrimaryLink";
 import { SecondaryLink } from "@/components/ui/SecondaryLink";
+import { StreakResult } from "@/modules/progress/StreakResult";
+import { useProgress } from "@/modules/progress/useProgress";
 import { LevelTrack } from "./LevelTrack";
 import styles from "./RoundEnd.module.css";
 
@@ -38,22 +40,27 @@ export function Confetti({ className }: { className?: string }) {
 /**
  * The end screen of a flashcard round (FR-22, UX-DR27): «Runden er ferdig!» with focus, the
  * full level track, the checkpoint reached, the note about XP and «Ta quizen» and «Til hjem». No
- * generation label and no HUD. The streak number and «+1» come in Story 3.4.
+ * generation label and no HUD. After the completion succeeded it calls `GET /api/progress` for the
+ * streak and shows «+1» only when `firstToday` is true (Story 3.4).
  */
 export function RoundEnd({
   id,
   name,
   total,
+  firstToday = false,
   focusHeading = true,
 }: {
   /** The study set's id, for «Ta quizen». */
   id: string;
   name: string;
   total: number;
+  /** `CompletionResult.first_today`: true when this round made today a counting day. */
+  firstToday?: boolean;
   /** Off in static markup tests; the browser always moves focus to the heading. */
   focusHeading?: boolean;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const progress = useProgress();
   useEffect(() => {
     if (focusHeading) heading.current?.focus();
   }, [focusHeading]);
@@ -72,6 +79,7 @@ export function RoundEnd({
         </p>
       </header>
       <LevelTrack total={total} done={total} finished />
+      {progress ? <StreakResult streak={progress.streak} firstToday={firstToday} /> : null}
       <section className={styles.checkpoint}>
         <span className={styles.check} aria-hidden="true">
           <FlagIcon size={26} />

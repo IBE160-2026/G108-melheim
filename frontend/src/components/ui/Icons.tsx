@@ -17,8 +17,21 @@ export function CoinIcon({ size = 20 }: IconProps) {
   );
 }
 
-/** Flame with a coin-coloured core: the streak. */
-export function FlameIcon({ size = 20 }: IconProps) {
+/** Flame with a coin-coloured core: the streak. `outline` is the empty flame of a streak of 0. */
+export function FlameIcon({ size = 20, outline = false }: IconProps & { outline?: boolean }) {
+  if (outline) {
+    return (
+      <svg {...common} width={size} height={size}>
+        <path
+          d="M0 -11.5 C3 -6.5 9.5 -3 9.5 3 C9.5 8.5 5 11.5 0 11.5 C-5 11.5 -9.5 8.5 -9.5 3 C-9.5 -1.5 -6.5 -3.5 -5 -7.5 C-3.5 -4.5 -2.5 -3.5 -1 -2.5 C-1.5 -6 -1 -9 0 -11.5 Z"
+          fill="none"
+          stroke="var(--color-faint)"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
   return (
     <svg {...common} width={size} height={size}>
       <path
@@ -36,8 +49,29 @@ export function FlameIcon({ size = 20 }: IconProps) {
   );
 }
 
-/** Checkpoint flag, reached state (mint with a check). */
-export function FlagIcon({ size = 20 }: IconProps) {
+/** Checkpoint flag: reached (mint with a check) or, with `reached={false}`, empty and grey. */
+export function FlagIcon({ size = 20, reached = true }: IconProps & { reached?: boolean }) {
+  if (!reached) {
+    return (
+      <svg {...common} width={size} height={size}>
+        <path
+          d="M-6 11.5 V-11"
+          fill="none"
+          stroke="var(--color-muted)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M-6 -10.5 H8 L4.5 -5 L8 0.5 H-6 Z"
+          fill="var(--color-panel-raised)"
+          stroke="var(--color-muted)"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
   return (
     <svg {...common} width={size} height={size}>
       <path
