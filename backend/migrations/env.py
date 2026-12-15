@@ -6,6 +6,7 @@ from alembic import context
 
 from app.core.db import Base, make_engine
 from app.core.settings import get_settings
+from app.modules.identity import models as identity_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
