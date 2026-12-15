@@ -9,10 +9,10 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epic 1 (stories 1.1 to 1.5) is done. The site starts in the dark "pocket arcade"
-> look. You can make an account at `/registrer` (username and password, no email), log in at
-> `/logg-inn`, see the home page with the first steps, and log out. Each student sees only
-> their own data. Notes, flashcards and quizzes arrive in the
+> Status: Epic 1 (stories 1.1 to 1.5) and Story 2.1 are done. The site starts in the dark
+> "pocket arcade" look. You can make an account at `/registrer` (username and password, no
+> email), log in at `/logg-inn`, paste notes at `/legg-til` and get a study set made without AI,
+> and log out. Each student sees only their own data. Flashcards and quizzes arrive in the
 > next stories (see the [epics](.docs/planning-artifacts/epics.md)).
 
 <img src=".docs/images/log-in-desktop.png" alt="The log-in page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch, three game chips (XP, Rekke, Sjekkpunkt), the username and password fields, the yellow button Logg inn and the link Lag en konto" width="640">
@@ -49,12 +49,23 @@ open <http://localhost:3000>. You are sent to the log-in page «AI Study Buddy»
 To make an account, press «Lag en konto» (or open <http://localhost:3000/registrer>). Pick a
 username of 3–30 characters (letters a–z, æ, ø, å, digits, `-` and `_`) and a password of at
 least 8 characters. After «Lag konto» you are logged in and land on the home page «Hjem»,
-which shows the three first steps (adding notes arrives in Epic 2). On a wide screen the top
+which shows the three first steps and the button «Legg til notater». On a wide screen the top
 bar shows your username. An unknown address shows «Vi finner ikke denne siden.» with a way
 home. Press «Logg ut» at the top to log out; log in again on `/logg-inn` with the same username
 (letter case does not matter) and password. You stay logged in on that browser for 30 days.
 Accounts and sessions are stored in the database volume, so `docker compose down -v` deletes
 them. A ready-made test user arrives in Story 2.7.
+
+**Make a study set (test mode, no key).** On home press «Legg til notater», or open
+<http://localhost:3000/legg-til>. Paste some notes with whole sentences (the text area takes up
+to 15 000 words), optionally give the set a name and pick the language, then press «Lag
+studiesett». The site picks sentences from your notes, hides one word in each and offers three
+options, and opens the study set page with the name, the number of cards and a label saying the
+set was made without AI. The same notes always give the same set. Empty notes, more than 15 000
+words, a name over 80 characters, or notes without usable sentences give a message under the
+field and save nothing. Until Story 2.2 the test-mode rules are simple, so sets saved now are
+only development data. Reset them with `docker compose down -v`. Practice with the cards comes
+in Epic 3.
 
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
@@ -187,16 +198,16 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start
 │   ├── app/core/          # shared code: settings, db, errors, clock, session cookie
-│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions)
+│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions; notes = pasted text; generation = test-mode generator; study_sets = sets and items)
 │   ├── migrations/        # Alembic database migrations
 │   └── tests/             # pytest (conftest.py has the two-student fixture for own-data tests)
 ├── frontend/              # Next.js 16 (App Router), TypeScript
 │   ├── public/fonts/      # self-hosted fonts (Rubik, Source Serif 4) and their licences
 │   └── src/
-│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home), not-found and error pages
+│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home, /legg-til, /studiesett/{id}), not-found and error pages
 │       ├── proxy.ts       # sends visitors without a session cookie from logged-in pages (lib/routes.ts) to /logg-inn
 │       ├── components/ui/ # shared UI components
-│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out; study_sets = home)
+│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out; notes = add notes; study_sets = home and the set page)
 │       ├── lib/           # API client, generated API types, error texts
 │       ├── test/          # helpers for the Vitest component tests
 │       └── styles/        # design tokens (tokens.css) and global styles

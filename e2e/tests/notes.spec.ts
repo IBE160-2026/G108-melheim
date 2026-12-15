@@ -179,8 +179,10 @@ test("FR-4, NFR-11: another student's set and an unknown id give the not-found p
   const { id } = await created.json();
 
   const b = newUsername();
+  // Registering through the page's own request context also logs the browser in as B.
   await createAccount(page.request, b, PASSWORD);
-  await logIn(page, b);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: "Hjem" })).toBeVisible();
   for (const address of [`/studiesett/${id}`, "/studiesett/finnes-ikke"]) {
     await page.goto(address);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vi finner ikke denne siden.");
