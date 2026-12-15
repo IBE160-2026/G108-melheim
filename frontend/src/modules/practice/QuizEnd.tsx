@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { FlagIcon } from "@/components/ui/Icons";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { SecondaryLink } from "@/components/ui/SecondaryLink";
-import { getProgress } from "@/modules/progress/api";
+import { StreakResult } from "@/modules/progress/StreakResult";
+import { useProgress } from "@/modules/progress/useProgress";
 import type { CompletionResult } from "./api";
 import { LevelTrack } from "./LevelTrack";
 import { Confetti } from "./RoundEnd";
@@ -31,7 +32,7 @@ export function rewardLine(result: CompletionResult, totalXp: number | null): st
  * reward tile, the checkpoint reached, «Til hjem» and «Ta quizen igjen». The score and XP come
  * from the completion answer and the total from `GET /api/progress`, called after the
  * completion succeeded; if that call fails the screen shows without the total. No generation
- * label and no pods (the streak comes in Story 3.4).
+ * label and no pods. The streak and «+1» (Story 3.4) come from the same progress call.
  */
 export function QuizEnd({
   result,
@@ -44,23 +45,11 @@ export function QuizEnd({
   focusHeading?: boolean;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const [totalXp, setTotalXp] = useState<number | null>(null);
+  const progress = useProgress();
+  const totalXp = progress?.total_xp ?? null;
   useEffect(() => {
     if (focusHeading) heading.current?.focus();
   }, [focusHeading]);
-  useEffect(() => {
-    let current = true;
-    getProgress()
-      .then((progress) => {
-        if (current) setTotalXp(progress.total_xp);
-      })
-      .catch(() => {
-        // Without the total the screen still shows the result of this quiz.
-      });
-    return () => {
-      current = false;
-    };
-  }, []);
   const capped = result.xp_earned === 0 && result.correct > 0;
   const line = rewardLine(result, totalXp);
   return (
@@ -86,6 +75,9 @@ export function QuizEnd({
         <p className={roundStyles.note}>
           Du har allerede fått XP for denne quizen tre ganger i dag. Ny XP fra i morgen.
         </p>
+      ) : null}
+      {progress ? (
+        <StreakResult streak={progress.streak} firstToday={result.first_today} badgeDelayMs={150} />
       ) : null}
       <section className={roundStyles.checkpoint}>
         <span className={roundStyles.check} aria-hidden="true">

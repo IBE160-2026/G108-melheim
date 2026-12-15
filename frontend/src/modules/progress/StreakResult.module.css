@@ -1,0 +1,91 @@
+.streak {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-2xl);
+  background: var(--color-panel);
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.pod {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-panel);
+}
+
+.number {
+  font-size: var(--type-hud-number-size);
+  font-weight: var(--type-hud-number-weight);
+  line-height: var(--type-hud-number-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  line-height: var(--type-button-line);
+}
+
+/* The «+1» pill: flame background, `bg` text (contrast 7.1). Pops once. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--color-edge);
+  border-radius: var(--radius-full);
+  background: var(--color-flame);
+  color: var(--color-bg);
+  font-size: var(--type-button-size);
+  font-weight: 800;
+  line-height: var(--type-button-line);
+  animation: pop 250ms ease-out 1 backwards;
+}
+
+.next {
+  color: var(--color-muted);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-line);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Reduced motion: the badge is there from the start, no pop. */
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    animation: none;
+  }
+}

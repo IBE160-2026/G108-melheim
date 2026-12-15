@@ -98,7 +98,7 @@ def test_fr24_a_repeat_post_returns_the_stored_result_with_no_extra_xp(
     third = client.post(url(set_id), json=quiz(body["attempt_id"]))
     assert again.json() == first.json() == third.json()
     assert len(completions(engine)) == 1
-    assert client.get("/api/progress").json() == {"total_xp": 20}
+    assert client.get("/api/progress").json()["total_xp"] == 20
 
 
 def test_fr24_a_retake_gives_xp_again(two_students: TwoStudents, engine: Engine) -> None:
@@ -107,7 +107,7 @@ def test_fr24_a_retake_gives_xp_again(two_students: TwoStudents, engine: Engine)
     for _ in range(2):
         given = answers(engine, set_id, 2)
         assert client.post(url(set_id), json=quiz(given=given)).status_code == 200
-    assert client.get("/api/progress").json() == {"total_xp": 40}
+    assert client.get("/api/progress").json()["total_xp"] == 40
 
 
 def test_fr24_only_the_first_three_quizzes_of_a_set_per_day_earn_xp(
@@ -135,7 +135,7 @@ def test_fr24_only_the_first_three_quizzes_of_a_set_per_day_earn_xp(
         client.post(url(other), json=quiz(given=answers(engine, other, 2))).json()["xp_earned"]
         == 20
     )
-    assert client.get("/api/progress").json() == {"total_xp": 80}
+    assert client.get("/api/progress").json()["total_xp"] == 80
     # The next Oslo day starts again.
     fake_clock.set(datetime(2026, 12, 16, 12, 0, tzinfo=UTC))
     assert (
@@ -176,7 +176,7 @@ def test_fr29_a_deleted_set_does_not_count_as_the_same_set_for_the_cap(
         client.post(url(again), json=quiz(given=answers(engine, again, 1))).json()["xp_earned"]
         == 10
     )
-    assert client.get("/api/progress").json() == {"total_xp": 40}
+    assert client.get("/api/progress").json()["total_xp"] == 40
 
 
 def mismatch(client, set_id: str, given: list[dict] | None, engine: Engine) -> None:

@@ -75,3 +75,10 @@ def sum_xp(db: Session, owner_id: uuid.UUID) -> int:
     """Total XP of the student over all their completions (FR-25), also those of deleted sets."""
     stmt = select(func.coalesce(func.sum(Completion.xp), 0)).where(Completion.owner_id == owner_id)
     return int(db.scalar(stmt) or 0)
+
+
+def counting_days(db: Session, owner_id: uuid.UUID) -> set[date]:
+    """The Oslo days on which the student completed at least one quiz or round (FR-26),
+    also those whose set was deleted."""
+    stmt = select(Completion.oslo_day).where(Completion.owner_id == owner_id).distinct()
+    return set(db.scalars(stmt))

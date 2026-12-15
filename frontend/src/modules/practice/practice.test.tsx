@@ -188,7 +188,7 @@ describe("level track", () => {
 
 describe("end screen", () => {
   const html = renderToStaticMarkup(
-    <RoundEnd id="set-9" name="Cellebiologi" total={15} focusHeading={false} />,
+    <RoundEnd id="set-9" name="Cellebiologi" total={15} firstToday={false} focusHeading={false} />,
   );
 
   it("FR-22, UX-DR27: heading, checkpoint, XP note and «Til hjem», no label and no streak numbers", () => {
