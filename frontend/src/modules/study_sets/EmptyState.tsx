@@ -1,3 +1,4 @@
+import { PrimaryLink } from "@/components/ui/PrimaryLink";
 import styles from "./EmptyState.module.css";
 
 /** The three first steps (UX-DR37), in order. */
@@ -36,6 +37,9 @@ export function EmptyState() {
           </li>
         ))}
       </ol>
+      <PrimaryLink href="/legg-til" className={styles.cta}>
+        Legg til notater
+      </PrimaryLink>
     </section>
   );
 }

@@ -1,0 +1,200 @@
+import { expect, test, type Page } from "@playwright/test";
+import {
+  createAccount,
+  expectMainFitsWidth,
+  expectNoAxeViolations,
+  newUsername,
+  screenshotDir,
+  sidewaysOverflow,
+} from "./helpers";
+
+// Story 2.1: add notes (/legg-til) and the study set page (/studiesett/{id}).
+
+const PASSWORD = "hemmelig1";
+const NOTES =
+  "Mitokondriene lager energi i cellen. Cellekjernen inneholder arvestoffet til organismen. " +
+  "Ribosomene bygger proteiner av aminosyrer. Kloroplastene fanger sollys i plantecellene. " +
+  "Cellemembranen kontrollerer hva som slipper inn og ut.";
+
+async function logIn(page: Page, name: string) {
+  await page.goto("/logg-inn");
+  await page.getByLabel("Brukernavn").fill(name);
+  await page.getByLabel("Passord", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: /Logg inn|Logger inn/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Hjem" })).toBeVisible();
+}
+
+async function openAddNotes(page: Page) {
+  await page.getByRole("link", { name: "Legg til notater" }).click();
+  await expect(page).toHaveURL(/\/legg-til$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Legg til notater");
+  // The privacy notice appears once the mode is known.
+  await expect(page.getByText("Før du laster opp")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+}
+
+async function checkLayout(page: Page, width: number, shot: string) {
+  await page.setViewportSize({ width, height: width === 360 ? 780 : 900 });
+  expect(await sidewaysOverflow(page)).toBe(0);
+  await expectMainFitsWidth(page, width);
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: `${screenshotDir}/2-1-${shot}-${width}.png`, fullPage: true });
+}
+
+test("FR-6, FR-8, FR-13, FR-14: paste notes, reach the set page, with axe at 360 and 1280 px", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await openAddNotes(page);
+
+  await expect(page).toHaveTitle("Legg til notater – AI Study Buddy");
+  await expect(
+    page.getByText(
+      "Notatene sendes ikke til noen KI-tjeneste. Kortene lages av nettstedet selv, uten KI.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText("Maks 15 000 ord. Hele setninger gir best kort.")).toBeVisible();
+  await expect(
+    page.getByText("Tekst: Tomt navn? Da bruker vi de fem første ordene i teksten."),
+  ).toBeVisible();
+  await expect(page.getByLabel("Språk i notatene")).toHaveValue("nb");
+
+  await page.getByLabel("Notatene dine").fill(NOTES);
+  for (const width of [360, 1280]) await checkLayout(page, width, "legg-til");
+
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page).toHaveURL(/\/studiesett\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Mitokondriene lager energi i cellen.",
+  );
+  await expect(page).toHaveTitle("Mitokondriene lager energi i cellen. – AI Study Buddy");
+  await expect(page.getByText("Laget uten KI (testmodus).")).toBeVisible();
+  await expect(page.getByText("Ingen KI-nøkkel er satt opp.")).toBeVisible();
+  await expect(page.getByText(/^\d+ kort · \d+\. \w+ 20\d\d$/)).toBeVisible();
+  // Five sentences give fewer than 10 items, so the «fewer items» notice shows.
+  await expect(
+    page.getByText(/^Vi laget \d+ kort\. Vi lager kort bare fra hele setninger/),
+  ).toBeVisible();
+  await expect(page.getByText("Slik sjekker du et kort", { exact: true })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 1280]) await checkLayout(page, width, "studiesett");
+
+  await page.getByRole("link", { name: "Hjem", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("FR-6, FR-7, NFR-9: errors show under the field, focus moves there, nothing is saved", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await openAddNotes(page);
+
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  const area = page.getByLabel("Notatene dine");
+  await expect(area).toBeFocused();
+  await expect(area).toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByText("Tekstfeltet er tomt.")).toBeVisible();
+  await expect(page.getByText("Lim inn notatene dine først.")).toBeVisible();
+  await expect(page.getByText("Ingenting er lagret.")).toBeVisible();
+  await expect(page).toHaveURL(/\/legg-til$/);
+  for (const width of [360, 1280]) await checkLayout(page, width, "legg-til-feil");
+
+  // Too long: 15 001 words; the text stays, the language stays.
+  await page.getByLabel("Språk i notatene").selectOption("nn");
+  await area.fill(Array(15001).fill("ord").join(" "));
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Teksten har 15 001 ord. Grensen er 15 000 ord.")).toBeVisible();
+  await expect(page.getByText("Del teksten opp og lag ett studiesett for hver del.")).toBeVisible();
+  await expect(page.getByLabel("Språk i notatene")).toHaveValue("nn");
+  await expect(area).not.toHaveValue("");
+
+  // Name too long: the name field gets the message and focus.
+  await area.fill(NOTES);
+  await page.getByLabel("Navn på studiesettet").fill("a".repeat(81));
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Navnet er for langt.")).toBeVisible();
+  await expect(page.getByText("Bruk høyst 80 tegn.")).toBeVisible();
+  await expect(page.getByLabel("Navn på studiesettet")).toBeFocused();
+  await expectNoAxeViolations(page);
+
+  // No sentence to use: keywords only.
+  await page.getByLabel("Navn på studiesettet").fill("");
+  await area.fill("stikkord en to tre");
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Vi klarte ikke å lage noen kort fra disse notatene.")).toBeVisible();
+  await expect(area).toBeFocused();
+  await expect(page).toHaveURL(/\/legg-til$/);
+});
+
+test("NFR-11: a double click makes one request and one set", async ({ page, request }) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await openAddNotes(page);
+
+  let posts = 0;
+  await page.route("**/api/study-sets", (route) => {
+    if (route.request().method() === "POST") posts += 1;
+    return route.continue();
+  });
+  await page.getByLabel("Notatene dine").fill(NOTES);
+  await page.getByRole("button", { name: "Lag studiesett" }).dblclick();
+  await expect(page).toHaveURL(/\/studiesett\//);
+  expect(posts).toBe(1);
+});
+
+test("NFR-7: notes with a script tag stay plain text", async ({ page, request }) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await openAddNotes(page);
+
+  await page.getByLabel("Navn på studiesettet").fill("<script>alert(1)</script> mitt sett");
+  await page.getByLabel("Notatene dine").fill(NOTES);
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page).toHaveURL(/\/studiesett\//);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "<script>alert(1)</script> mitt sett",
+  );
+});
+
+test("FR-4, NFR-11: another student's set and an unknown id give the not-found page", async ({
+  page,
+  request,
+}) => {
+  // Student A makes a set through the API; the browser is student B.
+  const a = newUsername();
+  await createAccount(request, a, PASSWORD);
+  const created = await request.post("/api/study-sets", {
+    data: { name: "", lang: "nb", text: NOTES },
+  });
+  expect(created.status()).toBe(201);
+  const { id } = await created.json();
+
+  const b = newUsername();
+  await createAccount(page.request, b, PASSWORD);
+  await logIn(page, b);
+  for (const address of [`/studiesett/${id}`, "/studiesett/finnes-ikke"]) {
+    await page.goto(address);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vi finner ikke denne siden.");
+    await expect(page.getByRole("link", { name: "Til hjem" })).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("Mitokondriene");
+  }
+  await checkLayout(page, 360, "studiesett-ikke-funnet");
+});
+
+test("FR-4: a logged-out visitor opening /legg-til or a set is sent to log in", async ({
+  page,
+}) => {
+  for (const address of ["/legg-til", "/studiesett/abc"]) {
+    await page.goto(address);
+    await expect(page).toHaveURL(/\/logg-inn/);
+  }
+});

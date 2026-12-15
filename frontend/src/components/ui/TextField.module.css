@@ -76,3 +76,8 @@
   flex: none;
   margin-top: 0.0625rem;
 }
+
+.errorLines {
+  display: flex;
+  flex-direction: column;
+}

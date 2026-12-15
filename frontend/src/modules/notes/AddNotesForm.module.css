@@ -1,0 +1,32 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* The privacy notice sits above the button (EXPERIENCE.md, Privacy notices). */
+.privacy:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The alert box stays in the page while empty; the message carries its own margin. */
+.formError p {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--color-ink);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  line-height: var(--type-body-sm-line);
+}
+
+.formError svg {
+  flex: none;
+  margin-top: 0.0625rem;
+}

@@ -1,0 +1,8 @@
+/* Text area inside the shared field box: min 240 px, resizable (UX-DR19). */
+.area {
+  display: block;
+  width: 100%;
+  min-height: 15rem;
+  resize: vertical;
+  line-height: var(--type-lead-line);
+}

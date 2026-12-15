@@ -106,17 +106,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/study-sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Study Set */
+        post: operations["create_study_set_api_study_sets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/study-sets/{set_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Study Set */
+        get: operations["get_study_set_api_study_sets__set_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CreateSetIn */
+        CreateSetIn: {
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Lang
+             * @default nb
+             * @enum {string}
+             */
+            lang: "nb" | "nn" | "en";
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+        };
         /**
          * ErrorCode
          * @description Every error code the API can return. Add new codes here (and a text in
          *     the frontend's `src/lib/errors.ts`, or its type check fails).
          * @enum {string}
          */
-        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "not_authenticated" | "server_error";
+        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "not_authenticated" | "server_error";
         /** ErrorDetail */
         ErrorDetail: {
             code: components["schemas"]["ErrorCode"];
@@ -138,6 +191,21 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** ItemOut */
+        ItemOut: {
+            /** Position */
+            position: number;
+            /** Question */
+            question: string;
+            /** Options */
+            options: string[];
+            /** Correct Index */
+            correct_index: number;
+            /** Quote */
+            quote: string;
+            /** Page No */
+            page_no: number | null;
         };
         /** LoginIn */
         LoginIn: {
@@ -172,6 +240,43 @@ export interface components {
             password: string;
             /** Confirm Password */
             confirm_password: string;
+        };
+        /** SetCreated */
+        SetCreated: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** SetDetail */
+        SetDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Lang
+             * @enum {string}
+             */
+            lang: "nb" | "nn" | "en";
+            /**
+             * Cause
+             * @enum {string}
+             */
+            cause: "ai" | "no_key" | "ai_refused" | "timeout" | "no_usable_items" | "sample";
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Item Count */
+            item_count: number;
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
         };
     };
     responses: never;
@@ -394,6 +499,88 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Me"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_study_set_api_study_sets_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSetIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetCreated"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_study_set_api_study_sets__set_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetDetail"];
                 };
             };
             /** @description Client error */

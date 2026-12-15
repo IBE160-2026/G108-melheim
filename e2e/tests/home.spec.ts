@@ -53,8 +53,8 @@ test("FR-28, UX-DR37, NFR-11: log in, see the empty state, open an unknown addre
     /Øv med kort eller quiz\s*Fem minutter holder/,
     /Samle XP og bygg rekke\s*10 XP per riktig quizsvar/,
   ]);
-  // No dead link and no button in the empty state yet (Stories 2.1 and 3.4).
-  await expect(page.getByRole("main").getByRole("link")).toHaveCount(0);
+  // One link, to add notes (Story 2.1); no button and no HUD numbers yet (Story 3.4).
+  await expect(page.getByRole("main").getByRole("link")).toHaveText(["Legg til notater"]);
   await expect(page.getByRole("main").getByRole("button")).toHaveCount(0);
 
   for (const width of [360, 1280]) await checkLayout(page, width, "hjem");
