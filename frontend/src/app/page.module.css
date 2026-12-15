@@ -1,0 +1,102 @@
+/* Start page. Phone first: one column with a 20 px margin. The main column
+   stops growing at 640 px and is centred (tablet and up, by max-width); the
+   header spans up to 1200 px. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.header {
+  width: 100%;
+  max-width: calc(var(--desktop-content) + 2 * var(--page-margin-phone));
+  margin: 0 auto;
+  padding: var(--space-3) var(--page-margin-phone);
+  border-bottom: 2px solid var(--color-line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-min);
+  border-radius: var(--radius-sm);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  line-height: var(--type-button-line);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.brand:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--inner-content) + 2 * var(--page-margin-phone));
+  margin: 0 auto;
+  padding: var(--space-12) var(--page-margin-phone);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.title {
+  margin-top: var(--space-2);
+  font-size: var(--type-page-title-size);
+  font-weight: var(--type-page-title-weight);
+  line-height: var(--type-page-title-line);
+}
+
+.pitch {
+  max-width: 28rem;
+  /* Two even lines instead of a lone last word. */
+  text-wrap: balance;
+  color: var(--color-muted);
+  font-size: var(--type-lead-size);
+  font-weight: var(--type-lead-weight);
+  line-height: var(--type-lead-line);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-panel);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+}
+
+@media (min-width: 1024px) {
+  .header {
+    display: flex;
+    align-items: center;
+    /* 84 px: the desktop top bar height from DESIGN.md (no token). */
+    min-height: 5.25rem;
+  }
+
+  .title {
+    font-size: var(--type-page-title-desktop-size);
+    font-weight: var(--type-page-title-desktop-weight);
+    line-height: var(--type-page-title-desktop-line);
+  }
+}

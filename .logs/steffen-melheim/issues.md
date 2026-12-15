@@ -60,3 +60,4 @@
 - [ ] 2026-12-15 [forberedelse-autonom-bygging](990-2026-12-15-00-30-18-forberedelse-autonom-bygging.md) — start nattkjøringen med `/goal` når Steffen sier fra
 - [ ] 2026-12-15 [story-1-1-start-med-docker-compose](989-2026-12-15-04-06-06-story-1-1-start-med-docker-compose.md) — kjør README fra en ren maskin (NFR-1) og fyll inn resultatet i `.docs/testing/manual-test-log.md`
 - [ ] 2026-12-15 [story-1-1-start-med-docker-compose](989-2026-12-15-04-06-06-story-1-1-start-med-docker-compose.md) — gi HTTP 403/413/429 egne feilkoder når auth (1.3/1.4) og opplasting (2.4) lager slike svar
+- [ ] 2026-12-15 [story-1-2-stilet-startside-og-tilgjengelighet](988-2026-12-15-04-18-32-story-1-2-stilet-startside-og-tilgjengelighet.md) — tastaturtest av startsiden og 360 px-sjekk på ekte mobil (og 200 % zoom), fyll inn radene i `.docs/testing/manual-test-log.md`

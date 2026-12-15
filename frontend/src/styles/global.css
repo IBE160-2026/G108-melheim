@@ -1,0 +1,112 @@
+/*
+ * Global base styles: self-hosted fonts, page defaults and the focus ring.
+ * Loaded once by the root layout, after tokens.css.
+ */
+
+/* Fonts (UX-DR2). Static latin WOFF2 files from Fontsource, served by the site
+   itself, so no student IP address goes to a font CDN (NFR-6). The latin
+   subset covers æ, ø, å, «» and –. Licences: public/fonts/OFL-*.txt. */
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/rubik-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/rubik-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/rubik-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/rubik-latin-800-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* No min-width on html or body: every page must reflow at 320 CSS px. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Long Norwegian words wrap instead of overflowing (DESIGN.md, Typography). */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+/* Global keyboard focus ring (UX-DR58): 3 px `focus` with a 4 px gap. Never
+   removed. Pressables with a hard shadow raise the offset in their own CSS. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-gap);
+}
+
+/* Reduced motion: switch off every transition and animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

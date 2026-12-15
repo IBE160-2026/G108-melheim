@@ -1,0 +1,52 @@
+# The e2e tier (AD-15): Playwright + axe against the real site, as its own
+# Compose project with an empty key and no .env:
+#   docker compose -f compose.e2e.yml up --build --exit-code-from e2e
+#   docker compose -f compose.e2e.yml down -v
+# db, backend and frontend extend docker-compose.yml, so the e2e site is the
+# site the examiner runs. Only these differences are added here: one internal
+# network with no route to the internet, no published port, no .env, an
+# empty key and a throwaway database. Screenshots are written to .screenshots/.
+name: ai-study-buddy-e2e
+
+services:
+  db:
+    extends:
+      file: docker-compose.yml
+      service: db
+    volumes: !reset []
+    networks: [e2e]
+
+  backend:
+    extends:
+      file: docker-compose.yml
+      service: backend
+    env_file: !reset []
+    environment:
+      OPENROUTER_API_KEY: ""
+    networks: [e2e]
+
+  frontend:
+    extends:
+      file: docker-compose.yml
+      service: frontend
+    ports: !reset []
+    networks: [e2e]
+
+  e2e:
+    build:
+      context: ./e2e
+    environment:
+      BASE_URL: http://frontend:3000
+      SCREENSHOT_DIR: /screenshots
+    # The browser needs shared memory; Chromium crashes with Docker's 64 MB default.
+    shm_size: 1gb
+    networks: [e2e]
+    volumes:
+      - ./.screenshots:/screenshots
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+networks:
+  e2e:
+    internal: true
