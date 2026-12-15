@@ -23,6 +23,7 @@ from app.modules.generation import service as generation
 from app.modules.identity.routes import me_router
 from app.modules.identity.routes import router as identity_router
 from app.modules.notes.service import MAX_UPLOAD_BYTES
+from app.modules.practice.routes import router as practice_router
 from app.modules.study_sets import service as study_sets
 from app.modules.study_sets.routes import router as study_sets_router
 
@@ -105,6 +106,7 @@ def create_app() -> FastAPI:
     app.include_router(identity_router)
     app.include_router(me_router)
     app.include_router(study_sets_router)
+    app.include_router(practice_router)
     return app
 
 
