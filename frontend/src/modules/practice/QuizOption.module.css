@@ -75,6 +75,12 @@
   cursor: default;
 }
 
+/* The 3 px border of a picked or right option takes 0.5 px from the padding, so nothing shifts. */
+.right,
+.wrong {
+  padding: calc(var(--space-3) - 0.25px) calc(var(--space-4) - 0.25px);
+}
+
 .right {
   border: 3px solid var(--color-mint);
 }

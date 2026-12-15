@@ -49,11 +49,13 @@ export function QuizRound({ detail, onFinished, onLeave }: QuizRoundProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const questionRef = useRef<HTMLHeadingElement>(null);
   const finishing = useRef(false);
+  // Set at the first pick of a question, before React re-renders, so a fast second press is ignored.
+  const answeredRef = useRef(false);
   const questionId = useId();
 
   const item = detail.items[position.index];
   const answered = position.picked !== null;
-  const marks = picks.map((choice, i) => choice === detail.items[i].correct_index);
+  const marks = picks.map((choice, i) => choice === detail.items[i]?.correct_index);
 
   // Focus: the question on each new question. After a pick it stays on the picked option.
   useEffect(() => {
@@ -62,7 +64,8 @@ export function QuizRound({ detail, onFinished, onLeave }: QuizRoundProps) {
 
   function handlePick(option: number) {
     // The first pick locks the question; later presses (also double clicks) do nothing.
-    if (position.picked !== null) return;
+    if (answeredRef.current || position.picked !== null) return;
+    answeredRef.current = true;
     setPosition(pick(position, option));
     setPicks((current) => [...current, option]);
   }
@@ -75,6 +78,7 @@ export function QuizRound({ detail, onFinished, onLeave }: QuizRoundProps) {
       onFinished(picks);
       return;
     }
+    answeredRef.current = false;
     setPosition(nextQuestion(position, total));
   }
 
@@ -95,7 +99,7 @@ export function QuizRound({ detail, onFinished, onLeave }: QuizRoundProps) {
           </button>
           <p className={styles.progress}>{progressText(position, total)}</p>
         </div>
-        <LevelTrack total={total} done={position.index} marks={marks} />
+        <LevelTrack total={total} marks={marks} />
         <GenerationLabel cause={detail.cause} />
         <h2 ref={questionRef} tabIndex={-1} id={questionId} className={styles.question}>
           <span className={styles.srOnly}>{progressText(position, total)}: </span>
@@ -120,7 +124,7 @@ export function QuizRound({ detail, onFinished, onLeave }: QuizRoundProps) {
         </div>
         {/* In the page from the start, so a screen reader announces the text when it appears. */}
         <p aria-live="polite" className={styles.srOnly}>
-          {feedbackText(position, item.correct_index, item.options[item.correct_index])}
+          {feedbackText(position, item.correct_index, item.options[item.correct_index] ?? "")}
         </p>
         {answered ? (
           <>

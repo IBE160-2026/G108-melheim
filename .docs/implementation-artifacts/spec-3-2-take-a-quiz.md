@@ -57,6 +57,22 @@ context:
 
 ## Review Triage Log
 
+Four parallel reviewers (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor); the Acceptance Auditor found no AC violation.
+
+| Finding | Verdict | Handling |
+|---|---|---|
+| Two fast picks before re-render could add two picks (misaligned marks) | medium | Fixed: `answeredRef` guard in `QuizRound` |
+| «Nothing is stored» only a comment in e2e and dom test | medium | Fixed: e2e counts completion POSTs (0), dom test asserts `completeRound` not called |
+| Dom test comment claimed one answered node, asserted only `aria-hidden` | low | Fixed: asserts exactly one icon on the track |
+| Malformed item (correct_index outside options, > 3 options) printed «undefined» / blank chip | low | Fixed: `?? ""`, letter fallback, `items[i]?.`; dom test added |
+| `LevelTrack` `done` prop ignored when `marks` given, but still passed | low | Fixed: `done` optional, quiz passes only `marks` |
+| Option border 2.5 to 3 px shifts layout 0.5 px on pick | low | Fixed: padding compensates |
+| `?fullfort=1` redirect also applies to the quiz URL | low | Kept on purpose: Story 3.3 uses the same flag for the quiz end screen; recorded here |
+| Leave dialog also on the last question | false | The AC says «before the end»; the ✕ is the same on every question and the dialog is harmless |
+| «10 XP per riktig svar» on the tile while 3.2 gives no XP | false | Tile text is fixed by the AC; the result and XP arrive in 3.3 (same release run) |
+| Stale loader response after retry, e2e Tab-count fragility, no `PracticeLoader` unit test | low | Not fixed: same pattern as the merged round page; covered by the e2e; noted |
+| Docs missing in diff | false | Docs were excluded from the reviewed diff, committed in 6cfc8da |
+
 ## Verification
 
 - `docker compose -f compose.test.yml up --build --abort-on-container-failure`

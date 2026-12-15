@@ -82,6 +82,11 @@ test("FR-23, NFR-9: a whole quiz by keyboard, right and wrong, with the entry po
   await expect(page).toHaveTitle("Quiz-notater – AI Study Buddy");
 
   await page.setViewportSize({ width: 360, height: 780 });
+  // The quiz stores nothing in this story: no completion request may be sent.
+  const posts: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST" && r.url().endsWith("/completions")) posts.push(r.url());
+  });
   const question = page.locator("main h2[tabindex='-1']").first();
   const group = page.getByRole("group");
   const live = page.locator("[aria-live='polite']");
@@ -150,7 +155,7 @@ test("FR-23, NFR-9: a whole quiz by keyboard, right and wrong, with the entry po
   // Story 3.3 adds the result: for now «Se resultatet» returns to the set page.
   await expect(page).toHaveURL(new RegExp(`/studiesett/${id}$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Quiz-notater");
-  // Nothing was stored: the quiz sends no completion.
+  expect(posts).toHaveLength(0);
 });
 
 test("FR-23, UX-DR26: the level track marks answered questions", async ({ page, request }) => {

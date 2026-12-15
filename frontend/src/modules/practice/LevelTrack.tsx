@@ -9,13 +9,13 @@ import styles from "./LevelTrack.module.css";
  */
 export function LevelTrack({
   total,
-  done: cardsDone,
+  done: cardsDone = 0,
   finished = false,
   marks,
 }: {
   total: number;
-  /** Cards before the current one. */
-  done: number;
+  /** Cards before the current one (flashcard round). Not used when `marks` is given. */
+  done?: number;
   /** All nodes done and no current node (the end screen). */
   finished?: boolean;
   /**

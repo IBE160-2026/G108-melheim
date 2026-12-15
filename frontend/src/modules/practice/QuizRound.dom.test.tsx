@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { causeLabels } from "@/components/ui/generation-label/labels";
 import type { SetDetail } from "@/modules/study_sets/api";
+import { completeRound } from "./api";
 import { FlashcardRound } from "./FlashcardRound";
 import { QuizRound } from "./QuizRound";
 
@@ -136,8 +137,9 @@ describe("a question (FR-23, UX-DR26)", () => {
     expect(host.querySelector('[aria-live="polite"]')?.textContent).toBe(
       "Feil. Riktig svar er: Svar 1.",
     );
-    // The track has exactly one answered node.
-    expect(host.querySelector('[aria-hidden="true"]')).toBeTruthy();
+    // The track has exactly one answered node (one icon), and no completion was sent.
+    expect(host.querySelector('div[aria-hidden="true"]')!.querySelectorAll("svg")).toHaveLength(1);
+    expect(completeRound).not.toHaveBeenCalled();
   });
 
   it("«Neste spørsmål» moves focus to the new question and clears the answered state", () => {
@@ -150,6 +152,15 @@ describe("a question (FR-23, UX-DR26)", () => {
     expect(options().every((o) => !o.hasAttribute("aria-disabled"))).toBe(true);
     expect(button("Neste spørsmål")).toBeUndefined();
     expect(host.textContent).not.toContain("Sitat 1");
+  });
+
+  it("a malformed item (answer index outside the options) does not show «undefined»", () => {
+    const d = detail(1);
+    d.items[0].correct_index = 7;
+    quiz(vi.fn(), vi.fn(), d);
+    click(options()[0]);
+    expect(host.querySelector('[aria-live="polite"]')?.textContent).toBe("Feil. Riktig svar er: .");
+    expect(host.textContent).not.toContain("undefined");
   });
 
   it("ignores a held key on an option", () => {

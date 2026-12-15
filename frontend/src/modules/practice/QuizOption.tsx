@@ -47,7 +47,7 @@ export function QuizOption({
         ) : state === "wrong" ? (
           <CloseIcon size={20} />
         ) : (
-          LETTERS[letterIndex]
+          (LETTERS[letterIndex] ?? String(letterIndex + 1))
         )}
       </span>
       <span className={styles.body}>
