@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { getMe } from "./api";
 
@@ -10,12 +9,13 @@ import { getMe } from "./api";
  * means "not logged in", so it must not trigger the session-ended redirect.
  */
 export function useGuestRedirect() {
-  const router = useRouter();
   useEffect(() => {
     let active = true;
     getMe({ redirectOn401: false })
       .then(() => {
-        if (active) router.replace("/");
+        // A full page load, not the client router: the router may still hold
+        // the redirect to /logg-inn it got while there was no cookie.
+        if (active) window.location.replace("/");
       })
       .catch(() => {
         // Not logged in (or no connection): stay and show the form.
@@ -23,5 +23,5 @@ export function useGuestRedirect() {
     return () => {
       active = false;
     };
-  }, [router]);
+  }, []);
 }

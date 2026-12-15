@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ChevronLeftIcon } from "@/components/ui/Icons";
 import { UtilityLink } from "@/components/ui/UtilityLink";
@@ -21,7 +20,6 @@ import styles from "./SignUpView.module.css";
 /** The /registrer screen (FR-1): heading, account note and the form. */
 export function SignUpView() {
   useGuestRedirect();
-  const router = useRouter();
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState<SignUpErrors>(noErrors);
   const [busy, setBusy] = useState(false);
@@ -58,7 +56,10 @@ export function SignUpView() {
     try {
       // The backend logs the new student in at once (FR-1).
       await registerAccount(values);
-      router.replace("/");
+      // A full page load: the client router may hold the redirect to /logg-inn
+      // it saw while there was no cookie yet.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/");
     } catch (error) {
       setErrors(errorsFor(error));
       setValues(valuesAfterError);

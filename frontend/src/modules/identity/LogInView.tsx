@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { CoinIcon, FlagIcon, FlameIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
@@ -31,7 +30,6 @@ function useSessionEnded(): boolean {
 /** The /logg-inn screen (FR-2, UX-DR35): logo, pitch, chips and the form. */
 export function LogInView() {
   useGuestRedirect();
-  const router = useRouter();
   const sessionEnded = useSessionEnded();
   const [values, setValues] = useState(emptyLogInValues);
   const [error, setError] = useState<LogInError>(null);
@@ -69,7 +67,10 @@ export function LogInView() {
     setError(null);
     try {
       await logIn(values);
-      router.replace("/");
+      // A full page load: the client router may hold the redirect to /logg-inn
+      // it saw while there was no cookie yet.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/");
     } catch (caught) {
       showError(logInErrorFor(caught));
       sending.current = false;

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
 // Screenshots go to the repo's gitignored .screenshots/ folder (bind mount).
 export const screenshotDir = process.env.SCREENSHOT_DIR ?? "/screenshots";
@@ -27,4 +27,23 @@ export async function expectMainFitsWidth(page: Page, width: number) {
     .evaluateAll((elements) => elements.map((el) => el.getBoundingClientRect().right));
   expect(rightEdges.length).toBeGreaterThan(0);
   for (const right of rightEdges) expect(right).toBeLessThanOrEqual(width);
+}
+
+// The e2e database lives for one run, so every account name is unique per run.
+const runId = Date.now().toString(36);
+let accountCounter = 0;
+export function newUsername(): string {
+  accountCounter += 1;
+  return `e2e_${runId}_${accountCounter}`;
+}
+
+/**
+ * Create an account through the API with the test's own `request` fixture.
+ * That context has its own cookies, so the browser page stays logged out.
+ */
+export async function createAccount(request: APIRequestContext, name: string, password: string) {
+  const response = await request.post("/api/auth/register", {
+    data: { username: name, password, confirm_password: password },
+  });
+  expect(response.status()).toBe(201);
 }

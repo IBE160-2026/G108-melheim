@@ -45,7 +45,7 @@ export function TextField({
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
-      <div className={`${styles.box} ${error ? styles.boxError : ""}`}>
+      <div className={`${styles.box} ${invalid ? styles.boxError : ""}`}>
         <input
           {...inputProps}
           ref={ref}
