@@ -1,0 +1,173 @@
+{
+  "file": "notat-nn.txt",
+  "lang": "nn",
+  "seed": "cf89a7a636c8b83a424a0bf9d4eeb7342be9ac7cbf336d62b14aa47266032b13",
+  "prompt_version": "test-mode-2",
+  "items": [
+    {
+      "question": "I 1950 var det over 100 000 fiskarar i _____, mens talet i dag ligg under 10 000.",
+      "options": [
+        "Bergen",
+        "Italia",
+        "Noreg"
+      ],
+      "correct_index": 2,
+      "quote": "I 1950 var det over 100 000 fiskarar i Noreg, mens talet i dag ligg under 10 000.",
+      "page_no": null
+    },
+    {
+      "question": "I 2022 selde Noreg sjømat for omtrent _____ milliardar kroner, og laks stod for det meste av dette.",
+      "options": [
+        "14",
+        "10 000",
+        "150"
+      ],
+      "correct_index": 2,
+      "quote": "I 2022 selde Noreg sjømat for omtrent 150 milliardar kroner, og laks stod for det meste av dette.",
+      "page_no": null
+    },
+    {
+      "question": "Etter 2022 har samarbeidet vore vanskeleg, men fagleg kontakt mellom _____ held fram.",
+      "options": [
+        "stiller",
+        "parasitt",
+        "forskarane"
+      ],
+      "correct_index": 2,
+      "quote": "Etter 2022 har samarbeidet vore vanskeleg, men fagleg kontakt mellom forskarane held fram.",
+      "page_no": null
+    },
+    {
+      "question": "FN har _____ opp berekraftsmål, og mål nummer 14 handlar om liv i havet.",
+      "options": [
+        "sett",
+        "artar",
+        "miljøet"
+      ],
+      "correct_index": 0,
+      "quote": "FN har sett opp berekraftsmål, og mål nummer 14 handlar om liv i havet.",
+      "page_no": null
+    },
+    {
+      "question": "Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som _____.",
+      "options": [
+        "Noreg",
+        "Bergen",
+        "Russland"
+      ],
+      "correct_index": 1,
+      "quote": "Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som Bergen.",
+      "page_no": null
+    },
+    {
+      "question": "Torskefisket i _____ er framleis eit av dei store fiskeria i landet.",
+      "options": [
+        "Europa",
+        "Lofoten",
+        "Bergen"
+      ],
+      "correct_index": 1,
+      "quote": "Torskefisket i Lofoten er framleis eit av dei store fiskeria i landet.",
+      "page_no": null
+    },
+    {
+      "question": "Kvart år kjem skreien, som er gytetorsk, frå _____ til kysten av Nord-Noreg.",
+      "options": [
+        "Mattilsynet",
+        "Barentshavet",
+        "Hordaland"
+      ],
+      "correct_index": 1,
+      "quote": "Kvart år kjem skreien, som er gytetorsk, frå Barentshavet til kysten av Nord-Noreg.",
+      "page_no": null
+    },
+    {
+      "question": "Tørrfisken blir sendt til _____, der han blir brukt i tradisjonelle rettar.",
+      "options": [
+        "Lofoten",
+        "Noreg",
+        "Italia"
+      ],
+      "correct_index": 2,
+      "quote": "Tørrfisken blir sendt til Italia, der han blir brukt i tradisjonelle rettar.",
+      "page_no": null
+    },
+    {
+      "question": "Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte _____ år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.",
+      "options": [
+        "kvart",
+        "sette",
+        "hindre"
+      ],
+      "correct_index": 0,
+      "quote": "Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.",
+      "page_no": null
+    },
+    {
+      "question": "Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i _____.",
+      "options": [
+        "Hordaland",
+        "Lofoten",
+        "Italia"
+      ],
+      "correct_index": 0,
+      "quote": "Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i Hordaland.",
+      "page_no": null
+    },
+    {
+      "question": "I dag produserer norske selskap meir enn éin million tonn laks i året, og Noreg er den _____ eksportøren av atlantisk laks i verda.",
+      "options": [
+        "tiåra",
+        "største",
+        "sterkt"
+      ],
+      "correct_index": 1,
+      "quote": "I dag produserer norske selskap meir enn éin million tonn laks i året, og Noreg er den største eksportøren av atlantisk laks i verda.",
+      "page_no": null
+    },
+    {
+      "question": "Mykje av fisken blir sendt med fly til _____ og USA, medan resten blir frakta med bil til Europa.",
+      "options": [
+        "Nord",
+        "Asia",
+        "Italia"
+      ],
+      "correct_index": 1,
+      "quote": "Mykje av fisken blir sendt med fly til Asia og USA, medan resten blir frakta med bil til Europa.",
+      "page_no": null
+    },
+    {
+      "question": "Torskebestanden i Barentshavet blir forvalta saman med _____, og dei to landa møtest kvart år i ein felles fiskerikommisjon.",
+      "options": [
+        "Hordaland",
+        "Russland",
+        "Europa"
+      ],
+      "correct_index": 1,
+      "quote": "Torskebestanden i Barentshavet blir forvalta saman med Russland, og dei to landa møtest kvart år i ein felles fiskerikommisjon.",
+      "page_no": null
+    },
+    {
+      "question": "Makrell, som tidlegare var sjeldan i nord, blir no fanga _____ nord i Barentshavet.",
+      "options": [
+        "langt",
+        "hatt",
+        "maten"
+      ],
+      "correct_index": 0,
+      "quote": "Makrell, som tidlegare var sjeldan i nord, blir no fanga langt nord i Barentshavet.",
+      "page_no": null
+    },
+    {
+      "question": "Universitetet i Tromsø og _____ universitet tilbyr studium i fiskeri- og havbruksvitskap.",
+      "options": [
+        "Nord",
+        "Bergen",
+        "Lofoten"
+      ],
+      "correct_index": 0,
+      "quote": "Universitetet i Tromsø og Nord universitet tilbyr studium i fiskeri- og havbruksvitskap.",
+      "page_no": null
+    }
+  ]
+}
