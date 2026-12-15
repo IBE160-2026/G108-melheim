@@ -74,3 +74,12 @@
   summary: E2e screenshots of the 2.5 error states are saved with the `2-4-` prefix because they reuse `checkPdfLayout`.
   evidence: Cosmetic; the files are in the gitignored `.screenshots/`.
 
+
+## Decided in Story 2.6 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-2-6-study-sets-on-the-home-page-and-deleting-them.md`
+  summary: A set whose job failed unexpectedly still stays `making` and is not shown on home (no placeholder row, no retry).
+  evidence: The epics file says `making` sets are not listed; a failed state needs a design (not in UX docs). Revisit in Story 4.1 with the AI fallback.
+- source_spec: `.docs/implementation-artifacts/spec-2-6-study-sets-on-the-home-page-and-deleting-them.md`
+  summary: A `next` parameter after log-in (back to the page asked for) is not built.
+  evidence: No story, PRD requirement or UX flow asks for it; leaving it out keeps log-in simple and avoids an open-redirect risk.

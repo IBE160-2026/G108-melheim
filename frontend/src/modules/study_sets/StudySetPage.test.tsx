@@ -19,7 +19,7 @@ function detail(overrides: Partial<SetDetail> = {}): SetDetail {
 
 describe("study set page", () => {
   it("FR-13, FR-14: shows the name as <h1>, count, date, label, how-to-check notice and «Hjem»", () => {
-    const html = renderToStaticMarkup(<StudySetPage detail={detail()} />);
+    const html = renderToStaticMarkup(<StudySetPage detail={detail()} onDeleted={() => {}} />);
     expect(html).toMatch(/<h1[^>]*>Cellebiologi<\/h1>/);
     expect(textOf(html)).toContain("12 kort · 15. desember 2026");
     expect(textOf(html)).toContain("Laget uten KI (testmodus).Ingen KI-nøkkel er satt opp.");
@@ -33,7 +33,9 @@ describe("study set page", () => {
   });
 
   it("FR-13: under 10 items adds the «fewer items» notice", () => {
-    const html = renderToStaticMarkup(<StudySetPage detail={detail({ item_count: 6 })} />);
+    const html = renderToStaticMarkup(
+      <StudySetPage detail={detail({ item_count: 6 })} onDeleted={() => {}} />,
+    );
     expect(textOf(html)).toContain(
       "Vi laget 6 kort. Vi lager kort bare fra hele setninger i notatene, og vi fant ikke flere som passet.",
     );
@@ -41,14 +43,14 @@ describe("study set page", () => {
 
   it("NFR-7: a name with markup is escaped, never rendered as HTML", () => {
     const html = renderToStaticMarkup(
-      <StudySetPage detail={detail({ name: "<script>alert(1)</script>" })} />,
+      <StudySetPage detail={detail({ name: "<script>alert(1)</script>" })} onDeleted={() => {}} />,
     );
     expect(html).not.toContain("<script>alert");
     expect(html).toContain("&lt;script&gt;");
   });
 
   it("NFR-12: the page title is «{navn} – AI Study Buddy»", () => {
-    const html = renderToStaticMarkup(<StudySetPage detail={detail()} />);
+    const html = renderToStaticMarkup(<StudySetPage detail={detail()} onDeleted={() => {}} />);
     expect(html).toContain("<title>Cellebiologi – AI Study Buddy</title>");
   });
 });

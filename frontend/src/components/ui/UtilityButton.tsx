@@ -1,9 +1,9 @@
 "use client";
 
-import type { ButtonHTMLAttributes, MouseEvent } from "react";
+import type { ComponentProps, MouseEvent } from "react";
 import styles from "./UtilityButton.module.css";
 
-type UtilityButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & {
+type UtilityButtonProps = Omit<ComponentProps<"button">, "disabled"> & {
   /** While a request runs: aria-disabled and presses are ignored (never `disabled`). */
   busy?: boolean;
 };

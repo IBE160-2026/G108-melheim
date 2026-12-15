@@ -113,27 +113,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** List Study Sets */
+        get: operations["list_study_sets_api_study_sets_get"];
         put?: never;
         /** Create Study Set */
         post: operations["create_study_set_api_study_sets_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/study-sets/{set_id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Study Set Status */
-        get: operations["get_study_set_status_api_study_sets__set_id__status_get"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -149,6 +133,24 @@ export interface paths {
         };
         /** Get Study Set */
         get: operations["get_study_set_api_study_sets__set_id__get"];
+        put?: never;
+        post?: never;
+        /** Delete Study Set */
+        delete: operations["delete_study_set_api_study_sets__set_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/study-sets/{set_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Study Set Status */
+        get: operations["get_study_set_status_api_study_sets__set_id__status_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -323,6 +325,31 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /**
+         * SetSummary
+         * @description One card on home (FR-28).
+         */
+        SetSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Item Count */
+            item_count: number;
+            /**
+             * Cause
+             * @enum {string}
+             */
+            cause: "ai" | "no_key" | "ai_refused" | "timeout" | "no_usable_items" | "sample";
         };
     };
     responses: never;
@@ -567,6 +594,44 @@ export interface operations {
             };
         };
     };
+    list_study_sets_api_study_sets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetSummary"][];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     create_study_set_api_study_sets_post: {
         parameters: {
             query?: never;
@@ -611,7 +676,7 @@ export interface operations {
             };
         };
     };
-    get_study_set_status_api_study_sets__set_id__status_get: {
+    get_study_set_api_study_sets__set_id__get: {
         parameters: {
             query?: never;
             header?: never;
@@ -628,7 +693,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SetStatus"];
+                    "application/json": components["schemas"]["SetDetail"];
                 };
             };
             /** @description Client error */
@@ -651,7 +716,45 @@ export interface operations {
             };
         };
     };
-    get_study_set_api_study_sets__set_id__get: {
+    delete_study_set_api_study_sets__set_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                set_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_study_set_status_api_study_sets__set_id__status_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -668,7 +771,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SetDetail"];
+                    "application/json": components["schemas"]["SetStatus"];
                 };
             };
             /** @description Client error */

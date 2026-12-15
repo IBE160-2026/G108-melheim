@@ -199,3 +199,24 @@ def get_set(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> SetView:
         # Never shown half-made; the frontend goes to the making screen (AD-5).
         raise AppError(ErrorCode.SET_NOT_READY, 409)
     return SetView(study_set=study_set, items=repo.items_of(db, owner_id, set_id))
+
+
+def list_sets(db: Session, owner_id: uuid.UUID) -> list[tuple[StudySet, int]]:
+    """The student's ready sets with item counts, newest first. Sets in `making` are left out."""
+    return repo.list_ready(db, owner_id)
+
+
+def delete_set(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> None:
+    """Delete a ready set with its notes and items (FR-29).
+
+    Someone else's or an unknown set (also a second delete) is `not_found`; a set still
+    in `making` is `set_not_ready`, so the background job never loses its set.
+    """
+    study_set = get_status(db, owner_id, set_id)
+    if study_set.status != "ready":
+        raise AppError(ErrorCode.SET_NOT_READY, 409)
+    if not repo.delete_set(db, owner_id, set_id):
+        # Gone since the check above (a second tab), or it went back to `making`.
+        db.rollback()
+        raise AppError(ErrorCode.NOT_FOUND, 404)
+    db.commit()

@@ -56,7 +56,8 @@ export function StudySetView() {
     fetchSet();
   }
 
-  if (state.kind === "ready") return <StudySetPage detail={state.detail} />;
+  if (state.kind === "ready")
+    return <StudySetPage detail={state.detail} onDeleted={() => router.replace("/")} />;
   if (state.kind === "not_found") {
     return (
       <>

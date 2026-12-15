@@ -4,10 +4,64 @@
   gap: var(--space-8);
 }
 
+.loading {
+  color: var(--color-muted);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .title {
   font-size: var(--type-page-title-size);
   font-weight: var(--type-page-title-weight);
   line-height: var(--type-page-title-line);
+}
+
+/* «Legg til» is a small utility control on a phone, «Legg til notater» the primary
+   button on desktop; the one that is not shown is out of the accessibility tree too. */
+.addBig {
+  display: none;
+  width: auto;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.listTitle {
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-line);
+}
+
+.desktopOnly {
+  display: none;
+  color: var(--color-muted);
+  font-weight: var(--type-meta-weight);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The how-to-check strip is for desktop only (UX-DR14). */
+.strip {
+  display: none;
 }
 
 @media (min-width: 1024px) {
@@ -15,5 +69,35 @@
     font-size: var(--type-page-title-desktop-size);
     font-weight: var(--type-page-title-desktop-weight);
     line-height: var(--type-page-title-desktop-line);
+  }
+
+  .addSmall {
+    display: none;
+  }
+
+  .addBig {
+    display: inline-flex;
+  }
+
+  .desktopOnly {
+    display: inline;
+  }
+
+  .strip {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 2px dashed var(--color-line);
+    border-radius: var(--radius-lg);
+    background: var(--color-panel);
+    color: var(--color-muted);
+    font-size: var(--type-meta-size);
+    font-weight: var(--type-meta-weight);
+    line-height: var(--type-meta-line);
+  }
+
+  .stripIcon {
+    display: inline-flex;
+    flex: none;
   }
 }

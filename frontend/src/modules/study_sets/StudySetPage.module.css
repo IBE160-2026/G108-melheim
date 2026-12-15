@@ -39,3 +39,10 @@
   font-weight: var(--type-body-weight);
   line-height: var(--type-body-line);
 }
+
+/* «Slett studiesett» is a quiet control at the end of the page. */
+.quiet {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: var(--space-4);
+}

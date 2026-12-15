@@ -2,7 +2,7 @@
 
 import uuid
 
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from app.modules.study_sets.models import Item, StudySet
@@ -32,6 +32,34 @@ def items_of(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> list[Item]:
         .order_by(Item.position)
     )
     return list(db.scalars(stmt))
+
+
+def list_ready(db: Session, owner_id: uuid.UUID) -> list[tuple[StudySet, int]]:
+    """The student's `ready` sets with their item counts, newest first (FR-4, FR-28)."""
+    counts = select(Item.set_id, func.count(Item.id).label("n")).group_by(Item.set_id).subquery()
+    stmt = (
+        select(StudySet, func.coalesce(counts.c.n, 0))
+        .outerjoin(counts, counts.c.set_id == StudySet.id)
+        .where(
+            StudySet.owner_id == owner_id,
+            StudySet.status == "ready",
+            StudySet.cause.is_not(None),
+        )
+        .order_by(StudySet.created_at.desc(), StudySet.id)
+    )
+    return [(row[0], int(row[1])) for row in db.execute(stmt)]
+
+
+def delete_set(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> bool:
+    """Delete the student's own `ready` set; its items and note pages go with it (ON DELETE
+    CASCADE). The status is part of the statement, so a set still in `making` is never removed
+    from under the background job. False if no such set matched."""
+    result = db.execute(
+        delete(StudySet).where(
+            StudySet.id == set_id, StudySet.owner_id == owner_id, StudySet.status == "ready"
+        )
+    )
+    return result.rowcount == 1
 
 
 def get_set_by_key(db: Session, owner_id: uuid.UUID, key: str) -> StudySet | None:
