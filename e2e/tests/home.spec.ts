@@ -130,10 +130,12 @@ test("NFR-11: a server error on home shows the crash page; «Prøv igjen» loads
   const heading = page.getByRole("heading", { level: 1 });
   await expect(heading).toHaveText("Noe gikk galt hos oss.");
   await expect(heading).toBeFocused();
+  await expect(page).toHaveTitle("Noe gikk galt – AI Study Buddy");
   await expect(
     page.getByText("Det var ikke din feil. Prøv igjen, eller gå til hjem."),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: "Til hjem" })).toBeVisible();
+  // A plain link with a full page load: a client route change to / would not check again.
+  await expect(page.getByRole("link", { name: "Til hjem" })).toHaveAttribute("href", "/");
   await expect(page.getByText(name)).toHaveCount(0);
   await expect(emptyHeading(page)).toHaveCount(0);
   await expect(page.locator("body")).not.toContainText(/server_error|\/api|Error/);
@@ -146,6 +148,29 @@ test("NFR-11: a server error on home shows the crash page; «Prøv igjen» loads
   await page.keyboard.press("Enter");
   await expect(emptyHeading(page)).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveTitle("Hjem – AI Study Buddy");
+  // The pressed button is gone, so focus moves to the page heading.
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+});
+
+test("NFR-11: «Til hjem» on the crash page loads home again", async ({ page, request }) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await page.route("**/api/me", (route) => route.fulfill({ status: 500, json: {} }));
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Noe gikk galt hos oss.");
+  await page.unroute("**/api/me");
+  await page.getByRole("link", { name: "Til hjem" }).click();
+  await expect(emptyHeading(page)).toBeVisible();
+});
+
+test("NFR-11: if the session check fails, not-found still offers «Til hjem»", async ({ page }) => {
+  await page.route("**/api/me", (route) => route.fulfill({ status: 500, json: {} }));
+  await page.goto("/finnes-ikke");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vi finner ikke denne siden.");
+  await expect(page.getByRole("link", { name: "Til hjem" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Til innlogging" })).toHaveCount(0);
 });
 
 test("NFR-11: a lost connection on home shows the connection message", async ({
@@ -163,4 +188,8 @@ test("NFR-11: a lost connection on home shows the connection message", async ({
   );
   await expect(page.getByText("Sjekk nettet og prøv igjen.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Prøv igjen" })).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.unroute("**/api/me");
+  await page.getByRole("button", { name: "Prøv igjen" }).click();
+  await expect(emptyHeading(page)).toBeVisible();
 });

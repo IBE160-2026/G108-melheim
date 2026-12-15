@@ -32,6 +32,16 @@ describe("protected pages", () => {
     }
   });
 
+  it("AD-11: an entry ending in /* covers its own address and those below it", () => {
+    const pages = ["/", "/studiesett/*"];
+    for (const path of ["/studiesett", "/studiesett/1", "/studiesett/1/quiz"]) {
+      expect(isProtectedPage(path, pages), path).toBe(true);
+    }
+    for (const path of ["/studiesettx", "/studie", "/x/studiesett/1"]) {
+      expect(isProtectedPage(path, pages), path).toBe(false);
+    }
+  });
+
   it("NFR-11: unknown addresses are not protected, so they reach the not-found page", () => {
     expect(isProtectedPage("/")).toBe(true);
     for (const path of ["/finnes-ikke", "/logg-inn", "/registrer", "/hjem/x"]) {

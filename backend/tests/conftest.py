@@ -132,8 +132,8 @@ def two_students(app: FastAPI) -> Iterator[TwoStudents]:
     same ``404 not_found`` for it as for an id that does not exist::
 
         def test_fr4_b_cannot_open_a_set(two_students):
-            set_id = two_students.a.client.post("/api/sets", ...).json()["id"]
-            response = two_students.b.client.get(f"/api/sets/{set_id}")
+            set_id = two_students.a.client.post("/api/study-sets", ...).json()["id"]
+            response = two_students.b.client.get(f"/api/study-sets/{set_id}")
             assert response.status_code == 404
             assert response.json()["error"]["code"] == "not_found"
     """

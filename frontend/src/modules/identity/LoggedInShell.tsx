@@ -46,6 +46,8 @@ export function LoggedInShell({ children }: LoggedInShellProps) {
   const [loggingOut, setLoggingOut] = useState(false);
   const [logOutError, setLogOutError] = useState<string | null>(null);
   const active = useRef(true);
+  // Set by «Prøv igjen», so focus can move to the page once it loads.
+  const retried = useRef(false);
 
   const verify = useCallback(() => {
     getMe()
@@ -83,7 +85,19 @@ export function LoggedInShell({ children }: LoggedInShellProps) {
     };
   }, [verify]);
 
+  // After a successful «Prøv igjen» the pressed button is gone: move focus to
+  // the page's <h1>, so keyboard and screen reader users start at the page.
+  useEffect(() => {
+    if (check.kind !== "ready" || !retried.current) return;
+    retried.current = false;
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.focus();
+  }, [check]);
+
   function retry() {
+    retried.current = true;
     setCheck({ kind: "checking" });
     verify();
   }
@@ -127,12 +141,16 @@ export function LoggedInShell({ children }: LoggedInShellProps) {
           : children
         : null}
       {check.kind === "failed" ? (
-        <MessageView message={check.message}>
-          <PrimaryButton onClick={retry}>Prøv igjen</PrimaryButton>
-          <UtilityLink href="/" fullLoad>
-            Til hjem
-          </UtilityLink>
-        </MessageView>
+        <>
+          {/* React puts it in <head>, over the page's own title (NFR-11). */}
+          <title>Noe gikk galt – AI Study Buddy</title>
+          <MessageView message={check.message}>
+            <PrimaryButton onClick={retry}>Prøv igjen</PrimaryButton>
+            <UtilityLink href="/" fullLoad>
+              Til hjem
+            </UtilityLink>
+          </MessageView>
+        </>
       ) : null}
     </PageFrame>
   );

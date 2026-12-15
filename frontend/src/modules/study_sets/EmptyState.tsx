@@ -30,7 +30,7 @@ export function EmptyState() {
               {index + 1}
             </span>
             <span className={styles.text}>
-              <span className={styles.stepTitle}>{step.title}</span>
+              <span className={styles.stepTitle}>{step.title}</span>{" "}
               <span className={styles.stepDetail}>{step.detail}</span>
             </span>
           </li>

@@ -24,9 +24,9 @@ describe("home empty state", () => {
       textOf(item.replace(/<span[^>]*aria-hidden[^>]*>\d<\/span>/, "")),
     );
     expect(titles).toEqual([
-      "Legg til notaterPDF med tekst eller innlimt tekst",
-      "Øv med kort eller quizFem minutter holder",
-      "Samle XP og bygg rekke10 XP per riktig quizsvar",
+      "Legg til notater PDF med tekst eller innlimt tekst",
+      "Øv med kort eller quiz Fem minutter holder",
+      "Samle XP og bygg rekke 10 XP per riktig quizsvar",
     ]);
   });
 

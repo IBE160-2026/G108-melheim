@@ -19,9 +19,15 @@ describe("message view", () => {
     expect(tags(html, "a")).toHaveLength(0);
   });
 
-  it("AD-14: the page texts are the same words as the error texts", () => {
-    expect(`${crashPage.title} ${crashPage.body}`).toBe(errorTexts.server_error);
-    expect(`${notFoundPage.title} ${notFoundPage.body}`).toBe(errorTexts.not_found);
-    expect(`${networkPage.title} ${networkPage.body}`).toBe(networkErrorText);
+  it("UX-DR52, AD-14: the page and error texts keep the approved wording", () => {
+    expect(errorTexts.server_error).toBe(
+      "Noe gikk galt hos oss. Det var ikke din feil. Prøv igjen, eller gå til hjem.",
+    );
+    expect(errorTexts.not_found).toBe(
+      "Vi finner ikke denne siden. Adressen finnes ikke, eller siden er ikke din.",
+    );
+    expect(networkErrorText).toBe("Fikk ikke kontakt med nettstedet. Sjekk nettet og prøv igjen.");
+    expect(notFoundPage.title).toBe("Vi finner ikke denne siden.");
+    expect(networkPage.title).toBe("Fikk ikke kontakt med nettstedet.");
   });
 });

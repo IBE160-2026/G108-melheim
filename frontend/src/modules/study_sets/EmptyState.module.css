@@ -31,7 +31,8 @@
 .step {
   position: relative;
   display: flex;
-  align-items: center;
+  /* Top, so the path below the marker stays put when the text wraps. */
+  align-items: flex-start;
   gap: var(--space-4);
 }
 
@@ -39,7 +40,7 @@
 .step:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: 2.75rem;
+  top: calc(2.5rem + var(--space-1));
   bottom: calc(-1 * var(--space-8));
   left: calc(1.25rem - 1.5px);
   border-left: 3px dotted var(--color-line);

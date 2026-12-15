@@ -12,13 +12,19 @@
 export const GUEST_PAGES = ["/logg-inn", "/registrer"] as const;
 
 /**
- * Logged-in pages. An entry ending in `/*` also covers every address below
- * it (for routes with an id, such as a study set page in Epic 2).
+ * Logged-in pages. An entry ending in `/*` covers that address itself and
+ * every address below it: `/studiesett/*` covers `/studiesett` and
+ * `/studiesett/1/quiz`, but not `/studiesettx`.
  */
 export const PROTECTED_PAGES: readonly string[] = ["/"];
 
-export function isProtectedPage(pathname: string): boolean {
-  return PROTECTED_PAGES.some((page) =>
-    page.endsWith("/*") ? pathname.startsWith(page.slice(0, -1)) : pathname === page,
-  );
+export function isProtectedPage(
+  pathname: string,
+  pages: readonly string[] = PROTECTED_PAGES,
+): boolean {
+  return pages.some((page) => {
+    if (!page.endsWith("/*")) return pathname === page;
+    const base = page.slice(0, -2);
+    return pathname === base || pathname.startsWith(`${base}/`);
+  });
 }
