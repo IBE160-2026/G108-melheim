@@ -31,6 +31,9 @@ function useSessionEnded(): boolean {
 export function LogInView() {
   useGuestRedirect();
   const sessionEnded = useSessionEnded();
+  // The session-ended note goes away at the first submit, so it never stands
+  // next to a log-in error as a second message.
+  const [noticeDismissed, setNoticeDismissed] = useState(false);
   const [values, setValues] = useState(emptyLogInValues);
   const [error, setError] = useState<LogInError>(null);
   const [busy, setBusy] = useState(false);
@@ -54,6 +57,7 @@ export function LogInView() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
+    setNoticeDismissed(true);
     setPasswordVisible(false);
     const empty = emptyFieldError(values);
     if (empty) {
@@ -100,7 +104,7 @@ export function LogInView() {
           </li>
         </ul>
       </div>
-      {sessionEnded ? (
+      {sessionEnded && !noticeDismissed ? (
         <p className={styles.notice} role="status">
           {errorText("not_authenticated")}
         </p>

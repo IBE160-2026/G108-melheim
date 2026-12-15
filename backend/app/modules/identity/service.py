@@ -142,7 +142,12 @@ def user_for_token(db: Session, token: str | None) -> User | None:
     if not token:
         return None
     login_session = repo.find_session_by_hash(db, _hash_token(token))
-    if login_session is None or login_session.expires_at <= clock.now():
+    if login_session is None:
+        return None
+    if login_session.expires_at <= clock.now():
+        # An ended session is never valid again, so its row can go.
+        repo.delete_session_by_hash(db, login_session.token_hash)
+        db.commit()
         return None
     return repo.get_user(db, login_session.user_id)
 

@@ -101,7 +101,20 @@ def test_fr2_wrong_password_and_unknown_username_give_identical_401(
             "error": {"code": "invalid_credentials", "field": None, "params": None}
         }
     assert wrong_password.content == unknown_user.content
-    assert client.cookies.get("session") is None
+    # A wrong password sets no cookie and clears none (AD-11).
+    assert "set-cookie" not in wrong_password.headers
+    assert "set-cookie" not in unknown_user.headers
+
+
+def test_fr2_failed_log_in_keeps_an_existing_session(client: TestClient) -> None:
+    _sign_up(client)
+    _log_in(client)
+    token = client.cookies.get("session")
+    response = _log_in(client, password="feil-passord")
+    assert response.status_code == 401
+    assert "set-cookie" not in response.headers
+    assert client.cookies.get("session") == token
+    assert client.get("/api/me").status_code == 200
 
 
 def test_fr2_username_ignores_case_and_spaces_and_password_uses_nfc(
@@ -160,16 +173,21 @@ def test_fr2_me_with_unknown_token_gives_401(client: TestClient) -> None:
     assert client.get("/api/me").status_code == 401
 
 
-def test_fr2_session_past_30_days_gives_401(client: TestClient, fake_clock: FakeClock) -> None:
+def test_fr2_session_past_30_days_gives_401(
+    client: TestClient, fake_clock: FakeClock, db_session: Session
+) -> None:
     _sign_up(client)
     _log_in(client)
     fake_clock.advance(timedelta(days=30).total_seconds() - 1)
     assert client.get("/api/me").status_code == 200
 
+    token = client.cookies.get("session")
     fake_clock.advance(1)
     response = client.get("/api/me")
     assert response.status_code == 401
     assert response.json()["error"]["code"] == "not_authenticated"
+    # The ended session's row is deleted when it is found.
+    assert _hash(token) not in _stored_hashes(db_session)
 
 
 def test_fr2_log_out_deletes_the_row_and_me_then_gives_401(

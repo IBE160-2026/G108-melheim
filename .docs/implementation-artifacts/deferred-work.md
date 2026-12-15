@@ -16,3 +16,15 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-3-sign-up.md`
   summary: The `password_too_long` text «Bruk høyst 72 tegn. Æ, ø og å teller som to.» is only exact for a–z plus æ, ø, å; é counts two and an emoji four bytes.
   evidence: Approved EXPERIENCE.md copy; changing it belongs to Steffen's open copy read-through (readiness M6).
+
+## Deferred from: code review of spec-1-4-log-in-and-log-out (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-1-4-log-in-and-log-out.md`
+  summary: Add an automated test that fails if the back-forward-cache hiding in `LoggedInShell` (`pagehide`/`pageshow`) is removed.
+  evidence: The e2e back test passes through the proxy or the 401 redirect either way; a real bfcache restore cannot be forced reliably in this setup. The manual test-log row is the only check.
+- source_spec: `.docs/implementation-artifacts/spec-1-4-log-in-and-log-out.md`
+  summary: Give the failed `/api/me` state on logged-in pages a way to retry (crash fallback with «Prøv igjen»).
+  evidence: Today the page shows the crash text in an alert and an empty main; Story 1.5 builds the crash page.
+- source_spec: `.docs/implementation-artifacts/spec-1-4-log-in-and-log-out.md`
+  summary: Let `src/proxy.ts` pass future `public/` files and the logged-out not-found page, and consider a `next` parameter so deep links survive log-in.
+  evidence: The matcher only skips `api/`, `_next/`, `fonts/`, `favicon.ico`; Story 1.5 adds not-found and later stories add deep links.

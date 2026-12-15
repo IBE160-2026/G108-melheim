@@ -2,7 +2,7 @@
 title: 'Story 1.4: Log in and log out'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 baseline_commit: '9608693e2a5505ce6f006e7b868036e3361dc23c'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -90,6 +90,31 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review pass 1 (bmad-code-review, 2026-12-15; layers: blind-hunter BH, edge-case-hunter EC, verification-gap VG, acceptance-auditor AA). All four layers reported. Decisions taken unattended and logged as delegated.
+
+| # | Source | Finding | Verdict | Evidence / route |
+|---|---|---|---|---|
+| 1 | BH+EC+AA+VG | A failed log-in (`401 invalid_credentials`) cleared the cookie of a still-valid session; the test could not see it (`_sign_up` had already emptied the cookie jar) | medium | Epics AC and AD-11 exclude the log-in request from "any 401 clears the cookie"; the frozen "Always" line said every 401. Epics are binding, so patch: clear only on `not_authenticated`; tests check no `Set-Cookie` on a failed log-in and that an existing session survives one |
+| 2 | BH+EC | Expired session rows were never deleted | low | direct fix: `user_for_token` deletes the ended row; test checks the row is gone |
+| 3 | VG+BH | `LoggedInShell` error states (log-out fails, `/api/me` 500) untested | medium | patch: two e2e tests (log-out aborted → message, stays on `/`, second press works; `/api/me` 500 → crash text, no username) |
+| 4 | BH | `?utlopt=1` note stayed next to a later log-in error | low | direct fix: note hidden at the first submit; e2e checks it |
+| 5 | EC | Link test lost the `<h1>` check from the old start-page test | low | patch: assertion restored |
+| 6 | BH | README folder tree still said "identity = sign-up", no `proxy.ts` | low | patch: tree updated |
+| 7 | VG+BH | Back-forward cache hiding (`pagehide`/`pageshow`) has no automated test that fails without it | medium | a real bfcache restore cannot be forced reliably in Playwright/Docker and Vitest has no DOM; manual row in the test log is the check; defer |
+| 8 | EC+BH | Failed `/api/me` leaves an empty page with no retry button | low | the crash fallback page with «Prøv igjen» is Story 1.5's; defer |
+| 9 | EC+BH | Proxy redirects any future `public/` file and unknown URLs; no `next` parameter after log-in | low | only `/fonts` exists now; Story 1.5 adds the not-found page and deep links; defer |
+| 10 | EC | Log-in while already holding a valid cookie leaves the old row | low | guest redirect sends logged-in students home first; fix adds a parameter; reject |
+| 11 | BH+EC | Sign-up commits user and session separately | low | session insert fails only on a token clash (2^256); fix restructures the service; reject |
+| 12 | EC | Stale first `verify()` could win after a bfcache restore | low | needs a pending request across a page freeze; fix adds a generation counter; reject |
+| 13 | EC | Restored page could show an old log-out error | low | unlikely, cosmetic; reject |
+| 14 | BH | «Logg ut» has no busy label | low | `aria-disabled` is set and ignores presses; no approved copy for a busy label; reject |
+| 15 | BH | `isLogInRequest` needs the exact path | false | the path is the constant in `modules/identity/api.ts`; no caller builds it differently |
+| 16 | AA | Long passwords skip `checkpw` | false | the early answer depends only on length, not on whether the name exists; no enumeration |
+| 17 | AA | Story 1.3 screenshot names `1-3-*` no longer produced | false | screenshots are gitignored run output; the 1.3 spec is a finished record; fix would edit another spec; reject |
+| 18 | AA+BH | Code Map names `AppHeader`, built as `PageFrame` slot | false | the change is in Implementation Notes and spine AD-11; fix would edit this spec; reject |
+
+**Errors found in AI-generated code:** #1 (a wrong password logged the student out, against the epics AC; the test meant to cover it could never fail), #2 (ended sessions piled up), #3 (error paths of the only logged-in frame untested), #4 (two competing messages). Before review, the tools also caught: the client router kept the pre-login redirect, so log-in stayed on `/logg-inn` (5 e2e failures, fixed with full page loads); session tests counted rows without the sign-up session; the shared log-in error drew no rose border (seen in the screenshot); the new back link broke the keyboard-order test.
 
 ## Verification
 

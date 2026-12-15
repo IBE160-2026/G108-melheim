@@ -209,10 +209,53 @@ test("UX-DR53: a stale cookie ends on /logg-inn?utlopt=1 with the session-ended 
   await page.goto("/");
   await expect(page).toHaveURL(/\/logg-inn\?utlopt=1$/);
   await expect(page.getByRole("status")).toHaveText("Du er logget ut. Logg inn for å fortsette.");
+  // The note goes at the first submit, so it never competes with a log-in error.
+  await submit(page).click();
+  await expect(page.getByText("Du er logget ut. Logg inn for å fortsette.")).toHaveCount(0);
   // The backend cleared the stale cookie, so there is no redirect loop.
   expect((await page.context().cookies()).map((cookie) => cookie.name)).not.toContain("session");
   await expectNoAxeViolations(page);
   await page.screenshot({ path: `${screenshotDir}/1-4-logg-inn-utlopt-360.png`, fullPage: true });
+});
+
+test("NFR-11: a failed log-out shows a message and keeps the student on home", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await expect(page.getByText(`Du er logget inn som ${name}.`)).toBeVisible();
+
+  await page.route("**/api/auth/logout", (route) => route.abort());
+  await page.getByRole("button", { name: "Logg ut" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+    "Fikk ikke kontakt med nettstedet. Sjekk nettet og prøv igjen.",
+  );
+  await expect(page).toHaveURL(/\/$/);
+  // Not busy any more: a second press works once the connection is back.
+  await page.unroute("**/api/auth/logout");
+  await page.getByRole("button", { name: "Logg ut" }).click();
+  await expect(page).toHaveURL(/\/logg-inn$/);
+});
+
+test("NFR-11: a server error on the logged-in check shows a message, no data", async ({
+  page,
+  request,
+}) => {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await expect(page).toHaveURL(/\/$/);
+
+  const body = { error: { code: "server_error", field: null, params: null } };
+  await page.route("**/api/me", (route) => route.fulfill({ status: 500, json: body }));
+  await page.reload();
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText(
+    "Noe gikk galt hos oss. Det var ikke din feil. Prøv igjen, eller gå til hjem.",
+  );
+  await expect(page.getByText(`Du er logget inn som ${name}.`)).toHaveCount(0);
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("AD-11: the log-in page sends a logged-in student home", async ({ page, request }) => {
@@ -228,6 +271,7 @@ test("FR-1: the log-in page links to sign-up, and sign-up back to log-in", async
   await openLogIn(page);
   await page.getByRole("link", { name: "Lag en konto" }).click();
   await expect(page).toHaveURL(/\/registrer$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lag en konto");
   await page.getByRole("link", { name: "Logg inn" }).click();
   await expect(page).toHaveURL(/\/logg-inn$/);
 });

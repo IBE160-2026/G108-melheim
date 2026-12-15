@@ -78,9 +78,10 @@ def _error_response(
 ) -> JSONResponse:
     body = ErrorResponse(error=ErrorDetail(code=code, field=field, params=params))
     response = JSONResponse(status_code=status_code, content=body.model_dump(mode="json"))
-    if status_code == 401:
-        # AD-11: any 401 also clears the session cookie, so a stale cookie
-        # cannot keep a browser in a redirect loop.
+    if code == ErrorCode.NOT_AUTHENTICATED:
+        # AD-11: a missing or ended session also clears the cookie, so a stale
+        # cookie cannot keep a browser in a redirect loop. Not for a wrong
+        # password (invalid_credentials): that must not log anyone out.
         clear_session_cookie(response)
     return response
 

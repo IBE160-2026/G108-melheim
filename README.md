@@ -183,17 +183,19 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ├── backend/               # FastAPI, Python 3.13, uv
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start
-│   ├── app/core/          # shared code: settings, db, errors, clock
-│   ├── app/modules/       # one folder per feature slice (identity = accounts)
+│   ├── app/core/          # shared code: settings, db, errors, clock, session cookie
+│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions)
 │   ├── migrations/        # Alembic database migrations
 │   └── tests/             # pytest
 ├── frontend/              # Next.js 16 (App Router), TypeScript
 │   ├── public/fonts/      # self-hosted fonts (Rubik, Source Serif 4) and their licences
 │   └── src/
-│       ├── app/           # pages (Norwegian routes)
+│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home)
+│       ├── proxy.ts       # sends visitors without a session cookie to /logg-inn
 │       ├── components/ui/ # shared UI components
-│       ├── modules/       # one folder per feature slice (identity = sign-up)
+│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out)
 │       ├── lib/           # API client, generated API types, error texts
+│       ├── test/          # helpers for the Vitest component tests
 │       └── styles/        # design tokens (tokens.css) and global styles
 ├── e2e/                   # Playwright + axe browser tests
 ├── .docs/                 # planning and process documents
