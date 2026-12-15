@@ -10,7 +10,6 @@ import {
   noFileLines,
   notesErrorLines,
   nothingSavedText,
-  pdfUnusableLines,
 } from "@/lib/errors";
 import type { Lang } from "./api";
 
@@ -91,11 +90,9 @@ export function errorsFor(error: unknown, mode: NotesMode = "text"): AddNotesErr
       ? { ...noErrors, name: [...lines, nothingSavedText] }
       : { ...noErrors, form: errorText(error.code) };
   }
-  // Problems with the file (limits, unreadable) and a PDF with no usable items go under the picker.
+  // Problems with the file (limits, not a PDF, damaged, locked, no text) and a PDF with no usable items go under the picker.
   const underFile = error.field === "file" || (mode === "pdf" && error.code === "no_items");
-  const lines =
-    notesErrorLines(error.code, error.params) ??
-    (underFile && error.code === "invalid_input" ? pdfUnusableLines : null);
+  const lines = notesErrorLines(error.code, error.params);
   if (lines) {
     const withNote = [...lines, nothingSavedText];
     return underFile ? { ...noErrors, file: withNote } : { ...noErrors, text: withNote };

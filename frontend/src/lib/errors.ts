@@ -47,6 +47,13 @@ export const errorTexts: Record<ErrorCode, string> = {
     "Filen er for stor. Grensen er 10 MB. Lagre PDF-en i mindre størrelse, eller del den opp.",
   too_many_pages:
     "PDF-en har for mange sider. Grensen er 30 sider. Del notatene opp i flere filer og last opp én om gangen.",
+  not_pdf: "Filen er ikke en PDF. Velg en PDF-fil, eller lim inn teksten under «Lim inn tekst».",
+  pdf_encrypted: "PDF-en er låst med passord. Lagre en kopi uten passord og last opp den.",
+  pdf_damaged:
+    "Vi klarte ikke å åpne PDF-en. Den kan være skadet. Lagre notatene som PDF på nytt og last opp den nye filen.",
+  pdf_no_text:
+    "Vi fant ingen tekst i PDF-en. Den ser ut til å være skannet. Åpne notatene i Word eller Google Docs, lagre som PDF og last opp den filen.",
+  no_file: "Du har ikke valgt en fil. Velg en PDF-fil først.",
   set_not_ready: "Studiesettet er ikke klart ennå. Vent litt, eller gå til hjem.",
   not_authenticated: "Du er logget ut. Logg inn for å fortsette.",
   server_error: `${crashPage.title} ${crashPage.body}`,
@@ -65,16 +72,7 @@ export const emptyLogInText = "Skriv inn brukernavn og passord.";
 /** The last line of every add-notes error (EXPERIENCE.md, Upload errors). */
 export const nothingSavedText = "Ingenting er lagret.";
 
-/**
- * A PDF that cannot be read (not a PDF, damaged, password-protected or without text).
- * One text for now; Story 2.5 gives each case its own code and text.
- */
-export const pdfUnusableLines = [
-  "Vi klarte ikke å bruke PDF-en.",
-  "Sjekk at den har tekst og ikke er låst med passord eller skadet.",
-] as const;
-
-/** No file chosen in the PDF tab; caught by the form, no request. */
+/** No file chosen in the PDF tab; caught by the form before any request (code `no_file`). */
 export const noFileLines = ["Du har ikke valgt en fil.", "Velg en PDF-fil først."] as const;
 
 /** 15001 -> «15 001» with a no-break space, so the number never splits over two lines. */
@@ -111,6 +109,25 @@ export function notesErrorLines(
         `PDF-en har ${params?.n ?? 31} sider. Grensen er 30 sider.`,
         "Del notatene opp i flere filer og last opp én om gangen.",
       ];
+    case "not_pdf":
+      return [
+        "Filen er ikke en PDF.",
+        "Velg en PDF-fil, eller lim inn teksten under «Lim inn tekst».",
+      ];
+    case "pdf_no_text":
+      return [
+        "Vi fant ingen tekst i PDF-en.",
+        "Den ser ut til å være skannet. Åpne notatene i Word eller Google Docs, lagre som PDF og last opp den filen.",
+      ];
+    case "pdf_damaged":
+      return [
+        "Vi klarte ikke å åpne PDF-en. Den kan være skadet.",
+        "Lagre notatene som PDF på nytt og last opp den nye filen.",
+      ];
+    case "pdf_encrypted":
+      return ["PDF-en er låst med passord.", "Lagre en kopi uten passord og last opp den."];
+    case "no_file":
+      return [...noFileLines];
     case "no_items":
       return [
         "Vi klarte ikke å lage noen kort fra disse notatene.",

@@ -18,6 +18,7 @@ MAX_BYTES = 10 * 1024 * 1024
 MAX_PAGES = 30
 MIN_PAGES_FOR_REPEATS = 3
 MAX_NAME_CHARS = 80
+PDF_MAGIC = b"%PDF-"
 
 # «Side 3», «Side 3 av 14», «Page 3 of 14», «3 / 14»: a page number wherever it stands.
 _LABELLED_PAGE_NUMBER = re.compile(
@@ -94,24 +95,28 @@ def file_name_to_set_name(filename: str) -> str:
 def read_pages(data: bytes) -> list[PdfPage]:
     """The pages of a PDF with text, by page number. Raises AppError when it cannot be used.
 
-    Checks in order: size, page count, then that there is some text. Read problems (not a
-    PDF, damaged, password-protected, no text) all answer `invalid_input` on the file field
-    for now; Story 2.5 gives each its own code.
+    Checks in order (Story 2.5): size, `%PDF-` start (`not_pdf`), encryption that an empty
+    password does not open (`pdf_encrypted`), page count, any other pypdf failure
+    (`pdf_damaged`), then that there is some text (`pdf_no_text`).
     """
     if len(data) > MAX_BYTES:
         raise AppError(ErrorCode.FILE_TOO_LARGE, 413, field="file")
+    if not data.startswith(PDF_MAGIC):
+        raise AppError(ErrorCode.NOT_PDF, 422, field="file")
     try:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted and not reader.decrypt(""):
-            raise AppError(ErrorCode.INVALID_INPUT, 422, field="file")
+            raise AppError(ErrorCode.PDF_ENCRYPTED, 422, field="file")
         count = len(reader.pages)
+        if count == 0:  # a file with no pages at all is broken, not scanned
+            raise AppError(ErrorCode.PDF_DAMAGED, 422, field="file")
         if count > MAX_PAGES:
             raise AppError(ErrorCode.TOO_MANY_PAGES, 422, field="file", params={"n": count})
         raw = [reader.pages[i].extract_text() or "" for i in range(count)]
     except AppError:
         raise
     except Exception:  # pypdf raises many types for broken files; none may reach the student
-        raise AppError(ErrorCode.INVALID_INPUT, 422, field="file") from None
+        raise AppError(ErrorCode.PDF_DAMAGED, 422, field="file") from None
     cleaned = strip_repeated_lines(
         [unicodedata.normalize("NFC", text.replace("\x00", "")) for text in raw]
     )
@@ -121,5 +126,5 @@ def read_pages(data: bytes) -> list[PdfPage]:
     ]
     pages = [page for page in pages if page.text]
     if not pages:
-        raise AppError(ErrorCode.INVALID_INPUT, 422, field="file")
+        raise AppError(ErrorCode.PDF_NO_TEXT, 422, field="file")
     return pages

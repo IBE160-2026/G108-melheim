@@ -473,6 +473,21 @@
               }
             ],
             "title": "File"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pdf",
+                  "text"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           }
         },
         "type": "object",
@@ -495,6 +510,11 @@
           "no_items",
           "file_too_large",
           "too_many_pages",
+          "not_pdf",
+          "pdf_encrypted",
+          "pdf_damaged",
+          "pdf_no_text",
+          "no_file",
           "set_not_ready",
           "not_authenticated",
           "server_error"

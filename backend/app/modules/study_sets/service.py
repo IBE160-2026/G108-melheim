@@ -71,6 +71,7 @@ def create_study_set(
     text: str,
     upload: Upload | None = None,
     idempotency_key: str | None = None,
+    source: str | None = None,
 ) -> tuple[StudySet, bool]:
     """Check the input (the PDF if one was sent, else the text), prove with a dry run that an
     item can be made, then save the set as `making` with its pages. Returns the set and
@@ -82,6 +83,8 @@ def create_study_set(
     """
     key = _clean_key(idempotency_key)
     # Checks first, so a replayed key never skips validation of what was sent.
+    if upload is None and source == "pdf":
+        notes.check_no_file(name)  # the PDF tab with no file: `no_file`, not `text_empty`
     checked = (
         notes.check_pdf(name, upload.filename, upload.data)
         if upload is not None

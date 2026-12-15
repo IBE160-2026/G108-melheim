@@ -4,7 +4,13 @@ import type { components } from "@/lib/api/schema";
 export type Lang = "nb" | "nn" | "en";
 
 /** What the add-notes form sends: the PDF if there is one, otherwise the pasted text. */
-export type NewSet = { name: string; lang: Lang; text: string; file: File | null };
+export type NewSet = {
+  name: string;
+  lang: Lang;
+  text: string;
+  file: File | null;
+  source?: "pdf" | "text";
+};
 
 /** GET /api/mode: whether notes would be sent to an AI service (FR-8). */
 export function getMode(): Promise<components["schemas"]["Mode"]> {
@@ -23,6 +29,7 @@ export function createStudySet(
   const form = new FormData();
   form.set("name", set.name);
   form.set("lang", set.lang);
+  if (set.source) form.set("source", set.source);
   if (set.file) form.set("file", set.file);
   else form.set("text", set.text);
   return apiFetch("/study-sets", {

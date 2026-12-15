@@ -173,12 +173,30 @@ describe("add notes: PDF and pasted text (Story 2.4)", () => {
     expect(textOf(html)).toContain("Del notatene opp i flere filer");
   });
 
-  it("FR-9: an unreadable PDF and a PDF without items are shown under the picker", () => {
-    const unusable = errorsFor(
-      new ApiError(422, { code: "invalid_input", field: "file", params: null }),
-      "pdf",
-    );
-    expect(unusable.file?.at(-1)).toBe("Ingenting er lagret.");
+  it.each([
+    [
+      "not_pdf",
+      "Filen er ikke en PDF.",
+      "Velg en PDF-fil, eller lim inn teksten under «Lim inn tekst».",
+    ],
+    ["pdf_no_text", "Vi fant ingen tekst i PDF-en.", "Den ser ut til å være skannet."],
+    [
+      "pdf_damaged",
+      "Vi klarte ikke å åpne PDF-en. Den kan være skadet.",
+      "Lagre notatene som PDF på nytt",
+    ],
+    ["pdf_encrypted", "PDF-en er låst med passord.", "Lagre en kopi uten passord og last opp den."],
+    ["no_file", "Du har ikke valgt en fil.", "Velg en PDF-fil først."],
+  ] as const)("FR-9: %s shows its own two lines under the picker", (code, first, second) => {
+    const errors = errorsFor(new ApiError(422, { code, field: "file", params: null }), "pdf");
+    expect(errors.file?.[0]).toBe(first);
+    expect(errors.file?.[1]).toContain(second);
+    expect(errors.file?.at(-1)).toBe("Ingenting er lagret.");
+    expect(errors.text).toBeNull();
+    expect(errors.name).toBeNull();
+  });
+
+  it("FR-9: a PDF without items is shown under the picker, pasted text without items under the text", () => {
     expect(
       errorsFor(new ApiError(422, { code: "no_items", field: null, params: null }), "pdf").file,
     ).not.toBeNull();
