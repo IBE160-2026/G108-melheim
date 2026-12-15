@@ -2,7 +2,7 @@
 title: 'Story 2.6: Study sets on the home page, and deleting them'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 context:
   - '{project-root}/.docs/implementation-artifacts/epic-2-context.md'
