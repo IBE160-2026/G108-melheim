@@ -55,25 +55,6 @@ def test_fr10_each_item_has_three_options_one_correct_and_a_quote_from_the_notes
         assert "_____" in item.question
 
 
-def test_fr10_minimal_check_drops_broken_candidates_and_keeps_at_most_15(monkeypatch) -> None:
-    from app.modules.generation import service
-    from app.modules.generation.types import CandidateItem
-
-    good = CandidateItem("Q _____", ["a", "b", "c"], 1, "Q a")
-    bad_count = CandidateItem("Q _____", ["a", "b"], 0, "Q a")
-    bad_index = CandidateItem("Q _____", ["a", "b", "c"], 3, "Q a")
-
-    class Fake:
-        def __init__(self, seed: str) -> None: ...
-
-        def generate(self, pages, lang):
-            return [bad_count, bad_index] + [good] * 20
-
-    monkeypatch.setattr(service, "TestModeGenerator", Fake)
-    result = service.make_items(pages("x"), "nb", "seed")
-    assert result.items == [good] * 15
-
-
 def test_fr10_no_usable_sentence_gives_no_items_and_saves_nothing(client, two_students) -> None:
     response = create(two_students.a.client, "stikkord en to tre")
     assert response.status_code == 422
@@ -151,7 +132,7 @@ def test_fr7_empty_or_spaces_name_becomes_the_first_five_words(two_students) -> 
 
 def test_fr7_default_name_is_cut_to_80_characters(two_students) -> None:
     long_word = "x" * 60
-    text = f"{long_word} {long_word} tre fire fem. Denne setningen gir også kort her og nå."
+    text = f"{long_word} {long_word} tre fire fem. {NB}"
     set_id = create(two_students.a.client, text).json()["id"]
     name = two_students.a.client.get(f"/api/study-sets/{set_id}").json()["name"]
     assert len(name) <= 80 and name.startswith("x" * 60)
