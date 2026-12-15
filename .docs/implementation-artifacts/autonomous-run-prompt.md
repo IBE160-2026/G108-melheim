@@ -3,7 +3,7 @@
 Written 2026-12-15 so the overnight run is traceable. Run it with `/goal` so it keeps going across turns:
 
 1. In the project root, start a new session with `caffeinate -i claude --dangerously-skip-permissions` (`caffeinate` keeps the Mac awake; leave the lid open and the charger in).
-2. Type `/goal `, paste the text in the box below after it (about 3,400 characters; the limit is 4,000), and press Enter. The run starts at once.
+2. Type `/goal `, paste the text in the box below after it (about 3,800 characters; the limit is 4,000), and press Enter. The run starts at once.
 3. Check progress with `/goal`, which shows turns, time and token spend. Stop it with `/goal clear`.
 
 How `/goal` works (code.claude.com/docs/en/goal, checked 2026-12-15): after each turn a small model reads the condition and the conversation and decides "met", "not yet met" or "impossible". It cannot run commands or read files, so the last paragraph of the prompt says what Claude must show in the transcript. There is no built-in cap on turns, time or cost; usage limits pause the goal, and it resumes when the limit resets. Steffen decided the settings on 2026-12-15 (see `.logs/steffen-melheim/990-…-forberedelse-autonom-bygging.md`).
@@ -34,7 +34,9 @@ If a story cannot be made green after a real effort, or needs a decision nothing
 
 Never force-push, rewrite history, commit .env or merge a PR with failing tests. Do not remove the temporary section from CLAUDE.md; Steffen does that.
 
+After the last story: on a branch story/final-check, start the app from a clean clone following README.md only, with no API key. Write one Playwright e2e test that runs the core flows from the PRD end to end, including bad input and repeated actions, plus axe. Take screenshots at 360 px and desktop width and fix what you find. Review, log and merge it the same way as a story.
+
 When done, or when you stop, write a short summary: stories merged, stories blocked and why, and open items for Steffen.
 
-The goal is met when sprint-status.yaml shows every story as done, or as blocked with a logged reason and an open item in issues.md, and that summary has been written. Before you write it, show the output of the final test run on main and the contents of sprint-status.yaml.
+The goal is met when sprint-status.yaml shows every story as done, or as blocked with a logged reason and an open item in issues.md, the final check is merged or blocked the same way, and that summary has been written. Before you write it, show the output of the final test run on main and the contents of sprint-status.yaml.
 ```
