@@ -26,4 +26,3 @@ def test_fr4_the_two_students_have_separate_sessions(two_students: TwoStudents) 
     response = b.client.get("/api/me")
     assert response.status_code == 200
     assert response.json()["username"] == b.username
-
