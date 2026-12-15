@@ -1,4 +1,5 @@
 import { FlameIcon } from "@/components/ui/Icons";
+import { streakLabel } from "./hudText";
 import styles from "./StreakResult.module.css";
 
 /**
@@ -23,9 +24,9 @@ export function StreakResult({
         <span className={styles.pod}>
           <FlameIcon size={26} outline={streak === 0} />
           <span className={styles.number}>{streak}</span>{" "}
-          <span className={styles.label}>dager på rad</span>
+          <span className={styles.label}>{streakLabel(streak)}</span>
         </span>
-        {firstToday ? (
+        {firstToday && streak > 0 ? (
           <span className={styles.badge} style={{ animationDelay: `${badgeDelayMs}ms` }}>
             <span aria-hidden="true">+1</span>
             <span className={styles.srOnly}>Rekken gikk opp med 1.</span>

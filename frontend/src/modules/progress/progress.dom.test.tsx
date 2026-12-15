@@ -111,6 +111,15 @@ describe("streak on an end screen (FR-27, UX-DR32)", () => {
     expect(textOf(no)).toContain("Kom tilbake i morgen for dag 4.");
   });
 
+  it("a streak of 1 reads «dag på rad», and no «+1» shows next to a streak of 0", () => {
+    expect(textOf(renderToStaticMarkup(<StreakResult streak={1} firstToday={false} />))).toContain(
+      "1 dag på rad",
+    );
+    expect(textOf(renderToStaticMarkup(<StreakResult streak={0} firstToday />))).not.toContain(
+      "+1",
+    );
+  });
+
   it("on the quiz the badge pops 150 ms after the XP tile", () => {
     expect(
       renderToStaticMarkup(<StreakResult streak={1} firstToday badgeDelayMs={150} />),
@@ -141,7 +150,7 @@ describe("flashcard round end screen with progress", () => {
   it("shows the streak and «+1» after the first completion of the day", async () => {
     vi.mocked(getProgress).mockResolvedValue(progress({ streak: 1, today_counted: true }));
     await show(true);
-    expect(host.textContent).toContain("1 dager på rad");
+    expect(host.textContent).toContain("1 dag på rad");
     expect(host.textContent).toContain("+1");
     expect(host.textContent).toContain("Kom tilbake i morgen for dag 2.");
     expect(host.textContent).toContain("Sjekkpunkt nådd");
@@ -150,7 +159,7 @@ describe("flashcard round end screen with progress", () => {
   it("a later round the same day shows no «+1»", async () => {
     vi.mocked(getProgress).mockResolvedValue(progress({ streak: 1, today_counted: true }));
     await show(false);
-    expect(host.textContent).toContain("1 dager på rad");
+    expect(host.textContent).toContain("1 dag på rad");
     expect(host.textContent).not.toContain("+1");
   });
 

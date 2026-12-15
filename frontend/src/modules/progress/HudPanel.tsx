@@ -1,6 +1,6 @@
 import { CoinIcon, FlagIcon, FlameIcon } from "@/components/ui/Icons";
 import type { Progress } from "./api";
-import { checkpointLine, hasNoActivity, hudSentence } from "./hudText";
+import { checkpointLine, hasNoActivity, hudSentence, streakLabel } from "./hudText";
 import styles from "./HudPanel.module.css";
 
 /**
@@ -26,7 +26,7 @@ export function HudPanel({ progress, hasSets }: { progress: Progress; hasSets: b
           <FlameIcon size={32} outline={progress.streak === 0} />
           <div>
             <p className={styles.number}>{progress.streak}</p>
-            <p className={styles.caption}>dager på rad</p>
+            <p className={styles.caption}>{streakLabel(progress.streak)}</p>
           </div>
         </div>
       </div>

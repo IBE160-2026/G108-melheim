@@ -115,20 +115,20 @@ test("FR-26, FR-27: the streak rises after a round, «+1» shows only for the fi
   // First completion of the day: a round. «+1» and the streak 1.
   await playRound(page, id, items.length);
   const streak = page.getByRole("region", { name: "Rekke", exact: true });
-  await expect(streak).toContainText("1 dager på rad");
+  await expect(streak).toContainText("1 dag på rad");
   await expect(streak).toContainText("+1");
   await expect(streak).toContainText("Kom tilbake i morgen for dag 2.");
   await checkLayout(page, "kort-ferdig");
 
   await page.goto("/");
-  await expect(hud).toContainText("0 XP. 1 dager på rad.");
+  await expect(hud).toContainText("0 XP. 1 dag på rad.");
   await expect(hud).toContainText("Dagens sjekkpunkt: nådd · I dag teller for rekken.");
   await checkLayout(page, "hjem-nadd");
 
   // A second completion the same day: the streak stays 1 and there is no «+1».
   await playQuiz(page, id, items, 4);
   const quizStreak = page.getByRole("region", { name: "Rekke", exact: true });
-  await expect(quizStreak).toContainText("1 dager på rad");
+  await expect(quizStreak).toContainText("1 dag på rad");
   await expect(quizStreak).not.toContainText("+1");
   await expect(page.getByText("+40 XP", { exact: true })).toBeVisible();
   await checkLayout(page, "quiz-ferdig");
@@ -152,7 +152,7 @@ test("FR-24, FR-26: the first completion of the day is a quiz, so the quiz end s
   const { id, items } = await makeSet(page, "Quiz først");
   await playQuiz(page, id, items, 2);
   const streak = page.getByRole("region", { name: "Rekke", exact: true });
-  await expect(streak).toContainText("1 dager på rad");
+  await expect(streak).toContainText("1 dag på rad");
   await expect(streak).toContainText("+1");
   await expect(page.getByText("+20 XP", { exact: true })).toBeVisible();
 });
@@ -167,7 +167,7 @@ test("FR-29: deleting the last set keeps XP, streak and the normal status line",
   expect((await page.request.delete(`/api/study-sets/${id}`)).status()).toBe(204);
   await page.goto("/");
   const hud = page.getByRole("region", { name: "Din fremgang" });
-  await expect(hud).toContainText("30 XP. 1 dager på rad. Dagens sjekkpunkt er nådd.");
+  await expect(hud).toContainText("30 XP. 1 dag på rad. Dagens sjekkpunkt er nådd.");
   await expect(hud).toContainText("nådd · I dag teller for rekken.");
   await expect(hud).not.toContainText("Lag ditt første studiesett");
   await expect(page.getByRole("heading", { name: "Første steg: notatene dine" })).toBeVisible();

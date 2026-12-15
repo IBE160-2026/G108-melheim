@@ -47,7 +47,7 @@ export function RoundEnd({
   id,
   name,
   total,
-  firstToday = false,
+  firstToday,
   focusHeading = true,
 }: {
   /** The study set's id, for «Ta quizen». */
@@ -55,7 +55,7 @@ export function RoundEnd({
   name: string;
   total: number;
   /** `CompletionResult.first_today`: true when this round made today a counting day. */
-  firstToday?: boolean;
+  firstToday: boolean;
   /** Off in static markup tests; the browser always moves focus to the heading. */
   focusHeading?: boolean;
 }) {

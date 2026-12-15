@@ -1,5 +1,14 @@
 import type { Progress } from "./api";
 
+/** «1 dag på rad», «6 dager på rad»: the UX text says «dager» but a streak of 1 reads «dag». */
+export function streakLabel(streak: number): string {
+  return `${streak === 1 ? "dag" : "dager"} på rad`;
+}
+
+export function streakText(streak: number): string {
+  return `${streak} ${streakLabel(streak)}`;
+}
+
 /**
  * The one status line under the checkpoint flag on home (UX-DR11). `{n+1}` is display
  * arithmetic on the streak the server sent; the browser never works out a streak itself (AD-2).
@@ -15,7 +24,7 @@ export function checkpointLine(progress: Progress): string {
 /** The visually hidden sentence that replaces the aria-hidden numbers and icons. */
 export function hudSentence(progress: Progress): string {
   const checkpoint = progress.today_counted ? "nådd" : "ikke nådd";
-  return `${progress.total_xp} XP. ${progress.streak} dager på rad. Dagens sjekkpunkt er ${checkpoint}.`;
+  return `${progress.total_xp} XP. ${streakText(progress.streak)}. Dagens sjekkpunkt er ${checkpoint}.`;
 }
 
 /**
