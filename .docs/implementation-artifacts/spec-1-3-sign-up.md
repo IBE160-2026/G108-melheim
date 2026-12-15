@@ -2,7 +2,7 @@
 title: 'Story 1.3: Sign up'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: '3223420bd1785eb666faa95a0e83c9f7343f23d4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -67,21 +67,31 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `backend/pyproject.toml`, `uv.lock` -- add `bcrypt==5.1.*` (pinned) -- AD-11.
-- [ ] `backend/app/core/db.py`, `errors.py`, `modules/identity/*`, `main.py`, `migrations/*` -- slice, codes, migration -- FR-1, NFR-6, NFR-7, AD-3, AD-14.
-- [ ] `backend/tests/test_identity_register.py` -- every FR-1 rule from the AC, NFR-7 hash, migration creates only `users` -- FR-1, NFR-7.
-- [ ] `frontend/src/lib/api/openapi.json`, `schema.d.ts`, `src/lib/errors.ts` -- regenerate, five texts -- AD-14.
-- [ ] `frontend/src/components/ui/` -- `TextField`, `PasswordField` (with toggle), `PrimaryButton`, `UtilityLink`, `BrandHeader`, icons, each `.module.css` -- UX-DR5/8/9/17/18/54–59/61/63/64.
-- [ ] `frontend/src/modules/identity/` -- `signUpForm.ts` (pure state: error → field, keep username, clear passwords), `SignUpView.tsx` + css, `api.ts`; `frontend/src/app/registrer/page.tsx` -- FR-1, NFR-11.
-- [ ] `frontend/src/modules/identity/signUpForm.test.tsx` -- each code's text under the right field (aria-describedby, aria-invalid), username kept -- FR-1, NFR-9.
-- [ ] `e2e/tests/sign-up.spec.ts` -- sign up, error flow, axe at 360/1280, 320 reflow, 200 % zoom, screenshots -- FR-1, NFR-8, NFR-9.
-- [ ] `README.md`, PRD FR-1, epics AC hint wording, manual test log -- docs.
+- [x] `backend/pyproject.toml`, `uv.lock` -- add `bcrypt==5.1.*` (pinned) -- AD-11.
+- [x] `backend/app/core/db.py`, `errors.py`, `modules/identity/*`, `main.py`, `migrations/*` -- slice, codes, migration -- FR-1, NFR-6, NFR-7, AD-3, AD-14.
+- [x] `backend/tests/test_identity_register.py` -- every FR-1 rule from the AC, NFR-7 hash, migration creates only `users` -- FR-1, NFR-7.
+- [x] `frontend/src/lib/api/openapi.json`, `schema.d.ts`, `src/lib/errors.ts` -- regenerate, five texts -- AD-14.
+- [x] `frontend/src/components/ui/` -- `TextField`, `PasswordField` (with toggle), `PrimaryButton`, `UtilityLink`, `BrandHeader`, icons, each `.module.css` -- UX-DR5/8/9/17/18/54–59/61/63/64.
+- [x] `frontend/src/modules/identity/` -- `signUpForm.ts` (pure state: error → field, keep username, clear passwords), `SignUpView.tsx` + css, `api.ts`; `frontend/src/app/registrer/page.tsx` -- FR-1, NFR-11.
+- [x] `frontend/src/modules/identity/signUpForm.test.tsx` -- each code's text under the right field (aria-describedby, aria-invalid), username kept -- FR-1, NFR-9.
+- [x] `e2e/tests/sign-up.spec.ts` -- sign up, error flow, axe at 360/1280, 320 reflow, 200 % zoom, screenshots -- FR-1, NFR-8, NFR-9.
+- [x] `README.md`, PRD FR-1, epics AC hint wording, manual test log -- docs.
 
 **Acceptance Criteria:**
 - Given both test commands, when they run without key or network, then they exit 0.
 - Given the e2e run, then `.screenshots/1-3-registrer-{360,1280}.png` exist and show no overlap or cut-off text.
 
 ## Implementation Notes
+
+- **Implemented directly** in the build session instead of a fresh implementation subagent (delegated decision, as in Story 1.2: the session already held the full context; the review uses separate subagents).
+- **Backend:** `bcrypt==5.1.0` added. `UtcDateTime` TypeDecorator in `core/db.py` keeps `created_at` UTC-aware on SQLite too. Request/response models (`RegisterIn`, `Me`) live in `identity/routes.py`. Raw fields are capped at 1000 characters (`invalid_input` beyond that), so a very long username below the cap still gets `username_invalid`. Usernames are NFC-normalised before the check, so «å» typed as a + ring is accepted and matches «å».
+- **Frontend:** `TextField`, `PasswordField`, `PrimaryButton`, `UtilityLink`, `PageFrame` (the start page header moved here, so both logged-out pages share it). The sign-up screen is `SignUpView` (state, focus, request) + `SignUpForm` (markup) + `signUpState.ts` (pure rules). The rules file was first named `signUpForm.ts` and clashed with `SignUpForm.tsx` on a case-insensitive file system (tsc TS1149); renamed.
+- **Vitest without a DOM:** `SignUpForm.test.tsx` renders with `react-dom/server` and reads the markup with small helpers (frozen rule: no new npm dependency). A first draft used `DOMParser`, which does not exist in Node.
+- **Lint:** the React compiler lint refused refs passed inside an object prop (`react-hooks/refs`); three plain ref props instead.
+- **`errors.test.ts`:** the "no code in the text" check refused every `_`, but the approved text «- og _» has one; the check now refuses `word_word` and the code itself.
+- **E2E:** shared helpers moved to `e2e/tests/helpers.ts`; `expectMainFitsWidth` now checks every element inside `<main>`, not only direct children. The Next.js route announcer is also `role="alert"`, so the test scopes to `<main>`.
+- **Layout fix from the screenshots:** the error was drawn under the hint, away from the field; it now sits right under the field (mockup 02), before the hint.
+- **Docs:** README (status, how to try sign-up), PRD FR-1 letters clause + change log (readiness N1), spine AD-14 sign-up codes and statuses, epics hint wording, epic-1-context, manual test log rows for Steffen.
 
 ## Spec Change Log
 
