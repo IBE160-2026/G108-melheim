@@ -9,12 +9,24 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epic 1 (stories 1.1 to 1.5), Epic 2 (stories 2.1 to 2.7) and Stories 3.1 (flashcard round) and 3.2 (take a quiz, built and in review) are done. The site starts in the dark
-> "pocket arcade" look. You can make an account at `/registrer` (username and password, no
-> email), log in at `/logg-inn`, paste notes or upload a PDF at `/legg-til` and get a study set made without AI,
-> and log out, then go through the cards one at a time in a flashcard round or answer the quiz questions one at a time. Each student sees only their
-> own data. The quiz result, XP and the streak arrive in the next stories (see the
-> [epics](.docs/planning-artifacts/epics.md)).
+> Status: Epics 1 to 3 are done, so the whole examiner path works in test mode, with no AI key
+> and no network after the first build: make an account or log in as the test user, add notes
+> (a PDF or pasted text), get a study set, go through the cards, take a quiz, see the result and
+> XP, and watch the streak and the progress on home. Each student sees only their own data. AI
+> mode through OpenRouter (Epic 4) is not built yet; the site is in test mode whatever `.env` says.
+> See the [epics](.docs/planning-artifacts/epics.md).
+
+## Quick path for the examiner
+
+1. Install Docker Desktop and git (see Prerequisites), then run `git clone`, `cd G108-melheim` and
+   `docker compose up --build` (see "Start the site"). The first build takes a few minutes.
+2. When `docker compose ps` shows `db`, `backend` and `frontend` as `(healthy)`, open
+   <http://localhost:3000> and log in as `testbruker` / `testpassord`.
+3. Home shows the ready-made set «Eksempel: fornybar energi i Norge». Press «Quiz», answer every
+   question, press «Se resultatet»: you see your score, XP and streak. «Til hjem» shows the progress.
+4. Run the tests with the commands in "Run the tests". No AI key, paid account or help is needed.
+
+<img src=".docs/images/study-set-phone.png" alt="A study set page on a phone, made in test mode: the set name, the label «Laget uten KI (testmodus).», the number of cards and the buttons for a flashcard round and a quiz" width="240">
 
 <img src=".docs/images/log-in-desktop.png" alt="The log-in page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch, three game chips (XP, Rekke, Sjekkpunkt), the username and password fields, the yellow button Logg inn and the link Lag en konto" width="640">
 
@@ -216,7 +228,9 @@ and desktop width (1280 px) in `.screenshots/`, a folder that git ignores. Clean
 docker compose -f compose.e2e.yml down -v
 ```
 
-Manual checks that the automated tests cannot do are recorded in the
+The e2e tests include the whole examiner path (`e2e/tests/examiner-path.spec.ts`: sign up or log in
+as the test user, notes, set, flashcard round, quiz, result, streak, delete) with an axe check on every
+screen. Manual checks that the automated tests cannot do are recorded in the
 [manual test log](.docs/testing/manual-test-log.md).
 
 ## Development mode (for the group)
@@ -243,6 +257,23 @@ docker compose -f compose.test.yml run --rm --build -v ./frontend/src/lib/api:/a
 
 The first command exports the backend's OpenAPI schema to `frontend/src/lib/api/openapi.json`
 without starting a server; the second turns it into `frontend/src/lib/api/schema.d.ts`.
+
+## Not built, and checks not yet done
+
+This list names every Should and Could item that is not built or not checked, with the reason
+(PRD section 6.1). Must items are all built except AI mode, which is Epic 4.
+
+| Item | Status | Reason |
+| --- | --- | --- |
+| AI mode through OpenRouter, the fallback to test mode, a backup model (FR-8, FR-16 to FR-18, a Could) and a screenshot of AI mode | Not built yet | Epic 4. The site runs in test mode only, and a key in `.env` has no effect yet. |
+| NFR-8 Should: current Safari, Firefox and Edge, on desktop and phone | Not checked | The automated tests run in Chromium only. The manual checks are prepared in the [manual test log](.docs/testing/manual-test-log.md) and not done yet. Where a browser fails, it will be listed here. |
+| NFR-10 Should: pages and actions within 1 s, measured with the browser's developer tools | Not measured by hand | Prepared in the manual test log. A 30-page PDF becomes a set in about 0.1 s in test mode (measured in Python, logged there). |
+
+Built Should items: removing repeated headers, footers and page numbers from PDF text (FR-5),
+taking sentences from across the pages (FR-12) and the seven-day strip on desktop home (FR-28).
+Checks that need a person (keyboard test, a real phone at 360 px, 200 % zoom, a run of this README
+on a clean machine, screen reader) are rows in the manual test log with the result left empty until
+a person has done them.
 
 ## Folder structure
 
