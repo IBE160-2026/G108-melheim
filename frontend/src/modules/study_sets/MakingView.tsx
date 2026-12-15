@@ -8,6 +8,7 @@ import { UtilityLink } from "@/components/ui/UtilityLink";
 import { ApiError, isNetworkError } from "@/lib/api/client";
 import { crashPage, networkPage } from "@/lib/errors";
 import { NotFoundContent } from "@/app/NotFoundView";
+import { useProgress } from "@/modules/progress/useProgress";
 import { getSetStatus } from "./api";
 import { startPolling, startWaitClock } from "./making";
 import { MakingScreen } from "./MakingScreen";
@@ -25,6 +26,7 @@ type State =
 export function MakingView() {
   const router = useRouter();
   const id = useParams<{ id: string }>().id;
+  const progress = useProgress();
   const [state, setState] = useState<State>({ kind: "making", name: null, aiMode: false });
   const [seconds, setSeconds] = useState(0);
   const [longWait, setLongWait] = useState(false);
@@ -90,6 +92,12 @@ export function MakingView() {
     );
   }
   return (
-    <MakingScreen name={state.name} seconds={seconds} longWait={longWait} aiMode={state.aiMode} />
+    <MakingScreen
+      name={state.name}
+      seconds={seconds}
+      longWait={longWait}
+      aiMode={state.aiMode}
+      progress={progress}
+    />
   );
 }

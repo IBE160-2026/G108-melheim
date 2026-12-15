@@ -91,7 +91,7 @@ test("FR-28: a new student sees 0 XP, 0 days and the first-step line on home", a
   request,
 }) => {
   await newStudent(page, request);
-  const hud = page.getByRole("region", { name: "Din fremgang" });
+  const hud = page.getByRole("complementary", { name: "Din fremgang" });
   await expect(hud).toContainText("0 XP. 0 dager på rad. Dagens sjekkpunkt er ikke nådd.");
   await expect(hud).toContainText(
     "Dagens sjekkpunkt: ikke nådd · Én quiz eller kortrunde starter en ny rekke.",
@@ -107,7 +107,7 @@ test("FR-26, FR-27: the streak rises after a round, «+1» shows only for the fi
   await newStudent(page, request);
   const { id, items } = await makeSet(page, "Rekke");
   await page.goto("/");
-  const hud = page.getByRole("region", { name: "Din fremgang" });
+  const hud = page.getByRole("complementary", { name: "Din fremgang" });
   await expect(hud).toContainText("0 dager på rad");
   await expect(hud).not.toContainText("Lag ditt første studiesett");
   await expect(hud).toContainText("starter en ny rekke");
@@ -166,7 +166,7 @@ test("FR-29: deleting the last set keeps XP, streak and the normal status line",
   await playQuiz(page, id, items, 3);
   expect((await page.request.delete(`/api/study-sets/${id}`)).status()).toBe(204);
   await page.goto("/");
-  const hud = page.getByRole("region", { name: "Din fremgang" });
+  const hud = page.getByRole("complementary", { name: "Din fremgang" });
   await expect(hud).toContainText("30 XP. 1 dag på rad. Dagens sjekkpunkt er nådd.");
   await expect(hud).toContainText("nådd · I dag teller for rekken.");
   await expect(hud).not.toContainText("Lag ditt første studiesett");
@@ -186,5 +186,5 @@ test("NFR-11: if the progress call fails the end screen and home still show", as
   await expect(page.getByRole("region", { name: "Rekke", exact: true })).toHaveCount(0);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Hjem" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Din fremgang" })).toHaveCount(0);
+  await expect(page.getByRole("complementary", { name: "Din fremgang" })).toHaveCount(0);
 });

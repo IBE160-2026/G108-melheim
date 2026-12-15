@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
+import { HudPods, type PodNumbers } from "@/components/ui/HudPods";
+import { useProgress } from "@/modules/progress/useProgress";
 import { CloseIcon } from "@/components/ui/Icons";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
@@ -43,6 +45,8 @@ type RoundBodyProps = {
   frontRef: Ref<HTMLButtonElement>;
   answerRef: Ref<HTMLDivElement>;
   retryRef: Ref<HTMLDivElement>;
+  /** For the streak pod (frozen at the start of the round); `null` shows none. */
+  progress?: PodNumbers | null;
 };
 
 /**
@@ -65,10 +69,11 @@ export function RoundBody({
   frontRef,
   answerRef,
   retryRef,
+  progress = null,
 }: RoundBodyProps) {
   const total = detail.items.length;
   const item = detail.items[position.index];
-  const progress = progressText(position, total);
+  const progressLabel = progressText(position, total);
   return (
     <div className={styles.round}>
       {/* The page heading for screen readers; the card carries the visible content. */}
@@ -87,14 +92,15 @@ export function RoundBody({
         >
           <CloseIcon size={24} />
         </button>
-        <p className={styles.progress}>{progress}</p>
+        <p className={styles.progress}>{progressLabel}</p>
+        <HudPods progress={progress} show={["streak"]} />
       </div>
       <LevelTrack total={total} done={nodesDone(position, total, false)} />
       <GenerationLabel cause={detail.cause} />
       <Flashcard
         setName={detail.name}
         number={position.index + 1}
-        progress={progress}
+        progress={progressLabel}
         question={item.question}
         answer={item.options[item.correct_index]}
         quote={item.quote}
@@ -145,6 +151,8 @@ export function FlashcardRound({ detail, onDone, onGone, onLeave }: FlashcardRou
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [attemptId] = useState(newAttemptId);
+  // The streak pod shows the value from the start of the round; it does not change (UX-DR12).
+  const startProgress = useProgress();
   const closeRef = useRef<HTMLButtonElement>(null);
   const frontRef = useRef<HTMLButtonElement>(null);
   const answerRef = useRef<HTMLDivElement>(null);
@@ -211,6 +219,7 @@ export function FlashcardRound({ detail, onDone, onGone, onLeave }: FlashcardRou
         frontRef={frontRef}
         answerRef={answerRef}
         retryRef={retryRef}
+        progress={startProgress}
       />
       {leaving ? (
         <ConfirmDialog

@@ -54,6 +54,10 @@
 }
 
 @media (min-width: 1024px) {
+  .wide {
+    max-width: calc(var(--desktop-content) + 2 * var(--page-margin-phone));
+  }
+
   .header {
     /* 84 px: the desktop top bar height from DESIGN.md (no token). */
     min-height: 5.25rem;

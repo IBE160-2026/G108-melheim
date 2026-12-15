@@ -40,3 +40,58 @@ export function hasNoActivity(progress: Progress): boolean {
     !progress.last_7_days.some((day) => day.counted)
   );
 }
+
+const SHORT_DAYS = ["sø", "ma", "ti", "on", "to", "fr", "lø"];
+const LONG_DAYS = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
+
+/** Weekday number (0 = Sunday) of an Oslo calendar day «YYYY-MM-DD». Noon UTC avoids any shift. */
+function weekday(day: string): number {
+  return new Date(`${day}T12:00:00Z`).getUTCDay();
+}
+
+export type StripDay = {
+  /** «ti», or «i dag» for the last circle. */
+  label: string;
+  counted: boolean;
+  isToday: boolean;
+  /** How the day reads for a screen reader: «tirsdag telte», «i dag ikke ennå». */
+  text: string;
+};
+
+/**
+ * The seven circles of the flame strip (FR-28): `last_7_days` is oldest first, today last, and
+ * the server decides which days count. The browser only names the weekdays (AD-2).
+ */
+export function stripDays(progress: Progress): StripDay[] {
+  const days = progress.last_7_days;
+  return days.map((entry, index) => {
+    const isToday = index === days.length - 1;
+    const name = LONG_DAYS[weekday(entry.day)] ?? "";
+    const text = isToday
+      ? entry.counted
+        ? "i dag teller"
+        : "i dag ikke ennå"
+      : `${name} ${entry.counted ? "telte" : "telte ikke"}`;
+    return {
+      label: isToday ? "i dag" : (SHORT_DAYS[weekday(entry.day)] ?? ""),
+      counted: entry.counted,
+      isToday,
+      text,
+    };
+  });
+}
+
+/** The text alternative of the whole strip: «Siste sju dager: tirsdag telte, …, i dag ikke ennå.» */
+export function stripText(progress: Progress): string {
+  return `Siste sju dager: ${stripDays(progress)
+    .map((day) => day.text)
+    .join(", ")}.`;
+}
+
+/**
+ * The desktop copy for «not reached, streak above 0» (UX Voice and Tone): the three lines under
+ * the flag. Other states reuse `checkpointLine`, so there is no new copy for them.
+ */
+export function hasDesktopCheckpointCopy(progress: Progress): boolean {
+  return !progress.today_counted && progress.streak > 0;
+}

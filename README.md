@@ -121,6 +121,12 @@ counting days in a row, ending today or yesterday. Both end screens show the str
 on the first round or quiz of the day. The numbers are also available as `GET /api/progress`
 (log in first): `total_xp`, `streak`, `today_counted` and `last_7_days`.
 
+On a laptop (1024 px and wider) home has two columns: your progress on the left, with the seven-day
+flame strip («Siste sju dager»), and the study sets on the right. The strip is only shown on
+desktop. On the add-notes, making and study set pages the HUD shows as small pods at the top right
+(XP, streak, checkpoint); a flashcard round shows only the streak pod and a quiz only the XP pod.
+The delete dialog names your XP and streak, which a delete never changes.
+
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
 `docker compose up --build` again. On macOS or Linux, `lsof -i :3000` shows which program it is;

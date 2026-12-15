@@ -5,6 +5,8 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { UtilityButton } from "@/components/ui/UtilityButton";
 import { ApiError, isNetworkError } from "@/lib/api/client";
 import { errorText, networkErrorText } from "@/lib/errors";
+import type { Progress } from "@/modules/progress/api";
+import { streakText } from "@/modules/progress/hudText";
 import { deleteStudySet } from "./api";
 import { rememberDeletedName } from "./deletedName";
 import styles from "./StudySetPage.module.css";
@@ -15,10 +17,20 @@ export function deleteBodyText(name: string, itemCount: number): string {
   return `«${name}», notatene og ${cards} blir slettet for godt.`;
 }
 
+/**
+ * The inner box of the dialog (FR-29): what stays. With the numbers from `GET /api/progress`
+ * when they loaded; without them the short form.
+ */
+export function keepsText(progress: Progress | null): string {
+  if (progress === null) return "Du beholder XP og rekken.";
+  return `Du beholder XP og rekken. ${progress.total_xp} XP og ${streakText(progress.streak)} endres ikke.`;
+}
+
 type Props = {
   id: string;
   name: string;
   itemCount: number;
+  progress?: Progress | null;
   /** Called after the delete worked, with the browser still on the set page. */
   onDeleted: () => void;
 };
@@ -27,7 +39,7 @@ type Props = {
  * «Slett studiesett» and its confirm dialog (FR-29, UX-DR29). «Slett» goes busy and sends
  * one request; a second press, or a set that is already gone, never shows a crash page.
  */
-export function DeleteSetControl({ id, name, itemCount, onDeleted }: Props) {
+export function DeleteSetControl({ id, name, itemCount, progress = null, onDeleted }: Props) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,7 +89,7 @@ export function DeleteSetControl({ id, name, itemCount, onDeleted }: Props) {
         <ConfirmDialog
           title="Slette studiesettet?"
           body={deleteBodyText(name, itemCount)}
-          keeps="Du beholder XP og rekken."
+          keeps={keepsText(progress)}
           cancelLabel="Avbryt"
           confirmLabel="Slett"
           confirmBusyLabel="Sletter …"

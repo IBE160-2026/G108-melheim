@@ -28,6 +28,8 @@ function failureText(error: unknown): string {
 type LoggedInShellProps = {
   /** The page content, or a function that also gets the logged-in student. */
   children: ReactNode | ((me: Me) => ReactNode);
+  /** Home: the main area is 1200 px wide on desktop. */
+  wide?: boolean;
 };
 
 /**
@@ -41,7 +43,7 @@ type LoggedInShellProps = {
  * so «back» after log-out never shows student data. A 401 sends the student
  * to the log-in page (in `apiFetch`).
  */
-export function LoggedInShell({ children }: LoggedInShellProps) {
+export function LoggedInShell({ children, wide = false }: LoggedInShellProps) {
   const [check, setCheck] = useState<Check>({ kind: "checking" });
   const [loggingOut, setLoggingOut] = useState(false);
   const [logOutError, setLogOutError] = useState<string | null>(null);
@@ -118,6 +120,7 @@ export function LoggedInShell({ children }: LoggedInShellProps) {
 
   return (
     <PageFrame
+      wide={wide}
       busy={check.kind === "checking"}
       headerActions={
         <>

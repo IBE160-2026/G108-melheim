@@ -1,0 +1,41 @@
+/* hud-pod (DESIGN.md): panel, 2 px line outline, small radius. Top right of inner pages. */
+.pods {
+  position: relative;
+  margin-inline-start: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.pod {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-panel);
+}
+
+.number {
+  font-size: var(--type-button-size);
+  font-weight: 800;
+  line-height: var(--type-button-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

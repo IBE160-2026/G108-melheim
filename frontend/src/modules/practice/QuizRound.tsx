@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { HudPods } from "@/components/ui/HudPods";
+import { useProgress } from "@/modules/progress/useProgress";
 import { CloseIcon } from "@/components/ui/Icons";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { SecondaryButton } from "@/components/ui/SecondaryButton";
@@ -58,6 +60,8 @@ export function QuizRound({ detail, onDone, onGone, onLeave, onRetake }: QuizRou
   const [message, setMessage] = useState("");
   const [mismatch, setMismatch] = useState(false);
   const [attemptId] = useState(newAttemptId);
+  // The XP pod shows the value from the start of the quiz; it does not change (UX-DR12).
+  const startProgress = useProgress();
   const sending = useRef(false);
   const retryRef = useRef<HTMLDivElement>(null);
   const failed = message !== "";
@@ -143,6 +147,7 @@ export function QuizRound({ detail, onDone, onGone, onLeave, onRetake }: QuizRou
             <CloseIcon size={24} />
           </button>
           <p className={styles.progress}>{progressText(position, total)}</p>
+          <HudPods progress={startProgress} show={["xp"]} />
         </div>
         <LevelTrack total={total} marks={marks} />
         <GenerationLabel cause={detail.cause} />

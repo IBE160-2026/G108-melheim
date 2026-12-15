@@ -150,3 +150,18 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-4-streak-and-counting-days.md`
   summary: The HUD panel is a single column on desktop too; the two-column home, flame strip and pods on inner pages are Story 3.5.
   evidence: The 3.4 criteria name only the phone/tablet HUD.
+
+## Decided in Story 3.5 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-5-desktop-home-and-progress-details.md`
+  summary: The first-step line on home is still judged from `Progress` alone, so an old round-only student who deleted every set can see it again.
+  evidence: Decided to keep it: rare, harmless (a hint line), and a new `has_completions` field would deviate from the spine for little gain.
+- source_spec: `.docs/implementation-artifacts/spec-3-5-desktop-home-and-progress-details.md`
+  summary: The HUD is one `<aside aria-label="Din fremgang">` on every width (role `complementary`, was `region` in 3.4); the pods fetch `GET /api/progress` themselves once per page, so each inner page makes one extra call.
+  evidence: One element avoids a duplicated landmark; a shared context or cache was not worth it for one student. A failed call shows no pods. Pods are first in the DOM, so a screen reader reads their sentence before the page heading; accepted.
+- source_spec: `.docs/implementation-artifacts/spec-3-5-desktop-home-and-progress-details.md`
+  summary: Vitest does not render `AddNotesView`, `FlashcardRound` and `QuizRound` with pods; "which pods on which page" for those is covered by e2e only.
+  evidence: They need heavy mocking (router, fetch); the e2e test asserts each page's pod text and the end screens.
+- source_spec: `.docs/implementation-artifacts/spec-3-5-desktop-home-and-progress-details.md`
+  summary: The `notes.spec.ts` long-wait flake is fixed by a regex (`2:05` to `2:19`) instead of exact `2:05`.
+  evidence: The wait counts from a mocked `created_at` made before the fake clock starts, so a slow start adds seconds; the real clock logic is unchanged and unit-tested in `making.test.ts`.

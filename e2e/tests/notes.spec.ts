@@ -277,7 +277,9 @@ test("FR-15: after 2:00 the long-wait line is added once, and a reload shows the
   await expect(
     page.getByText("Det tar lengre tid enn vanlig. Du kan fortsatt gå fra siden."),
   ).toHaveCount(1);
-  await expect(page.getByText("Har ventet 2:05")).toBeVisible();
+  // The wait counts from the mocked `created_at`, set before the API call that makes the set, so
+  // a slow start adds a few seconds to the 125 s of fake time: not an exact 2:05.
+  await expect(page.getByText(/^Har ventet 2:(0[5-9]|1\d)$/)).toBeVisible();
   await checkLayout(page, 360, "lager-lang-ventetid");
 
   // A reload shows the same wait: it counts from the set's creation, not from the page load.

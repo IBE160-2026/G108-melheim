@@ -8,6 +8,7 @@ import { UtilityLink } from "@/components/ui/UtilityLink";
 import { ApiError, isNetworkError } from "@/lib/api/client";
 import { crashPage, networkPage } from "@/lib/errors";
 import { NotFoundContent } from "@/app/NotFoundView";
+import { useProgress } from "@/modules/progress/useProgress";
 import { getStudySet, type SetDetail } from "./api";
 import { StudySetPage } from "./StudySetPage";
 import styles from "./StudySetPage.module.css";
@@ -26,6 +27,7 @@ export function StudySetView() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const id = params.id;
+  const progress = useProgress();
   const [state, setState] = useState<State>({ kind: "loading" });
 
   const fetchSet = useCallback(() => {
@@ -57,7 +59,13 @@ export function StudySetView() {
   }
 
   if (state.kind === "ready")
-    return <StudySetPage detail={state.detail} onDeleted={() => router.replace("/")} />;
+    return (
+      <StudySetPage
+        detail={state.detail}
+        progress={progress}
+        onDeleted={() => router.replace("/")}
+      />
+    );
   if (state.kind === "not_found") {
     return (
       <>
