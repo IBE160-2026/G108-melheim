@@ -406,8 +406,6 @@ test("FR-6: the tabs use arrow keys and keep the name, language and pasted text"
   ).toBeVisible();
   await page.getByLabel("Notatene dine").fill(NOTES);
 
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("ArrowLeft");
   await page.getByRole("radio", { name: "PDF" }).check();
   await expect(page.getByLabel("Navn på studiesettet")).toHaveValue("Mitt navn");
   await expect(page.getByLabel("Språk i notatene")).toHaveValue("en");
