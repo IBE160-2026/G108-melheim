@@ -3,7 +3,7 @@
 Written 2026-12-15 so the overnight run is traceable. Run it with `/goal` so it keeps going across turns:
 
 1. In the project root, start a new session with `caffeinate -i claude --dangerously-skip-permissions` (`caffeinate` keeps the Mac awake; leave the lid open and the charger in).
-2. Type `/goal `, paste the text in the box below after it (about 3,200 characters; the limit is 4,000), and press Enter. The run starts at once.
+2. Type `/goal `, paste the text in the box below after it (about 3,400 characters; the limit is 4,000), and press Enter. The run starts at once.
 3. Check progress with `/goal`, which shows turns, time and token spend. Stop it with `/goal clear`.
 
 How `/goal` works (code.claude.com/docs/en/goal, checked 2026-12-15): after each turn a small model reads the condition and the conversation and decides "met", "not yet met" or "impossible". It cannot run commands or read files, so the last paragraph of the prompt says what Claude must show in the transcript. There is no built-in cap on turns, time or cost; usage limits pause the goal, and it resumes when the limit resets. Steffen decided the settings on 2026-12-15 (see `.logs/steffen-melheim/990-…-forberedelse-autonom-bygging.md`).
@@ -16,7 +16,7 @@ Build every story in .docs/implementation-artifacts/sprint-status.yaml, in file 
 For each story whose status is not done:
 1. Spawn ONE subagent for the story. Give it the story key and tell it to run the bmad-build skill for that story. The main session keeps only short summaries, so its context stays small.
 2. The subagent works on its own branch (story/<story-key>), with small commits named after the story, for example "Story 1.1: add docker compose skeleton".
-3. Every story adds tests. The one test command must pass with no API key and no network. UI stories also run the Playwright + axe e2e tier.
+3. Every story adds tests. The one test command must pass with no API key and no network. UI stories also run the Playwright + axe e2e tier. They also save Playwright screenshots of the changed screens at 360 px and desktop width. Look at each screenshot and fix layout problems (overlap, cut-off text, broken spacing) before the review. Keep the screenshots in a gitignored folder.
 4. Run bmad-code-review on the branch. Fix the findings, and record in the session log which errors were found in the AI-generated code and how they were fixed.
 5. Update the README when setup or commands change. Update the PRD, architecture or story when the code deviates from them, and say why.
 6. Write the session log with the sesjonslogg skill.
