@@ -96,6 +96,7 @@ Steffen ville finne startprompten, vite om han trenger en egen goal.md, og om na
 - **Nødbrems** (prompt: «Nødbrems. Sensor stopper hvis fem stories på rad ender som blocked, og hvis CI på main er rød etter fem forsøk på å rette den. Uten en slik regel kan du oppfylle målet ditt på papiret ved at alt blir merket blocked. Det er et svakt mål. legg til disse to som sensor har også»): to stoppregler er lagt inn. Kjøringen stopper hvis fem stories på rad ender som blocked, eller hvis testkommandoen på main fortsatt feiler etter fem forsøk på å rette den. Oppsummeringen skal da begynne med STOPPED BY EMERGENCY BRAKE og årsaken, og sluttbetingelsen godtar en stopp bare når den oppsummeringen er skrevet.
 - **Korrigert:** v1 har ingen CI (`epics.md:173`: testkommandoen i containeren er merge-porten, AD-15). Regelen gjelder derfor testkommandoen på main i stedet for CI.
 - Promptteksten ble 4 162 tegn og er strammet inn til 3 980 uten at innholdet er endret: kortere eksempel på commit-melding, kortere tekst om skjermbilder og retrospektiver, og setningen om kort sammendrag er flyttet inn i steg 1. Commit `fb0255f`, ikke pushet.
+- **Push** (prompt: «ja, push til main»): `3ba9286`, `fb0255f` og loggene ble pushet til main (`20bc81c..2799be8`).
 
 ### Åpne punkter
 - Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
