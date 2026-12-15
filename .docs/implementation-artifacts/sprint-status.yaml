@@ -53,13 +53,13 @@ development_status:
   2-7-test-user-with-a-ready-made-set: done
   epic-2-retrospective: optional
 
-  epic-3: in-progress
+  epic-3: done
   3-1-flashcard-round: done
   3-2-take-a-quiz: done
   3-3-quiz-result-and-xp: done
   3-4-streak-and-counting-days: done
   3-5-desktop-home-and-progress-details: done
-  3-6-the-examiner-path-works-from-start-to-finish: backlog
+  3-6-the-examiner-path-works-from-start-to-finish: done
   epic-3-retrospective: optional
 
   epic-4: backlog
