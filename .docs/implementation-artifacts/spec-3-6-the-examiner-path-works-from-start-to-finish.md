@@ -2,7 +2,7 @@
 title: 'Story 3.6: The examiner path works from start to finish'
 type: 'feature'
 created: '2026-12-16'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 context:
   - '{project-root}/.docs/implementation-artifacts/epic-3-context.md'
