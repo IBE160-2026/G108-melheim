@@ -1,0 +1,173 @@
+{
+  "file": "notat-nb.txt",
+  "lang": "nb",
+  "seed": "601b499b12eb6d78cb39606bf0b21b5d2020be6cc55da06f41cb0bca4f5637e6",
+  "prompt_version": "test-mode-2",
+  "items": [
+    {
+      "question": "I et normalt år produserer norske kraftverk omtrent _____ terawattimer strøm.",
+      "options": [
+        "150",
+        "12",
+        "80"
+      ],
+      "correct_index": 0,
+      "quote": "I et normalt år produserer norske kraftverk omtrent 150 terawattimer strøm.",
+      "page_no": null
+    },
+    {
+      "question": "Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i _____.",
+      "options": [
+        "2015",
+        "2000",
+        "1911"
+      ],
+      "correct_index": 2,
+      "quote": "Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i 1911.",
+      "page_no": null
+    },
+    {
+      "question": "De første store vindparkene ble satt i drift etter _____, og i dag står det flere hundre vindturbiner langs kysten og på fjellet.",
+      "options": [
+        "2000",
+        "2015",
+        "1990"
+      ],
+      "correct_index": 0,
+      "quote": "De første store vindparkene ble satt i drift etter 2000, og i dag står det flere hundre vindturbiner langs kysten og på fjellet.",
+      "page_no": null
+    },
+    {
+      "question": "En vanlig husholdning bruker omtrent 16 000 _____ i året, og et stort takanlegg kan dekke en tredel av dette.",
+      "options": [
+        "husholdninger",
+        "kilowattimer",
+        "vindturbiner"
+      ],
+      "correct_index": 1,
+      "quote": "En vanlig husholdning bruker omtrent 16 000 kilowattimer i året, og et stort takanlegg kan dekke en tredel av dette.",
+      "page_no": null
+    },
+    {
+      "question": "I 2022 var mer enn _____ prosent av alle nye personbiler som ble solgt, helelektriske.",
+      "options": [
+        "150",
+        "80",
+        "6"
+      ],
+      "correct_index": 1,
+      "quote": "I 2022 var mer enn 80 prosent av alle nye personbiler som ble solgt, helelektriske.",
+      "page_no": null
+    },
+    {
+      "question": "Bygninger står for omtrent _____ prosent av energibruken i Europa, og mye av dette kan spares med bedre isolasjon og varmepumper.",
+      "options": [
+        "6",
+        "40",
+        "80"
+      ],
+      "correct_index": 1,
+      "quote": "Bygninger står for omtrent 40 prosent av energibruken i Europa, og mye av dette kan spares med bedre isolasjon og varmepumper.",
+      "page_no": null
+    },
+    {
+      "question": "Klimaavtalen i Paris ble vedtatt 12. desember 2015, og landene ble enige om å begrense oppvarmingen til godt under _____ grader.",
+      "options": [
+        "40",
+        "2",
+        "55"
+      ],
+      "correct_index": 1,
+      "quote": "Klimaavtalen i Paris ble vedtatt 12. desember 2015, og landene ble enige om å begrense oppvarmingen til godt under 2 grader.",
+      "page_no": null
+    },
+    {
+      "question": "Norge har meldt inn et mål om å kutte utslippene med minst 55 prosent innen _____, sammenlignet med nivået i 1990.",
+      "options": [
+        "2000",
+        "2015",
+        "2030"
+      ],
+      "correct_index": 2,
+      "quote": "Norge har meldt inn et mål om å kutte utslippene med minst 55 prosent innen 2030, sammenlignet med nivået i 1990.",
+      "page_no": null
+    },
+    {
+      "question": "En ovn på 2 kilowatt som står på i tre timer, bruker altså _____ kilowattimer.",
+      "options": [
+        "6",
+        "150",
+        "55"
+      ],
+      "correct_index": 0,
+      "quote": "En ovn på 2 kilowatt som står på i tre timer, bruker altså 6 kilowattimer.",
+      "page_no": null
+    },
+    {
+      "question": "Norge har en uvanlig energisituasjon sammenlignet med de fleste andre land i _____.",
+      "options": [
+        "Sunndal",
+        "Europa",
+        "Tyskland"
+      ],
+      "correct_index": 1,
+      "quote": "Norge har en uvanlig energisituasjon sammenlignet med de fleste andre land i Europa.",
+      "page_no": null
+    },
+    {
+      "question": "Etter andre verdenskrig bygde _____ ut vannkraften i et høyt tempo.",
+      "options": [
+        "Tyskland",
+        "Northern",
+        "Norge"
+      ],
+      "correct_index": 2,
+      "quote": "Etter andre verdenskrig bygde Norge ut vannkraften i et høyt tempo.",
+      "page_no": null
+    },
+    {
+      "question": "Aluminiumsindustrien fikk fotfeste langs fjordene, for eksempel i _____ og Sunndal.",
+      "options": [
+        "Norge",
+        "Årdal",
+        "Northern"
+      ],
+      "correct_index": 1,
+      "quote": "Aluminiumsindustrien fikk fotfeste langs fjordene, for eksempel i Årdal og Sunndal.",
+      "page_no": null
+    },
+    {
+      "question": "Solkraft spiller en mindre rolle i Norge, men den vokser _____.",
+      "options": [
+        "kutte",
+        "raskt",
+        "forklare"
+      ],
+      "correct_index": 1,
+      "quote": "Solkraft spiller en mindre rolle i Norge, men den vokser raskt.",
+      "page_no": null
+    },
+    {
+      "question": "Transportsektoren er det tydeligste eksempelet, og Norge har verdens høyeste andel elbiler per _____.",
+      "options": [
+        "systemer",
+        "strømpriser",
+        "innbygger"
+      ],
+      "correct_index": 2,
+      "quote": "Transportsektoren er det tydeligste eksempelet, og Norge har verdens høyeste andel elbiler per innbygger.",
+      "page_no": null
+    },
+    {
+      "question": "Nettet er delt inn i flere prisområder, og prisene kan derfor være ulike i _____ og Nord-Norge.",
+      "options": [
+        "Danmark",
+        "Europa",
+        "Sør-Norge"
+      ],
+      "correct_index": 2,
+      "quote": "Nettet er delt inn i flere prisområder, og prisene kan derfor være ulike i Sør-Norge og Nord-Norge.",
+      "page_no": null
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "file": "notat-en.txt",
+  "lang": "en",
+  "seed": "7b9f0d20fc10f21393b874047d34fe24a7d1c39d5e35e192464ddb1dddf275f7",
+  "prompt_version": "test-mode-2",
+  "items": [
+    {
+      "question": "On 29 October _____, the first message was sent between a machine at UCLA and one at the Stanford Research Institute.",
+      "options": [
+        "1983",
+        "1969",
+        "1998"
+      ],
+      "correct_index": 1,
+      "quote": "On 29 October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute.",
+      "page_no": null
+    },
+    {
+      "question": "The protocols were adopted by ARPANET on 1 January _____, and this date is often described as the birthday of the internet.",
+      "options": [
+        "2004",
+        "1993",
+        "1983"
+      ],
+      "correct_index": 2,
+      "quote": "The protocols were adopted by ARPANET on 1 January 1983, and this date is often described as the birthday of the internet.",
+      "page_no": null
+    },
+    {
+      "question": "Email appeared in _____, when Ray Tomlinson sent a message between two computers and chose the @ symbol to separate the user name from the machine name.",
+      "options": [
+        "2023",
+        "1971",
+        "1989"
+      ],
+      "correct_index": 1,
+      "quote": "Email appeared in 1971, when Ray Tomlinson sent a message between two computers and chose the @ symbol to separate the user name from the machine name.",
+      "page_no": null
+    },
+    {
+      "question": "The _____ Name System was introduced in 1983 to make addresses easier to remember.",
+      "options": [
+        "Donald",
+        "Short",
+        "Domain"
+      ],
+      "correct_index": 2,
+      "quote": "The Domain Name System was introduced in 1983 to make addresses easier to remember.",
+      "page_no": null
+    },
+    {
+      "question": "The web is a service that runs on top of the internet, and it was invented by Tim Berners-Lee at CERN in _____.",
+      "options": [
+        "2004",
+        "2006",
+        "1989"
+      ],
+      "correct_index": 2,
+      "quote": "The web is a service that runs on top of the internet, and it was invented by Tim Berners-Lee at CERN in 1989.",
+      "page_no": null
+    },
+    {
+      "question": "He proposed a system of linked documents, and by _____ the first website was online.",
+      "options": [
+        "1991",
+        "1998",
+        "1994"
+      ],
+      "correct_index": 0,
+      "quote": "He proposed a system of linked documents, and by 1991 the first website was online.",
+      "page_no": null
+    },
+    {
+      "question": "The first popular web browser, Mosaic, was released in _____ and could show images together with text.",
+      "options": [
+        "1983",
+        "1993",
+        "1971"
+      ],
+      "correct_index": 1,
+      "quote": "The first popular web browser, Mosaic, was released in 1993 and could show images together with text.",
+      "page_no": null
+    },
+    {
+      "question": "Netscape Navigator followed in _____, and Microsoft released Internet Explorer a year later.",
+      "options": [
+        "2006",
+        "1994",
+        "2004"
+      ],
+      "correct_index": 1,
+      "quote": "Netscape Navigator followed in 1994, and Microsoft released Internet Explorer a year later.",
+      "page_no": null
+    },
+    {
+      "question": "The bubble burst in _____, and many firms disappeared.",
+      "options": [
+        "1998",
+        "2000",
+        "2005"
+      ],
+      "correct_index": 1,
+      "quote": "The bubble burst in 2000, and many firms disappeared.",
+      "page_no": null
+    },
+    {
+      "question": "Google was founded in _____ by Larry Page and Sergey Brin, who were students at Stanford University.",
+      "options": [
+        "1998",
+        "1993",
+        "2004"
+      ],
+      "correct_index": 0,
+      "quote": "Google was founded in 1998 by Larry Page and Sergey Brin, who were students at Stanford University.",
+      "page_no": null
+    },
+    {
+      "question": "Dial-up modems transferred about _____ kilobits per second, which made it slow to load even a simple picture.",
+      "options": [
+        "56",
+        "29",
+        "1"
+      ],
+      "correct_index": 0,
+      "quote": "Dial-up modems transferred about 56 kilobits per second, which made it slow to load even a simple picture.",
+      "page_no": null
+    },
+    {
+      "question": "Facebook started in 2004, YouTube in 2005 and Twitter in _____.",
+      "options": [
+        "2023",
+        "2006",
+        "1991"
+      ],
+      "correct_index": 1,
+      "quote": "Facebook started in 2004, YouTube in 2005 and Twitter in 2006.",
+      "page_no": null
+    },
+    {
+      "question": "Apple introduced the iPhone in _____, and Android phones followed a year later.",
+      "options": [
+        "2007",
+        "1989",
+        "1969"
+      ],
+      "correct_index": 0,
+      "quote": "Apple introduced the iPhone in 2007, and Android phones followed a year later.",
+      "page_no": null
+    },
+    {
+      "question": "In _____, more than half of all web traffic came from mobile devices, and several countries have more mobile subscriptions than inhabitants.",
+      "options": [
+        "2023",
+        "1989",
+        "1991"
+      ],
+      "correct_index": 0,
+      "quote": "In 2023, more than half of all web traffic came from mobile devices, and several countries have more mobile subscriptions than inhabitants.",
+      "page_no": null
+    },
+    {
+      "question": "Amazon Web Services launched in 2006, and _____ and Google built similar platforms.",
+      "options": [
+        "Navigator",
+        "Microsoft",
+        "Domain"
+      ],
+      "correct_index": 1,
+      "quote": "Amazon Web Services launched in 2006, and Microsoft and Google built similar platforms.",
+      "page_no": null
+    }
+  ]
+}

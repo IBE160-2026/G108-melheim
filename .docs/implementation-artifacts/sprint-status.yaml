@@ -45,7 +45,7 @@ development_status:
 
   epic-2: in-progress
   2-1-paste-text-and-get-a-study-set-in-test-mode: done
-  2-2-test-mode-rules-and-the-shared-checker: backlog
+  2-2-test-mode-rules-and-the-shared-checker: done
   2-3-make-the-set-in-the-background: backlog
   2-4-upload-a-pdf: backlog
   2-5-clear-errors-for-bad-notes: backlog

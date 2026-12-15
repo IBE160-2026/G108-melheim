@@ -132,7 +132,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
   - **Fallback.** Only `generation.service.make_items(pages, lang, seed)` decides retries and test-mode fallback. It returns `GenerationResult(items, cause, model, prompt_version)`.
   - **Checker.** Every candidate passes through the one `checker` module, which:
     - applies the FR-10 rules
-    - finds the quote in exactly one page after normalisation (addendum §1.2)
+    - finds the quote inside a single page after normalisation (addendum §1.2); if it is found on several pages, the first of them is used
     - stores the **original matched span** from the page text as `quote`
     - sets `page_no` itself
     - removes duplicates and keeps at most 15

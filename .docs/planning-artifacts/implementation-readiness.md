@@ -14,7 +14,7 @@ No blockers. No major findings.
 
 ### Minor
 
-**M1. The spine still says "exactly one page", while the stories say "first page wins".**
+**M1 (fixed 2026-12-15 in Story 2.2: AD-6 and the epics inventory now say "inside a single page, the first page if several"). The spine still said "exactly one page", while the stories say "first page wins".**
 - Where: ARCHITECTURE-SPINE.md, AD-6 "Checker" bullet (line ~135, "finds the quote in exactly one page"). The same wording is copied into the epics.md inventory (line 126). Compare Story 2.2, AC 3 (line 665: "if a quote matches on several pages, the first of those pages is used") and its test (line 680: "quote found on two pages → first page").
 - Why it matters: "exactly one page" can be read as "the quote must be unique", which means the item is dropped. A developer who treats the spine as binding would build the opposite of the story and its test. The AC-14 fix landed in epics.md but not in the spine. Under CLAUDE.md, a deviation must update the document.
 - Fix: bmad-architecture (or bmad-correct-course). Reword AD-6 to "found inside a single page; on several pages the first is used", and fix the inventory line in epics.md.

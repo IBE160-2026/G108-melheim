@@ -59,13 +59,16 @@ them. A ready-made test user arrives in Story 2.7.
 **Make a study set (test mode, no key).** On home press «Legg til notater», or open
 <http://localhost:3000/legg-til>. Paste some notes with whole sentences (the text area takes up
 to 15 000 words), optionally give the set a name and pick the language, then press «Lag
-studiesett». The site picks sentences from your notes, hides one word in each and offers three
-options, and opens the study set page with the name, the number of cards and a label saying the
+studiesett». The site picks sentences from your notes (8 to 30 words, no links or back-pointing
+«Dette ...» openers), hides one word or number in each and offers three options; every item is
+checked against your notes before it is saved, and the quote is the original text. It opens the study set page with the name, the number of cards and a label saying the
 set was made without AI. The same notes always give the same set. Empty notes, more than 15 000
 words, a name over 80 characters, or notes without usable sentences give a message under the
-field and save nothing. Until Story 2.2 the test-mode rules are simple, so sets saved now are
-only development data. Reset them with `docker compose down -v`. Practice with the cards comes
-in Epic 3.
+field and save nothing. Sets saved before Story 2.2 came from simpler rules and are only
+development data; reset them with `docker compose down -v`. Notes of about 800 words or more of
+running text give at least 10 cards; the three files in `sample-notes/` show this. Test mode is
+a simple rule set, not AI: a wrong option can occasionally also fit, and the cards test the
+wording more than understanding. Practice with the cards comes in Epic 3.
 
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
@@ -193,7 +196,7 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ├── compose.test.yml       # the one test command
 ├── compose.e2e.yml        # browser and accessibility tests (Playwright + axe)
 ├── .env.example           # every setting with a working default
-├── sample-notes/          # sample lecture notes (added in Epic 2), mounted into the backend
+├── sample-notes/          # made-up sample notes (nb, nn, en), mounted into the backend and used by the tests
 ├── backend/               # FastAPI, Python 3.13, uv
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start

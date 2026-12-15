@@ -1,0 +1,35 @@
+A Short History of the Internet
+
+The internet is so familiar today that many people forget how recent it is. Only a few decades ago, computers were large machines that sat in separate rooms and could not share information with each other. The story of how they were connected involves universities, governments, small research teams and a series of technical ideas that turned out to be surprisingly durable.
+
+The first important project was ARPANET, which was funded by the United States Department of Defense in the late 1960s. Its goal was to let researchers at different universities share expensive computers. On 29 October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute. The system crashed after the first two letters of the word "login", but the connection worked a little later the same evening.
+
+A key idea behind ARPANET was packet switching. Instead of reserving a whole telephone line for each conversation, the network cut data into small packets and sent them separately. Each packet could take a different route and was put back together at the destination. Paul Baran and Donald Davies developed the concept independently, and it made the network more robust because traffic could go around broken links.
+
+By the early 1970s, several separate networks existed, and they used different rules. Vint Cerf and Robert Kahn designed a common set of rules called the Transmission Control Protocol and the Internet Protocol, usually shortened to TCP/IP. The protocols were adopted by ARPANET on 1 January 1983, and this date is often described as the birthday of the internet. A network of networks needs shared rules, and TCP/IP provided them.
+
+Email appeared in 1971, when Ray Tomlinson sent a message between two computers and chose the @ symbol to separate the user name from the machine name. Email quickly became the most popular use of the network. Researchers wrote to each other every day, and mailing lists made it possible to discuss technical questions with hundreds of people at once.
+
+The Domain Name System was introduced in 1983 to make addresses easier to remember. Computers find each other with numbers, for example 192.0.2.1, but people prefer names such as example.org. The system works like a distributed phone book, and many servers around the world answer questions about names. Without it, every user would need to remember long strings of digits.
+
+The World Wide Web is not the same thing as the internet, although the two words are often mixed up. The web is a service that runs on top of the internet, and it was invented by Tim Berners-Lee at CERN in 1989. He proposed a system of linked documents, and by 1991 the first website was online. The web uses three main standards: HTML for documents, URLs for addresses and HTTP for transferring pages.
+
+The first popular web browser, Mosaic, was released in 1993 and could show images together with text. It made the web attractive to ordinary users, and traffic grew very fast. Netscape Navigator followed in 1994, and Microsoft released Internet Explorer a year later. The competition between the companies became known as the browser wars, and it pushed the technology forward at high speed.
+
+During the late 1990s, investors believed that every company with a website would become rich. Shares in internet companies rose sharply, and many startups received money without a clear plan to earn profits. The bubble burst in 2000, and many firms disappeared. Still, a few survivors, such as Amazon and eBay, grew into giants because their services solved real problems for customers.
+
+Search engines became essential as the number of pages exploded. Google was founded in 1998 by Larry Page and Sergey Brin, who were students at Stanford University. Their PageRank algorithm ranked pages by counting how many other pages linked to them, and this gave better results than earlier methods. Today, search engines index hundreds of billions of pages and answer billions of questions every day.
+
+Broadband changed how people used the network. Dial-up modems transferred about 56 kilobits per second, which made it slow to load even a simple picture. Cable and DSL connections raised the speed to several megabits, and fibre now offers one gigabit or more in many homes. Faster connections made video streaming, online games and video calls practical, and they changed the way families and companies communicate.
+
+Social media arrived in the early 2000s. Facebook started in 2004, YouTube in 2005 and Twitter in 2006. These services let users publish their own content instead of only reading pages made by others. Supporters say that this gave everyone a voice, while critics argue that it spread misinformation and harmed privacy. The debate about regulation is still going on in many countries.
+
+The smartphone put the internet in every pocket. Apple introduced the iPhone in 2007, and Android phones followed a year later. Mobile apps replaced many websites, and location services opened new business models, e.g. ride sharing and food delivery. In 2023, more than half of all web traffic came from mobile devices, and several countries have more mobile subscriptions than inhabitants.
+
+Cloud computing moved storage and processing from local machines to large data centres. A company can now rent servers by the hour instead of buying hardware, and this lowers the cost of starting a new service. Amazon Web Services launched in 2006, and Microsoft and Google built similar platforms. The cloud also raised new questions about who controls data and where it is stored.
+
+Security has been a problem from the start, because the early protocols were designed for trusted researchers. Today, attackers steal passwords, spread malware and demand ransom from hospitals and companies. Encryption protects traffic between browsers and servers, and the padlock symbol shows that a connection uses HTTPS. Users should choose long, unique passwords and enable two-factor authentication where possible.
+
+The internet is still changing. Many devices, from thermostats to cars, now connect to the network, and this idea is called the Internet of Things. New protocols such as IPv6 provide a vastly larger address space, because the old IPv4 system had only about 4.3 billion addresses. Governments, companies and engineers keep negotiating how the network should be governed, and who should pay for its growth.
+
+For a student, the main lesson is that the network grew through open standards and cooperation. No single company or country designed all of it. The engineers who wrote the early specifications published them openly, and others improved them step by step. This habit of openness helps explain why the internet has been able to adapt to so many unexpected uses.
