@@ -515,6 +515,7 @@ So that only I can open my study sets.
 **When** they press «Logg ut»
 **Then** `POST /api/auth/logout` deletes the session row, the cookie is cleared and the browser goes to `/logg-inn`
 **And** «Logg ut» sits in a shared app header in `src/components/ui/` (one `<header>` on every logged-in page; Story 1.5 adds the username and the desktop top bar).
+*Built 2026-12-15 in Story 1.4: the shared app header is `PageFrame` with a `headerActions` slot (the logged-out frame from Story 1.3 with «Logg ut» added on the right), filled by `LoggedInShell` in `src/modules/identity/`. `/` became the protected home page; the old start page content (logo, pitch, chips) moved to `/logg-inn`, as on mockup 01. Until Story 1.5 adds the empty state, home shows «Hjem» and «Du er logget inn som {username}.».*
 
 **Given** a student has logged out
 **When** they press the browser back button
