@@ -1,48 +1,66 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
+import { MessageView } from "@/components/ui/MessageView";
 import { PageFrame } from "@/components/ui/PageFrame";
+import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { UtilityButton } from "@/components/ui/UtilityButton";
+import { UtilityLink } from "@/components/ui/UtilityLink";
 import { ApiError, isNetworkError } from "@/lib/api/client";
-import { errorText, networkErrorText } from "@/lib/errors";
+import {
+  crashPage,
+  errorText,
+  networkErrorText,
+  networkPage,
+  type PageMessage,
+} from "@/lib/errors";
 import { getMe, logOut, type Me } from "./api";
 import styles from "./LoggedInShell.module.css";
 
-type Check = { kind: "checking" } | { kind: "ready"; me: Me } | { kind: "failed"; text: string };
+type Check =
+  { kind: "checking" } | { kind: "ready"; me: Me } | { kind: "failed"; message: PageMessage };
 
 function failureText(error: unknown): string {
   return isNetworkError(error) ? networkErrorText : errorText("server_error");
 }
 
+type LoggedInShellProps = {
+  /** The page content, or a function that also gets the logged-in student. */
+  children: ReactNode | ((me: Me) => ReactNode);
+};
+
 /**
- * The frame of every logged-in page (FR-2, AD-11): the shared app header with
- * «Logg ut», and the page content only after `GET /api/me` answered 200.
+ * The frame of every logged-in page (FR-2, AD-11, UX-DR13): the shared app
+ * header with the username (desktop) and «Logg ut», and the page content only
+ * after `GET /api/me` answered 200. If the check fails, the crash fallback
+ * (UX-DR52) shows with «Prøv igjen» and «Til hjem».
  *
  * The check runs again when the browser restores the page from its
  * back-forward cache, and the content is hidden before the page is put there,
  * so «back» after log-out never shows student data. A 401 sends the student
  * to the log-in page (in `apiFetch`).
  */
-export function LoggedInShell({ children }: { children: (me: Me) => ReactNode }) {
+export function LoggedInShell({ children }: LoggedInShellProps) {
   const [check, setCheck] = useState<Check>({ kind: "checking" });
   const [loggingOut, setLoggingOut] = useState(false);
   const [logOutError, setLogOutError] = useState<string | null>(null);
+  const active = useRef(true);
+
+  const verify = useCallback(() => {
+    getMe()
+      .then((me) => {
+        if (active.current) setCheck({ kind: "ready", me });
+      })
+      .catch((error: unknown) => {
+        // 401: apiFetch is already sending the browser to the log-in page.
+        if (!active.current || (error instanceof ApiError && error.status === 401)) return;
+        setCheck({ kind: "failed", message: isNetworkError(error) ? networkPage : crashPage });
+      });
+  }, []);
 
   useEffect(() => {
-    let active = true;
-
-    function verify() {
-      getMe()
-        .then((me) => {
-          if (active) setCheck({ kind: "ready", me });
-        })
-        .catch((error: unknown) => {
-          // 401: apiFetch is already sending the browser to the log-in page.
-          if (!active || (error instanceof ApiError && error.status === 401)) return;
-          setCheck({ kind: "failed", text: failureText(error) });
-        });
-    }
+    active.current = true;
 
     function onPageHide() {
       // Render the empty state now, so the copy kept in the cache holds no data.
@@ -59,11 +77,16 @@ export function LoggedInShell({ children }: { children: (me: Me) => ReactNode })
     window.addEventListener("pagehide", onPageHide);
     window.addEventListener("pageshow", onPageShow);
     return () => {
-      active = false;
+      active.current = false;
       window.removeEventListener("pagehide", onPageHide);
       window.removeEventListener("pageshow", onPageShow);
     };
-  }, []);
+  }, [verify]);
+
+  function retry() {
+    setCheck({ kind: "checking" });
+    verify();
+  }
 
   async function handleLogOut() {
     setLoggingOut(true);
@@ -83,16 +106,34 @@ export function LoggedInShell({ children }: { children: (me: Me) => ReactNode })
     <PageFrame
       busy={check.kind === "checking"}
       headerActions={
-        <UtilityButton busy={loggingOut} onClick={handleLogOut}>
-          Logg ut
-        </UtilityButton>
+        <>
+          {check.kind === "ready" ? (
+            // Plain text: React escapes the username, never HTML (NFR-7).
+            <span className={styles.username}>{check.me.username}</span>
+          ) : null}
+          <UtilityButton busy={loggingOut} onClick={handleLogOut}>
+            Logg ut
+          </UtilityButton>
+        </>
       }
     >
-      {/* Always rendered, so a log-out or check error is announced. */}
+      {/* Always rendered, so a log-out error is announced. */}
       <div role="alert" className={styles.alert}>
-        {logOutError ?? (check.kind === "failed" ? check.text : null)}
+        {logOutError}
       </div>
-      {check.kind === "ready" ? children(check.me) : null}
+      {check.kind === "ready"
+        ? typeof children === "function"
+          ? children(check.me)
+          : children
+        : null}
+      {check.kind === "failed" ? (
+        <MessageView message={check.message}>
+          <PrimaryButton onClick={retry}>Prøv igjen</PrimaryButton>
+          <UtilityLink href="/" fullLoad>
+            Til hjem
+          </UtilityLink>
+        </MessageView>
+      ) : null}
     </PageFrame>
   );
 }

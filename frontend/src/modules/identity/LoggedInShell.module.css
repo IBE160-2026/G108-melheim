@@ -6,3 +6,20 @@
   font-weight: 600;
   line-height: var(--type-body-sm-line);
 }
+
+/* The username sits in the desktop top bar only (UX-DR13, mockup 03 has
+   none on the phone). */
+.username {
+  display: none;
+  color: var(--color-muted);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) {
+  .username {
+    display: inline;
+  }
+}
