@@ -77,7 +77,7 @@ context:
 - **Implemented directly** in the build session instead of a fresh implementation subagent (delegated decision: the session already held the full context, and the review uses separate subagents).
 - **Fonts:** `npm pack @fontsource/rubik@5.3.1 @fontsource/source-serif-4@5.3.2`, latin `*-normal.woff2` for Rubik 500/600/700/800 and Source Serif 4 400 (about 19–20 KB each), OFL licences as `public/fonts/OFL-*.txt`. No `unicode-range`: the latin subset covers æ, ø, å, «» and –.
 - **Token names:** `--color-*`, `--type-<style>-size|weight|line`, `--space-*`, `--radius-*`, layout sizes by their DESIGN.md names. One extra token `--inner-content` (40rem = the 640 px inner-page column from DESIGN.md Layout, which has no frontmatter token).
-- **Shared UI:** `Logo.tsx` (mockup 01 mark) and `icons.tsx` (`CoinIcon`, `FlameIcon`, `FlagIcon`), all `aria-hidden`.
+- **Shared UI:** `Logo.tsx` (mockup 01 mark) and `Icons.tsx` (`CoinIcon`, `FlameIcon`, `FlagIcon`), all `aria-hidden`.
 - **E2E:** `compose.e2e.yml` + `e2e/` as decided. `shm_size: 1gb` for Chromium instead of `ipc: host`. The e2e image also runs `prettier --check` and `tsc --noEmit` on the e2e code before the browser tests. 200 % zoom is emulated as a 640 × 450 viewport at device scale 2 (the CSS layout a 1280 px window gets at 200 % zoom). A deliberately wrong title made the command exit 1 (checked, then reverted).
 - **Layout fix from the screenshots:** at 1280 px the pitch left «XP.» alone on the second line; fixed with `text-wrap: balance`.
 - **Docs:** README (e2e command, cleanup, screenshots, folder tree, status), spine AD-15 (e2e command), epic-1-context (conventions for later stories), manual test log (keyboard and 360 px rows for Steffen, pending).

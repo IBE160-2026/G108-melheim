@@ -120,10 +120,11 @@ accessibility checker (WCAG 2.1 A and AA rules) in the official Playwright image
 docker compose -f compose.e2e.yml up --build --exit-code-from e2e
 ```
 
-It exits with code 0 when every browser test passes and with the test runner's code otherwise.
-The first run downloads the Playwright image (about 1 GB). The tests save screenshots at
-phone width (360 px and 320 px) and desktop width (1280 px) in `.screenshots/`, a folder that
-git ignores. Clean up afterwards (this also deletes the e2e database):
+The e2e container first checks the formatting (Prettier) and types (`tsc`) of the e2e code, then
+runs the browser tests. The command exits with code 0 when all of this passes and non-zero when
+any part fails. The first run downloads the Playwright image (about 1 GB). The tests save
+screenshots of each screen at phone width (360 px, plus 320 px and 200 % zoom where tested)
+and desktop width (1280 px) in `.screenshots/`, a folder that git ignores. Clean up afterwards (this also deletes the e2e database):
 
 ```bash
 docker compose -f compose.e2e.yml down -v
