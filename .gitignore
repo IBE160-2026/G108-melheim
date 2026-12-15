@@ -59,3 +59,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Local screenshots from Playwright runs
+.screenshots/

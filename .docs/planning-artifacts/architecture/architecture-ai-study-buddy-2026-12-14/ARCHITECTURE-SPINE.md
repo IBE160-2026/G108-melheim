@@ -7,7 +7,7 @@ paradigm: 'modular monolith (vertical slices) with ports and adapters at the AI 
 scope: 'AI Study Buddy v1 (MVP): the whole website, all PRD FR-1 to FR-29 and NFR-1 to NFR-12, run locally'
 status: final
 created: '2026-12-14'
-updated: '2026-12-14'
+updated: '2026-12-15'
 binds: [FR-1..FR-29, NFR-1..NFR-12]
 sources:
   - ../../prds/prd-ai-study-buddy-2026-12-06/prd.md
@@ -239,10 +239,11 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 - **Binds:** FR-1, FR-9, NFR-7, NFR-9, NFR-11, NFR-12
 - **Prevents:** the same error shown with two texts; a missing text for a new code; stack traces reaching the user.
 - **Rule:**
-  - **Body.** Every 4xx or 5xx body is `{"error": {"code": ErrorCode, "field": str | null, "params": {str: number} | null}}`, set by one exception handler in `core`. `field` names the form field. `params` carries only numbers, such as limits and counts.
+  - **Body.** Every 4xx or 5xx body is `{"error": {"code": ErrorCode, "field": str | null, "params": {str: number} | null}}`, set in one place in `core` (`register_error_handlers` in `core/errors.py`). `field` names the form field. `params` carries only numbers, such as limits and counts.
   - **Codes.** `ErrorCode` is a `StrEnum` in `core/errors.py` and appears in the OpenAPI schema. The frontend's `src/lib/errors.ts` is a `Record<ErrorCode, string>` of EXPERIENCE.md texts, so the type check fails if a text is missing.
   - **Validation errors.** FastAPI validation errors map to `invalid_input` with `field` set.
   - **No prose.** The backend never returns user-facing prose, paths or traces.
+  - **Generic codes.** `not_authenticated` (401 without a valid session; text = the session-ended text «Du er logget ut. Logg inn for å fortsette.»), `server_error` (500, any unhandled exception, logged to stdout; text = the crash-page text), `not_found` (404, also 405) and `invalid_input` (validation errors). *Added 2026-12-15 in Story 1.1: readiness finding M4 left the 401 and 500 names open; the architecture review drafts' `internal` was renamed `server_error` to say what it is.*
 
 ### AD-15: Tests never touch the network or the real database
 
@@ -255,7 +256,9 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
   - **Clock.** Time comes only from `core/clock.py` (`now()`, `monotonic()`, `oslo_today()`), which a `fake_clock` fixture swaps.
   - **Portable models.** Models use only types that behave the same on Postgres and SQLite. A UTC-aware `DateTime` type is used, and there are no `JSONB`, `ARRAY`, `citext` or Postgres-only functions. A test checks that there is exactly one Alembic head.
   - **Second tier.** End-to-end and automated accessibility checks (Playwright + axe, NFR-9) run in the official Playwright image against a separate compose project with an empty key. They run for UI stories and before submission.
-  - **Traceability.** Every test names the FR or NFR it covers.
+  - **Traceability.** Every test names the FR, NFR or AD it covers. *Changed 2026-12-15 in the Story 1.1 code review: tests of core rules (error contract, clock, migrations) have no FR or NFR, so they name their AD; AD-14's "one exception handler" became "one place in `core`", because FastAPI needs one handler function per exception type.*
+  - **The one test command** is `docker compose -f compose.test.yml up --build --abort-on-container-failure`: its own Compose project with two services, `backend-test` and `frontend-test`, both with `network_mode: none`. It exits non-zero if either container fails. *Decided 2026-12-15 in Story 1.1.*
+  - **Linters and formatters** run inside the same command: ruff (lint and format check) for the backend, ESLint (`eslint-config-next`) and Prettier (`--check`) for the frontend, next to `tsc --noEmit`. *Decided 2026-12-15 in Story 1.1: readiness finding M2 said no linter or formatter was chosen.*
 
 ## Consistency Conventions
 
@@ -415,7 +418,6 @@ stateDiagram-v2
 | --- | --- |
 | Legal points (OQ-3) | They do not change the architecture. Only own or made-up notes are used until they are answered. |
 | 800-word threshold (OQ-5) and exact test-mode rules (addendum §1.3) | Rule values, fixed in the test-mode story and its golden files. |
-| Exact compose mechanism for the one test command | The setup story picks it, within AD-15's rule. |
 | Endpoint paths beyond those named | The code and its OpenAPI own them, within the shapes above. |
 | Polling interval and making-screen timing | UX detail for the making story, within AD-5. |
 | Public hosting, HTTPS, backups, CI | v1 is local only (PRD 6.2). The container test command (AD-15) is the gate before merge. |

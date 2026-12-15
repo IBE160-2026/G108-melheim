@@ -1,9 +1,174 @@
-# G108 — Menneskelig intelligens og KI
+# AI Study Buddy
 
-Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng).
+Group project G108 in **IBE160 Programmering med KI** at Høgskolen i Molde, autumn 2026.
+Member: Steffen Melheim.
 
-Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og kvalitetssikring med KI.
+AI Study Buddy is a website for students. You add your own lecture notes (a PDF or pasted
+text) and the site turns them into flashcards and a short quiz, each with a quote from your
+notes so you can check the answer. XP and a daily streak keep you coming back. The site works
+on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
+then made by simple rules instead of an AI model.
 
-## Medlemmer
+> Status: Story 1.1 is done. The site starts and shows a plain start page. Sign-up, notes,
+> flashcards and quizzes arrive in the next stories (see the [epics](.docs/planning-artifacts/epics.md)).
 
-- Steffen Melheim
+## Prerequisites
+
+| Tool | Version |
+| --- | --- |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | any current version with **Docker Compose v2.24 or newer** (check with `docker compose version`) |
+| [git](https://git-scm.com/) | any current version |
+
+Nothing else is needed on your machine. Python, uv, Node.js and PostgreSQL run only inside Docker,
+so you do not install them yourself. You do not need an AI key, a paid account or a cloud service.
+
+## Start the site
+
+```bash
+git clone https://github.com/IBE160-2026/G108-melheim.git
+cd G108-melheim
+docker compose up --build
+```
+
+The first build downloads images and packages and takes a few minutes. To check that the site is
+ready, run this in a second terminal in the same folder:
+
+```bash
+docker compose ps
+```
+
+When all three services (`db`, `backend`, `frontend`) show `(healthy)` in the STATUS column,
+open <http://localhost:3000>. You should see the start page «AI Study Buddy».
+
+**Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
+Stop the other program that uses port 3000 (often another dev server), then run
+`docker compose up --build` again. On macOS or Linux, `lsof -i :3000` shows which program it is;
+on Windows, use `netstat -ano | findstr :3000`.
+
+Three services start in this order, each waiting until the one before is healthy:
+
+1. `db`: PostgreSQL 18.7, data kept in the Docker volume `pgdata`
+2. `backend`: FastAPI on port 8000 (inside Docker only); it runs the database migrations first
+3. `frontend`: Next.js on port 3000, the only port opened on your machine. It forwards `/api/*`
+   to the backend.
+
+Useful commands (run them in the project folder):
+
+| What | Command |
+| --- | --- |
+| Start in the background | `docker compose up --build -d` |
+| Show the logs | `docker compose logs` (one service: `docker compose logs backend`, follow: add `-f`) |
+| Stop the site | `docker compose down` |
+| Stop and **delete all data** (fresh start) | `docker compose down -v` |
+| Check the backend through the site | open <http://localhost:3000/api/health> (shows `{"status":"ok"}`) |
+
+### Open the site on a phone
+
+The phone must be on the same Wi-Fi as the computer running Docker.
+
+1. Find the computer's LAN IP address:
+   - macOS: `ipconfig getifaddr en0`
+   - Windows: `ipconfig`, then look for "IPv4 Address" under your Wi-Fi adapter
+   - Linux: `hostname -I`
+2. On the phone, open `http://<that-ip>:3000`, for example `http://192.168.1.23:3000`.
+
+If it does not load, allow incoming connections for Docker in the computer's firewall.
+
+## Settings (optional)
+
+All settings have working defaults, so you can skip this. To change one, copy the example file
+and edit the copy:
+
+```bash
+cp .env.example .env
+```
+
+`.env.example` lists every setting with a comment. `OPENROUTER_API_KEY` is empty, which means
+test mode. AI mode is added in Epic 4; until then the site stays in test mode even with a key.
+`.env` is ignored by git, so a key you put there is never committed. Restart with
+`docker compose up --build -d` after a change.
+
+## Run the tests
+
+One command runs every automated check in containers, with no AI key and no network:
+
+```bash
+docker compose -f compose.test.yml up --build --abort-on-container-failure
+```
+
+It runs, for the backend, the linter and formatter check (ruff) and the tests (pytest on an
+in-memory SQLite database), and for the frontend, ESLint, Prettier, the TypeScript check
+(`tsc --noEmit`) and the tests (Vitest). It exits with code 0 when everything passes and
+non-zero when any check fails (see it with `echo $?`). Every test name contains the
+requirement ID it covers, for example `test_nfr1_health_returns_200_ok`.
+
+The test containers stay behind (stopped) after the run. Remove them with:
+
+```bash
+docker compose -f compose.test.yml down
+```
+
+Manual checks that the automated tests cannot do are recorded in the
+[manual test log](.docs/testing/manual-test-log.md).
+
+## Development mode (for the group)
+
+Dev mode mounts the source code, reloads the backend on change, runs `next dev` and opens the
+database on port 5432:
+
+```bash
+docker compose -f docker-compose.yml -f compose.dev.yml up --build
+```
+
+To use dev mode from a phone, start it with your LAN IP:
+`ALLOWED_DEV_ORIGINS=192.168.1.23 docker compose -f docker-compose.yml -f compose.dev.yml up --build`.
+
+When you change a backend route or schema, update the generated frontend types and commit both
+files (the tests fail if they are out of date):
+
+```bash
+docker compose -f compose.test.yml run --rm --build -v ./frontend/src/lib/api:/out \
+  backend-test python -m app.export_openapi /out/openapi.json
+docker compose -f compose.test.yml run --rm --build -v ./frontend/src/lib/api:/app/src/lib/api \
+  frontend-test npm run gen:api
+```
+
+The first command exports the backend's OpenAPI schema to `frontend/src/lib/api/openapi.json`
+without starting a server; the second turns it into `frontend/src/lib/api/schema.d.ts`.
+
+## Folder structure
+
+```text
+.
+├── docker-compose.yml     # the three services: db, backend, frontend
+├── compose.dev.yml        # dev mode override (mounts, reload, next dev)
+├── compose.test.yml       # the one test command
+├── .env.example           # every setting with a working default
+├── sample-notes/          # sample lecture notes (added in Epic 2), mounted into the backend
+├── backend/               # FastAPI, Python 3.13, uv
+│   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
+│   ├── app/seed.py        # idempotent seed data, run at every start
+│   ├── app/core/          # shared code: settings, db, errors, clock
+│   ├── app/modules/       # one folder per feature slice (added story by story)
+│   ├── migrations/        # Alembic database migrations
+│   └── tests/             # pytest
+├── frontend/              # Next.js 16 (App Router), TypeScript
+│   └── src/
+│       ├── app/           # pages (Norwegian routes)
+│       ├── components/ui/ # shared UI components
+│       ├── modules/       # one folder per feature slice
+│       └── lib/           # API client, generated API types, error texts
+├── .docs/                 # planning and process documents
+└── .logs/                 # AI session logs
+```
+
+## Planning and process documents
+
+- Product brief: [.docs/planning-artifacts/briefs/](.docs/planning-artifacts/briefs/)
+- PRD (requirements FR-1 to FR-29, NFR-1 to NFR-12): [.docs/planning-artifacts/prds/](.docs/planning-artifacts/prds/)
+- UX design: [.docs/planning-artifacts/ux-designs/](.docs/planning-artifacts/ux-designs/)
+- Architecture: [.docs/planning-artifacts/architecture/](.docs/planning-artifacts/architecture/)
+- Epics and stories: [.docs/planning-artifacts/epics.md](.docs/planning-artifacts/epics.md)
+- Sprint status and story specs: [.docs/implementation-artifacts/](.docs/implementation-artifacts/)
+- Manual test log: [.docs/testing/manual-test-log.md](.docs/testing/manual-test-log.md)
+- AI session logs (prompts, decisions, reviews): [.logs/](.logs/)

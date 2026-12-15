@@ -1,0 +1,38 @@
+[project]
+name = "ai-study-buddy-backend"
+version = "0.1.0"
+description = "FastAPI backend for AI Study Buddy"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn==0.57.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy==2.1.10",
+    "psycopg[binary]==3.3.10",
+    "alembic==1.20.1",
+    "tzdata==2026.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-socket==0.8.1",
+    "httpx==0.29.0",
+    "ruff==0.17.7",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--disable-socket --allow-unix-socket -q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]

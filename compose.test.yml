@@ -1,0 +1,25 @@
+# The one test command (AD-15), run as its own Compose project:
+#   docker compose -f compose.test.yml up --build --abort-on-container-failure
+# Both containers run without a network and with an empty key. The command
+# exits non-zero if any check fails.
+name: ai-study-buddy-test
+
+services:
+  backend-test:
+    build:
+      context: ./backend
+      target: test
+    network_mode: none
+    environment:
+      OPENROUTER_API_KEY: ""
+      REPO_ROOT: /repo
+    volumes:
+      # Files outside backend/ that the tests compare against (read-only).
+      - ./.env.example:/repo/.env.example:ro
+      - ./frontend/src/lib/api/openapi.json:/repo/frontend/src/lib/api/openapi.json:ro
+
+  frontend-test:
+    build:
+      context: ./frontend
+      target: test
+    network_mode: none

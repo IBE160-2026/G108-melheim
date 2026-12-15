@@ -1,0 +1,34 @@
+"""All backend settings, read once from environment variables (AD-13).
+
+Docker Compose passes the optional `.env` file to the backend container, so the
+values in `.env` arrive here as environment variables. Every setting has a
+working local default, and `.env.example` lists them all.
+"""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    # env_ignore_empty: `DATABASE_URL=` in .env keeps the default instead of breaking.
+    model_config = SettingsConfigDict(case_sensitive=False, extra="ignore", env_ignore_empty=True)
+
+    # Postgres in the `db` service. The password is a local default, not a secret.
+    database_url: str = "postgresql+psycopg://studybuddy:studybuddy@db:5432/studybuddy"
+
+    # Empty or missing key means test mode (NFR-2). Only the OpenRouter adapter
+    # (Story 4.1) may use it; it is never logged or returned.
+    # SecretStr keeps it out of repr() and logs; read with .get_secret_value().
+    openrouter_api_key: SecretStr = SecretStr("")
+
+    # Python logging level for the backend, logged to stdout.
+    log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return the settings, created once per process. Tests clear the cache."""
+    return Settings()
