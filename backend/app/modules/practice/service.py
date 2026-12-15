@@ -43,10 +43,19 @@ def _result(db: Session, completion: Completion) -> Result:
     )
 
 
-def _stored(db: Session, owner_id: uuid.UUID, attempt_id: uuid.UUID) -> Completion | None:
+def _stored(
+    db: Session, owner_id: uuid.UUID, set_id: uuid.UUID, attempt_id: uuid.UUID
+) -> Completion | None:
+    """The student's own stored completion for this attempt, or None.
+
+    Another student's row, or one stored for a different set, reads as not found (the id is
+    never revealed). A row whose set was deleted (`set_id` NULL) still counts as a repeat, so
+    a retry after the delete returns the stored result.
+    """
     found = repo.get_by_attempt(db, attempt_id)
-    if found is not None and found.owner_id != owner_id:
-        # Never reveals that another student used this id.
+    if found is None:
+        return None
+    if found.owner_id != owner_id or (found.set_id is not None and found.set_id != set_id):
         raise AppError(ErrorCode.NOT_FOUND, 404)
     return found
 
@@ -55,15 +64,16 @@ def complete(
     db: Session, owner_id: uuid.UUID, set_id: uuid.UUID, attempt_id: uuid.UUID, kind: str
 ) -> Result:
     """Store one completion and return its result; a repeat returns the stored result."""
-    # Owner-scoped: someone else's or an unknown set is 404, a set in `making` is 409.
-    view = study_sets.get_set(db, owner_id, set_id)
     if kind != "round":
         # Quiz handling arrives in Stories 3.2 and 3.3.
         raise AppError(ErrorCode.INVALID_INPUT, 422, field="kind")
-    existing = _stored(db, owner_id, attempt_id)
+    # A repeat is answered from the stored row before the set is looked at, so a retry still
+    # works after the set was deleted.
+    existing = _stored(db, owner_id, set_id, attempt_id)
     if existing is not None:
         return _result(db, existing)
-    now = clock.now()
+    # Owner-scoped: someone else's or an unknown set is 404, a set in `making` is 409.
+    view = study_sets.get_set(db, owner_id, set_id)
     completion = Completion(
         attempt_id=attempt_id,
         owner_id=owner_id,
@@ -72,17 +82,18 @@ def complete(
         correct=0,
         total=len(view.items),
         xp=0,
-        completed_at=now,
+        completed_at=clock.now(),
         oslo_day=clock.oslo_today(),
     )
     try:
         repo.add_completion(db, completion)
         db.commit()
     except IntegrityError:
-        # A second request with the same attempt id won the race: return its row.
+        # Either a second request with the same attempt id won the race (return its row), or
+        # the set was deleted in between and the foreign key failed (not found).
         db.rollback()
-        existing = _stored(db, owner_id, attempt_id)
+        existing = _stored(db, owner_id, set_id, attempt_id)
         if existing is None:
-            raise
+            raise AppError(ErrorCode.NOT_FOUND, 404) from None
         return _result(db, existing)
     return _result(db, completion)

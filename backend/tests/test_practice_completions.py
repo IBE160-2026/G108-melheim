@@ -2,9 +2,12 @@
 
 import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
-from sqlalchemy import Engine, func, select, text
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import Engine, create_engine, event, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
 
@@ -255,3 +258,111 @@ def test_fr12_the_database_refuses_a_duplicate_attempt_id_and_a_bad_kind(
             db.add(bad)
             with pytest.raises(IntegrityError):
                 db.commit()
+
+
+def test_fr26_a_retry_after_the_set_was_deleted_returns_the_stored_result(
+    two_students: TwoStudents, engine: Engine
+) -> None:
+    client = two_students.a.client
+    set_id = make(client, "Biologi")
+    payload = body()
+    first = client.post(url(set_id), json=payload)
+    assert client.delete(f"/api/study-sets/{set_id}").status_code == 204
+    again = client.post(url(set_id), json=payload)
+    assert again.status_code == 200
+    assert again.json() == first.json()
+    assert len(completions(engine)) == 1
+    # A new attempt for the deleted set is still not found.
+    assert client.post(url(set_id), json=body()).status_code == 404
+
+
+def test_fr4_an_attempt_stored_for_another_set_is_not_found(
+    two_students: TwoStudents, engine: Engine
+) -> None:
+    client = two_students.a.client
+    one = make(client, "En")
+    two = make(client, "To")
+    payload = body()
+    assert client.post(url(one), json=payload).status_code == 200
+    response = client.post(url(two), json=payload)
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "not_found"
+    assert len(completions(engine)) == 1
+
+
+def test_nfr11_a_set_deleted_during_the_insert_gives_404_not_500(
+    two_students: TwoStudents, engine: Engine, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client = two_students.a.client
+    set_id = make(client, "Biologi")
+    real_add = practice_repo.add_completion
+
+    def add_after_delete(db, completion):
+        # The set goes away between the status check and the insert: the foreign key fails.
+        with engine.begin() as conn:
+            conn.execute(text("DELETE FROM study_sets"))
+        real_add(db, completion)
+
+    monkeypatch.setattr(practice_repo, "add_completion", add_after_delete)
+    response = client.post(url(set_id), json=body())
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "not_found"
+    assert completions(engine) == []
+
+
+def test_fr29_migrated_schema_keeps_the_completion_with_set_id_null_after_a_delete(
+    tmp_path: Path,
+) -> None:
+    config = Config(str(Path(__file__).resolve().parent.parent / "alembic.ini"))
+    url_ = f"sqlite:///{tmp_path / 'parity.db'}"
+    config.set_main_option("sqlalchemy.url", url_)
+    command.upgrade(config, "head")
+    engine = create_engine(url_)
+
+    @event.listens_for(engine, "connect")
+    def _fk_on(dbapi_connection, _record) -> None:
+        dbapi_connection.execute("PRAGMA foreign_keys=ON")
+
+    user, study_set, attempt = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    day = datetime(2026, 12, 15, tzinfo=UTC)
+    with engine.begin() as conn:
+        assert conn.execute(text("PRAGMA foreign_keys")).scalar() == 1
+        # Insert through the ORM models so every NOT NULL column of the migrated tables is met.
+        from app.modules.identity.models import User
+        from app.modules.study_sets.models import StudySet
+
+        session = sessionmaker(bind=conn)()
+        session.add(
+            User(id=user, username="p", username_key="p", password_hash="x", created_at=day)
+        )
+        session.flush()
+        session.add(
+            StudySet(
+                id=study_set,
+                owner_id=user,
+                name="S",
+                lang="nb",
+                cause="no_key",
+                status="ready",
+                seed="s",
+                created_at=day,
+            )
+        )
+        session.flush()
+        session.add(
+            Completion(
+                attempt_id=attempt,
+                owner_id=user,
+                set_id=study_set,
+                kind="round",
+                correct=0,
+                total=1,
+                xp=0,
+                completed_at=day,
+                oslo_day=day.date(),
+            )
+        )
+        session.flush()
+        conn.execute(text("DELETE FROM study_sets"))
+        rows = conn.execute(text("SELECT set_id FROM completions")).all()
+    assert [r[0] for r in rows] == [None]
