@@ -118,5 +118,7 @@ Steffens prompt, ordrett:
 
 - **«Real effort» → tall** (prompt: «LEgg også inn dette [Image #2]», skjermbildet sier: «Hvis du legger til «merget til main og testene grønne på main» som et eget krav, og bytter ut «real effort» med et tall, har du det samme målet som sensor»): kravet om merget og grønn main var allerede lagt inn (`ee8b60a`). Claude byttet «after a real effort» med «still red after five attempts to fix it». Tallet fem er valgt for å matche regelen for main.
 
+- **Push** (prompt: «ja, push til main»): `ee8b60a`, `b9a46a6` og loggene ble pushet til main (`d04cdf5..d52dc97`).
+
 ### Åpne punkter
 - Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
