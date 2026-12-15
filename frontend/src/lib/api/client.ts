@@ -41,7 +41,8 @@ export function parseErrorBody(status: number, body: unknown): ApiError {
 
 /**
  * Call the backend through the same origin (`/api/...`). Returns the parsed
- * JSON body, or throws ApiError for any 4xx/5xx answer or a network failure.
+ * JSON body, or throws ApiError for any 4xx/5xx answer. A network failure
+ * throws ApiError with status 0, so a page can show the lost-connection text.
  */
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response;
