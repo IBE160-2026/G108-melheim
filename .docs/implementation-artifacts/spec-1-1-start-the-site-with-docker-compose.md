@@ -2,7 +2,7 @@
 title: 'Story 1.1: Start the site with Docker Compose'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '4dbe45dceafdb73f3d1b9795d1230929a19cd9f0'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -84,6 +84,48 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review pass 1 (bmad-code-review, 2026-12-15; layers: blind-hunter BH, edge-case-hunter EC, verification-gap VG, acceptance-auditor AA). All four layers reported after a rate-limit pause.
+
+| # | Source | Finding | Verdict | Evidence / route |
+|---|---|---|---|---|
+| 1 | EC | db healthcheck `pg_isready` without `-h` passes during the init temp server (unix socket only) | medium | Postgres entrypoint starts a socket-only server during init; patch `-h 127.0.0.1` |
+| 2 | VG | `/api/*` rewrite only verified by hand | medium | frontend healthcheck hit `/`; patch: healthcheck on `/api/health` |
+| 3 | BH | dev db port published on all interfaces | medium | `compose.dev.yml` `"5432:5432"`; patch `127.0.0.1:` |
+| 4 | BH | API key is a plain `str` in settings | medium | repr of settings would show it; patch `SecretStr` |
+| 5 | BH+EC | invalid `LOG_LEVEL` crashes with obscure error | low | `basicConfig` ValueError at import; patch `Literal` type |
+| 6 | EC | empty `DATABASE_URL=` in `.env` breaks start | low | pydantic takes empty string; patch `env_ignore_empty` |
+| 7 | BH+EC | seed logging ignores `LOG_LEVEL`, writes stderr | low | `basicConfig(level=INFO)`; patch reuse main logging |
+| 8 | BH+EC | HTTPException headers dropped (405 `Allow`) | low | handler builds new response; patch copy headers |
+| 9 | VG | 401/5xx HTTPException mapping untested | medium | only AppError path tested; patch tests |
+| 10 | AA | `/docs`, `/redoc`, `/openapi.json` outside `/api` | low | FastAPI defaults; patch move under `/api` |
+| 11 | BH | `get_db` makes a sessionmaker per request | low | direct fix; patch cache |
+| 12 | BH | migrations lack `render_as_batch` on SQLite | medium | later ALTER migrations would fail in tests; patch |
+| 13 | BH+EC | unknown error code passes `isErrorDetail` → blank text | medium | only `typeof string` checked; patch check keys of `errorTexts` |
+| 14 | BH+EC | `apiFetch` drops headers given as `Headers`/tuples | low | object spread of Headers is empty; patch `new Headers` |
+| 15 | BH+EC+VG | 2xx non-JSON → raw SyntaxError; non-JSON 5xx path untested | low | `response.json()` unguarded; patch + test |
+| 16 | EC | abort via `signal` turned into ApiError | low | catch-all; patch rethrow AbortError |
+| 17 | BH+VG | network failure uses crash text; status 0 not asserted | medium | EXPERIENCE.md has a lost-connection text; patch `isNetworkError` + test |
+| 18 | BH | `frontend/.dockerignore` lacks `.env*` | low | direct fix; patch |
+| 19 | AA | AD-15 says "FR or NFR" while tests use AD ids | low | doc mismatch; patch spine wording |
+| 20 | AA | AD-14 "one exception handler" vs four registered handlers | low | one function, one shape; patch spine wording |
+| 21 | BH | README lacks `docker compose ps`, port-in-use, test cleanup, "tools only in Docker" | low | criterion 6; patch README |
+| 22 | BH | manual tests have no home (`manual-test-log.md` missing) | medium | conventions require it; patch create log |
+| 23 | BH+EC | spec `in-review` vs sprint-status `in-progress` | low | patch: sprint-status moved to `review` |
+| 24 | BH | README says story done before merge | false | true at merge; reject |
+| 25 | BH+EC | each crash trace logged twice (uvicorn re-raise) | low | log noise only, fix adds middleware; reject |
+| 26 | BH | images run as root, runtime ships dev deps | low | local-only stack; defer |
+| 27 | BH | no README screenshot | low | start page unstyled until 1.2; defer to 1.2 |
+| 28 | BH | NFR-12 regex test weak | low | texts are fixed copy; reject |
+| 29 | BH | backend URL hard-coded in `next.config.ts` | false | single-origin Compose design (AD-1); reject |
+| 30 | EC | field named `body`/numeric dict key → wrong `field` | low | no such field exists; reject |
+| 31 | EC | `AppError` with status < 400 | low | developer misuse only; reject |
+| 32 | EC | `.env.example` test parser vs Compose quoting | low | file has no quotes/inline comments; reject |
+| 33 | AA | `allowedDevOrigins` read in default config | low | no-op unless `compose.dev.yml` sets it; reject |
+| 34 | AA | `.env.example` test does not start the app | low | manual check covers it; reject |
+| 35 | AA | schema check split in two tests | false | together they meet the AC; reject |
+| 36 | VG | 403/413/429 map to `invalid_input` | medium | no source yet; defer to 1.3 (auth) |
+| 37 | VG | Postgres runtime path only verified manually | low | defer until feature tables |
 
 ## Verification
 
