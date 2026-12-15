@@ -57,17 +57,31 @@ def normalise(text: str) -> tuple[str, list[int], list[int]]:
     return "".join(out), origin, last
 
 
-def find_quote(quote: str, page_text: str) -> str | None:
+def find_quote(quote: str, page_text: str, ignore_spaces: bool = False) -> str | None:
     """The original span of `page_text` that matches `quote`, or None when it is not there.
 
-    A quote that occurs several times gives its first occurrence.
+    A quote that occurs several times gives its first occurrence. With `ignore_spaces`
+    (used for PDF pages only) a second try compares both texts with every space removed,
+    because PDF extraction often adds or drops spaces inside a line. The match is still
+    exact otherwise, and is mapped back to the original characters.
     """
     wanted = normalise(quote)[0].strip().rstrip("-").rstrip()
     if not wanted:
         return None
     haystack, origin, last = normalise(page_text)
     start = haystack.find(wanted)
+    if start >= 0:
+        end = start + len(wanted) - 1
+        return page_text[origin[start] : last[end] + 1]
+    if not ignore_spaces:
+        return None
+    wanted = wanted.replace(" ", "")
+    if not wanted:
+        return None
+    kept = [i for i, char in enumerate(haystack) if char != " "]
+    packed = "".join(haystack[i] for i in kept)
+    start = packed.find(wanted)
     if start < 0:
         return None
-    end = start + len(wanted) - 1
-    return page_text[origin[start] : last[end] + 1]
+    first, final = kept[start], kept[start + len(wanted) - 1]
+    return page_text[origin[first] : last[final] + 1]

@@ -1,0 +1,153 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /XObject /Subtype /Image /Width 8 /Height 8 /ColorSpace /DeviceGray /BitsPerComponent 8 /Length 64 >>
+stream
+<CJQX_fmIPW^elszV]dkry€‡cjqx†”pw~…Œ“š¡}„‹’™ §®Š‘˜Ÿ¦­<C—ž¥¬³BIP
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4405 >>
+stream
+BT /F1 9 Tf 1 0 0 1 56 802 Tm (A Short History of the Internet) Tj ET
+BT /F1 9 Tf 1 0 0 1 56 36 Tm (Side 1 av 3) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 752 Tm (The internet is so familiar today that many people forget how recent it is. Only a) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 737 Tm (few decades ago, computers were large machines that sat in separate rooms and could) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 722 Tm (not share information with each other. The story of how they were connected involves) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 707 Tm (universities, governments, small research teams and a series of technical ideas that) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 692 Tm (turned out to be surprisingly durable.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 662 Tm (The first important project was ARPANET, which was funded by the United States Depa-) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 647 Tm (rtment of Defense in the late 1960s. Its goal was to let researchers at different) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 632 Tm (universities share expensive computers. On 29 October 1969, the first message was) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 617 Tm (sent between a machine at UCLA and one at the Stanford Research Institute. The) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 602 Tm (system crashed after the first two letters of the word "login", but the connection) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 587 Tm (worked a little later the same evening.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 557 Tm (A key idea behind ARPANET was packet switching. Instead of reserving a whole) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 542 Tm (telephone line for each conversation, the network cut data into small packets and) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 527 Tm (sent them separately. Each packet could take a different route and was put back) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 512 Tm (together at the destination. Paul Baran and Donald Davies developed the concept) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 497 Tm (independently, and it made the network more robust because traffic could go around) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 482 Tm (broken links.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 452 Tm (By the early 1970s, several separate networks existed, and they used different) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 437 Tm (rules. Vint Cerf and Robert Kahn designed a common set of rules called the Transmis-) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 422 Tm (sion Control Protocol and the Internet Protocol, usually shortened to TCP/IP. The) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 407 Tm (protocols were adopted by ARPANET on 1 January 1983, and this date is often) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 392 Tm (described as the birthday of the internet. A network of networks needs shared rules,) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 377 Tm (and TCP/IP provided them.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 347 Tm (Email appeared in 1971, when Ray Tomlinson sent a message between two computers and) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 332 Tm (chose the @ symbol to separate the user name from the machine name. Email quickly) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 317 Tm (became the most popular use of the network. Researchers wrote to each other every) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 302 Tm (day, and mailing lists made it possible to discuss technical questions with hundreds) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 287 Tm (of people at once.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 257 Tm (The Domain Name System was introduced in 1983 to make addresses easier to remember.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 242 Tm (Computers find each other with numbers, for example 192.0.2.1, but people prefer) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 227 Tm (names such as example.org. The system works like a distributed phone book, and many) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 212 Tm (servers around the world answer questions about names. Without it, every user would) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 197 Tm (need to remember long strings of digits.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 167 Tm (The World Wide Web is not the same thing as the internet, although the two words are) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 152 Tm (often mixed up. The web is a service that runs on top of the internet, and it was) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 137 Tm (invented by Tim Berners-Lee at CERN in 1989. He proposed a system of linked) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 122 Tm (documents, and by 1991 the first website was online. The web uses three main) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 107 Tm (standards: HTML for documents, URLs for addresses and HTTP for transferring pages.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4358 >>
+stream
+BT /F1 9 Tf 1 0 0 1 56 802 Tm (A Short History of the Internet) Tj ET
+BT /F1 9 Tf 1 0 0 1 56 36 Tm (Side 2 av 3) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 737 Tm (The first popular web browser, Mosaic, was released in 1993 and could show images) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 722 Tm (together with text. It made the web attractive to ordinary users, and traffic grew) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 707 Tm (very fast. Netscape Navigator followed in 1994, and Microsoft released Internet) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 692 Tm (Explorer a year later. The competition between the companies became known as the) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 677 Tm (browser wars, and it pushed the technology forward at high speed.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 647 Tm (During the late 1990s, investors believed that every company with a website would) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 632 Tm (become rich. Shares in internet companies rose sharply, and many startups received) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 617 Tm (money without a clear plan to earn profits. The bubble burst in 2000, and many firms) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 602 Tm (disappeared. Still, a few survivors, such as Amazon and eBay, grew into giants) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 587 Tm (because their services solved real problems for customers.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 557 Tm (Search engines became essential as the number of pages exploded. Google was founded) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 542 Tm (in 1998 by Larry Page and Sergey Brin, who were students at Stanford University.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 527 Tm (Their PageRank algorithm ranked pages by counting how many other pages linked to) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 512 Tm (them, and this gave better results than earlier methods. Today, search engines index) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 497 Tm (hundreds of billions of pages and answer billions of questions every day.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 467 Tm (Broadband changed how people used the network. Dial-up modems transferred about 56) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 452 Tm (kilobits per second, which made it slow to load even a simple picture. Cable and DSL) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 437 Tm (connections raised the speed to several megabits, and fibre now offers one gigabit) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 422 Tm (or more in many homes. Faster connections made video streaming, online games and) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 407 Tm (video calls practical, and they changed the way families and companies communicate.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 377 Tm (Social media arrived in the early 2000s. Facebook started in 2004, YouTube in 2005) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 362 Tm (and Twitter in 2006. These services let users publish their own content instead of) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 347 Tm (only reading pages made by others. Supporters say that this gave everyone a voice,) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 332 Tm (while critics argue that it spread misinformation and harmed privacy. The debate) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 317 Tm (about regulation is still going on in many countries.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 287 Tm (The smartphone put the internet in every pocket. Apple introduced the iPhone in) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 272 Tm (2007, and Android phones followed a year later. Mobile apps replaced many websites,) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 257 Tm (and location services opened new business models, e.g. ride sharing and food) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 242 Tm (delivery. In 2023, more than half of all web traffic came from mobile devices, and) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 227 Tm (several countries have more mobile subscriptions than inhabitants.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 197 Tm (Cloud computing moved storage and processing from local machines to large data) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 182 Tm (centres. A company can now rent servers by the hour instead of buying hardware, and) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 167 Tm (this lowers the cost of starting a new service. Amazon Web Services launched in) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 152 Tm (2006, and Microsoft and Google built similar platforms. The cloud also raised new) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 137 Tm (questions about who controls data and where it is stored.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 107 Tm (Security has been a problem from the start, because the early protocols were) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1813 >>
+stream
+BT /F1 9 Tf 1 0 0 1 56 802 Tm (A Short History of the Internet) Tj ET
+BT /F1 9 Tf 1 0 0 1 56 36 Tm (Side 3 av 3) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 752 Tm (designed for trusted researchers. Today, attackers steal passwords, spread malware) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 737 Tm (and demand ransom from hospitals and companies. Encryption protects traffic between) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 722 Tm (browsers and servers, and the padlock symbol shows that a connection uses HTTPS.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 707 Tm (Users should choose long, unique passwords and enable two-factor authentication) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 692 Tm (where possible.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 662 Tm (The internet is still changing. Many devices, from thermostats to cars, now connect) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 647 Tm (to the network, and this idea is called the Internet of Things. New protocols such) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 632 Tm (as IPv6 provide a vastly larger address space, because the old IPv4 system had only) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 617 Tm (about 4.3 billion addresses. Governments, companies and engineers keep negotiating) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 602 Tm (how the network should be governed, and who should pay for its growth.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 572 Tm (For a student, the main lesson is that the network grew through open standards and) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 557 Tm (cooperation. No single company or country designed all of it. The engineers who) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 542 Tm (wrote the early specifications published them openly, and others improved them step) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 527 Tm (by step. This habit of openness helps explain why the internet has been able to) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 512 Tm (adapt to so many unexpected uses.) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000432 00000 n 
+0000000558 00000 n 
+0000005015 00000 n 
+0000005141 00000 n 
+0000009551 00000 n 
+0000009678 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+11544
+%%EOF

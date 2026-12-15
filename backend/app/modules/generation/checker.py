@@ -46,6 +46,19 @@ def check(candidates: list[CandidateItem], pages: list[PageText], seed: str) -> 
     return kept
 
 
+def _locate(quote: str, pages: list[PageText]) -> tuple[str, PageText] | None:
+    """The original quote text and its page: an exact match on any page first, then, on
+    PDF pages only, a match that ignores spaces (extraction adds and drops them)."""
+    for ignore_spaces in (False, True):
+        for page in pages:
+            if ignore_spaces and page.page_no is None:
+                continue
+            original = find_quote(quote, page.text, ignore_spaces)
+            if original is not None:
+                return original, page
+    return None
+
+
 def _check_one(
     candidate: CandidateItem, pages: list[PageText], seed: str, position: int
 ) -> CandidateItem | None:
@@ -56,12 +69,10 @@ def _check_one(
         return None
     if candidate.correct_index not in (0, 1, 2):
         return None
-    for page in pages:
-        original = find_quote(candidate.quote, page.text)
-        if original is not None:
-            break
-    else:
+    found = _locate(candidate.quote, pages)
+    if found is None:
         return None
+    original, page = found
     if len(original.split()) > MAX_QUOTE_WORDS:
         return None
     correct = options[candidate.correct_index]
