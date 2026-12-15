@@ -6,11 +6,13 @@ Practice calls study_sets and identity, never progress.
 import uuid
 from dataclasses import dataclass
 
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core import clock
 from app.core.errors import AppError, ErrorCode
+from app.modules.identity.models import User
 from app.modules.practice import repo
 from app.modules.practice.models import Completion
 from app.modules.study_sets import service as study_sets
@@ -100,9 +102,13 @@ def complete(
     """
     existing = _stored(db, owner_id, set_id, attempt_id)
     if existing is not None:
+        if existing.kind != kind:
+            # The same attempt id cannot be reused for the other kind.
+            raise AppError(ErrorCode.INVALID_INPUT, 422, field="kind")
         return _result(db, existing)
     view = study_sets.get_set(db, owner_id, set_id)
     correct = _score(view.items, answers) if kind == "quiz" else 0
+    now = clock.now()  # one read, so completed_at and oslo_day never straddle midnight
     completion = Completion(
         attempt_id=attempt_id,
         owner_id=owner_id,
@@ -111,10 +117,13 @@ def complete(
         correct=correct,
         total=len(view.items),
         xp=0,
-        completed_at=clock.now(),
-        oslo_day=clock.oslo_today(),
+        completed_at=now,
+        oslo_day=now.astimezone(clock.OSLO).date(),
     )
     if kind == "quiz":
+        # Serialise this student's quiz completions, so two parallel requests cannot both
+        # slip under the cap. The lock is released by the commit below.
+        db.execute(select(User.id).where(User.id == owner_id).with_for_update())
         earlier = repo.count_earlier_quiz_completions(
             db, owner_id, set_id, completion.oslo_day, completion.completed_at, attempt_id
         )

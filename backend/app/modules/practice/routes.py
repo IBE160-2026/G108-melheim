@@ -4,7 +4,7 @@ import uuid
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
@@ -18,7 +18,7 @@ router = APIRouter(prefix="/api/study-sets", tags=["practice"])
 
 class AnswerIn(BaseModel):
     # Plain str and int: a wrong id or index is `answers_mismatch` from the service, not a 422.
-    item_id: str
+    item_id: str = Field(max_length=64)
     picked_index: int
 
 
@@ -27,7 +27,7 @@ class CompletionRequest(BaseModel):
     attempt_id: uuid.UUID
     kind: Literal["quiz", "round"]
     # A quiz sends one answer per item; a round ignores it. Never a score or XP (NFR-7).
-    answers: list[AnswerIn] | None = None
+    answers: list[AnswerIn] | None = Field(default=None, max_length=100)
 
 
 class CompletionResult(BaseModel):

@@ -632,6 +632,7 @@
         "properties": {
           "item_id": {
             "type": "string",
+            "maxLength": 64,
             "title": "Item Id"
           },
           "picked_index": {
@@ -721,7 +722,8 @@
                 "items": {
                   "$ref": "#/components/schemas/AnswerIn"
                 },
-                "type": "array"
+                "type": "array",
+                "maxItems": 100
               },
               {
                 "type": "null"

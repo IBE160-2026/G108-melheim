@@ -167,7 +167,6 @@ def test_fr29_a_deleted_set_does_not_count_as_the_same_set_for_the_cap(
     for _ in range(3):
         fake_clock.advance(60)
         client.post(url(set_id), json=quiz(given=answers(engine, set_id, 1)))
-    given = answers(engine, set_id, 1)
     assert client.delete(f"/api/study-sets/{set_id}").status_code == 204
     assert all(r.set_id is None for r in completions(engine))
     # The same text again is a new set, with its own count.
@@ -177,7 +176,6 @@ def test_fr29_a_deleted_set_does_not_count_as_the_same_set_for_the_cap(
         client.post(url(again), json=quiz(given=answers(engine, again, 1))).json()["xp_earned"]
         == 10
     )
-    assert given  # the deleted set's answers are no longer usable
     assert client.get("/api/progress").json() == {"total_xp": 40}
 
 
@@ -274,3 +272,17 @@ def test_fr24_a_malformed_answers_body_is_422(two_students: TwoStudents, payload
     set_id = make(client, "Biologi")
     body = {"attempt_id": str(uuid.uuid4()), "kind": "quiz", **payload}
     assert client.post(url(set_id), json=body).status_code == 422
+
+
+def test_fr24_an_attempt_id_cannot_switch_kind(
+    two_students: TwoStudents, engine: Engine, fake_clock: FakeClock
+) -> None:
+    client = two_students.a.client
+    set_id = make(client, "Biologi")
+    attempt = str(uuid.uuid4())
+    first = client.post(url(set_id), json={"attempt_id": attempt, "kind": "round"})
+    assert first.status_code == 200
+    again = client.post(
+        url(set_id), json=quiz(given=answers(engine, set_id, 1)) | {"attempt_id": attempt}
+    )
+    assert again.status_code == 422

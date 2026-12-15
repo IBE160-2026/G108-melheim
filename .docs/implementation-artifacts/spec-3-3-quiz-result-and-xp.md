@@ -2,7 +2,7 @@
 title: 'Story 3.3: Quiz result and XP'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 baseline_commit: '7d286796fc56b7cee939ca38d531d07b3823fb04'
 review_loop_iteration: 0
@@ -50,6 +50,25 @@ context:
 - [ ] Docs: PRD/architecture cap rule, README if needed, manual-test rows, deferred-work
 
 **Acceptance Criteria:** the epic's Story 3.3 criteria plus the cap rule above.
+
+## Review Triage Log
+
+Four parallel reviewers (Blind Hunter, Edge Case Hunter, Verification Gap, Acceptance Auditor); no AC violation.
+
+| Finding | Verdict | Handling |
+|---|---|---|
+| XP cap race: two parallel quiz POSTs both pass the count | medium | Fixed: the student's user row is locked (`FOR UPDATE`) before the count, released by the commit |
+| Same `attempt_id` reused with another kind returned the stored result of the other kind | medium | Fixed: 422 `invalid_input` on `kind`; test added |
+| `completed_at` and `oslo_day` from two clock reads could straddle midnight | low | Fixed: one `clock.now()` read |
+| No tests for `not_found` / `set_not_ready` on the quiz result POST | medium | Fixed: two `QuizRound` dom tests |
+| `answers` and `item_id` unbounded | low | Fixed: `max_length` 100 / 64 (openapi and schema regenerated) |
+| `assert given` placeholder in the deleted-set cap test | low | Fixed: removed |
+| Deleting a set and remaking it resets the cap | low | Kept on purpose: the cap counts per `set_id`; recorded in `deferred-work.md` |
+| Malformed answer entries (missing field, non-int) give 422, not `answers_mismatch` | low | Kept: the browser never sends them; 422 is the generic contract |
+| Checkpoint text mentions the streak before 3.4 | low | Kept: same text as the round end; 3.4 reworks both |
+| `window.history.replaceState` in the end screen, silent `logged_out`, no retry for a failed progress call | low | Not fixed: same pattern as the merged round page; noted |
+| Cap note inferred from `xp_earned == 0 && correct > 0`, client hard-codes 10 and 3 | low | Not fixed: texts in the AC; noted |
+| Scoring does not stop a cheater (set payload has `correct_index`) | false | By design (FR-4, instant feedback); NFR-7 only forbids trusting a sent score |
 
 ## Verification
 

@@ -267,6 +267,21 @@ describe("the last question and leaving", () => {
     expect(onRetake).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    [404, "not_found", "not_found"],
+    [409, "set_not_ready", "not_ready"],
+  ] as const)("a %i on the result hands over to onGone(%s)", async (status, code, reason) => {
+    vi.mocked(completeQuiz).mockRejectedValueOnce(
+      new ApiError(status, { code, field: null, params: null }),
+    );
+    const { onDone, onGone } = quiz(vi.fn(), vi.fn(), detail(1));
+    click(options()[0]);
+    click(button("Se resultatet")!);
+    await flush();
+    expect(onGone).toHaveBeenCalledWith(reason);
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
   it("the close button does nothing while the result is on its way", async () => {
     let release: (value: typeof RESULT) => void = () => {};
     vi.mocked(completeQuiz).mockReturnValueOnce(new Promise((resolve) => (release = resolve)));
