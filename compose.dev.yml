@@ -1,0 +1,29 @@
+# Dev mode only (AD-1): source mounts, reload, `next dev` and a published db port.
+#   docker compose -f docker-compose.yml -f compose.dev.yml up --build
+# To open the dev site on a phone, set ALLOWED_DEV_ORIGINS to your LAN IP first,
+# for example `ALLOWED_DEV_ORIGINS=192.168.1.23 docker compose ... up`.
+services:
+  db:
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      target: test # includes the dev tools (pytest, ruff)
+    command: >
+      sh -c "alembic upgrade head && python -m app.seed &&
+      exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    volumes:
+      - ./backend:/app
+
+  frontend:
+    build:
+      target: base # dependencies only, no production build
+    command: ["npm", "run", "dev"]
+    environment:
+      ALLOWED_DEV_ORIGINS: ${ALLOWED_DEV_ORIGINS:-}
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
