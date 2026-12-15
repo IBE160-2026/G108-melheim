@@ -2,61 +2,35 @@
 # Compose project with an empty key and no .env:
 #   docker compose -f compose.e2e.yml up --build --exit-code-from e2e
 #   docker compose -f compose.e2e.yml down -v
-# All containers share one internal network with no route to the internet,
-# and no port is published. Screenshots are written to .screenshots/.
+# db, backend and frontend extend docker-compose.yml, so the e2e site is the
+# site the examiner runs. Only these differences are added here: one internal
+# network with no route to the internet, no published port, no .env, an
+# empty key and a throwaway database. Screenshots are written to .screenshots/.
 name: ai-study-buddy-e2e
 
 services:
   db:
-    image: postgres:18.7
-    environment:
-      POSTGRES_USER: studybuddy
-      POSTGRES_PASSWORD: studybuddy
-      POSTGRES_DB: studybuddy
+    extends:
+      file: docker-compose.yml
+      service: db
+    volumes: !reset []
     networks: [e2e]
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U studybuddy -d studybuddy"]
-      interval: 2s
-      timeout: 5s
-      retries: 30
 
   backend:
-    build:
-      context: ./backend
-      target: runtime
+    extends:
+      file: docker-compose.yml
+      service: backend
+    env_file: !reset []
     environment:
       OPENROUTER_API_KEY: ""
     networks: [e2e]
-    volumes:
-      - ./sample-notes:/sample-notes:ro
-    depends_on:
-      db:
-        condition: service_healthy
-    healthcheck:
-      test:
-        - CMD
-        - python
-        - -c
-        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
-      interval: 3s
-      timeout: 5s
-      retries: 20
-      start_period: 20s
 
   frontend:
-    build:
-      context: ./frontend
-      target: runtime
+    extends:
+      file: docker-compose.yml
+      service: frontend
+    ports: !reset []
     networks: [e2e]
-    depends_on:
-      backend:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
-      interval: 3s
-      timeout: 5s
-      retries: 20
-      start_period: 10s
 
   e2e:
     build:

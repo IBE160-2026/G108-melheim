@@ -48,10 +48,21 @@ test("UX-DR1, NFR-12: start page uses the tokens on bg with ink text", async ({ 
   ).toBeVisible();
 });
 
+/** Every block in <main> ends inside the viewport, so no text is cut off at the right. */
+async function expectMainFitsWidth(page: Page, width: number) {
+  const rightEdges = await page
+    .locator("main > *")
+    .evaluateAll((elements) => elements.map((el) => el.getBoundingClientRect().right));
+  expect(rightEdges.length).toBeGreaterThan(0);
+  for (const right of rightEdges) expect(right).toBeLessThanOrEqual(width);
+}
+
 test("NFR-8: reflows at 320 CSS px with no sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
   expect(await sidewaysOverflow(page)).toBe(0);
+  await expectMainFitsWidth(page, 320);
+  await expectNoAxeViolations(page);
   await page.screenshot({ path: `${screenshotDir}/1-2-start-320.png`, fullPage: true });
 });
 
@@ -65,10 +76,9 @@ test("NFR-8: works at 200% zoom (1280 px window) with no sideways scroll", async
   const page = await context.newPage();
   await page.goto("/");
   expect(await sidewaysOverflow(page)).toBe(0);
-  const heading = page.getByRole("heading", { level: 1 });
-  const box = await heading.boundingBox();
-  expect(box).not.toBeNull();
-  expect(box!.x + box!.width).toBeLessThanOrEqual(640);
+  await expectMainFitsWidth(page, 640);
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: `${screenshotDir}/1-2-start-zoom200.png`, fullPage: true });
   await context.close();
 });
 
@@ -92,13 +102,13 @@ test("UX-DR2, NFR-6: fonts load from the site itself, with no outside requests",
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
 
-  // The page uses Rubik 500 (body), 700 (chips) and 800 (heading, brand).
+  // Rubik 500 (body) and 800 (heading) must come from /fonts/. Other faces
+  // load only when a page uses them, so they are not listed here.
   const loaded = await page.evaluate(() =>
     [...document.fonts]
       .filter((face) => face.status === "loaded")
-      .map((face) => `${face.family.replace(/"/g, "")} ${face.weight}`)
-      .sort(),
+      .map((face) => `${face.family.replace(/"/g, "")} ${face.weight}`),
   );
-  expect(loaded).toEqual(["Rubik 500", "Rubik 700", "Rubik 800"]);
+  expect(loaded).toEqual(expect.arrayContaining(["Rubik 500", "Rubik 800"]));
   expect([...origins]).toEqual([new URL(baseURL!).origin]);
 });
