@@ -43,3 +43,12 @@
 - source_spec: `.docs/implementation-artifacts/spec-2-1-paste-text-and-get-a-study-set-in-test-mode.md`
   summary: A lost response after a successful save plus a second press makes a second set.
   evidence: No idempotency key until Story 2.3.
+
+## Deferred from: Story 2.2 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-2-2-test-mode-rules-and-the-shared-checker.md`
+  summary: In Story 2.4, remove repeated header/footer lines (≥ 3 pages, a line on more than half of them) and page-number lines («3», «Side 3 av 14») in the `notes` extraction, and add the space-ignoring fallback for PDF quote matching.
+  evidence: Addendum 1.2/1.3 place these in text extraction (FR-5, AD-4). Pasted text is one page, so nothing in 2.2 can use them.
+- source_spec: `.docs/implementation-artifacts/spec-2-2-test-mode-rules-and-the-shared-checker.md`
+  summary: In Story 2.4, add the sample PDFs (nb, nn, en) and the problem files (scanned, password-protected, damaged, too short) with their expected output or message (NFR-4).
+  evidence: Story 2.2 has no PDF reader; only the three text samples are made here.

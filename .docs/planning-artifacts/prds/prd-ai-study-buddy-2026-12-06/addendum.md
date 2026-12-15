@@ -81,6 +81,23 @@ These rules come from the [brainstorm](../../../brainstorming/brainstorm-test-mo
   - the items test whether the student remembers the wording more than whether they understand it
   - two-column PDFs can give scrambled sentences
 
+#### Final values (fixed in Story 2.2, 2026-12-15)
+
+The starting values above are kept; the code names each as a constant in `backend/app/modules/generation/test_mode.py`.
+
+| Value | Final |
+|---|---|
+| Sentence length | 8 to 30 words; relaxed to 5 to 40 words (back-pointing openers allowed again) when fewer than 10 sentences remain |
+| Skipped always | links and e-mail addresses; lines where letters are under 60 % of the characters |
+| Back-pointing openers | dette, denne, disse, desse, this, these, those, such, slik, slike, derfor, therefore, thus |
+| Answer word | numbers (not a number before a month name, not «1960s» or «CO2»); then capitalised words seen in the middle of a sentence; then words seen 2 to 6 times; **added: last, any other word of 4+ letters** so short notes still give items; never a stopword, never the first word, once per set |
+| Wrong options | same kind (year / other number / capitalised word / lower-case word), length within 3 characters, same letter case, not in the sentence, same ending preferred (ene, ing, en, et, er) |
+| Candidates | up to 45 from the generator, ranked by answer tier then position, round-robin over the pages; the checker keeps at most 15 |
+| Blank | `_____` (five underscores), also when the answer is longer |
+| Deferred to the PDF story (2.4) | header and footer removal, page-number lines, the space-ignoring fallback for PDF text, and the sample PDFs and problem files |
+
+Items have the version label `test-mode-2` in the log (`test-mode-1` was Story 2.1).
+
 ## 2. Choices in the PRD and the alternatives not chosen
 
 Who decided what, and when, is recorded in `.memlog.md` in this folder and in the session logs in `.logs/`.
