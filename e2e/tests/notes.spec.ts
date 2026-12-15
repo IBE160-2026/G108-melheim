@@ -485,3 +485,34 @@ test("NFR-11: a scanned PDF and pressing the button with no file show a message,
   await expect(page.getByRole("heading", { level: 1, name: "Legg til notater" })).toBeVisible();
   await expectNoAxeViolations(page);
 });
+
+const PDF_PROBLEMS = [
+  { file: "skannet.pdf", first: "Vi fant ingen tekst i PDF-en.", shot: "skannet" },
+  { file: "passord.pdf", first: "PDF-en er låst med passord.", shot: "passord" },
+  {
+    file: "skadet.pdf",
+    first: "Vi klarte ikke å åpne PDF-en. Den kan være skadet.",
+    shot: "skadet",
+  },
+  { file: "ikke-pdf.pdf", first: "Filen er ikke en PDF.", shot: "ikke-pdf" },
+] as const;
+
+test("FR-9, NFR-4, NFR-11: every PDF problem file shows its own message under the picker, nothing saved", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  await page.getByLabel("Navn på studiesettet").fill("Mitt navn");
+  for (const problem of PDF_PROBLEMS) {
+    await page.getByLabel("PDF-fil").setInputFiles(`${SAMPLES}/problems/${problem.file}`);
+    await page.getByRole("button", { name: "Lag studiesett" }).click();
+    await expect(page.getByText(problem.first)).toBeVisible();
+    await expect(page.getByText("Ingenting er lagret.")).toBeVisible();
+    await expect(page.getByLabel("PDF-fil")).toBeFocused();
+    await expect(page.getByLabel("PDF-fil")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.getByLabel("Navn på studiesettet")).toHaveValue("Mitt navn");
+    await expect(page).toHaveURL(/\/legg-til$/);
+    for (const width of [360, 1280]) await checkPdfLayout(page, width, `feil-${problem.shot}`);
+    await expectNoAxeViolations(page);
+  }
+});
