@@ -1,0 +1,94 @@
+---
+title: 'Story 1.3: Sign up'
+type: 'feature'
+created: '2026-12-15'
+status: 'in-progress'
+baseline_commit: '3223420bd1785eb666faa95a0e83c9f7343f23d4'
+route: 'dispatch'
+review_loop_iteration: 0
+context:
+  - '{project-root}/.docs/implementation-artifacts/epic-1-context.md'
+  - '{project-root}/.docs/planning-artifacts/ux-designs/ux-ai-study-buddy-2026-12-14/DESIGN.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** A visitor cannot create an account: there is no `users` table, no sign-up endpoint, no `/registrer` screen and no shared form components for later screens.
+
+**Approach:** Add the `identity` slice (first real migration, `POST /api/auth/register` with the FR-1 rules and its own error codes), the shared field, password toggle, primary button and utility control in `src/components/ui/`, and the `/registrer` screen in `src/modules/identity/`. Story 1.3 in `.docs/planning-artifacts/epics.md` is the binding acceptance list.
+
+## Boundaries & Constraints
+
+**Always:**
+- Username: Unicode NFC, trimmed, `^[A-Za-z0-9ÆØÅæøå_-]{3,30}$` (full match), unique on `username.casefold()`. Password: ≥ 8 characters, ≤ 72 UTF-8 bytes, equal to the confirm field. bcrypt hash only.
+- Checks run in field order and return one error: `username_invalid` (422) → `username_taken` (409) → `password_too_short` / `password_too_long` (422) → `passwords_differ` (422, field `confirm_password`). Missing or non-string fields → `invalid_input` with `field`. A unique-index race also gives `username_taken`.
+- Response `201` with `Me` (`id`, `username`). Body field names: `username`, `password`, `confirm_password`.
+- UI copy exactly as the ACs and EXPERIENCE.md; busy label «Lager konto …»; `aria-disabled` busy, never `disabled`.
+- Delegated decision (hints): the hints under the fields are «3–30 tegn: bokstaver, tall, - og _» and «Minst 8 tegn.» as on mockup 02, because the label already names the field; the epics AC is updated to say so.
+- Delegated decision (1.4 parts left out): no «Logg inn» back link and no «Du blir logget inn med en gang.» line yet, since `/logg-inn` and auto-login arrive in Story 1.4. The start page gets a «Lag en konto» utility link so `/registrer` is reachable.
+- Delegated decision (form-level errors): `server_error`, `invalid_input` without a field, and a lost connection («Fikk ikke kontakt med nettstedet. Sjekk nettet og prøv igjen.») show one message above the button in a `role="alert"` container that is always in the page.
+
+**Never:**
+- No sessions, cookies, log-in, `GET /api/me` or header username (Story 1.4). No email field. No client-side rule checks that duplicate the backend (validation happens on submit, by the server).
+- No new npm dependency for tests: Vitest renders with `react-dom/server`.
+
+## I/O & Edge-Case Matrix
+
+| Scenario | Input / State | Expected Output / Behavior | Error Handling |
+|----------|--------------|---------------------------|----------------|
+| Happy path | `"  Øystein "`, `hemmelig1` ×2 | 201 `{id, username:"Øystein"}`, bcrypt hash stored, browser goes to `/` | N/A |
+| Case clash | `Ola` exists, sign up `ola` | 409 `username_taken`, field `username` | text under username |
+| Non-Latin | `Юрий` | 422 `username_invalid` | text under username |
+| Too long (bytes) | 37 × `æ` (74 bytes, 37 chars) | 422 `password_too_long` | text under password |
+| Empty form | all `""` | 422 `username_invalid` | focus on username |
+| Missing field | no `confirm_password` key | 422 `invalid_input`, field `confirm_password` | text under that field |
+| Double click | two presses while busy | one request, one account | second press ignored |
+| Server down | network error / 500 | message above the button | passwords cleared, username kept |
+
+</frozen-after-approval>
+
+## Code Map
+
+- `backend/app/core/db.py` -- add `UtcDateTime` TypeDecorator (SQLite returns naive datetimes; AD-15 portability).
+- `backend/app/core/errors.py` -- add `USERNAME_TAKEN`, `USERNAME_INVALID`, `PASSWORD_TOO_SHORT`, `PASSWORD_TOO_LONG`, `PASSWORDS_DIFFER`; `AppError(code, status, field)` already exists.
+- `backend/app/modules/identity/` -- new: `models.py` (`User`), `repo.py`, `service.py` (rules, bcrypt), `routes.py` (`RegisterIn`, `Me`, router `/api/auth`).
+- `backend/app/main.py` -- `include_router` for identity. `migrations/env.py` -- import identity models.
+- `backend/migrations/versions/0002_users.py` -- `users` table, down_revision `0001`.
+- `backend/tests/conftest.py` -- `engine` fixture uses `create_all` (models must be imported first).
+- `frontend/src/lib/errors.ts` + `errors.test.ts` -- five new texts; the "no `_`" check must allow the literal «- og _».
+- `frontend/src/lib/api/client.ts` -- reuse `apiFetch`, `ApiError`, `isNetworkError`.
+- `frontend/src/components/ui/Icons.tsx` -- add `EyeIcon`, `EyeOffIcon`, `WarningIcon`.
+- `frontend/src/app/page.tsx` -- start page; header moves to shared `BrandHeader`; add «Lag en konto» link.
+- `frontend/vitest.config.ts` -- include `src/**/*.test.tsx`.
+- `e2e/tests/start-page.spec.ts` -- pattern for axe, overflow and screenshot helpers.
+
+## Tasks & Acceptance
+
+**Execution:**
+- [ ] `backend/pyproject.toml`, `uv.lock` -- add `bcrypt==5.1.*` (pinned) -- AD-11.
+- [ ] `backend/app/core/db.py`, `errors.py`, `modules/identity/*`, `main.py`, `migrations/*` -- slice, codes, migration -- FR-1, NFR-6, NFR-7, AD-3, AD-14.
+- [ ] `backend/tests/test_identity_register.py` -- every FR-1 rule from the AC, NFR-7 hash, migration creates only `users` -- FR-1, NFR-7.
+- [ ] `frontend/src/lib/api/openapi.json`, `schema.d.ts`, `src/lib/errors.ts` -- regenerate, five texts -- AD-14.
+- [ ] `frontend/src/components/ui/` -- `TextField`, `PasswordField` (with toggle), `PrimaryButton`, `UtilityLink`, `BrandHeader`, icons, each `.module.css` -- UX-DR5/8/9/17/18/54–59/61/63/64.
+- [ ] `frontend/src/modules/identity/` -- `signUpForm.ts` (pure state: error → field, keep username, clear passwords), `SignUpView.tsx` + css, `api.ts`; `frontend/src/app/registrer/page.tsx` -- FR-1, NFR-11.
+- [ ] `frontend/src/modules/identity/signUpForm.test.tsx` -- each code's text under the right field (aria-describedby, aria-invalid), username kept -- FR-1, NFR-9.
+- [ ] `e2e/tests/sign-up.spec.ts` -- sign up, error flow, axe at 360/1280, 320 reflow, 200 % zoom, screenshots -- FR-1, NFR-8, NFR-9.
+- [ ] `README.md`, PRD FR-1, epics AC hint wording, manual test log -- docs.
+
+**Acceptance Criteria:**
+- Given both test commands, when they run without key or network, then they exit 0.
+- Given the e2e run, then `.screenshots/1-3-registrer-{360,1280}.png` exist and show no overlap or cut-off text.
+
+## Implementation Notes
+
+## Spec Change Log
+
+## Review Triage Log
+
+## Verification
+
+**Commands:**
+- `docker compose -f compose.test.yml up --build --abort-on-container-failure` -- expected: exit 0.
+- `docker compose -f compose.e2e.yml up --build --exit-code-from e2e` -- expected: exit 0; then `docker compose -f compose.e2e.yml down -v`.
