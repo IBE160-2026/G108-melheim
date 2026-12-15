@@ -2,7 +2,7 @@
 title: 'Story 1.2: Styled start page with accessibility checks'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: '9b39b900fbcab068d102ebbf0315df127d09408e'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -61,18 +61,26 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `frontend/src/styles/tokens.css` -- 19 colours, type ramp, spacing/size, radius tokens -- UX-DR1–4.
-- [ ] `frontend/public/fonts/*.woff2`, `OFL-*.txt`, `frontend/src/styles/global.css` -- @font-face, base body styles, focus ring, reduced motion -- UX-DR2, UX-DR58.
-- [ ] `frontend/src/components/ui/Logo.tsx`, `frontend/src/app/page.tsx`, `page.module.css`, `layout.tsx` -- styled start page -- NFR-8, NFR-12, UX-DR7, UX-DR34.
-- [ ] `frontend/src/styles/tokens.test.ts`, `fonts.test.ts` -- Vitest: 19 colour values (listed in the test); every @font-face is local `/fonts/*.woff2`, exists, `font-display: swap`; no `min-width` on html/body, no `prefers-color-scheme` -- UX-DR1, UX-DR2, UX-DR6.
-- [ ] `e2e/` (`package.json`, lockfile, `Dockerfile`, `playwright.config.ts`, `tsconfig.json`, `tests/start-page.spec.ts`) and `compose.e2e.yml` -- smoke test covering the I/O matrix, axe tags `wcag2a/wcag2aa/wcag21a/wcag21aa`, screenshots 360 + 1280 -- NFR-9, UX-DR65, AD-15.
-- [ ] `README.md`, `.docs/testing/manual-test-log.md` -- e2e command, cleanup, screenshot folder; manual keyboard and 360 px rows for Steffen.
+- [x] `frontend/src/styles/tokens.css` -- 19 colours, type ramp, spacing/size, radius tokens -- UX-DR1–4.
+- [x] `frontend/public/fonts/*.woff2`, `OFL-*.txt`, `frontend/src/styles/global.css` -- @font-face, base body styles, focus ring, reduced motion -- UX-DR2, UX-DR58.
+- [x] `frontend/src/components/ui/Logo.tsx`, `frontend/src/app/page.tsx`, `page.module.css`, `layout.tsx` -- styled start page -- NFR-8, NFR-12, UX-DR7, UX-DR34.
+- [x] `frontend/src/styles/tokens.test.ts`, `fonts.test.ts` -- Vitest: 19 colour values (listed in the test); every @font-face is local `/fonts/*.woff2`, exists, `font-display: swap`; no `min-width` on html/body, no `prefers-color-scheme` -- UX-DR1, UX-DR2, UX-DR6.
+- [x] `e2e/` (`package.json`, lockfile, `Dockerfile`, `playwright.config.ts`, `tsconfig.json`, `tests/start-page.spec.ts`) and `compose.e2e.yml` -- smoke test covering the I/O matrix, axe tags `wcag2a/wcag2aa/wcag21a/wcag21aa`, screenshots 360 + 1280 -- NFR-9, UX-DR65, AD-15.
+- [x] `README.md`, `.docs/testing/manual-test-log.md` -- e2e command, cleanup, screenshot folder; manual keyboard and 360 px rows for Steffen.
 
 **Acceptance Criteria:**
 - Given the e2e command with no `.env`, when it runs, then it exits 0, all specs pass and `.screenshots/1-2-start-360.png` and `1-2-start-1280.png` exist; a failing spec makes it exit non-zero.
 - Given the one test command, when it runs, then the new Vitest checks pass with no key and no network.
 
 ## Implementation Notes
+
+- **Implemented directly** in the build session instead of a fresh implementation subagent (delegated decision: the session already held the full context, and the review uses separate subagents).
+- **Fonts:** `npm pack @fontsource/rubik@5.3.1 @fontsource/source-serif-4@5.3.2`, latin `*-normal.woff2` for Rubik 500/600/700/800 and Source Serif 4 400 (about 19–20 KB each), OFL licences as `public/fonts/OFL-*.txt`. No `unicode-range`: the latin subset covers æ, ø, å, «» and –.
+- **Token names:** `--color-*`, `--type-<style>-size|weight|line`, `--space-*`, `--radius-*`, layout sizes by their DESIGN.md names. One extra token `--inner-content` (40rem = the 640 px inner-page column from DESIGN.md Layout, which has no frontmatter token).
+- **Shared UI:** `Logo.tsx` (mockup 01 mark) and `icons.tsx` (`CoinIcon`, `FlameIcon`, `FlagIcon`), all `aria-hidden`.
+- **E2E:** `compose.e2e.yml` + `e2e/` as decided. `shm_size: 1gb` for Chromium instead of `ipc: host`. The e2e image also runs `prettier --check` and `tsc --noEmit` on the e2e code before the browser tests. 200 % zoom is emulated as a 640 × 450 viewport at device scale 2 (the CSS layout a 1280 px window gets at 200 % zoom). A deliberately wrong title made the command exit 1 (checked, then reverted).
+- **Layout fix from the screenshots:** at 1280 px the pitch left «XP.» alone on the second line; fixed with `text-wrap: balance`.
+- **Docs:** README (e2e command, cleanup, screenshots, folder tree, status), spine AD-15 (e2e command), epic-1-context (conventions for later stories), manual test log (keyboard and 360 px rows for Steffen, pending).
 
 ## Spec Change Log
 

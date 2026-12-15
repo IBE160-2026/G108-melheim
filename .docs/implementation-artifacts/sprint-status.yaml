@@ -37,7 +37,7 @@ story_location: .docs/implementation-artifacts
 development_status:
   epic-1: in-progress
   1-1-start-the-site-with-docker-compose: done
-  1-2-styled-start-page-with-accessibility-checks: in-progress
+  1-2-styled-start-page-with-accessibility-checks: review
   1-3-sign-up: backlog
   1-4-log-in-and-log-out: backlog
   1-5-home-page-with-empty-state-and-own-data-only: backlog
