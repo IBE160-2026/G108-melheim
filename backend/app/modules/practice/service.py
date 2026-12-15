@@ -1,4 +1,4 @@
-"""Completions of flashcard rounds (Story 3.1, FR-12, FR-14, AD-2, AD-12).
+"""Completions of flashcard rounds and quizzes (Stories 3.1 and 3.3, AD-2, AD-12).
 
 Practice calls study_sets and identity, never progress.
 """
@@ -6,14 +6,21 @@ Practice calls study_sets and identity, never progress.
 import uuid
 from dataclasses import dataclass
 
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core import clock
 from app.core.errors import AppError, ErrorCode
+from app.modules.identity.models import User
 from app.modules.practice import repo
 from app.modules.practice.models import Completion
 from app.modules.study_sets import service as study_sets
+from app.modules.study_sets.models import Item
+
+XP_PER_CORRECT = 10
+# Per set per Oslo day only this many quiz completions earn XP (FR-24 cap, decided in Story 3.3).
+XP_COMPLETIONS_PER_SET_DAY = 3
 
 
 @dataclass(frozen=True)
@@ -60,31 +67,67 @@ def _stored(
     return found
 
 
+def total_xp(db: Session, owner_id: uuid.UUID) -> int:
+    """The student's XP: the sum over their completions, never a stored counter (FR-25)."""
+    return repo.sum_xp(db, owner_id)
+
+
+def _score(items: list[Item], answers: list[tuple[str, int]] | None) -> int:
+    """Number of right answers. Anything but exactly one answer per item, with a pick of 0-2,
+    is `answers_mismatch`."""
+    if answers is None:
+        raise AppError(ErrorCode.ANSWERS_MISMATCH, 400)
+    picks: dict[str, int] = {}
+    for item_id, picked in answers:
+        if item_id in picks or not 0 <= picked <= 2:
+            raise AppError(ErrorCode.ANSWERS_MISMATCH, 400)
+        picks[item_id] = picked
+    if set(picks) != {str(item.id) for item in items}:
+        raise AppError(ErrorCode.ANSWERS_MISMATCH, 400)
+    return sum(1 for item in items if picks[str(item.id)] == item.correct_index)
+
+
 def complete(
-    db: Session, owner_id: uuid.UUID, set_id: uuid.UUID, attempt_id: uuid.UUID, kind: str
+    db: Session,
+    owner_id: uuid.UUID,
+    set_id: uuid.UUID,
+    attempt_id: uuid.UUID,
+    kind: str,
+    answers: list[tuple[str, int]] | None = None,
 ) -> Result:
-    """Store one completion and return its result; a repeat returns the stored result."""
-    if kind != "round":
-        # Quiz handling arrives in Stories 3.2 and 3.3.
-        raise AppError(ErrorCode.INVALID_INPUT, 422, field="kind")
-    # A repeat is answered from the stored row before the set is looked at, so a retry still
-    # works after the set was deleted.
+    """Store one completion and return its result; a repeat returns the stored result.
+
+    Order: stored attempt first, then the set (owner-scoped, ready), then the answers.
+    Score and XP come only from the stored items (NFR-7).
+    """
     existing = _stored(db, owner_id, set_id, attempt_id)
     if existing is not None:
+        if existing.kind != kind:
+            # The same attempt id cannot be reused for the other kind.
+            raise AppError(ErrorCode.INVALID_INPUT, 422, field="kind")
         return _result(db, existing)
-    # Owner-scoped: someone else's or an unknown set is 404, a set in `making` is 409.
     view = study_sets.get_set(db, owner_id, set_id)
+    correct = _score(view.items, answers) if kind == "quiz" else 0
+    now = clock.now()  # one read, so completed_at and oslo_day never straddle midnight
     completion = Completion(
         attempt_id=attempt_id,
         owner_id=owner_id,
         set_id=set_id,
-        kind="round",
-        correct=0,
+        kind=kind,
+        correct=correct,
         total=len(view.items),
         xp=0,
-        completed_at=clock.now(),
-        oslo_day=clock.oslo_today(),
+        completed_at=now,
+        oslo_day=now.astimezone(clock.OSLO).date(),
     )
+    if kind == "quiz":
+        # Serialise this student's quiz completions, so two parallel requests cannot both
+        # slip under the cap. The lock is released by the commit below.
+        db.execute(select(User.id).where(User.id == owner_id).with_for_update())
+        earlier = repo.count_earlier_quiz_completions(
+            db, owner_id, set_id, completion.oslo_day, completion.completed_at, attempt_id
+        )
+        completion.xp = XP_PER_CORRECT * correct if earlier < XP_COMPLETIONS_PER_SET_DAY else 0
     try:
         repo.add_completion(db, completion)
         db.commit()

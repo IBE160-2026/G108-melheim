@@ -49,6 +49,8 @@ class SetStatus(BaseModel):
 
 
 class ItemOut(BaseModel):
+    # The quiz answers name items by this id (Story 3.3).
+    id: uuid.UUID
     position: int
     question: str
     options: list[str]
@@ -69,6 +71,7 @@ class SetDetail(BaseModel):
 
 def _item_out(item: Item) -> ItemOut:
     return ItemOut(
+        id=item.id,
         position=item.position,
         question=item.question,
         options=[item.option_0, item.option_1, item.option_2],

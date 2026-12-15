@@ -343,7 +343,7 @@ A student can take a quiz on a study set: every quiz question once, one at a tim
 After the last quiz question, the student sees the score (for example "9 of 12"), the XP earned and the current streak. Realizes UJ-2.
 
 - XP earned is 10 times the number of correct answers.
-- A quiz can be taken again any number of times, and correct answers give XP every time (brief).
+- A quiz can be taken again any number of times, and correct answers give XP every time (brief), with one limit (decided in Story 3.3): per study set per Oslo day, only the first 3 completed quizzes earn XP. The 4th and later keep their score but give 0 XP, and the end screen says so. This stops XP farming by repeating one quiz; the next Oslo day starts again.
 
 ### 4.7 XP and streak
 
@@ -353,6 +353,7 @@ A student earns 10 XP for each correct answer in a completed quiz, 0 XP for a wr
 
 - XP is added when the quiz is completed, so an unfinished quiz needs no saving.
 - Total XP is the sum of XP from all completed quizzes.
+- Quizzes over the daily limit per set (FR-24) are completed quizzes with 0 XP.
 
 #### FR-26 (Must): Counting days
 

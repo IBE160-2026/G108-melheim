@@ -39,3 +39,39 @@ def has_earlier_today(
         )
     )
     return bool(db.scalar(stmt))
+
+
+def count_earlier_quiz_completions(
+    db: Session,
+    owner_id: uuid.UUID,
+    set_id: uuid.UUID | None,
+    oslo_day: date,
+    completed_at: datetime,
+    attempt_id: uuid.UUID,
+) -> int:
+    """Quiz completions of the same set, student and Oslo day that sort before
+    `(completed_at, attempt_id)`. A completion whose set was deleted (`set_id` NULL) has no
+    set to share, so it counts none."""
+    if set_id is None:
+        return 0
+    stmt = (
+        select(func.count())
+        .select_from(Completion)
+        .where(
+            Completion.owner_id == owner_id,
+            Completion.set_id == set_id,
+            Completion.kind == "quiz",
+            Completion.oslo_day == oslo_day,
+            or_(
+                Completion.completed_at < completed_at,
+                and_(Completion.completed_at == completed_at, Completion.attempt_id < attempt_id),
+            ),
+        )
+    )
+    return int(db.scalar(stmt) or 0)
+
+
+def sum_xp(db: Session, owner_id: uuid.UUID) -> int:
+    """Total XP of the student over all their completions (FR-25), also those of deleted sets."""
+    stmt = select(func.coalesce(func.sum(Completion.xp), 0)).where(Completion.owner_id == owner_id)
+    return int(db.scalar(stmt) or 0)

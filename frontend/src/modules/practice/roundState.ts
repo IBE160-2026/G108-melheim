@@ -66,7 +66,7 @@ export function newAttemptId(): string {
 export type CompletionOutcome =
   | { kind: "done"; result: CompletionResult }
   /** Shown under the button with «Prøv igjen»; the retry sends the same `attemptId`. */
-  | { kind: "failed"; message: string; network: boolean }
+  | { kind: "failed"; message: string; network: boolean; code?: ErrorCode }
   /** The set is gone or not the student's: the shared not-found page. */
   | { kind: "not_found" }
   /** The set is still being made: the making screen. */
@@ -89,6 +89,6 @@ export async function sendCompletion(
       return { kind: "failed", message: networkErrorText, network: true };
     }
     const code: ErrorCode = error instanceof ApiError ? error.code : "server_error";
-    return { kind: "failed", message: errorText(code), network: false };
+    return { kind: "failed", message: errorText(code), network: false, code };
   }
 }

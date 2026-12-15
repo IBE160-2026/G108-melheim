@@ -55,6 +55,7 @@ export const errorTexts: Record<ErrorCode, string> = {
     "Vi fant ingen tekst i PDF-en. Den ser ut til å være skannet. Åpne notatene i Word eller Google Docs, lagre som PDF og last opp den filen.",
   no_file: "Du har ikke valgt en fil. Velg en PDF-fil først.",
   set_not_ready: "Studiesettet er ikke klart ennå. Vent litt, eller gå til hjem.",
+  answers_mismatch: "Vi fikk ikke med alle svarene dine. Ta quizen på nytt fra spørsmål 1.",
   not_authenticated: "Du er logget ut. Logg inn for å fortsette.",
   server_error: `${crashPage.title} ${crashPage.body}`,
 };

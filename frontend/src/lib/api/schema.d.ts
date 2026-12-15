@@ -176,10 +176,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Progress */
+        get: operations["get_progress_api_progress_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnswerIn */
+        AnswerIn: {
+            /** Item Id */
+            item_id: string;
+            /** Picked Index */
+            picked_index: number;
+        };
         /** Body_create_study_set_api_study_sets_post */
         Body_create_study_set_api_study_sets_post: {
             /**
@@ -215,6 +239,8 @@ export interface components {
              * @enum {string}
              */
             kind: "quiz" | "round";
+            /** Answers */
+            answers?: components["schemas"]["AnswerIn"][] | null;
         };
         /** CompletionResult */
         CompletionResult: {
@@ -238,7 +264,7 @@ export interface components {
          *     the frontend's `src/lib/errors.ts`, or its type check fails).
          * @enum {string}
          */
-        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "file_too_large" | "too_many_pages" | "not_pdf" | "pdf_encrypted" | "pdf_damaged" | "pdf_no_text" | "no_file" | "set_not_ready" | "not_authenticated" | "server_error";
+        ErrorCode: "invalid_input" | "username_taken" | "username_invalid" | "password_too_short" | "password_too_long" | "passwords_differ" | "invalid_credentials" | "not_found" | "text_empty" | "text_too_long" | "name_too_long" | "no_items" | "file_too_large" | "too_many_pages" | "not_pdf" | "pdf_encrypted" | "pdf_damaged" | "pdf_no_text" | "no_file" | "set_not_ready" | "answers_mismatch" | "not_authenticated" | "server_error";
         /** ErrorDetail */
         ErrorDetail: {
             code: components["schemas"]["ErrorCode"];
@@ -263,6 +289,11 @@ export interface components {
         };
         /** ItemOut */
         ItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
             /** Position */
             position: number;
             /** Question */
@@ -300,6 +331,11 @@ export interface components {
         Mode: {
             /** Ai Mode */
             ai_mode: boolean;
+        };
+        /** Progress */
+        Progress: {
+            /** Total Xp */
+            total_xp: number;
         };
         /** RegisterIn */
         RegisterIn: {
@@ -862,6 +898,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CompletionResult"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_progress_api_progress_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Progress"];
                 };
             };
             /** @description Client error */
