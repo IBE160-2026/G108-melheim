@@ -2,7 +2,7 @@
 title: 'Story 1.2: Styled start page with accessibility checks'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 baseline_commit: '9b39b900fbcab068d102ebbf0315df127d09408e'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -79,12 +79,40 @@ context:
 - **Token names:** `--color-*`, `--type-<style>-size|weight|line`, `--space-*`, `--radius-*`, layout sizes by their DESIGN.md names. One extra token `--inner-content` (40rem = the 640 px inner-page column from DESIGN.md Layout, which has no frontmatter token).
 - **Shared UI:** `Logo.tsx` (mockup 01 mark) and `Icons.tsx` (`CoinIcon`, `FlameIcon`, `FlagIcon`), all `aria-hidden`.
 - **E2E:** `compose.e2e.yml` + `e2e/` as decided. `shm_size: 1gb` for Chromium instead of `ipc: host`. The e2e image also runs `prettier --check` and `tsc --noEmit` on the e2e code before the browser tests. 200 % zoom is emulated as a 640 × 450 viewport at device scale 2 (the CSS layout a 1280 px window gets at 200 % zoom). A deliberately wrong title made the command exit 1 (checked, then reverted).
+- **Extra logo in `<main>`:** a 56 px logo mark sits above the `<h1>`, as on mockup 01 (logo, then title). It is decorative (`aria-hidden`); the header keeps the small mark and the name link.
 - **Layout fix from the screenshots:** at 1280 px the pitch left «XP.» alone on the second line; fixed with `text-wrap: balance`.
 - **Docs:** README (e2e command, cleanup, screenshots, folder tree, status), spine AD-15 (e2e command), epic-1-context (conventions for later stories), manual test log (keyboard and 360 px rows for Steffen, pending).
 
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review pass 1 (bmad-code-review, 2026-12-15; layers: blind-hunter BH, edge-case-hunter EC, verification-gap VG, acceptance-auditor AA). All four layers reported.
+
+| # | Source | Finding | Verdict | Evidence / route |
+|---|---|---|---|---|
+| 1 | EC | min-width test regex consumed each `}`, so every other rule (incl. `body`) was never checked; rules inside `@media` were missed too | medium | AI-written test was a false guard; patch: split on `{`/`}`, count html+body rules; proved it fails on a `body` min-width inside `@media` |
+| 2 | BH | `OFL-source-serif-4.txt` says "Google Inc." instead of Adobe's copyright | medium | OFL condition 2 needs the right notice; Fontsource metadata was wrong; patch |
+| 3 | BH | `OFL-rubik.txt` first line repeats the notice with a stray italic file name | low | direct fix; patch |
+| 4 | BH+AA | 200 % zoom test checked only the h1, no axe at 320 px / zoom | low | patch: every `<main>` block must end inside the viewport, axe at 320 and 640@2x, zoom screenshot |
+| 5 | BH | reduced-motion block untested | low | patch: Vitest rule check |
+| 6 | BH+VG | `compose.e2e.yml` copied db/backend/frontend by hand; drift risk | medium | patch: `extends` from `docker-compose.yml` with `!reset` for ports, `env_file`, volumes |
+| 7 | VG | e2e tier not part of the documented merge gate | medium | patch: AD-15 and epic-1-context say UI stories merge only when the e2e command passes too |
+| 8 | BH | dead `.main` padding rule on desktop; comment promised a tablet breakpoint | low | patch: rule removed, comment fixed |
+| 9 | BH | e2e font test demanded the exact loaded set | low | would break when a page uses Rubik 600; patch: `arrayContaining(["Rubik 500","Rubik 800"])` |
+| 10 | BH | screenshot widths described differently in docs | low | patch: README and epic context aligned |
+| 11 | BH | README exit-code sentence ignored the prettier/tsc step | low | patch |
+| 12 | AA | icon strokes 1.8–2 px, below the 2.2–3 px rule | low | patch: 2.2 px |
+| 13 | AA | `icons.tsx` breaks `PascalCase.tsx` naming | low | patch: renamed `Icons.tsx` |
+| 14 | AA | desktop header `5.25rem` without a token | low | DESIGN.md gives 84 px but no token; patch: comment |
+| 15 | AA | extra logo in `<main>` not listed in the spec | low | matches mockup 01; patch: recorded in Implementation Notes |
+| 16 | BH | intro chips hidden from screen readers | false | EXPERIENCE.md/epic context require `aria-hidden` intro chips (decorative teaser); reject |
+| 17 | BH | product name twice (header link and h1) | false | deliberate: site brand vs screen title (UX-DR34 needs an h1 per screen); reject |
+| 18 | BH+EC | `.screenshots/` may be root-owned on Linux hosts | low | dev-only, Docker Desktop on macOS/Windows maps ownership; fix adds user mapping; reject |
+| 19 | BH | no review or session log yet | false | written in this pass and the session log before merge; reject |
+| 20 | VG | manual keyboard / 360 px rows still pending | false | by design: work for Steffen, tracked in issues.md; reject |
+
+**Errors found in AI-generated code:** #1 (a test that looked like it guarded `body` but never read it), #2/#3 (wrong licence notices copied without reading), #6 (copied compose config that would drift), #12/#13 (design and naming rules not followed).
 
 ## Verification
 
