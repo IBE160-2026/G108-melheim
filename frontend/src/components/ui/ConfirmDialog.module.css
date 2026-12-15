@@ -1,0 +1,80 @@
+/* dialog (DESIGN.md): scrim over the page, panel box with a 2 px line outline,
+   at most 440 px wide, 16 px from the screen edges on a phone. */
+.dialog {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 27.5rem;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-2xl);
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid var(--color-edge);
+  border-radius: var(--radius-full);
+  background: var(--color-rose);
+}
+
+.title {
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-line);
+}
+
+.body {
+  color: var(--color-muted);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line);
+  overflow-wrap: anywhere;
+}
+
+.keeps {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--type-meta-size);
+  font-weight: 700;
+  line-height: var(--type-meta-line);
+}
+
+.error {
+  font-size: var(--type-meta-size);
+  font-weight: 600;
+}
+
+.error:empty {
+  display: none;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  /* Room for the hard shadow of the pressables. */
+  padding-bottom: var(--press-offset-y);
+}

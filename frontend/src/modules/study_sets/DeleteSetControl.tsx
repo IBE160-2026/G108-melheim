@@ -1,0 +1,91 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { UtilityButton } from "@/components/ui/UtilityButton";
+import { ApiError } from "@/lib/api/client";
+import { errorText, networkErrorText } from "@/lib/errors";
+import { isNetworkError } from "@/lib/api/client";
+import { deleteStudySet } from "./api";
+import { rememberDeletedName } from "./deletedName";
+import styles from "./StudySetPage.module.css";
+
+/** The dialog body (FR-29): the set, its notes and its cards go for good. */
+export function deleteBodyText(name: string, itemCount: number): string {
+  return `«${name}», notatene og de ${itemCount} kortene blir slettet for godt.`;
+}
+
+type Props = {
+  id: string;
+  name: string;
+  itemCount: number;
+  /** Called after the delete worked, with the browser still on the set page. */
+  onDeleted: () => void;
+};
+
+/**
+ * «Slett studiesett» and its confirm dialog (FR-29, UX-DR29). «Slett» goes busy and sends
+ * one request; a second press, or a set that is already gone, never shows a crash page.
+ */
+export function DeleteSetControl({ id, name, itemCount, onDeleted }: Props) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+
+  function close() {
+    setOpen(false);
+    setError(null);
+  }
+
+  async function confirm() {
+    setBusy(true);
+    setError(null);
+    try {
+      await deleteStudySet(id);
+    } catch (caught) {
+      // Gone already (a second tab, a double press): the end result is the one wanted.
+      if (!(caught instanceof ApiError && caught.code === "not_found")) {
+        setError(
+          isNetworkError(caught)
+            ? networkErrorText
+            : errorText(caught instanceof ApiError ? caught.code : "server_error"),
+        );
+        setBusy(false);
+        return;
+      }
+    }
+    rememberDeletedName(name);
+    onDeleted();
+  }
+
+  return (
+    <>
+      <div className={styles.quiet}>
+        <UtilityButton
+          ref={opener}
+          onClick={() => {
+            setOpen(true);
+          }}
+        >
+          Slett studiesett
+        </UtilityButton>
+      </div>
+      {open ? (
+        <ConfirmDialog
+          title="Slette studiesettet?"
+          body={deleteBodyText(name, itemCount)}
+          keeps="Du beholder XP og rekken."
+          cancelLabel="Avbryt"
+          confirmLabel="Slett"
+          confirmBusyLabel="Sletter …"
+          busy={busy}
+          error={error}
+          onCancel={close}
+          onConfirm={() => void confirm()}
+          opener={opener}
+        />
+      ) : null}
+    </>
+  );
+}

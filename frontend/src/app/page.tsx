@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { LoggedInShell } from "@/modules/identity/LoggedInShell";
-import { HomeView } from "@/modules/study_sets/HomeView";
+import { HomeLoader } from "@/modules/study_sets/HomeLoader";
 
 export const metadata: Metadata = {
   title: "Hjem – AI Study Buddy",
 };
 
 // Home, for logged-in students only (src/proxy.ts sends visitors with no
-// session to /logg-inn). The shell checks the session; the view is the empty
-// state until Story 2.6 lists study sets.
+// session to /logg-inn). The shell checks the session; the loader lists the
+// student's study sets (Story 2.6).
 export default function HomePage() {
   return (
     <LoggedInShell>
-      <HomeView />
+      <HomeLoader />
     </LoggedInShell>
   );
 }

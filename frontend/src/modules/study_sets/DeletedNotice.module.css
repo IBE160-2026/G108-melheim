@@ -1,0 +1,10 @@
+.notice {
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+  overflow-wrap: anywhere;
+}

@@ -11,6 +11,8 @@ type PrimaryButtonProps = Omit<
   /** While a request runs: shows `busyLabel`, sets aria-disabled and ignores presses. */
   busy?: boolean;
   busyLabel?: ReactNode;
+  /** Colour variant. Use SecondaryButton and DangerButton instead of setting it. */
+  tone?: "primary" | "secondary" | "danger";
 };
 
 /**
@@ -22,6 +24,7 @@ export function PrimaryButton({
   children,
   busy = false,
   busyLabel,
+  tone = "primary",
   onClick,
   type = "button",
   ...buttonProps
@@ -39,7 +42,7 @@ export function PrimaryButton({
     <button
       {...buttonProps}
       type={type}
-      className={styles.button}
+      className={`${styles.button} ${tone === "primary" ? "" : styles[tone]}`}
       aria-disabled={busy ? true : undefined}
       onClick={handleClick}
     >

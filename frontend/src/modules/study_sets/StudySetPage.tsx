@@ -4,6 +4,7 @@ import { Notice } from "@/components/ui/Notice";
 import { GenerationLabel } from "@/components/ui/generation-label/GenerationLabel";
 import { fewerItemsText, showsFewerItems } from "@/components/ui/generation-label/labels";
 import type { SetDetail } from "./api";
+import { DeleteSetControl } from "./DeleteSetControl";
 import styles from "./StudySetPage.module.css";
 
 const dateFormat = new Intl.DateTimeFormat("nb-NO", {
@@ -23,7 +24,14 @@ export function itemCountText(n: number): string {
  * label, the «fewer items» notice and «Slik sjekker du et kort». The name is
  * plain text: React escapes it (NFR-7). Practice buttons arrive in Epic 3.
  */
-export function StudySetPage({ detail }: { detail: SetDetail }) {
+export function StudySetPage({
+  detail,
+  onDeleted = () => {},
+}: {
+  detail: SetDetail;
+  /** Called after «Slett studiesett» worked; the view sends the browser home. */
+  onDeleted?: () => void;
+}) {
   return (
     <div className={styles.view}>
       {/* React puts it in <head>, over the page's own title. */}
@@ -45,6 +53,12 @@ export function StudySetPage({ detail }: { detail: SetDetail }) {
         Hvert kort og spørsmål viser et sitat fra notatene dine, med sidetall når notatene er en
         PDF. Ser noe rart ut? Les sitatet. Notatene dine gjelder.
       </Notice>
+      <DeleteSetControl
+        id={detail.id}
+        name={detail.name}
+        itemCount={detail.item_count}
+        onDeleted={onDeleted}
+      />
     </div>
   );
 }

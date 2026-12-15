@@ -27,6 +27,16 @@ class SetCreated(BaseModel):
     id: uuid.UUID
 
 
+class SetSummary(BaseModel):
+    """One card on home (FR-28)."""
+
+    id: uuid.UUID
+    name: str
+    created_at: datetime
+    item_count: int
+    cause: Cause
+
+
 class SetStatus(BaseModel):
     """What the making screen polls (AD-5)."""
 
@@ -96,6 +106,32 @@ def create_study_set(
         # The job gets only the set id and opens its own session (AD-5).
         background.add_task(service.finish_set, factory, study_set.id)
     return SetCreated(id=study_set.id)
+
+
+@router.get("")
+def list_study_sets(
+    user: Annotated[User, Depends(current_user)],
+    db: Annotated[Session, Depends(get_db)],
+) -> list[SetSummary]:
+    return [
+        SetSummary(
+            id=study_set.id,
+            name=study_set.name,
+            created_at=study_set.created_at,
+            item_count=count,
+            cause=study_set.cause,  # type: ignore[arg-type]  # never NULL once ready
+        )
+        for study_set, count in service.list_sets(db, user.id)
+    ]
+
+
+@router.delete("/{set_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_study_set(
+    set_id: str,
+    user: Annotated[User, Depends(current_user)],
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
+    service.delete_set(db, user.id, service.parse_set_id(set_id))
 
 
 @router.get("/{set_id}/status")

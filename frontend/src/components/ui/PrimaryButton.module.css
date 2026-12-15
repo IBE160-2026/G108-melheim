@@ -45,3 +45,21 @@
     transform: none;
   }
 }
+
+/* button-secondary (DESIGN.md): panel-raised fill, slate edge and slate shadow. */
+.secondary {
+  border: 2.5px solid var(--color-slate);
+  background: var(--color-panel-raised);
+  box-shadow: var(--press-offset-x) var(--press-offset-y) 0 var(--color-slate);
+  color: var(--color-ink);
+}
+
+/* button-danger (DESIGN.md): the primary look with a rose fill. */
+.danger {
+  background: var(--color-rose);
+}
+
+.button.secondary[aria-disabled="true"],
+.button.danger[aria-disabled="true"] {
+  box-shadow: none;
+}

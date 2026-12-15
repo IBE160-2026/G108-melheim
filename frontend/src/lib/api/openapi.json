@@ -330,33 +330,24 @@
             }
           }
         }
-      }
-    },
-    "/api/study-sets/{set_id}/status": {
+      },
       "get": {
         "tags": [
           "study_sets"
         ],
-        "summary": "Get Study Set Status",
-        "operationId": "get_study_set_status_api_study_sets__set_id__status_get",
-        "parameters": [
-          {
-            "name": "set_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Set Id"
-            }
-          }
-        ],
+        "summary": "List Study Sets",
+        "operationId": "list_study_sets_api_study_sets_get",
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SetStatus"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SetSummary"
+                  },
+                  "title": "Response List Study Sets Api Study Sets Get"
                 }
               }
             }
@@ -385,6 +376,49 @@
       }
     },
     "/api/study-sets/{set_id}": {
+      "delete": {
+        "tags": [
+          "study_sets"
+        ],
+        "summary": "Delete Study Set",
+        "operationId": "delete_study_set_api_study_sets__set_id__delete",
+        "parameters": [
+          {
+            "name": "set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Set Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
       "get": {
         "tags": [
           "study_sets"
@@ -409,6 +443,58 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SetDetail"
+                }
+              }
+            }
+          },
+          "4XX": {
+            "description": "Client error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "Server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/study-sets/{set_id}/status": {
+      "get": {
+        "tags": [
+          "study_sets"
+        ],
+        "summary": "Get Study Set Status",
+        "operationId": "get_study_set_status_api_study_sets__set_id__status_get",
+        "parameters": [
+          {
+            "name": "set_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Set Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetStatus"
                 }
               }
             }
@@ -821,6 +907,50 @@
         ],
         "title": "SetStatus",
         "description": "What the making screen polls (AD-5)."
+      },
+      "SetSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count"
+          },
+          "cause": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "no_key",
+              "ai_refused",
+              "timeout",
+              "no_usable_items",
+              "sample"
+            ],
+            "title": "Cause"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "item_count",
+          "cause"
+        ],
+        "title": "SetSummary",
+        "description": "One card on home (FR-28)."
       }
     }
   }

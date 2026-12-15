@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { tags, textOf } from "@/test/markup";
 import { HomeView } from "./HomeView";
 
-const html = renderToStaticMarkup(<HomeView />);
+const html = renderToStaticMarkup(<HomeView sets={[]} />);
 
 function textOfTag(name: string): string[] {
   return [...html.matchAll(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}>`, "g"))].map((m) =>
