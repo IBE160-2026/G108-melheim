@@ -1,0 +1,5 @@
+/* Same look and press motion as the primary button. */
+.link {
+  composes: button from "./PrimaryButton.module.css";
+  text-decoration: none;
+}

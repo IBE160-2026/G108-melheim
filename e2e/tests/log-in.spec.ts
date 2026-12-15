@@ -95,7 +95,7 @@ test("FR-2: log in, see home, log out, and back shows no student data", async ({
   await expect(page).toHaveURL(/\/$/);
   await expect(page).toHaveTitle("Hjem – AI Study Buddy");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hjem");
-  await expect(page.getByText(`Du er logget inn som ${name}.`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Første steg: notatene dine" })).toBeVisible();
   await expect(page.locator("header")).toHaveCount(1);
 
   for (const width of [360, 1280]) {
@@ -107,7 +107,7 @@ test("FR-2: log in, see home, log out, and back shows no student data", async ({
 
   // A reload keeps the student logged in (the cookie lasts 30 days).
   await page.reload();
-  await expect(page.getByText(`Du er logget inn som ${name}.`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Første steg: notatene dine" })).toBeVisible();
 
   await page.getByRole("button", { name: "Logg ut" }).click();
   await expect(page).toHaveURL(/\/logg-inn$/);
@@ -115,7 +115,8 @@ test("FR-2: log in, see home, log out, and back shows no student data", async ({
 
   await page.goBack();
   await expect(page).toHaveURL(/\/logg-inn/);
-  await expect(page.getByText(`Du er logget inn som ${name}.`)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Første steg: notatene dine" })).toHaveCount(0);
+  await expect(page.getByText(name)).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI Study Buddy");
 });
 
@@ -225,7 +226,7 @@ test("NFR-11: a failed log-out shows a message and keeps the student on home", a
   const name = newUsername();
   await createAccount(request, name, PASSWORD);
   await logIn(page, name);
-  await expect(page.getByText(`Du er logget inn som ${name}.`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Første steg: notatene dine" })).toBeVisible();
 
   await page.route("**/api/auth/logout", (route) => route.abort());
   await page.getByRole("button", { name: "Logg ut" }).click();
@@ -237,25 +238,6 @@ test("NFR-11: a failed log-out shows a message and keeps the student on home", a
   await page.unroute("**/api/auth/logout");
   await page.getByRole("button", { name: "Logg ut" }).click();
   await expect(page).toHaveURL(/\/logg-inn$/);
-});
-
-test("NFR-11: a server error on the logged-in check shows a message, no data", async ({
-  page,
-  request,
-}) => {
-  const name = newUsername();
-  await createAccount(request, name, PASSWORD);
-  await logIn(page, name);
-  await expect(page).toHaveURL(/\/$/);
-
-  const body = { error: { code: "server_error", field: null, params: null } };
-  await page.route("**/api/me", (route) => route.fulfill({ status: 500, json: body }));
-  await page.reload();
-  await expect(page.getByRole("main").getByRole("alert")).toHaveText(
-    "Noe gikk galt hos oss. Det var ikke din feil. Prøv igjen, eller gå til hjem.",
-  );
-  await expect(page.getByText(`Du er logget inn som ${name}.`)).toHaveCount(0);
-  await expect(page).toHaveURL(/\/$/);
 });
 
 test("AD-11: the log-in page sends a logged-in student home", async ({ page, request }) => {

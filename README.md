@@ -9,9 +9,10 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Stories 1.1 to 1.4 are done. The site starts in the dark "pocket arcade" look. You
-> can make an account at `/registrer` (username and password, no email), log in at
-> `/logg-inn`, see a simple home page and log out. Notes, flashcards and quizzes arrive in the
+> Status: Epic 1 (stories 1.1 to 1.5) is done. The site starts in the dark "pocket arcade"
+> look. You can make an account at `/registrer` (username and password, no email), log in at
+> `/logg-inn`, see the home page with the first steps, and log out. Each student sees only
+> their own data. Notes, flashcards and quizzes arrive in the
 > next stories (see the [epics](.docs/planning-artifacts/epics.md)).
 
 <img src=".docs/images/log-in-desktop.png" alt="The log-in page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch, three game chips (XP, Rekke, Sjekkpunkt), the username and password fields, the yellow button Logg inn and the link Lag en konto" width="640">
@@ -47,8 +48,10 @@ open <http://localhost:3000>. You are sent to the log-in page «AI Study Buddy»
 
 To make an account, press «Lag en konto» (or open <http://localhost:3000/registrer>). Pick a
 username of 3–30 characters (letters a–z, æ, ø, å, digits, `-` and `_`) and a password of at
-least 8 characters. After «Lag konto» you are logged in and land on the home page «Hjem».
-Press «Logg ut» at the top to log out; log in again on `/logg-inn` with the same username
+least 8 characters. After «Lag konto» you are logged in and land on the home page «Hjem»,
+which shows the three first steps (adding notes arrives in Epic 2). On a wide screen the top
+bar shows your username. An unknown address shows «Vi finner ikke denne siden.» with a way
+home. Press «Logg ut» at the top to log out; log in again on `/logg-inn` with the same username
 (letter case does not matter) and password. You stay logged in on that browser for 30 days.
 Accounts and sessions are stored in the database volume, so `docker compose down -v` deletes
 them. A ready-made test user arrives in Story 2.7.
@@ -186,14 +189,14 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 │   ├── app/core/          # shared code: settings, db, errors, clock, session cookie
 │   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions)
 │   ├── migrations/        # Alembic database migrations
-│   └── tests/             # pytest
+│   └── tests/             # pytest (conftest.py has the two-student fixture for own-data tests)
 ├── frontend/              # Next.js 16 (App Router), TypeScript
 │   ├── public/fonts/      # self-hosted fonts (Rubik, Source Serif 4) and their licences
 │   └── src/
-│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home)
-│       ├── proxy.ts       # sends visitors without a session cookie to /logg-inn
+│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home), not-found and error pages
+│       ├── proxy.ts       # sends visitors without a session cookie from logged-in pages (lib/routes.ts) to /logg-inn
 │       ├── components/ui/ # shared UI components
-│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out)
+│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out; study_sets = home)
 │       ├── lib/           # API client, generated API types, error texts
 │       ├── test/          # helpers for the Vitest component tests
 │       └── styles/        # design tokens (tokens.css) and global styles

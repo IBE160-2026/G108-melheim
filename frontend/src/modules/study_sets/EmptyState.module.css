@@ -1,0 +1,90 @@
+/* Empty home (mockup 03): heading, body and a dotted path of three steps.
+   The first step is lit in coin; the others wait in panel colours. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.heading {
+  font-size: var(--type-tile-title-size);
+  font-weight: var(--type-tile-title-weight);
+  line-height: var(--type-tile-title-line);
+}
+
+.body {
+  color: var(--color-muted);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  /* Top, so the path below the marker stays put when the text wraps. */
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* The dotted path from one marker down to the next. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(2.5rem + var(--space-1));
+  bottom: calc(-1 * var(--space-8));
+  left: calc(1.25rem - 1.5px);
+  border-left: 3px dotted var(--color-line);
+}
+
+.marker {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: var(--color-panel-raised);
+  color: var(--color-muted);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-badge-weight);
+  line-height: 1;
+}
+
+.step:first-child .marker {
+  border: 3px solid var(--color-coin);
+  background: var(--color-coin);
+  box-shadow: inset 0 0 0 3px var(--color-bg);
+  color: var(--color-bg);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.stepTitle {
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-line);
+}
+
+.stepDetail {
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}

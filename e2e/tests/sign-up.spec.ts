@@ -66,7 +66,7 @@ test("FR-1: valid sign-up creates the account and lands home logged in", async (
   await submit(page).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page).toHaveTitle("Hjem – AI Study Buddy");
-  await expect(page.getByText(`Du er logget inn som ${name}.`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Første steg: notatene dine" })).toBeVisible();
 
   // Logged in, the sign-up page sends the student home (AD-11).
   await page.goto("/registrer");

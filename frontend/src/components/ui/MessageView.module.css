@@ -1,21 +1,29 @@
 .view {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 
 .title {
   font-size: var(--type-page-title-size);
   font-weight: var(--type-page-title-weight);
   line-height: var(--type-page-title-line);
+  border-radius: var(--radius-sm);
 }
 
-.who {
+.body {
   color: var(--color-muted);
   font-size: var(--type-lead-size);
   font-weight: var(--type-lead-weight);
   line-height: var(--type-lead-line);
-  overflow-wrap: anywhere;
+}
+
+/* Main buttons stay in page flow (UX-DR7); the primary one comes first. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {

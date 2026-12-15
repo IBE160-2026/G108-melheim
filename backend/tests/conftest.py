@@ -2,6 +2,7 @@
 
 import os
 from collections.abc import Iterator
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -102,3 +103,54 @@ def fake_clock(monkeypatch: pytest.MonkeyPatch) -> FakeClock:
     monkeypatch.setattr(clock, "now", fake.now)
     monkeypatch.setattr(clock, "monotonic", fake.monotonic)
     return fake
+
+
+@dataclass
+class Student:
+    """One logged-in student in a test: their username and their own client."""
+
+    username: str
+    client: TestClient
+
+
+@dataclass
+class TwoStudents:
+    a: Student
+    b: Student
+
+
+STUDENT_PASSWORD = "hemmelig1"
+
+
+@pytest.fixture
+def two_students(app: FastAPI) -> Iterator[TwoStudents]:
+    """Two students, A and B, each logged in with their own client (FR-4, AD-10).
+
+    Each client has its own cookie jar, so a request through ``a.client`` is
+    made as A and one through ``b.client`` as B. Use it for every owned route
+    that later stories add: create the data as A, then check that B gets the
+    same ``404 not_found`` for it as for an id that does not exist::
+
+        def test_fr4_b_cannot_open_a_set(two_students):
+            set_id = two_students.a.client.post("/api/study-sets", ...).json()["id"]
+            response = two_students.b.client.get(f"/api/study-sets/{set_id}")
+            assert response.status_code == 404
+            assert response.json()["error"]["code"] == "not_found"
+    """
+    with (
+        TestClient(app, raise_server_exceptions=False) as client_a,
+        TestClient(app, raise_server_exceptions=False) as client_b,
+    ):
+        students = []
+        for username, client in (("student_a", client_a), ("student_b", client_b)):
+            response = client.post(
+                "/api/auth/register",
+                json={
+                    "username": username,
+                    "password": STUDENT_PASSWORD,
+                    "confirm_password": STUDENT_PASSWORD,
+                },
+            )
+            assert response.status_code == 201, response.text
+            students.append(Student(username=username, client=client))
+        yield TwoStudents(a=students[0], b=students[1])
