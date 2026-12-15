@@ -19,8 +19,8 @@ function FlameStrip({ progress }: { progress: Progress }) {
   return (
     <div className={styles.stripBox}>
       <div className={styles.strip} role="img" aria-label={stripText(progress)}>
-        {stripDays(progress).map((day) => (
-          <div key={day.label + day.text} className={styles.day} aria-hidden="true">
+        {stripDays(progress).map((day, index) => (
+          <div key={index} className={styles.day} aria-hidden="true">
             <span
               className={`${styles.circle} ${day.isToday && !day.counted ? styles.pending : ""} ${
                 day.counted ? styles.counted : ""
@@ -76,7 +76,9 @@ export function HudPanel({ progress, hasSets }: { progress: Progress; hasSets: b
       <div className={styles.checkpoint} aria-hidden="true">
         <FlagIcon size={26} reached={reached} />
         <div className={styles.copy}>
-          <p className={longCopy ? styles.phoneOnly : styles.status}>{checkpointLine(progress)}</p>
+          <p className={longCopy ? `${styles.status} ${styles.phoneOnly}` : styles.status}>
+            {checkpointLine(progress)}
+          </p>
           {longCopy ? (
             <div className={styles.desktopOnly}>
               <p className={styles.status}>

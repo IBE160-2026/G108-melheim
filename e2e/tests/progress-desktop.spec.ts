@@ -182,3 +182,26 @@ test("FR-29: the delete dialog names the XP and the streak, and they do not chan
   const aside = page.getByRole("complementary", { name: "Din fremgang" });
   await expect(aside).toContainText("0 XP. 1 dag på rad.");
 });
+
+test("FR-28, UX-DR12: the making screen shows the three pods", async ({ page, request }) => {
+  await newStudent(page, request);
+  const { id } = await makeSet(page, "Lager pods");
+  // Keep the page on the making screen: the status answer says «making».
+  await page.route(`**/api/study-sets/${id}/status`, (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        id,
+        name: "Lager pods",
+        status: "making",
+        ai_mode: false,
+        created_at: new Date().toISOString(),
+      }),
+    }),
+  );
+  await page.goto(`/lager/${id}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Lager studiesettet" })).toBeVisible();
+  await expect(page.getByTestId("hud-pods")).toContainText(
+    "0 XP. 0 dager på rad. Dagens sjekkpunkt er ikke nådd.",
+  );
+});

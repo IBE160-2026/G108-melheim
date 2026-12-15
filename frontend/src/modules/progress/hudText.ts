@@ -66,14 +66,14 @@ export function stripDays(progress: Progress): StripDay[] {
   const days = progress.last_7_days;
   return days.map((entry, index) => {
     const isToday = index === days.length - 1;
-    const name = LONG_DAYS[weekday(entry.day)];
+    const name = LONG_DAYS[weekday(entry.day)] ?? "";
     const text = isToday
       ? entry.counted
         ? "i dag teller"
         : "i dag ikke ennå"
       : `${name} ${entry.counted ? "telte" : "telte ikke"}`;
     return {
-      label: isToday ? "i dag" : SHORT_DAYS[weekday(entry.day)],
+      label: isToday ? "i dag" : (SHORT_DAYS[weekday(entry.day)] ?? ""),
       counted: entry.counted,
       isToday,
       text,

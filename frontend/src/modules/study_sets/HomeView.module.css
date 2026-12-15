@@ -88,7 +88,7 @@
   }
 
   /* Without the HUD (loading, or the progress call failed) the list takes the full width. */
-  .main:only-child {
+  .mainFull {
     grid-column: 1 / -1;
   }
 

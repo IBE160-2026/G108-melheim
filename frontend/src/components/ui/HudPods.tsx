@@ -6,7 +6,7 @@ export type PodKind = "xp" | "streak" | "checkpoint";
 /** The numbers a pod row needs: a structural slice of `Progress`, so `ui` needs no module. */
 export type PodNumbers = { total_xp: number; streak: number; today_counted: boolean };
 
-/** «Dager på rad»: the one grammar rule («1 dag på rad») the HUD, the pods and the end screens share. */
+/** «1 dag på rad» / «6 dager på rad»: same rule as `streakText` in the progress module (`ui` cannot import it). */
 function daysText(streak: number): string {
   return `${streak} ${streak === 1 ? "dag" : "dager"} på rad`;
 }

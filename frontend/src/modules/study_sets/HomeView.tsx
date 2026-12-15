@@ -44,7 +44,11 @@ export function HomeView({
         {progress !== null && sets !== null ? (
           <HudPanel progress={progress} hasSets={sets.length > 0} />
         ) : null}
-        <div className={styles.main}>
+        <div
+          className={
+            progress !== null && sets !== null ? styles.main : `${styles.main} ${styles.mainFull}`
+          }
+        >
           {deletedName !== null ? <DeletedNotice name={deletedName} /> : null}
           {sets === null ? (
             <p role="status" className={styles.loading}>
