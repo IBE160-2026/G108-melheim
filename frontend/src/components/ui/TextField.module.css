@@ -1,0 +1,78 @@
+/* Field + error (DESIGN.md): label above, 56 px field with a `field-border`
+   edge, hint below, and on error a 3 px rose border plus icon and ink text. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  min-height: var(--button-height);
+  border: 2px solid var(--color-field-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+/* field-focus: ink border and the focus ring with a 4 px gap, drawn on the box
+   while the input has focus. The password toggle has its own ring. */
+.box:has(.input:focus-visible) {
+  border-color: var(--color-ink);
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.boxError {
+  border: 3px solid var(--color-rose);
+}
+
+.boxError:has(.input:focus-visible) {
+  border-color: var(--color-rose);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--button-height) - 0.25rem);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--type-lead-size);
+}
+
+/* The box draws the focus ring, so the input itself does not. */
+.input:focus-visible {
+  outline: none;
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-size: var(--type-body-sm-size);
+  font-weight: 600;
+  line-height: var(--type-body-sm-line);
+}
+
+.error svg {
+  flex: none;
+  margin-top: 0.0625rem;
+}
