@@ -32,9 +32,15 @@ class CheckedNotes:
     text: str
 
 
+def clean(raw: str) -> str:
+    """Drop NUL characters (Postgres refuses them) and lone surrogates (they cannot be
+    written as UTF-8), so odd input gives a normal answer and never a 500 (NFR-11)."""
+    return raw.replace("\x00", "").encode("utf-8", "ignore").decode("utf-8")
+
+
 def normalize_text(raw: str) -> str:
     """One Unicode form, trimmed. The seed is computed from this text (AD-7)."""
-    return unicodedata.normalize("NFC", raw).strip()
+    return unicodedata.normalize("NFC", clean(raw)).strip()
 
 
 def default_name(text: str) -> str:
@@ -47,9 +53,11 @@ def check_pasted(raw_name: str, raw_text: str) -> CheckedNotes:
 
     An empty name becomes the default name, which can never be too long.
     """
-    name = unicodedata.normalize("NFC", raw_name).strip()
+    # Count code points of the trimmed name as typed, before any Unicode normalisation.
+    name = clean(raw_name).strip()
     if len(name) > MAX_NAME_CHARS:
         raise AppError(ErrorCode.NAME_TOO_LONG, 422, field="name")
+    name = unicodedata.normalize("NFC", name)
     text = normalize_text(raw_text)
     if not text:
         raise AppError(ErrorCode.TEXT_EMPTY, 422, field="text")
@@ -62,7 +70,3 @@ def check_pasted(raw_name: str, raw_text: str) -> CheckedNotes:
 def add_pasted_page(db: Session, set_id: uuid.UUID, text: str) -> None:
     """Store pasted text as its one page (inside the caller's transaction)."""
     repo.add_page(db, set_id, None, text)
-
-
-def pages_of(db: Session, set_id: uuid.UUID) -> list[PageText]:
-    return [PageText(p.page_no, p.text) for p in repo.pages_for_set(db, set_id)]

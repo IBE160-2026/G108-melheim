@@ -1,5 +1,7 @@
 """Story 2.1: paste text, get a study set in test mode (FR-4, 6, 7, 10, 12, 19, NFR-7)."""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -240,3 +242,70 @@ def test_fr13_a_key_does_not_change_test_mode(two_students, monkeypatch) -> None
     assert response.status_code == 201
     set_id = response.json()["id"]
     assert two_students.a.client.get(f"/api/study-sets/{set_id}").json()["cause"] == "no_key"
+
+
+def test_nfr11_nul_and_lone_surrogate_never_give_a_server_error(two_students) -> None:
+    client = two_students.a.client
+    # Raw JSON, because the test client itself cannot encode a lone surrogate.
+    for escaped in ("\\u0000", "\\ud800"):
+        body = f'{{"name": "a{escaped}b", "lang": "nb", "text": "{NB} {escaped}"}}'
+        response = client.post(
+            "/api/study-sets", content=body, headers={"Content-Type": "application/json"}
+        )
+        assert response.status_code == 201, response.text
+        detail = client.get(f"/api/study-sets/{response.json()['id']}").json()
+        assert detail["name"] == "ab"
+
+
+def test_fr7_name_is_counted_in_code_points_before_normalisation(two_students) -> None:
+    # 81 code points as typed: «a» + combining ring (2 code points) x 40 + one more.
+    decomposed = "a\u030a" * 40 + "x"
+    assert len(decomposed) == 81
+    response = create(two_students.a.client, name=decomposed)
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "name_too_long"
+
+
+def test_fr19_every_occurrence_of_the_answer_is_blanked_and_hyphens_do_not_split() -> None:
+    text = "Bruk e-post og vanlig post hver dag. Du kan sende post og lese post på nettet."
+    result = make_items(pages(text), "nb", seed_for(pages(text)))
+    for item in result.items:
+        answer = item.options[item.correct_index]
+        assert not re.search(rf"(?<![\w-]){re.escape(answer)}(?![\w-])", item.question)
+        assert "e-_____" not in item.question
+
+
+def test_fr10_the_answer_is_never_the_first_word_even_when_repeated() -> None:
+    text = "Celler deler seg. Celler lager energi og celler dør også. Proteiner bygger celler."
+    result = make_items(pages(text), "nb", seed_for(pages(text)))
+    for item in result.items:
+        assert not item.question.startswith("_____")
+
+
+def test_fr19_a_very_long_sentence_is_skipped_and_big_notes_finish_fast() -> None:
+    import time
+
+    long_sentence = " ".join(f"ord{i}" for i in range(60)) + "."
+    assert make_items(pages(long_sentence), "nb", "s").items == []
+
+    def word(i: int) -> str:
+        return "".join(chr(97 + (i // 26**k) % 26) for k in range(4)) + "e"
+
+    big = " ".join(
+        f"Dette {word(3 * i)} gjelder {word(3 * i + 1)} og {word(3 * i + 2)} i faget."
+        for i in range(1900)
+    )
+    started = time.perf_counter()
+    result = make_items(pages(big), "nb", seed_for(pages(big)))
+    assert len(result.items) == 15
+    assert time.perf_counter() - started < 5
+
+
+def test_fr6_lang_is_saved_and_post_needs_a_session(client, two_students, db_session) -> None:
+    from sqlalchemy import select
+
+    from app.modules.study_sets.models import StudySet
+
+    create(two_students.a.client, NN, lang="nn")
+    assert db_session.scalar(select(StudySet.lang)) == "nn"
+    assert client.post("/api/study-sets", json={"text": NB}).status_code == 401

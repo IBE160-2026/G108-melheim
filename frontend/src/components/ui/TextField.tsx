@@ -63,8 +63,8 @@ export function TextField({
             <span>{error}</span>
           ) : (
             <span className={styles.errorLines}>
-              {error.map((line) => (
-                <span key={line}>{line}</span>
+              {error.map((line, index) => (
+                <span key={index}>{line}</span>
               ))}
             </span>
           )}

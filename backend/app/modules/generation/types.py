@@ -5,6 +5,8 @@ from typing import Literal, Protocol
 
 from app.modules.notes.service import PageText
 
+MAX_ITEMS = 15
+
 Cause = Literal["ai", "no_key", "ai_refused", "timeout", "no_usable_items", "sample"]
 
 

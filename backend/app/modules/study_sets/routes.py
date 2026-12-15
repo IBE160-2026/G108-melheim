@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
+from app.modules.generation.types import Cause
 from app.modules.identity.deps import current_user
 from app.modules.identity.models import User
 from app.modules.study_sets import service
@@ -17,7 +18,6 @@ from app.modules.study_sets.models import Item
 router = APIRouter(prefix="/api/study-sets", tags=["study_sets"])
 
 Lang = Literal["nb", "nn", "en"]
-Cause = Literal["ai", "no_key", "ai_refused", "timeout", "no_usable_items", "sample"]
 
 
 class CreateSetIn(BaseModel):

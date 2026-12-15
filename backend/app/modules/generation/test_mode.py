@@ -8,10 +8,13 @@ give the same set (FR-19).
 import random
 import re
 
-from app.modules.generation.types import CandidateItem
+from app.modules.generation.types import MAX_ITEMS, CandidateItem
 from app.modules.notes.service import PageText
 
 BLANK = "_____"
+# A sentence longer than this is not used: its quote would fill the screen (the full
+# rules in Story 2.2 use about 8 to 30 words).
+MAX_SENTENCE_WORDS = 40
 MIN_ANSWER_LETTERS = 4
 # A sentence ends at ., ! or ? followed by a space (or a line break).
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
@@ -33,7 +36,7 @@ class TestModeGenerator:
 
     __test__ = False  # not a pytest class
 
-    def __init__(self, seed: str, max_items: int = 15) -> None:
+    def __init__(self, seed: str, max_items: int = MAX_ITEMS) -> None:
         self.seed = seed
         self.max_items = max_items
 
@@ -61,7 +64,14 @@ class TestModeGenerator:
     def _item_from(self, sentence: str, index: int, pool: dict[str, str]) -> CandidateItem | None:
         rng = random.Random(f"{self.seed}:{index}")
         words = _words(sentence)
-        candidates = [w for w in words[1:] if len(w) >= MIN_ANSWER_LETTERS]
+        if len(sentence.split()) > MAX_SENTENCE_WORDS:
+            return None
+        # Not the first word, and not a word that is also the first word (the blank would
+        # then start the question).
+        first = words[0].casefold() if words else ""
+        candidates = [
+            w for w in words[1:] if len(w) >= MIN_ANSWER_LETTERS and w.casefold() != first
+        ]
         if not candidates:
             return None
         answer = rng.choice(candidates)
@@ -71,7 +81,9 @@ class TestModeGenerator:
             return None
         options = [answer, *rng.sample(wrong_pool, 2)]
         rng.shuffle(options)
-        blanked = re.sub(rf"(?<!\w){re.escape(answer)}(?!\w)", BLANK, sentence, flags=re.IGNORECASE)
+        blanked = re.sub(
+            rf"(?<![\w'’-]){re.escape(answer)}(?![\w'’-])", BLANK, sentence, flags=re.IGNORECASE
+        )
         return CandidateItem(
             question=blanked,
             options=options,

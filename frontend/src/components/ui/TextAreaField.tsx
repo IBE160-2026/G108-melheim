@@ -51,8 +51,8 @@ export function TextAreaField({
         <div id={errorId} className={styles.error}>
           <WarningIcon />
           <span className={styles.errorLines}>
-            {error.map((line) => (
-              <span key={line}>{line}</span>
+            {error.map((line, index) => (
+              <span key={index}>{line}</span>
             ))}
           </span>
         </div>

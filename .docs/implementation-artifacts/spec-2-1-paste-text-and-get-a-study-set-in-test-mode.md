@@ -2,7 +2,7 @@
 title: 'Story 2.1: Paste text and get a study set in test mode'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '09cfa482c97e4088033b8225cadf853833bed8f7'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -57,19 +57,26 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] backend: migration 0004, models, repos, notes/generation/study_sets services and routes, error codes
-- [ ] backend tests: determinism, structural check, `no_items`, languages, validation boundaries, names, XSS text, two-student 404
-- [ ] frontend: Notice, GenerationLabel + labels.ts, TextAreaField, SelectField, add-notes view, set page, home button, routes, error texts, regenerated API types
-- [ ] frontend tests (Vitest) and e2e with axe and screenshots at 360 and 1280 px
-- [ ] README, PRD/architecture notes where code deviates, manual test rows
+- [x] backend: migration 0004, models, repos, notes/generation/study_sets services and routes, error codes
+- [x] backend tests: determinism, structural check, `no_items`, languages, validation boundaries, names, XSS text, two-student 404
+- [x] frontend: Notice, GenerationLabel + labels.ts, TextAreaField, SelectField, add-notes view, set page, home button, routes, error texts, regenerated API types
+- [x] frontend tests (Vitest) and e2e with axe and screenshots at 360 and 1280 px
+- [x] README, PRD/architecture notes where code deviates, manual test rows
 
 **Acceptance Criteria:** as in the epics file, Story 2.1.
 
 ## Implementation Notes
 
+- Built directly from the spec (no separate implementation subagent). Delegated decisions are in the frozen block; extra ones: the «fewer items» notice has the title «Færre kort enn vanlig» (EXPERIENCE.md gives none); `TextField` takes an error as lines; a failed `GET /api/mode` shows the stricter AI privacy text; test mode skips sentences over 40 words (`MAX_SENTENCE_WORDS`, Story 2.2 replaces it with the 8–30 word rule).
+- Epic context compiled to `epic-2-context.md`. Migration 0004 adds `study_sets`, `note_pages`, `items`. API types regenerated.
+- Known gap until Story 2.3: a lost response after a successful save and a second press makes a second set (no idempotency key yet).
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Adversarial review by a subagent (15 findings). Fixed (9): (1) NUL and lone surrogate in name or text gave a 500 (`clean()` in notes.service, tested); (3) the blanking regex split `e-post` and gave «e-_____» (lookarounds now include `-`, `'`, `’`); (4) a whole unpunctuated paste became one giant item (sentences over 40 words skipped); (5) the answer could equal the first word and start the question with a blank; (7) dead code `count_items`, `pages_for_set`, `pages_of` removed; (8) `Cause` and `MAX_ITEMS` defined once; (9) name length counted after NFC, now before; (10) blank page while the set loads (status line added); (13) `key={line}` collisions. Tests added for each plus a 15 000-word timing test and a `lang` saved test.
+Not fixed: (2) no size cap on the request body before the word check (local-only site; deferred); (6) quadratic distractor filter (measured fast for 1 900 sentences; Story 2.2 rewrites the generator); (11) mode-failure text kept deliberately (stricter text), submit not disabled; (12) duplicate set after a lost response (Story 2.3 idempotency key); (14) `method="post"` comment kept: same pattern as sign-up, which has an e2e check; (15) other missing-test items covered by the added tests.
 
 ## Verification
 

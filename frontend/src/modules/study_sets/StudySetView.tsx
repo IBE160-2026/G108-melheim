@@ -10,6 +10,7 @@ import { crashPage, networkPage } from "@/lib/errors";
 import { NotFoundContent } from "@/app/NotFoundView";
 import { getStudySet, type SetDetail } from "./api";
 import { StudySetPage } from "./StudySetPage";
+import styles from "./StudySetPage.module.css";
 
 type State =
   | { kind: "loading" }
@@ -69,5 +70,10 @@ export function StudySetView() {
       </>
     );
   }
-  return null;
+  // Loading: a short status line, so a screen reader does not meet an empty page.
+  return (
+    <p role="status" className={styles.loading}>
+      Henter studiesettet …
+    </p>
+  );
 }

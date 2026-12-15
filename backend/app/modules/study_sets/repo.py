@@ -2,7 +2,7 @@
 
 import uuid
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.study_sets.models import Item, StudySet
@@ -32,12 +32,3 @@ def items_of(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> list[Item]:
         .order_by(Item.position)
     )
     return list(db.scalars(stmt))
-
-
-def count_items(db: Session, owner_id: uuid.UUID, set_id: uuid.UUID) -> int:
-    stmt = (
-        select(func.count(Item.id))
-        .join(StudySet, StudySet.id == Item.set_id)
-        .where(Item.set_id == set_id, StudySet.owner_id == owner_id)
-    )
-    return db.scalar(stmt) or 0

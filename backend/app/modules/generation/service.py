@@ -8,12 +8,11 @@ import hashlib
 import logging
 
 from app.modules.generation.test_mode import TestModeGenerator
-from app.modules.generation.types import CandidateItem, GenerationResult
+from app.modules.generation.types import MAX_ITEMS, CandidateItem, GenerationResult
 from app.modules.notes.service import PageText
 
 logger = logging.getLogger(__name__)
 
-MAX_ITEMS = 15
 TEST_MODE_PROMPT_VERSION = "test-mode-1"
 
 
