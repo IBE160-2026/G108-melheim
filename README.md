@@ -70,7 +70,10 @@ stopped and started again, it finishes such sets on start. The same notes always
 words, a name over 80 characters, or notes without usable sentences give a message under the
 field and save nothing. Sets saved before Story 2.2 came from simpler rules and are only
 development data; reset them with `docker compose down -v`. Notes of about 800 words or more of
-running text give at least 10 cards; the three files in `sample-notes/` show this. Test mode is
+running text give at least 10 cards; the three files in `sample-notes/` show this. On «Legg til
+notater» the PDF tab is the default: choose a PDF with selectable text (at most 30 pages and 10 MB;
+the file is read in memory and never stored), or switch to «Lim inn tekst». Scanned PDFs have no
+text and are refused. Try the sample PDFs in `sample-notes/` (for example `nb-kort.pdf`). Test mode is
 a simple rule set, not AI: a wrong option can occasionally also fit, and the cards test the
 wording more than understanding. Practice with the cards comes in Epic 3.
 
@@ -200,7 +203,7 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ├── compose.test.yml       # the one test command
 ├── compose.e2e.yml        # browser and accessibility tests (Playwright + axe)
 ├── .env.example           # every setting with a working default
-├── sample-notes/          # made-up sample notes (nb, nn, en), mounted into the backend and used by the tests
+├── sample-notes/          # made-up sample notes and sample PDFs (nb, nn, en), problem files, used by the tests
 ├── backend/               # FastAPI, Python 3.13, uv
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start
