@@ -45,7 +45,7 @@
 }
 
 @media (min-width: 1024px) {
-  /* A wide row: name and date on one line, room on the right for two 130 × 48 px buttons. */
+  /* A wide row: room on the right for two 130 × 48 px buttons. */
   .card {
     flex-direction: row;
     align-items: center;
@@ -53,16 +53,10 @@
     min-height: 5rem;
   }
 
+  /* Name over date: two buttons and the label leave little room, so the name wraps by words. */
   .main {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--space-4);
-  }
-
-  /* The date stays on one line; a long name wraps instead. */
-  .meta {
-    flex: none;
-    white-space: nowrap;
+    flex: 1 1 9rem;
+    min-width: 9rem;
   }
 }
 

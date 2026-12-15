@@ -2,7 +2,7 @@
 title: 'Story 3.2: Take a quiz'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -41,13 +41,17 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] Shared loader and quiz view, track marks, entry points
-- [ ] Vitest and e2e (keyboard run-through, axe on question and answered states, screenshots 360/1280)
-- [ ] Docs: README, manual-test-log rows, deferred-work, story notes
+- [x] Shared loader and quiz view, track marks, entry points
+- [x] Vitest and e2e (keyboard run-through, axe on question and answered states, screenshots 360/1280)
+- [x] Docs: README, manual-test-log rows, deferred-work, story notes
 
 **Acceptance Criteria:** the epic's Story 3.2 criteria.
 
 ## Implementation Notes
+
+- Built as specified; see `deferred-work.md`, «Decided in Story 3.2 build» for the decisions and the new shared pieces.
+- Locked options stay in the Tab order (aria-disabled, not disabled), so Tab goes through them before reaching «Neste spørsmål»; the e2e test tabs until the button has focus.
+- The e2e screenshots showed the desktop home row squeezing the name beside two buttons; fixed in `StudySetCard.module.css`.
 
 ## Spec Change Log
 

@@ -9,11 +9,11 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epic 1 (stories 1.1 to 1.5), Epic 2 (stories 2.1 to 2.7) and Story 3.1 (flashcard round, built and in review) are done. The site starts in the dark
+> Status: Epic 1 (stories 1.1 to 1.5), Epic 2 (stories 2.1 to 2.7) and Stories 3.1 (flashcard round) and 3.2 (take a quiz, built and in review) are done. The site starts in the dark
 > "pocket arcade" look. You can make an account at `/registrer` (username and password, no
 > email), log in at `/logg-inn`, paste notes or upload a PDF at `/legg-til` and get a study set made without AI,
-> and log out, then go through the cards one at a time in a flashcard round. Each student sees only their
-> own data. The quiz, XP and the streak arrive in the next stories (see the
+> and log out, then go through the cards one at a time in a flashcard round or answer the quiz questions one at a time. Each student sees only their
+> own data. The quiz result, XP and the streak arrive in the next stories (see the
 > [epics](.docs/planning-artifacts/epics.md)).
 
 <img src=".docs/images/log-in-desktop.png" alt="The log-in page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch, three game chips (XP, Rekke, Sjekkpunkt), the username and password fields, the yellow button Logg inn and the link Lag en konto" width="640">
@@ -102,8 +102,15 @@ card (or Enter or Space) to turn it and see the answer with the quote from your 
 «Avslutte runden?»; leaving, reloading or going back saves nothing and the next round starts at
 card 1. If the connection is lost when you press «Fullfør runden», «Prøv igjen» sends the same
 round again and it never counts twice. The test user's sample set works too, but use your own
-account for experiments: a round only adds a completion for that account. The quiz, XP and the
-streak numbers come in the next stories.
+account for experiments: a round only adds a completion for that account.
+
+**Take a quiz.** Press «Start quiz» on the study set page, «Quiz» on a set on home, or «Ta quizen»
+after a flashcard round (all open `/studiesett/{id}/quiz`). The quiz starts at question 1 with three
+answer options in the stored order. Pick one: it locks, the site says «Riktig» or «Feil» in words,
+shows the correct answer and the quote from your notes, and «Neste spørsmål» appears. The ✕ asks
+«Avslutte runden?»; leaving, reloading or going back saves nothing. For now «Se resultatet» after
+the last question takes you back to the study set page: the score, XP and the streak numbers come
+in the next stories.
 
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
@@ -242,10 +249,10 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ├── frontend/              # Next.js 16 (App Router), TypeScript
 │   ├── public/fonts/      # self-hosted fonts (Rubik, Source Serif 4) and their licences
 │   └── src/
-│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home, /legg-til, /studiesett/{id}, /studiesett/{id}/kort), not-found and error pages
+│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home, /legg-til, /studiesett/{id}, /studiesett/{id}/kort and /quiz), not-found and error pages
 │       ├── proxy.ts       # sends visitors without a session cookie from logged-in pages (lib/routes.ts) to /logg-inn
 │       ├── components/ui/ # shared UI components
-│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out; notes = add notes; study_sets = home and the set page; practice = the flashcard round)
+│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out; notes = add notes; study_sets = home and the set page; practice = the flashcard round and the quiz)
 │       ├── lib/           # API client, generated API types, error texts
 │       ├── test/          # helpers for the Vitest component tests
 │       └── styles/        # design tokens (tokens.css) and global styles

@@ -117,3 +117,18 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-1-flashcard-round.md`
   summary: Two concurrent requests that commit out of order could make `first_today` ambiguous for a moment (both read as earliest, or neither).
   evidence: Single student, one browser, and the derived order is by `(completed_at, attempt_id)`, so the stored data is consistent. Accepted for this project.
+
+## Decided in Story 3.2 build (2026-12-15)
+
+- source_spec: `.docs/implementation-artifacts/spec-3-2-take-a-quiz.md`
+  summary: The XP-farming cap (repeated completion POSTs with new `attempt_id`s) is settled in the Story 3.3 spec, not here.
+  evidence: Story 3.2 stores nothing and gives no XP (the completion route still accepts only `round`, 0 XP), so there is nothing to farm yet. Story 3.3 opens `kind: quiz` and is the first place XP exists; its spec must add a rule before it merges (for example: XP counts for a quiz only once per set per Oslo day, or a daily cap per student), while FR-24 says a retake gives XP again, so the rule has to be a cap, not a ban.
+- source_spec: `.docs/implementation-artifacts/spec-3-2-take-a-quiz.md`
+  summary: The quiz header has no XP pod, and «Se resultatet» returns to the study set page; picks live in page state only.
+  evidence: The story lists close, counter, track and label only; pods come with `progress` in 3.3/3.4. The result screen is Story 3.3.
+- source_spec: `.docs/implementation-artifacts/spec-3-2-take-a-quiz.md`
+  summary: New shared pieces: `PracticeLoader` (set loading, not-ready redirect, not-found, `?fullfort=1` redirect, used by the round and the quiz), `QuizOption`, `quizState.ts`, `LevelTrack` `marks` (answered nodes), `CheckIcon`, and `ActionTile` `tone="primary"`. `RoundEnd` now takes the set `id` and shows «Ta quizen» (primary) with «Til hjem» as the secondary button.
+  evidence: Round and quiz share the loading rules; copying them would drift. Story 3.3 reuses `PracticeLoader` (the `?fullfort=1` flag already works for the quiz URL).
+- source_spec: `.docs/implementation-artifacts/spec-3-2-take-a-quiz.md`
+  summary: On the desktop home row the name now sits over the date (no longer on one line) because two buttons and the label take the width; Story 3.5 redoes the desktop home.
+  evidence: Screenshot at 1280 px showed the name wrapping letter by letter beside the two buttons.
