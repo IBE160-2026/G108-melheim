@@ -480,7 +480,7 @@ test("NFR-11: a scanned PDF and pressing the button with no file show a message,
 
   await page.getByLabel("PDF-fil").setInputFiles(`${SAMPLES}/problems/skannet.pdf`);
   await page.getByRole("button", { name: "Lag studiesett" }).click();
-  await expect(page.getByText("Vi klarte ikke å bruke PDF-en.")).toBeVisible();
+  await expect(page.getByText("Vi fant ingen tekst i PDF-en.")).toBeVisible();
   await expect(page.getByText("Ingenting er lagret.")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "Legg til notater" })).toBeVisible();
   await expectNoAxeViolations(page);

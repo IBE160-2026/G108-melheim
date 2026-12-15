@@ -79,8 +79,14 @@ def check_pasted(raw_name: str, raw_text: str) -> CheckedNotes:
     return CheckedNotes(name=name or default_name(text), pages=pages)
 
 
+def check_no_file(raw_name: str) -> None:
+    """The PDF tab was used but no file came: name first, then `no_file` (AD-14 order)."""
+    _check_name(raw_name)
+    raise AppError(ErrorCode.NO_FILE, 422, field="file")
+
+
 def check_pdf(raw_name: str, filename: str, data: bytes) -> CheckedNotes:
-    """Check a name and an uploaded PDF in form order: name, size, pages, text, words.
+    """Check a name and an uploaded PDF in the AD-14 order (see `pdf.read_pages`).
 
     The file is read in memory and never stored (NFR-6). An empty name becomes the file
     name without `.pdf`, cut to 80 characters (FR-7).
@@ -90,7 +96,7 @@ def check_pdf(raw_name: str, filename: str, data: bytes) -> CheckedNotes:
     pages = [PageText(page_no=page.page_no, text=normalize_text(page.text)) for page in pdf_pages]
     pages = [page for page in pages if page.text]
     if not pages:
-        raise AppError(ErrorCode.INVALID_INPUT, 422, field="file")
+        raise AppError(ErrorCode.PDF_NO_TEXT, 422, field="file")
     _check_words(pages, "file")
     return CheckedNotes(
         name=name or pdf.file_name_to_set_name(filename) or default_name(pages[0].text),

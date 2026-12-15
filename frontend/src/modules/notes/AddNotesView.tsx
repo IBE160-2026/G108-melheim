@@ -83,6 +83,7 @@ export function AddNotesView() {
         lang: values.lang,
         text: values.text,
         file: values.mode === "pdf" ? file : null,
+        source: values.mode,
       };
       const created = await createStudySet(sent, currentKey(browserStorage(), fingerprint(sent)));
       clearKey(browserStorage());

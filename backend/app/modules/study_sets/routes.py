@@ -80,6 +80,8 @@ def create_study_set(
     lang: Annotated[Lang, Form()] = "nb",
     text: Annotated[str, Form()] = "",
     file: Annotated[UploadFile | None, File()] = None,
+    # Which tab the form was on. Only «pdf» matters: no file then gives `no_file` (FR-9).
+    source: Annotated[Literal["pdf", "text"] | None, Form()] = None,
     idempotency_key: Annotated[str | None, Header()] = None,
 ) -> SetCreated:
     upload = None
@@ -88,7 +90,7 @@ def create_study_set(
         data = file.file.read(MAX_UPLOAD_BYTES + 1)
         upload = service.Upload(filename=file.filename, data=data)
     study_set, is_new = service.create_study_set(
-        db, user.id, name, lang, text, upload, idempotency_key
+        db, user.id, name, lang, text, upload, idempotency_key, source
     )
     if is_new:
         # The job gets only the set id and opens its own session (AD-5).

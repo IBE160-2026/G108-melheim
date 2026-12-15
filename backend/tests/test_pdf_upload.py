@@ -216,7 +216,7 @@ def test_nfr4_nfr11_every_problem_file_is_refused_and_saves_nothing(two_students
         else:
             response = client.post("/api/study-sets", data={"text": data.decode("utf-8")})
         assert response.status_code == rule["status"], name
-        assert response.json()["error"]["code"] == rule["code_now"], name
+        assert response.json()["error"]["code"] == rule["code"], name
     assert row_counts(engine) == (0, 0)
 
 
@@ -308,3 +308,75 @@ def test_fr11_the_space_ignoring_fallback_needs_three_words_and_word_boundaries(
     assert find_quote("hei der", "hei d er", ignore_spaces=True) is None  # two words only
     page = "Det var en gang en ban ane som vokste."
     assert find_quote("gang enbananesom", page, ignore_spaces=True) is None  # starts mid-word
+
+
+def test_fr9_each_pdf_read_problem_has_its_own_code_and_saves_nothing(two_students, engine) -> None:
+    client = two_students.a.client
+    cases = {
+        "not_pdf": b"This is plain text, not a PDF.",
+        "pdf_damaged": (PROBLEMS / "skadet.pdf").read_bytes(),
+        "pdf_encrypted": (PROBLEMS / "passord.pdf").read_bytes(),
+        "pdf_no_text": (PROBLEMS / "skannet.pdf").read_bytes(),
+    }
+    for code, data in cases.items():
+        response = upload(client, data)
+        assert response.status_code == 422, code
+        error = response.json()["error"]
+        assert (error["code"], error["field"]) == (code, "file")
+    assert row_counts(engine) == (0, 0)
+
+
+def test_fr9_no_file_on_the_pdf_tab_gives_no_file_and_the_text_tab_still_gives_text_empty(
+    two_students, engine
+) -> None:
+    client = two_students.a.client
+    response = client.post("/api/study-sets", data={"source": "pdf", "text": ""})
+    assert response.status_code == 422
+    assert response.json()["error"] == {"code": "no_file", "field": "file", "params": None}
+    response = client.post("/api/study-sets", data={"source": "text", "text": ""})
+    assert response.json()["error"]["code"] == "text_empty"
+    assert row_counts(engine) == (0, 0)
+
+
+def test_fr9_a_pdf_that_opens_with_an_empty_password_is_read_normally() -> None:
+    import io
+
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter(clone_from=io.BytesIO(sample("nb-kort.pdf")))
+    writer.encrypt(user_password="", owner_password="eier")
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    assert pdf.read_pages(buffer.getvalue())
+    assert PdfReader(io.BytesIO(buffer.getvalue())).is_encrypted
+
+
+def test_fr9_ad14_the_checks_run_in_order_and_only_the_first_failure_is_returned(
+    two_students, engine
+) -> None:
+    client = two_students.a.client
+    too_long = "n" * 81
+    # name length beats everything after it
+    response = client.post(
+        "/api/study-sets",
+        data={"name": too_long, "source": "pdf"},
+    )
+    assert response.json()["error"]["code"] == "name_too_long"
+    # file chosen beats a not-a-PDF file: no file, text present -> text is used, not the PDF check
+    response = client.post("/api/study-sets", data={"source": "pdf", "text": "x"})
+    assert response.json()["error"]["code"] == "no_file"
+    # size beats the PDF type (an oversized non-PDF is file_too_large)
+    response = upload(client, b"x" * (MAX_BYTES + 1))
+    assert response.status_code == 413
+    assert response.json()["error"]["code"] == "file_too_large"
+    # PDF type beats encryption (an encrypted-looking file without the magic is not_pdf)
+    assert (
+        upload(client, b"x" + (PROBLEMS / "passord.pdf").read_bytes()).json()["error"]["code"]
+        == "not_pdf"
+    )
+    # encryption beats page count, page count beats text
+    assert (
+        upload(client, (PROBLEMS / "for-mange-sider.pdf").read_bytes()).json()["error"]["code"]
+        == "too_many_pages"
+    )
+    assert row_counts(engine) == (0, 0)
