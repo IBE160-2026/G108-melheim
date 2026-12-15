@@ -2,7 +2,7 @@
 title: 'Story 1.4: Log in and log out'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'in-review'
 baseline_commit: '9608693e2a5505ce6f006e7b868036e3361dc23c'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -65,19 +65,27 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] backend identity + core + migration -- sessions, endpoints, `current_user`, 401 clears cookie -- FR-1, FR-2, NFR-7, AD-11, AD-14.
-- [ ] `backend/tests/test_identity_session.py` -- cookie flags and hash only, identical 401s, NFD password, no cookie / expired (`fake_clock`) 401, log-out deletes row then 401, sign-up sets a session, migration adds only `sessions` -- FR-1, FR-2, NFR-7.
-- [ ] `openapi.json`, `schema.d.ts`, `errors.ts` -- regenerate, new text -- AD-14.
-- [ ] frontend client, identity views, header, proxy, pages -- FR-1, FR-2, UX-DR9/33/35/36/53/61.
-- [ ] Vitest -- client 401 handling (redirect vs log-in vs opt-out), `logInState`, `LogInForm` markup (shared error tied to both fields) -- FR-2, NFR-9.
-- [ ] e2e -- log in, wrong and empty, log out + back shows no data, `?utlopt=1` text, sign-up lands logged in, guest redirect, axe + screenshots 360/1280 -- FR-1, FR-2, NFR-8, NFR-9.
-- [ ] README, spine AD-11/AD-14, PRD if needed, epics note, manual test log rows -- docs.
+- [x] backend identity + core + migration -- sessions, endpoints, `current_user`, 401 clears cookie -- FR-1, FR-2, NFR-7, AD-11, AD-14.
+- [x] `backend/tests/test_identity_session.py` -- cookie flags and hash only, identical 401s, NFD password, no cookie / expired (`fake_clock`) 401, log-out deletes row then 401, sign-up sets a session, migration adds only `sessions` -- FR-1, FR-2, NFR-7.
+- [x] `openapi.json`, `schema.d.ts`, `errors.ts` -- regenerate, new text -- AD-14.
+- [x] frontend client, identity views, header, proxy, pages -- FR-1, FR-2, UX-DR9/33/35/36/53/61.
+- [x] Vitest -- client 401 handling (redirect vs log-in vs opt-out), `logInState`, `LogInForm` markup (shared error tied to both fields) -- FR-2, NFR-9.
+- [x] e2e -- log in, wrong and empty, log out + back shows no data, `?utlopt=1` text, sign-up lands logged in, guest redirect, axe + screenshots 360/1280 -- FR-1, FR-2, NFR-8, NFR-9.
+- [x] README, spine AD-11/AD-14, PRD if needed, epics note, manual test log rows -- docs.
 
 **Acceptance Criteria:**
 - Given both test commands, when they run without key or network, then they exit 0.
 - Given the e2e run, then `.screenshots/1-4-*.png` at 360 and 1280 px show no overlap or cut-off text.
 
 ## Implementation Notes
+
+- **Implemented directly** in the build session (delegated decision, as in Stories 1.2 and 1.3: the session held the full context; the review uses separate subagents).
+- **Backend:** `core/cookies.py` (cookie name, 30-day lifetime, set/clear helpers) so `core/errors.py` can clear the cookie on every 401 without importing a slice. `current_user` and `session_token` in `identity/deps.py`. `GET /api/me` is on its own `me_router` (prefix `/api`). Log-in refuses a password over 72 bytes with `invalid_credentials` before bcrypt, since bcrypt 5 raises on it. Migration test of Story 1.3 now upgrades to `0002` only; a new test checks that `0003` adds only `sessions`.
+- **Tests had to change for sign-up sessions:** sign-up now starts a session too, so the first session tests that counted one row failed (2 rows); they now look up the row by the token hash. A failed log-in answers 401 and so also clears the cookie (AD-11), which a log-test first missed.
+- **Frontend:** the client router kept the proxy's redirect to `/logg-inn` from before the cookie existed, so after log-in `router.replace("/")` stayed on `/logg-inn` (5 e2e failures). Fixed with full page loads (`window.location`) after log-in, sign-up, guest redirect, log-out and 401; recorded in spine AD-11.
+- **Shared header:** `PageFrame` got a `headerActions` slot instead of a second header component; `UtilityButton` (CSS Module composes the `UtilityLink` style). `TextField` now draws the rose border when a caller marks it invalid (screenshot showed the shared log-in error without red borders).
+- **Tests:** Vitest markup helpers moved to `src/test/markup.ts` (shared by sign-up and log-in tests). `e2e/tests/start-page.spec.ts` became `log-in.spec.ts`; `newUsername()` and `createAccount()` moved to `helpers.ts`. The sign-up keyboard-order test now includes the new back link.
+- **Docs:** README (status, screenshot of the log-in page, how to log in and out), PRD FR-1 note, spine AD-11 (built rules and two deviations) and AD-14 (`invalid_credentials`, no 403/429), epics note, epic context, manual test log rows for Steffen.
 
 ## Spec Change Log
 
