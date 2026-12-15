@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import {
   createAccount,
@@ -25,12 +26,14 @@ async function logIn(page: Page, name: string) {
   await expect(page.getByRole("heading", { level: 1, name: "Hjem" })).toBeVisible();
 }
 
-async function openAddNotes(page: Page) {
+async function openAddNotes(page: Page, tab: "pdf" | "text" = "text") {
   await page.getByRole("link", { name: "Legg til notater" }).click();
   await expect(page).toHaveURL(/\/legg-til$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Legg til notater");
   // The privacy notice appears once the mode is known.
   await expect(page.getByText("Før du laster opp")).toBeVisible();
+  // The PDF tab is the default (Story 2.4); most tests here paste text.
+  if (tab === "text") await page.getByRole("radio", { name: "Lim inn tekst" }).check();
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -173,7 +176,7 @@ test("FR-4, NFR-11: another student's set and an unknown id give the not-found p
   const a = newUsername();
   await createAccount(request, a, PASSWORD);
   const created = await request.post("/api/study-sets", {
-    data: { name: "", lang: "nb", text: NOTES },
+    multipart: { name: "", lang: "nb", text: NOTES },
   });
   expect(created.status()).toBe(202);
   const { id } = await created.json();
@@ -208,7 +211,7 @@ async function newSetViaApi(page: Page): Promise<string> {
   // Registering through the page's own request context also logs the browser in.
   await createAccount(page.request, newUsername(), PASSWORD);
   const created = await page.request.post("/api/study-sets", {
-    data: { name: "Cellebiologi", lang: "nb", text: NOTES },
+    multipart: { name: "Cellebiologi", lang: "nb", text: NOTES },
   });
   expect(created.status()).toBe(202);
   return (await created.json()).id;
@@ -311,7 +314,7 @@ test("FR-4, NFR-11: another student's making screen gives the not-found page", a
 }) => {
   await createAccount(request, newUsername(), PASSWORD);
   const created = await request.post("/api/study-sets", {
-    data: { name: "", lang: "nb", text: NOTES },
+    multipart: { name: "", lang: "nb", text: NOTES },
   });
   const { id } = await created.json();
   await createAccount(page.request, newUsername(), PASSWORD);
@@ -326,9 +329,159 @@ test("FR-15: a repeated submit with the same key makes one set", async ({ page, 
   await logIn(page, name);
   const body = { name: "Dobbel", lang: "nb", text: NOTES };
   const headers = { "Idempotency-Key": "e2e-" + name };
-  const first = await page.request.post("/api/study-sets", { data: body, headers });
-  const second = await page.request.post("/api/study-sets", { data: body, headers });
+  const first = await page.request.post("/api/study-sets", { multipart: body, headers });
+  const second = await page.request.post("/api/study-sets", { multipart: body, headers });
   expect(first.status()).toBe(202);
   expect(second.status()).toBe(202);
   expect((await second.json()).id).toBe((await first.json()).id);
+});
+
+// Story 2.4: upload a PDF.
+
+const SAMPLES = "/sample-notes";
+
+async function checkPdfLayout(page: Page, width: number, shot: string) {
+  await page.setViewportSize({ width, height: width === 360 ? 780 : 900 });
+  expect(await sidewaysOverflow(page)).toBe(0);
+  await expectMainFitsWidth(page, width);
+  await expectNoAxeViolations(page);
+  await page.screenshot({ path: `${screenshotDir}/2-4-${shot}-${width}.png`, fullPage: true });
+}
+
+async function startPdfTest(page: Page, request: Parameters<typeof createAccount>[0]) {
+  const name = newUsername();
+  await createAccount(request, name, PASSWORD);
+  await logIn(page, name);
+  await openAddNotes(page, "pdf");
+}
+
+test("FR-5, UX-DR21, UX-DR22: the PDF tab is the default, shows the chosen file, and a PDF becomes a set", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+
+  await expect(
+    page.getByRole("group", { name: "Hvordan vil du legge til notatene?" }),
+  ).toBeVisible();
+  await expect(page.getByRole("radio", { name: "PDF" })).toBeChecked();
+  await expect(page.getByText("PDF med tekst, maks 30 sider og 10 MB.")).toBeVisible();
+  await expect(page.getByText("PDF: Tomt navn? Da bruker vi filnavnet.")).toBeVisible();
+  await expect(page.getByLabel("Notatene dine")).toHaveCount(0);
+  // The privacy notice is the same on both tabs.
+  await expect(page.getByText("Før du laster opp")).toBeVisible();
+  for (const width of [360, 1280]) await checkPdfLayout(page, width, "pdf-fane");
+
+  await page.getByLabel("PDF-fil").setInputFiles(`${SAMPLES}/nb-kort.pdf`);
+  await expect(page.getByText("nb-kort.pdf")).toBeVisible();
+  await expect(page.getByText(/^\d+ KB$/)).toBeVisible();
+  await expect(page.getByText("Bytt", { exact: true })).toBeVisible();
+  for (const width of [360, 1280]) await checkPdfLayout(page, width, "pdf-valgt");
+
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page).toHaveURL(/\/studiesett\/[0-9a-f-]{36}$/);
+  // The empty name became the file name.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("nb-kort");
+  // The short sample gives fewer than 10 items, so the «fewer items» notice shows (FR-13).
+  await expect(
+    page.getByText(/^Vi laget \d+ kort\. Vi lager kort bare fra hele setninger/),
+  ).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await checkPdfLayout(page, 360, "pdf-studiesett");
+});
+
+test("FR-6: the tabs use arrow keys and keep the name, language and pasted text", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  await page.getByLabel("Navn på studiesettet").fill("Mitt navn");
+  await page.getByLabel("Språk i notatene").selectOption("en");
+
+  await page.getByRole("radio", { name: "PDF" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Lim inn tekst" })).toBeChecked();
+  await expect(
+    page.getByText("Tekst: Tomt navn? Da bruker vi de fem første ordene i teksten."),
+  ).toBeVisible();
+  await page.getByLabel("Notatene dine").fill(NOTES);
+
+  await page.getByRole("radio", { name: "PDF" }).check();
+  await expect(page.getByLabel("Navn på studiesettet")).toHaveValue("Mitt navn");
+  await expect(page.getByLabel("Språk i notatene")).toHaveValue("en");
+  await page.getByRole("radio", { name: "Lim inn tekst" }).check();
+  await expect(page.getByLabel("Notatene dine")).toHaveValue(NOTES);
+});
+
+test("FR-7, NFR-7: an 11 MB file sent through port 3000 gives file_too_large and nothing is saved", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  const pdf = readFileSync(`${SAMPLES}/nb-kort.pdf`);
+  const eleven = Buffer.concat([pdf, Buffer.alloc(11 * 1024 * 1024 - pdf.length, 10)]);
+  await page
+    .getByLabel("PDF-fil")
+    .setInputFiles({ name: "stor.pdf", mimeType: "application/pdf", buffer: eleven });
+  await expect(page.getByText("11,0 MB")).toBeVisible();
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+
+  await expect(page.getByText("Filen er for stor. Grensen er 10 MB.")).toBeVisible();
+  await expect(page.getByText("Lagre PDF-en i mindre størrelse, eller del den opp.")).toBeVisible();
+  await expect(page.getByText("Ingenting er lagret.")).toBeVisible();
+  await expect(page.getByLabel("PDF-fil")).toBeFocused();
+  await expect(page.getByLabel("PDF-fil")).toHaveAttribute("aria-invalid", "true");
+  await expect(page).toHaveURL(/\/legg-til$/);
+  for (const width of [360, 1280]) await checkPdfLayout(page, width, "pdf-for-stor");
+});
+
+test("FR-7: a file over the proxy's body limit is refused in the browser, with no request", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  let posts = 0;
+  await page.route("**/api/study-sets", (route) => {
+    if (route.request().method() === "POST") posts += 1;
+    return route.continue();
+  });
+  await page.getByLabel("PDF-fil").setInputFiles({
+    name: "enorm.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.alloc(16 * 1024 * 1024, 10),
+  });
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Filen er for stor. Grensen er 10 MB.")).toBeVisible();
+  expect(posts).toBe(0);
+});
+
+test("FR-7: a PDF with more than 30 pages gives too_many_pages with the count", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  await page.getByLabel("PDF-fil").setInputFiles(`${SAMPLES}/problems/for-mange-sider.pdf`);
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("PDF-en har 31 sider. Grensen er 30 sider.")).toBeVisible();
+  await expect(
+    page.getByText("Del notatene opp i flere filer og last opp én om gangen."),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/legg-til$/);
+});
+
+test("NFR-11: a scanned PDF and pressing the button with no file show a message, never a crash", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Du har ikke valgt en fil.")).toBeVisible();
+  await expect(page.getByLabel("PDF-fil")).toBeFocused();
+
+  await page.getByLabel("PDF-fil").setInputFiles(`${SAMPLES}/problems/skannet.pdf`);
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Vi klarte ikke å bruke PDF-en.")).toBeVisible();
+  await expect(page.getByText("Ingenting er lagret.")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Legg til notater" })).toBeVisible();
+  await expectNoAxeViolations(page);
 });

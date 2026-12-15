@@ -17,7 +17,7 @@ from tests.test_study_sets import NB
 def post(client, key: str | None = None, text: str = NB, name: str = ""):
     headers = {"Idempotency-Key": key} if key else {}
     return client.post(
-        "/api/study-sets", json={"name": name, "lang": "nb", "text": text}, headers=headers
+        "/api/study-sets", data={"name": name, "lang": "nb", "text": text}, headers=headers
     )
 
 

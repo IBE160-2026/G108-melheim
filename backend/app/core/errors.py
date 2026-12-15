@@ -34,6 +34,8 @@ class ErrorCode(StrEnum):
     TEXT_TOO_LONG = "text_too_long"
     NAME_TOO_LONG = "name_too_long"
     NO_ITEMS = "no_items"
+    FILE_TOO_LARGE = "file_too_large"
+    TOO_MANY_PAGES = "too_many_pages"
     SET_NOT_READY = "set_not_ready"
     NOT_AUTHENTICATED = "not_authenticated"
     SERVER_ERROR = "server_error"
@@ -106,6 +108,8 @@ def _code_for_http_status(status_code: int) -> ErrorCode:
         return ErrorCode.NOT_FOUND
     if status_code == 401:
         return ErrorCode.NOT_AUTHENTICATED
+    if status_code == 413:
+        return ErrorCode.FILE_TOO_LARGE
     if status_code >= 500:
         return ErrorCode.SERVER_ERROR
     return ErrorCode.INVALID_INPUT

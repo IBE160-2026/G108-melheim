@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, BackgroundTasks, Depends, Header, status
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, Header, UploadFile, status
 from pydantic import BaseModel
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -14,19 +14,13 @@ from app.modules.generation.service import ai_mode_on
 from app.modules.generation.types import Cause
 from app.modules.identity.deps import current_user
 from app.modules.identity.models import User
+from app.modules.notes.service import MAX_UPLOAD_BYTES
 from app.modules.study_sets import service
 from app.modules.study_sets.models import Item
 
 router = APIRouter(prefix="/api/study-sets", tags=["study_sets"])
 
 Lang = Literal["nb", "nn", "en"]
-
-
-class CreateSetIn(BaseModel):
-    # No length caps here: notes.service checks FR-6/FR-7 so every limit gets its own code.
-    name: str = ""
-    lang: Lang = "nb"
-    text: str = ""
 
 
 class SetCreated(BaseModel):
@@ -76,15 +70,25 @@ def _item_out(item: Item) -> ItemOut:
 
 @router.post("", status_code=status.HTTP_202_ACCEPTED)
 def create_study_set(
-    body: CreateSetIn,
     background: BackgroundTasks,
     user: Annotated[User, Depends(current_user)],
     db: Annotated[Session, Depends(get_db)],
     factory: Annotated[sessionmaker[Session], Depends(get_session_factory)],
+    # Multipart form: no length caps here, notes.service checks FR-6/FR-7 so every limit
+    # gets its own code. A PDF takes the place of the text (AD-14, AD-4).
+    name: Annotated[str, Form()] = "",
+    lang: Annotated[Lang, Form()] = "nb",
+    text: Annotated[str, Form()] = "",
+    file: Annotated[UploadFile | None, File()] = None,
     idempotency_key: Annotated[str | None, Header()] = None,
 ) -> SetCreated:
-    study_set, is_new = service.create_from_text(
-        db, user.id, body.name, body.lang, body.text, idempotency_key
+    upload = None
+    if file is not None and file.filename:
+        # One byte over the limit is enough to refuse it, so a huge body is never held whole.
+        data = file.file.read(MAX_UPLOAD_BYTES + 1)
+        upload = service.Upload(filename=file.filename, data=data)
+    study_set, is_new = service.create_study_set(
+        db, user.id, name, lang, text, upload, idempotency_key
     )
     if is_new:
         # The job gets only the set id and opens its own session (AD-5).

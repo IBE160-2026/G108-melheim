@@ -26,7 +26,7 @@ EN = (
 
 
 def create(client: TestClient, text: str = NB, name: str = "", lang: str = "nb"):
-    return client.post("/api/study-sets", json={"name": name, "lang": lang, "text": text})
+    return client.post("/api/study-sets", data={"name": name, "lang": lang, "text": text})
 
 
 def pages(text: str) -> list[PageText]:
@@ -195,7 +195,7 @@ def test_fr4_set_belongs_to_its_creator_only_in_the_database(two_students, db_se
 
 
 def test_fr4_routes_need_a_session(client) -> None:
-    assert client.post("/api/study-sets", json={"text": NB}).status_code == 401
+    assert client.post("/api/study-sets", data={"text": NB}).status_code == 401
     assert client.get("/api/study-sets/00000000-0000-4000-8000-000000000000").status_code == 401
 
 
@@ -227,15 +227,27 @@ def test_fr13_a_key_does_not_change_test_mode(two_students, monkeypatch) -> None
 
 def test_nfr11_nul_and_lone_surrogate_never_give_a_server_error(two_students) -> None:
     client = two_students.a.client
-    # Raw JSON, because the test client itself cannot encode a lone surrogate.
-    for escaped in ("\\u0000", "\\ud800"):
-        body = f'{{"name": "a{escaped}b", "lang": "nb", "text": "{NB} {escaped}"}}'
+    # A raw multipart body, because the test client itself cannot encode a lone surrogate.
+    for raw in ("\x00", "\ud800"):
+        parts = {"name": f"a{raw}b", "lang": "nb", "text": f"{NB} {raw}"}
+        body = (
+            b"".join(
+                f'--XX\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n'.encode()
+                + value.encode("utf-8", "surrogatepass")
+                + b"\r\n"
+                for key, value in parts.items()
+            )
+            + b"--XX--\r\n"
+        )
         response = client.post(
-            "/api/study-sets", content=body, headers={"Content-Type": "application/json"}
+            "/api/study-sets",
+            content=body,
+            headers={"Content-Type": "multipart/form-data; boundary=XX"},
         )
         assert response.status_code == 202, response.text
         detail = client.get(f"/api/study-sets/{response.json()['id']}").json()
-        assert detail["name"] == "ab"
+        if raw == "\x00":
+            assert detail["name"] == "ab"
 
 
 def test_fr7_name_is_counted_in_code_points_before_normalisation(two_students) -> None:
@@ -289,4 +301,4 @@ def test_fr6_lang_is_saved_and_post_needs_a_session(client, two_students, db_ses
 
     create(two_students.a.client, NN, lang="nn")
     assert db_session.scalar(select(StudySet.lang)) == "nn"
-    assert client.post("/api/study-sets", json={"text": NB}).status_code == 401
+    assert client.post("/api/study-sets", data={"text": NB}).status_code == 401

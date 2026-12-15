@@ -55,16 +55,26 @@ def _item_rows(set_id: uuid.UUID, result: GenerationResult) -> list[Item]:
     ]
 
 
-def create_from_text(
+@dataclass(frozen=True)
+class Upload:
+    """A PDF sent with the form: its file name and bytes (read in memory, never stored)."""
+
+    filename: str
+    data: bytes
+
+
+def create_study_set(
     db: Session,
     owner_id: uuid.UUID,
     name: str,
     lang: str,
     text: str,
+    upload: Upload | None = None,
     idempotency_key: str | None = None,
 ) -> tuple[StudySet, bool]:
-    """Check the input, prove with a dry run that an item can be made, then save the
-    set as `making` with its page. Returns the set and whether it is new (AD-5).
+    """Check the input (the PDF if one was sent, else the text), prove with a dry run that an
+    item can be made, then save the set as `making` with its pages. Returns the set and
+    whether it is new (AD-5).
 
     The same key from the same student returns the stored set and makes no second
     one, also when two requests race for the key. Nothing is saved when a check
@@ -72,13 +82,17 @@ def create_from_text(
     """
     key = _clean_key(idempotency_key)
     # Checks first, so a replayed key never skips validation of what was sent.
-    checked = notes.check_pasted(name, text)
+    checked = (
+        notes.check_pdf(name, upload.filename, upload.data)
+        if upload is not None
+        else notes.check_pasted(name, text)
+    )
     if key is not None:
         existing = repo.get_set_by_key(db, owner_id, key)
         if existing is not None:
             return existing, False
 
-    pages = [notes.PageText(page_no=None, text=checked.text)]
+    pages = checked.pages
     seed = generation.seed_for(pages)
     # The dry run: if it finds nothing, the student hears it now, on add notes.
     if not generation.make_items(pages, lang, seed).items:
@@ -98,7 +112,7 @@ def create_from_text(
     try:
         # The set row must exist before its note page (foreign key), so add it first.
         repo.add_set(db, study_set)
-        notes.add_pasted_page(db, study_set.id, checked.text)
+        notes.add_pages(db, study_set.id, checked.pages)
         db.commit()
     except IntegrityError:
         # Lost the race for the unique key: answer with the winner's set, never a 500.

@@ -1,0 +1,67 @@
+/* PDF picker (DESIGN.md): a 72 px field in the same box as the text fields. */
+.box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-field-border);
+  border-radius: var(--radius-md);
+  background: var(--color-panel);
+}
+
+.box:has(.native:focus-visible) {
+  border-color: var(--color-ink);
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.boxError {
+  border: 3px solid var(--color-rose);
+}
+
+/* Visually hidden, still the native file input that Tab and the screen reader reach. */
+.native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  color: var(--color-coin);
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fileName {
+  overflow: hidden;
+  font-size: var(--type-lead-size);
+  font-weight: 700;
+  line-height: var(--type-lead-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size,
+.empty {
+  color: var(--color-muted);
+  font-size: var(--type-meta-size);
+  font-weight: var(--type-meta-weight);
+  line-height: var(--type-meta-line);
+}
+
+.empty {
+  font-size: var(--type-lead-size);
+}

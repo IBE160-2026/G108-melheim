@@ -1,0 +1,10 @@
+{
+  "_note": "Expected answer per problem file (NFR-4). `code` is the final code (Story 2.5); `code_now` is what the backend answers until 2.5 splits the PDF read errors.",
+  "skannet.pdf": {"kind": "pdf", "status": 422, "code": "pdf_no_text", "code_now": "invalid_input"},
+  "passord.pdf": {"kind": "pdf", "status": 422, "code": "pdf_encrypted", "code_now": "invalid_input"},
+  "skadet.pdf": {"kind": "pdf", "status": 422, "code": "pdf_damaged", "code_now": "invalid_input"},
+  "tom.pdf": {"kind": "pdf", "status": 422, "code": "pdf_damaged", "code_now": "invalid_input"},
+  "ikke-pdf.pdf": {"kind": "pdf", "status": 422, "code": "not_pdf", "code_now": "invalid_input"},
+  "for-mange-sider.pdf": {"kind": "pdf", "status": 422, "code": "too_many_pages", "code_now": "too_many_pages"},
+  "for-kort.txt": {"kind": "text", "status": 422, "code": "no_items", "code_now": "no_items"}
+}

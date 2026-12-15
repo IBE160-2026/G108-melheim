@@ -290,11 +290,10 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
-            "application/json": {
+            "multipart/form-data": {
               "schema": {
-                "$ref": "#/components/schemas/CreateSetIn"
+                "$ref": "#/components/schemas/Body_create_study_set_api_study_sets_post"
               }
             }
           }
@@ -440,7 +439,7 @@
   },
   "components": {
     "schemas": {
-      "CreateSetIn": {
+      "Body_create_study_set_api_study_sets_post": {
         "properties": {
           "name": {
             "type": "string",
@@ -461,10 +460,23 @@
             "type": "string",
             "title": "Text",
             "default": ""
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File"
           }
         },
         "type": "object",
-        "title": "CreateSetIn"
+        "title": "Body_create_study_set_api_study_sets_post"
       },
       "ErrorCode": {
         "type": "string",
@@ -481,6 +493,8 @@
           "text_too_long",
           "name_too_long",
           "no_items",
+          "file_too_large",
+          "too_many_pages",
           "set_not_ready",
           "not_authenticated",
           "server_error"
