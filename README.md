@@ -13,6 +13,8 @@ then made by simple rules instead of an AI model.
 > dark "pocket arcade" look. Sign-up, notes, flashcards and quizzes arrive in the next stories
 > (see the [epics](.docs/planning-artifacts/epics.md)).
 
+<img src=".docs/images/start-page-desktop.png" alt="The start page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch and three game chips (XP, Rekke, Sjekkpunkt)" width="640">
+
 ## Prerequisites
 
 | Tool | Version |
