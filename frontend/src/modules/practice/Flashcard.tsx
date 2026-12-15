@@ -75,6 +75,10 @@ export function Flashcard({
           aria-labelledby={questionId}
           aria-describedby={`${progressId} ${hintId}`}
           onClick={onTurn}
+          onKeyDown={(event) => {
+            // A held Enter must not click again.
+            if (event.repeat) event.preventDefault();
+          }}
         >
           <span id={questionId} className={styles.question} lang={lang}>
             {question}

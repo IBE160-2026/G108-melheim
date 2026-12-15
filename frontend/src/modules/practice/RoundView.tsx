@@ -77,6 +77,7 @@ export function RoundView() {
       <>
         <title>{`${detail.name} – AI Study Buddy`}</title>
         <FlashcardRound
+          key={detail.id}
           detail={detail}
           onDone={(result) => {
             window.history.replaceState(null, "", `${window.location.pathname}?fullfort=1`);

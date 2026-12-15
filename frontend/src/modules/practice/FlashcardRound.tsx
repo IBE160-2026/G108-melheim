@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { CloseIcon } from "@/components/ui/Icons";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
@@ -22,6 +22,11 @@ import {
   type RoundPosition,
 } from "./roundState";
 import styles from "./FlashcardRound.module.css";
+
+/** A held key must not turn or go on over several cards: only the first press counts. */
+export function ignoreRepeat(event: KeyboardEvent<HTMLElement>) {
+  if (event.repeat) event.preventDefault();
+}
 
 type RoundBodyProps = {
   detail: SetDetail;
@@ -66,13 +71,19 @@ export function RoundBody({
   const progress = progressText(position, total);
   return (
     <div className={styles.round}>
+      {/* The page heading for screen readers; the card carries the visible content. */}
+      <h1 className={styles.srOnly}>{detail.name}</h1>
       <div className={styles.top}>
         <button
           ref={closeRef}
           type="button"
           className={styles.close}
           aria-label="Avslutt runden"
-          onClick={onClose}
+          aria-disabled={saving ? true : undefined}
+          onClick={() => {
+            // While the completion is on its way the round cannot be left.
+            if (!saving) onClose();
+          }}
         >
           <CloseIcon size={24} />
         </button>
@@ -95,7 +106,7 @@ export function RoundBody({
         answerRef={answerRef}
       />
       {position.turned ? (
-        <PrimaryButton busy={saving} busyLabel="Lagrer …" onClick={onNext}>
+        <PrimaryButton busy={saving} busyLabel="Lagrer …" onClick={onNext} onKeyDown={ignoreRepeat}>
           {nextLabel(position, total)}
         </PrimaryButton>
       ) : null}
@@ -149,8 +160,8 @@ export function FlashcardRound({ detail, onDone, onGone, onLeave }: FlashcardRou
 
   // After a failed send: focus «Prøv igjen».
   useEffect(() => {
-    if (failed) retryRef.current?.querySelector<HTMLElement>("button")?.focus();
-  }, [failed]);
+    if (failed && !leaving) retryRef.current?.querySelector<HTMLElement>("button")?.focus();
+  }, [failed, leaving]);
 
   async function finish() {
     if (sending.current) return;
@@ -210,7 +221,9 @@ export function FlashcardRound({ detail, onDone, onGone, onLeave }: FlashcardRou
           confirmBusyLabel="Avslutter …"
           busy={false}
           onCancel={() => setLeaving(false)}
-          onConfirm={onLeave}
+          onConfirm={() => {
+            if (!sending.current) onLeave();
+          }}
           opener={closeRef}
         />
       ) : null}
