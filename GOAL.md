@@ -48,14 +48,20 @@ Stop the whole run, and start no more stories, if:
 - eight stories in total end as blocked, or
 - the test command on main (v1 has no CI) still fails after five attempts to fix it.
 
-Then write the summary with STOPPED BY EMERGENCY BRAKE and the reason first.
+A stop means the goal is NOT met. It is a failure to report, not another way to finish.
 
-When done, or when you stop, write a short summary: stories merged, stories blocked and why, and open items for Steffen.
+When done, or when you stop, write a short summary:
+- Stories merged into main.
+- A separate list of stories that are blocked or were never started, each with its reason.
+- Open items for Steffen.
+
+If the run stopped, the summary starts with GOAL NOT MET: STOPPED BY EMERGENCY BRAKE and the reason, and the session log explains why the run stopped.
 
 ## Done when
 
-The goal is met when the summary is written and one of these is true:
-- The emergency brake stopped the run, and the summary starts with STOPPED BY EMERGENCY BRAKE and the reason.
-- Every story in sprint-status.yaml, and the final check, is done, or blocked with a logged reason and an open item in issues.md.
+The goal is met only when all of these are true:
+1. Every story in sprint-status.yaml, and the final check, is merged into main through a PR and marked done.
+2. main is green: the one test command (and the e2e tier) passes on main after the last merge.
+3. The summary is written, and just before it you have shown the output of that final test run on main and the contents of sprint-status.yaml.
 
-Before you write the summary, show the output of the final test run on main and the contents of sprint-status.yaml.
+A blocked story, an open PR or an emergency-brake stop means the goal is not met. Do not report it as met.
