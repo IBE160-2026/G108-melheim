@@ -11,6 +11,8 @@ import {
   emptyValues,
   errorsFor,
   fingerprint,
+  MAX_PDF_BYTES,
+  tooLargeErrors,
   firstErrorField,
   noErrors,
   noFileErrors,
@@ -64,6 +66,12 @@ export function AddNotesView() {
       setErrorRound((round) => round + 1);
       return;
     }
+    if (values.mode === "pdf" && file && file.size > MAX_PDF_BYTES) {
+      // The server refuses it too; a file past the proxy's limit never reaches it.
+      setErrors(tooLargeErrors());
+      setErrorRound((round) => round + 1);
+      return;
+    }
     sending.current = true;
     setBusy(true);
     setErrors(noErrors);
@@ -108,7 +116,11 @@ export function AddNotesView() {
         textRef={textRef}
         fileRef={fileRef}
         onFile={setFile}
-        onChange={(field, value) => setValues((current) => ({ ...current, [field]: value }))}
+        onChange={(field, value) => {
+          // Switching tab drops the old message, which belongs to the other input.
+          if (field === "mode") setErrors(noErrors);
+          setValues((current) => ({ ...current, [field]: value }));
+        }}
         onSubmit={handleSubmit}
       />
     </div>

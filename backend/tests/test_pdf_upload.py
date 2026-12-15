@@ -258,3 +258,53 @@ def test_nfr11_an_empty_file_field_is_treated_as_no_file(two_students) -> None:
 
 def test_ad14_http_413_has_its_own_error_code() -> None:
     assert _code_for_http_status(413).value == "file_too_large"
+
+
+def test_nfr7_a_request_far_over_the_limit_is_refused_before_it_is_read(two_students) -> None:
+    client = two_students.a.client
+    response = client.post(
+        "/api/study-sets",
+        content=b"x",
+        headers={"Content-Type": "multipart/form-data; boundary=XX", "Content-Length": "20000000"},
+    )
+    assert response.status_code == 413
+    assert response.json()["error"]["code"] == "file_too_large"
+
+
+def test_nfr11_a_control_character_in_the_file_name_never_gives_a_server_error(
+    two_students,
+) -> None:
+    client = two_students.a.client
+    response = upload(client, sample("nb-kort.pdf"), filename="a\x00b\n.pdf")
+    assert response.status_code == 202
+    assert "\x00" not in client.get(f"/api/study-sets/{response.json()['id']}").json()["name"]
+    assert pdf.file_name_to_set_name("a\x00b\n.pdf") == "ab"
+
+
+def test_nfr11_a_very_long_pasted_text_gives_text_too_long(two_students) -> None:
+    response = two_students.a.client.post("/api/study-sets", data={"text": "ord " * 400_000})
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "text_too_long"
+
+
+def test_fr5_years_and_numbers_inside_the_text_are_not_page_numbers() -> None:
+    page = "Kapittel\nFørste linje.\n2024\n42\nSiste linje i teksten.\nSluttord her.\n7"
+    out = pdf.strip_repeated_lines([page, "Annet.", "Tredje."])[0]
+    assert "2024" in out and "42" in out
+    assert not out.endswith("7")
+
+
+def test_fr5_body_lines_that_repeat_are_not_headers() -> None:
+    body = "Oppsummering av dagen\nEn.\nTo.\nTre.\nFire."
+    # The repeated line is in the middle of the pages, so it stays.
+    pages = [f"Topp {i}\nA.\n{body}\nB.\nBunn {i}" for i in range(3)]
+    out = pdf.strip_repeated_lines(pages)
+    assert all("Oppsummering av dagen" in page for page in out)
+    assert all("Topp" not in page and "Bunn" not in page for page in out)
+
+
+def test_fr11_the_space_ignoring_fallback_needs_three_words_and_word_boundaries() -> None:
+    assert find_quote("ate", "a te", ignore_spaces=True) is None
+    assert find_quote("hei der", "hei d er", ignore_spaces=True) is None  # two words only
+    page = "Det var en gang en ban ane som vokste."
+    assert find_quote("gang enbananesom", page, ignore_spaces=True) is None  # starts mid-word

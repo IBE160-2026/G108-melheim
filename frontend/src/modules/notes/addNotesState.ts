@@ -68,6 +68,14 @@ export function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1).replace(".", ",")} MB`;
 }
 
+/** The server's file limit (10 MB). A bigger file is refused here without a request. */
+export const MAX_PDF_BYTES = 10 * 1024 * 1024;
+
+export function tooLargeErrors(): AddNotesErrors {
+  const lines = notesErrorLines("file_too_large", null) ?? [];
+  return { ...noErrors, file: [...lines, nothingSavedText] };
+}
+
 /** Shown under the PDF picker when «Lag studiesett» is pressed with no file chosen. */
 export function noFileErrors(): AddNotesErrors {
   return { ...noErrors, file: [...noFileLines, nothingSavedText] };

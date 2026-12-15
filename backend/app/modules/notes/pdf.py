@@ -19,11 +19,16 @@ MAX_PAGES = 30
 MIN_PAGES_FOR_REPEATS = 3
 MAX_NAME_CHARS = 80
 
-# «3», «- 3 -», «Side 3», «Side 3 av 14», «Page 3 of 14», «3 / 14».
-_PAGE_NUMBER_LINE = re.compile(
-    r"^[\-–—\s]*(?:(?:side|page|s\.?)\s*)?\d{1,4}(?:\s*(?:av|of|/)\s*\d{1,4})?[\-–—\s]*$",
+# «Side 3», «Side 3 av 14», «Page 3 of 14», «3 / 14»: a page number wherever it stands.
+_LABELLED_PAGE_NUMBER = re.compile(
+    r"^[\-–—\s]*(?:(?:side|page|s\.?)\s*\d{1,4}(?:\s*(?:av|of|/)\s*\d{1,4})?"
+    r"|\d{1,4}\s*(?:av|of|/)\s*\d{1,4})[\-–—\s]*$",
     re.IGNORECASE,
 )
+# «3» or «- 3 -»: a page number only as the first or last lines of a page. A year or a table
+# value in the middle of the text stays.
+_BARE_PAGE_NUMBER = re.compile(r"^[\-–—\s]*\d{1,4}[\-–—\s]*$")
+EDGE_LINES = 2
 # A word split over two lines: a hyphen, a line break and a lower-case letter.
 _SPLIT_WORD = re.compile(r"(?<=[^\W\d_])[\-‐‑]\s*\n\s*(?=[a-zæøåäöüéè])", re.UNICODE)
 
@@ -39,22 +44,36 @@ def _line_key(line: str) -> str:
     return re.sub(r"\d+", "#", " ".join(line.split())).casefold()
 
 
+def _is_edge(index: int, count: int) -> bool:
+    return index < EDGE_LINES or index >= count - EDGE_LINES
+
+
 def strip_repeated_lines(pages: list[str]) -> list[str]:
-    """Remove page-number lines, and, with at least 3 pages, lines on more than half of them."""
-    lines_per_page = [
-        [line.strip() for line in text.splitlines() if not _PAGE_NUMBER_LINE.match(line.strip())]
-        for text in pages
-    ]
+    """Remove page numbers and, with at least 3 pages, headers and footers.
+
+    A header or footer is a line among the first or last two lines of a page that, with its
+    numbers blanked, is on more than half of the pages. Body text is never removed this way.
+    """
+    kept: list[list[tuple[str, bool]]] = []  # (line, is it an edge line) for each page
+    for text in pages:
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        page: list[tuple[str, bool]] = []
+        for index, line in enumerate(lines):
+            edge = _is_edge(index, len(lines))
+            if _LABELLED_PAGE_NUMBER.match(line) or (edge and _BARE_PAGE_NUMBER.match(line)):
+                continue
+            page.append((line, edge))
+        kept.append(page)
     repeated: set[str] = set()
     if len(pages) >= MIN_PAGES_FOR_REPEATS:
         seen_on: dict[str, int] = {}
-        for lines in lines_per_page:
-            for key in {_line_key(line) for line in lines if line}:
+        for page in kept:
+            for key in {_line_key(line) for line, edge in page if edge}:
                 seen_on[key] = seen_on.get(key, 0) + 1
         repeated = {key for key, count in seen_on.items() if count * 2 > len(pages)}
     return [
-        "\n".join(line for line in lines if line and _line_key(line) not in repeated)
-        for lines in lines_per_page
+        "\n".join(line for line, edge in page if not (edge and _line_key(line) in repeated))
+        for page in kept
     ]
 
 
@@ -67,6 +86,8 @@ def file_name_to_set_name(filename: str) -> str:
     base = filename.replace("\\", "/").rsplit("/", 1)[-1]
     if base.lower().endswith(".pdf"):
         base = base[:-4]
+    # No NUL or control characters: Postgres refuses NUL, and a name is shown on one line.
+    base = "".join(char for char in base if char.isprintable())
     return unicodedata.normalize("NFC", base).strip()[:MAX_NAME_CHARS].rstrip()
 
 

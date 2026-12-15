@@ -37,6 +37,7 @@ export function FilePicker({
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
+  const sizeId = `${id}-size`;
   const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ");
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -57,7 +58,9 @@ export function FilePicker({
           accept={accept}
           className={styles.native}
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy || undefined}
+          aria-describedby={
+            [describedBy, chosen ? sizeId : null].filter(Boolean).join(" ") || undefined
+          }
           onChange={handleChange}
         />
         <span className={styles.icon} aria-hidden="true">
@@ -66,7 +69,9 @@ export function FilePicker({
         {chosen ? (
           <span className={styles.info}>
             <span className={styles.fileName}>{chosen.name}</span>
-            <span className={styles.size}>{chosen.size}</span>
+            <span id={sizeId} className={styles.size}>
+              {chosen.size}
+            </span>
           </span>
         ) : (
           <span className={styles.info}>

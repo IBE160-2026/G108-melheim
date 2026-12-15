@@ -13,6 +13,9 @@ import unicodedata
 
 _QUOTES = str.maketrans({c: '"' for c in "“”„«»‟″"} | {c: "'" for c in "‘’‚‛′`´"})
 _HYPHENS = "-‐‑‒–—―−"
+# The space-ignoring second try needs at least this many words, so a short quote cannot
+# match by accident inside other words.
+MIN_FALLBACK_WORDS = 3
 _SOFT_HYPHEN = "­"
 # A hyphen, a line break and a lower-case letter after a letter: one word split over lines.
 _SPLIT_WORD = re.compile(r"[\-‐‑][ \t]*\n[ \t]*(?=[^\W\d_])")
@@ -75,13 +78,18 @@ def find_quote(quote: str, page_text: str, ignore_spaces: bool = False) -> str |
         return page_text[origin[start] : last[end] + 1]
     if not ignore_spaces:
         return None
-    wanted = wanted.replace(" ", "")
-    if not wanted:
+    if len(wanted.split()) < MIN_FALLBACK_WORDS:
         return None
+    wanted = wanted.replace(" ", "")
     kept = [i for i, char in enumerate(haystack) if char != " "]
     packed = "".join(haystack[i] for i in kept)
     start = packed.find(wanted)
     if start < 0:
         return None
     first, final = kept[start], kept[start + len(wanted) - 1]
+    # The match must begin and end at a word boundary of the page, never inside a word.
+    if first > 0 and haystack[first - 1].isalnum() and haystack[first].isalnum():
+        return None
+    if final + 1 < len(haystack) and haystack[final].isalnum() and haystack[final + 1].isalnum():
+        return None
     return page_text[origin[first] : last[final] + 1]

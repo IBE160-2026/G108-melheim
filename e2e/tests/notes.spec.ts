@@ -435,6 +435,26 @@ test("FR-7, NFR-7: an 11 MB file sent through port 3000 gives file_too_large and
   for (const width of [360, 1280]) await checkPdfLayout(page, width, "pdf-for-stor");
 });
 
+test("FR-7: a file over the proxy's body limit is refused in the browser, with no request", async ({
+  page,
+  request,
+}) => {
+  await startPdfTest(page, request);
+  let posts = 0;
+  await page.route("**/api/study-sets", (route) => {
+    if (route.request().method() === "POST") posts += 1;
+    return route.continue();
+  });
+  await page.getByLabel("PDF-fil").setInputFiles({
+    name: "enorm.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.alloc(16 * 1024 * 1024, 10),
+  });
+  await page.getByRole("button", { name: "Lag studiesett" }).click();
+  await expect(page.getByText("Filen er for stor. Grensen er 10 MB.")).toBeVisible();
+  expect(posts).toBe(0);
+});
+
 test("FR-7: a PDF with more than 30 pages gives too_many_pages with the count", async ({
   page,
   request,

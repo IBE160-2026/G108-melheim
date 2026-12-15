@@ -12,6 +12,8 @@ import {
   noErrors,
   noFileErrors,
   privacyTextFor,
+  MAX_PDF_BYTES,
+  tooLargeErrors,
 } from "./addNotesState";
 
 const textValues = { ...emptyValues, mode: "text" } as const;
@@ -202,6 +204,15 @@ describe("add notes: PDF and pasted text (Story 2.4)", () => {
     expect(fingerprint({ ...base, file: null, text: "ett" })).not.toBe(
       fingerprint({ ...base, file: null, text: "to" }),
     );
+  });
+
+  it("FR-7: a file over 10 MB is refused in the browser with the same text, nothing sent", () => {
+    expect(MAX_PDF_BYTES).toBe(10_485_760);
+    expect(tooLargeErrors().file).toEqual([
+      "Filen er for stor. Grensen er 10 MB.",
+      "Lagre PDF-en i mindre størrelse, eller del den opp.",
+      "Ingenting er lagret.",
+    ]);
   });
 
   it("FR-5: file sizes use a decimal comma", () => {
