@@ -2,7 +2,7 @@
 title: 'Story 2.5: Clear errors for bad notes'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 context:
   - '{project-root}/.docs/implementation-artifacts/epic-2-context.md'
