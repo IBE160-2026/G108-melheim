@@ -182,3 +182,26 @@ def test_fr11_no_fuzzy_matching() -> None:
 def test_fr11_a_real_hyphen_before_a_capital_is_kept() -> None:
     assert find_quote("Nord-Norge er stort", "Se Nord-\nNorge er stort her") is None
     assert find_quote("Nord-Norge er stort", "Se Nord-Norge er stort her") == "Nord-Norge er stort"
+
+
+def test_fr10_shuffle_gives_these_fixed_orders_for_these_seeds() -> None:
+    """Hard-coded, so a change to the seed formula (AD-7) is noticed."""
+    expected = {"b": ["Bergen", "Tromsø", "Oslo"], "d": ["Tromsø", "Oslo", "Bergen"]}
+    for seed, options in expected.items():
+        assert check([cand()], PAGES, seed)[0].options == options
+
+
+def test_fr11_a_quote_that_ends_at_a_line_break_hyphen_is_found() -> None:
+    found = find_quote("Dette er et bruks-", "Dette er et bruks-\nområde for alle.")
+    assert found is not None and found.startswith("Dette er et bruks")
+
+
+def test_fr11_decomposed_unicode_in_a_quote_matches_composed_text() -> None:
+    found = find_quote("Café Oslo", "Det finnes et Café Oslo her.")
+    assert found == "Café Oslo"
+    decomposed_page = "Det finnes et Café Oslo her."
+    assert find_quote("Café Oslo", decomposed_page) == "Café Oslo"
+
+
+def test_fr11_a_hyphen_does_not_join_across_a_blank_line() -> None:
+    assert find_quote("ord ord", "ord-\n\nord her") is None

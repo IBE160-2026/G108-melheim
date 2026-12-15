@@ -15,13 +15,15 @@ _QUOTES = str.maketrans({c: '"' for c in "“”„«»‟″"} | {c: "'" for c 
 _HYPHENS = "-‐‑‒–—―−"
 _SOFT_HYPHEN = "­"
 # A hyphen, a line break and a lower-case letter after a letter: one word split over lines.
-_SPLIT_WORD = re.compile(r"[\-‐‑]\s*\n\s*(?=[^\W\d_])")
+_SPLIT_WORD = re.compile(r"[\-‐‑][ \t]*\n[ \t]*(?=[^\W\d_])")
 
 
-def normalise(text: str) -> tuple[str, list[int]]:
-    """Normalised text plus, for each of its characters, the index in `text` it came from."""
+def normalise(text: str) -> tuple[str, list[int], list[int]]:
+    """Normalised text plus, for each of its characters, the first and the last index in
+    `text` it came from (more than one character when a combining mark was composed)."""
     out: list[str] = []
     origin: list[int] = []
+    last: list[int] = []
     i = 0
     while i < len(text):
         char = text[i]
@@ -37,14 +39,22 @@ def normalise(text: str) -> tuple[str, list[int]]:
             if out and out[-1] != " ":
                 out.append(" ")
                 origin.append(i)
+                last.append(i)
             i += 1
             continue
         for piece in unicodedata.normalize("NFKC", char).casefold():
             piece = piece.translate(_QUOTES)
+            if unicodedata.combining(piece) and out and out[-1] != " ":
+                composed = unicodedata.normalize("NFC", out[-1] + piece)
+                if len(composed) == 1:  # e + combining acute -> é
+                    out[-1] = composed
+                    last[-1] = i
+                    continue
             out.append("-" if piece in _HYPHENS else piece)
             origin.append(i)
+            last.append(i)
         i += 1
-    return "".join(out), origin
+    return "".join(out), origin, last
 
 
 def find_quote(quote: str, page_text: str) -> str | None:
@@ -52,13 +62,12 @@ def find_quote(quote: str, page_text: str) -> str | None:
 
     A quote that occurs several times gives its first occurrence.
     """
-    wanted, _ = normalise(quote)
-    wanted = wanted.strip()
+    wanted = normalise(quote)[0].strip().rstrip("-").rstrip()
     if not wanted:
         return None
-    haystack, origin = normalise(page_text)
+    haystack, origin, last = normalise(page_text)
     start = haystack.find(wanted)
     if start < 0:
         return None
     end = start + len(wanted) - 1
-    return page_text[origin[start] : origin[end] + 1]
+    return page_text[origin[start] : last[end] + 1]

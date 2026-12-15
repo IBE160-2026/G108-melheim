@@ -2,7 +2,7 @@
 title: 'Story 2.2: Test-mode rules and the shared checker'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '71be64c'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -38,18 +38,24 @@ context:
 
 ## Tasks & Acceptance
 
-- [ ] checker + quote normalisation + tests (broken candidates, normalisation cases, seeded shuffle)
-- [ ] test-mode rules (splitting, filters, answer word, distractors, round-robin) + tests
-- [ ] sample notes nb/nn/en (>= 800 words), FR-13 test, golden files, review sheet, test-log row
-- [ ] M1 doc fix, OQ-5 closed, PRD addendum values, README, deferred work
+- [x] checker + quote normalisation + tests (broken candidates, normalisation cases, seeded shuffle)
+- [x] test-mode rules (splitting, filters, answer word, distractors, round-robin) + tests
+- [x] sample notes nb/nn/en (>= 800 words), FR-13 test, golden files, review sheet, test-log row
+- [x] M1 doc fix, OQ-5 closed, PRD addendum values, README, deferred work
 
 **Acceptance Criteria:** as in the epics file, Story 2.2.
 
 ## Implementation Notes
 
+- Built directly from the spec (no implementation subagent). New: `generation/checker.py`, `quotes.py` (normalisation with an offset map to the original text), `stopwords.py`; `test_mode.py` rewritten; `make_items` now only returns checker output (prompt version `test-mode-2`). The generator keeps the answer first (`correct_index` 0); the checker shuffles with `Random(f"{seed}:{p}")`.
+- Found on the sample notes while building (AI-generated first draft): `1900-tallet` and `CO2` gave questions where the answer stayed visible; `16 000` was split into two numbers; «ut.» was treated as an abbreviation. Tokenizer and abbreviation rules fixed; a leak check now skips such items.
+- Deviations: a fourth answer tier («other word») and the year/number split are added (addendum 1.3 final values); header/footer removal and sample PDFs go to Story 2.4 (deferred-work). Final values are in the PRD addendum; M1 fixed in AD-6 and the epics inventory; OQ-5 decided (800 words holds).
+
 ## Spec Change Log
 
 ## Review Triage Log
+
+Adversarial review by a subagent (12 findings). Fixed (8): (1) a quote ending at a line-break hyphen was not found (trailing hyphen stripped); (2) decomposed Unicode (e + combining accent) never matched (marks composed, offset map keeps the last original index); (3) sentence splitting was quadratic on many non-splitting dots (token and look-ahead now bounded; 15 000 words in 0.05 s, timing test added); (4) the answer could stay in the question inside «Oslo-området» (leak check skips the item); (7) hyphen join crossed a blank line (`[ \t]*\n[ \t]*`); (8) shuffle test re-implemented the formula (hard-coded orders added); (11) `make_items` test did not prove the checker ran (monkeypatch test); (9) weak constants test kept as the record of the named values. Not fixed: (5) checker does not check that the answer is in the quote (AI mode, Story 4.1 can add it); (6) year/number kinds documented in the addendum instead; (10) multi-page sample (PDF) comes with Story 2.4; (12) the golden files are read by Steffen with the review sheet.
 
 ## Verification
 

@@ -247,10 +247,28 @@ def test_fr19_the_generator_does_not_order_options_the_checker_does() -> None:
     assert any(i.correct_index != 0 for i in result.items)
 
 
-def test_fr19_make_items_only_returns_checker_output() -> None:
-    pages = [PageText(None, FILLER)]
-    result = make_items(pages, "nb", seed_for(pages))
-    assert result.items and len(result.items) <= 15
-    for item in result.items:
-        assert item.quote in FILLER
-        assert len(set(item.options)) == 3
+def test_fr19_answer_is_blanked_inside_a_hyphenated_compound_or_the_item_is_skipped() -> None:
+    items = gen(
+        f"{POOL} Besøk i Oslo-området viser at Oslo er stor og at Vemork ligger langt unna her."
+    )
+    for item in items:
+        answer = item.options[item.correct_index]
+        assert not re.search(rf"(?<!\w){re.escape(answer)}(?!\w)", item.question, re.IGNORECASE)
+
+
+def test_fr19_a_long_text_of_non_splitting_dots_is_fast() -> None:
+    import time
+
+    text = "ordet. ord. " * 7500
+    started = time.monotonic()
+    gen(text)
+    assert time.monotonic() - started < 5
+
+
+def test_fr17_make_items_returns_exactly_what_the_checker_returns(monkeypatch) -> None:
+    from app.modules.generation import service
+    from app.modules.generation.types import CandidateItem
+
+    sentinel = [CandidateItem("q", ["a", "b", "c"], 0, "x")]
+    monkeypatch.setattr(service.checker, "check", lambda candidates, pages, seed: sentinel)
+    assert make_items([PageText(None, FILLER)], "nb", "seed").items == sentinel

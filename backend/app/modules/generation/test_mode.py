@@ -84,7 +84,7 @@ _ORDINAL = re.compile(r"\b\d{1,2}\.(?=\s+[a-zæøå])")
 _URL = re.compile(r"https?://|www\.|\S+@\S+\.\S+|\b\w+\.(?:com|org|no|net|edu)\b", re.IGNORECASE)
 _BULLET = re.compile(r"^\s*(?:[-*•–]\s|\d{1,2}[.)]\s)")
 _PARAGRAPH = re.compile(r"\n\s*\n")
-_SPLIT_WORD = re.compile(r"(?<=[^\W\d_])[-‐‑]\s*\n\s*(?=[a-zæøå])")
+_SPLIT_WORD = re.compile(r"(?<=[^\W\d_])[-‐‑][ \t]*\n[ \t]*(?=[a-zæøå])")
 _CLOSERS = "\"')»”’"
 _OPENERS = "\"'(«“‘"
 
@@ -130,8 +130,9 @@ def split_sentences(text: str) -> list[str]:
         block = " ".join(block.split())
         start = 0
         for match in re.finditer(r"[.!?]+[" + re.escape(_CLOSERS) + r"]*\s+", block):
-            before = block[start : match.start() + 1].split()
-            token = before[-1] if before else ""
+            token = block[
+                max(block.rfind(" ", start, match.start()) + 1, start) : match.start() + 1
+            ]
             bare = token.lstrip(_OPENERS).rstrip(_CLOSERS)
             ends_with_dot = bare.endswith(".")
             if ends_with_dot and (
@@ -142,7 +143,7 @@ def split_sentences(text: str) -> list[str]:
             ):
                 continue
             after_date = ends_with_dot and re.fullmatch(r"\d{1,2}\.", bare) is not None
-            if not _starts_sentence(block[match.end() :], after_date):
+            if not _starts_sentence(block[match.end() : match.end() + 6], after_date):
                 continue
             sentence = block[start : match.end()].strip()
             if sentence:
@@ -326,7 +327,14 @@ class TestModeGenerator:
                     sentence.text,
                     flags=re.IGNORECASE,
                 )
-                if BLANK not in blanked or blanked.startswith(BLANK):
+                # The answer must be gone from the question, also inside a hyphenated compound
+                # («Oslo-området»), and the question must not start with the blank.
+                leak = rf"(?<!\w){re.escape(answer)}(?!\w)"
+                if (
+                    BLANK not in blanked
+                    or blanked.startswith(BLANK)
+                    or re.search(leak, blanked, re.IGNORECASE)
+                ):
                     continue
                 used.add(answer.casefold())
                 return CandidateItem(
