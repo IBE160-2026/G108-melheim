@@ -72,3 +72,27 @@ Steffen vil kjøre hele implementeringen over natten med `/goal` på sin egen Ma
 
 ### Åpne punkter
 - Start nattkjøringen når Steffen sier fra (se bruksanvisningen i startprompten).
+
+## 2026-12-15 kl. 01:21 — Steffen Melheim
+
+### Oppgave
+Steffens prompter, ordrett:
+- «hvor finner jeg goal prompten»
+- «sensor har en egen goal.md fil. burde jeg ha det? og burde jeg ha helhetlig sjekk av appen med playwright?»
+- «ja, legg det til og commit»
+
+Steffen ville finne startprompten, vite om han trenger en egen goal.md, og om nattkjøringen bør ende med en helhetlig Playwright-sjekk av hele appen.
+
+### Plan
+- Vise hvor startprompten ligger.
+- Vurdere goal.md mot det som allerede finnes.
+- Legge til et siste steg i startprompten for en helhetlig sjekk og holde den under 4 000 tegn.
+
+### Resultat
+- Startprompten ligger i `.docs/implementation-artifacts/autonomous-run-prompt.md`.
+- **goal.md:** Claude rådet imot. Startprompten er allerede versjonert, datert og koblet til beslutningsloggen, og en kopi ville gitt to versjoner å holde i sync. Sensorveiledningen er grunnlaget for vurderingen og lastes allerede via CLAUDE.md.
+- **Helhetlig sjekk:** Claude foreslo et siste steg, og Steffen godtok det uendret. Etter siste story skal kjøringen lage branchen `story/final-check`, starte appen fra en ren klone kun etter README.md og uten API-nøkkel, og skrive én Playwright-e2e-test som kjører kjerneflytene fra PRD-en fra start til slutt, med feil input, gjentatte handlinger og axe. Den skal også ta skjermbilder på 360 px og desktop, rette det den finner, og deretter gjennomgås, logges og merges som en story. Sluttbetingelsen krever nå også at den sjekken er merget eller blocked. Grunn: hver story tester bare sine egne skjermer, mens sensor følger README og går gjennom hele flyten.
+- Promptteksten er nå 3 807 tegn (grensen er 4 000). Commit `3ba9286`, ikke pushet.
+
+### Åpne punkter
+- Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
