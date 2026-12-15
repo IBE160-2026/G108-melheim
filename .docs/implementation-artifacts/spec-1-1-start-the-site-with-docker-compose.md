@@ -59,19 +59,27 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `docker-compose.yml`, `compose.dev.yml`, `.env.example`, `sample-notes/README.md` -- three services with healthchecks and `depends_on: service_healthy`; dev override -- AD-1, AD-13.
-- [ ] `backend/` (`pyproject.toml`, `uv.lock`, `Dockerfile`, `alembic.ini`, `migrations/`, `app/main.py`, `app/seed.py`, `app/export_openapi.py`, `app/core/{settings,db,errors,clock}.py`, `app/modules/__init__.py`) -- seed app; system router; error handler; ErrorCode StrEnum -- AD-1, AD-13, AD-14.
-- [ ] `backend/tests/` (`conftest.py` with SQLite StaticPool + FK pragma, `fake_clock`, empty key; tests for health, mode, `.env.example` defaults, error shape/mapping, single Alembic head, OpenAPI file up to date) -- NFR-1/2/3, AD-14, AD-15.
-- [ ] `frontend/` (`package.json`, lockfile, `Dockerfile`, `next.config.ts` with rewrite, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`, `src/app/{layout,page}.tsx`, `src/lib/api/{client.ts,openapi.json,schema.d.ts}`, `src/lib/errors.ts`, empty `src/components/ui/`, `src/modules/`) -- plain start page, generated types, error texts.
-- [ ] `frontend` tests -- Vitest: every ErrorCode has a non-empty text; `schema.d.ts` equals fresh openapi-typescript output of `openapi.json`; client parses error body.
-- [ ] `compose.test.yml` -- one test command running ruff, pytest, eslint, prettier --check, tsc --noEmit, vitest.
-- [ ] `README.md` -- all items in the README AC + NFR-1.
+- [x] `docker-compose.yml`, `compose.dev.yml`, `.env.example`, `sample-notes/README.md` -- three services with healthchecks and `depends_on: service_healthy`; dev override -- AD-1, AD-13.
+- [x] `backend/` (`pyproject.toml`, `uv.lock`, `Dockerfile`, `alembic.ini`, `migrations/`, `app/main.py`, `app/seed.py`, `app/export_openapi.py`, `app/core/{settings,db,errors,clock}.py`, `app/modules/__init__.py`) -- seed app; system router; error handler; ErrorCode StrEnum -- AD-1, AD-13, AD-14.
+- [x] `backend/tests/` (`conftest.py` with SQLite StaticPool + FK pragma, `fake_clock`, empty key; tests for health, mode, `.env.example` defaults, error shape/mapping, single Alembic head, OpenAPI file up to date) -- NFR-1/2/3, AD-14, AD-15.
+- [x] `frontend/` (`package.json`, lockfile, `Dockerfile`, `next.config.ts` with rewrite, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc`, `vitest.config.ts`, `src/app/{layout,page}.tsx`, `src/lib/api/{client.ts,openapi.json,schema.d.ts}`, `src/lib/errors.ts`, empty `src/components/ui/`, `src/modules/`) -- plain start page, generated types, error texts.
+- [x] `frontend` tests -- Vitest: every ErrorCode has a non-empty text; `schema.d.ts` equals fresh openapi-typescript output of `openapi.json`; client parses error body.
+- [x] `compose.test.yml` -- one test command running ruff, pytest, eslint, prettier --check, tsc --noEmit, vitest.
+- [x] `README.md` -- all items in the README AC + NFR-1.
 
 **Acceptance Criteria:**
 - Given a clean clone with no `.env`, when `docker compose up --build` runs, then db, backend, frontend become healthy in order and `http://localhost:3000` shows `<html lang="nb">`, title «Start – AI Study Buddy», h1 «AI Study Buddy».
 - Given the test command, when run with no key and no network, then it exits 0, and non-zero if any check fails.
 
 ## Implementation Notes
+
+- **Test command verified:** `docker compose -f compose.test.yml up --build --abort-on-container-failure` exits 0 when green, and 1 when a backend test fails and when a frontend test fails (both checked with a temporary failing test). Both services run with `network_mode: none`. Backend tests read `.env.example` and the committed `openapi.json` through read-only mounts under `/repo`.
+- **Schema check split in two:** a backend test compares the committed `frontend/src/lib/api/openapi.json` with a fresh `app.export_openapi` run, and a Vitest test compares `schema.d.ts` with a fresh openapi-typescript run on that file. Together they catch a stale `schema.d.ts`.
+- **OpenAPI error responses:** the app sets `responses={"4XX", "5XX": ErrorResponse}` for every route, so `ErrorCode` and `ErrorResponse` are in the schema and FastAPI's own `HTTPValidationError` 422 schema is never generated.
+- **Bug found while testing (AI-generated code):** the first `server_error` handler used `logger.exception(...)`. The handler runs outside the original `except` block, so the log said `NoneType: None` and the trace was lost. Caught by `test_ad14_unhandled_exception_gives_server_error_without_trace`; fixed by passing `exc_info=exc`.
+- **Small choices:** 405 maps to `not_found` (the user sees no difference between a wrong method and a missing route); a network failure in `apiFetch` throws `ApiError` with status 0 and code `server_error`, so a page can show the lost-connection text. An empty Alembic baseline revision `0001` exists so the single-head test has a head. ESLint pinned to 9.39 because `eslint-plugin-react` (used by `eslint-config-next` 16.5) does not support ESLint 10 yet. `package.json` has `"type": "module"` to avoid Vite's CommonJS config warning.
+- **Docs updated:** spine AD-14 (codes `not_authenticated`, `server_error`, `not_found`, `invalid_input`; M4) and AD-15 (test command and linters; M2), and the Deferred row removed; EXPERIENCE.md names the codes for the session-ended, not-found and crash texts; epic-1-context open items marked decided.
+- **Manual checks done:** clean clone with no `.env`: `docker compose up --build` → db, backend, frontend healthy in order; `curl localhost:3000` shows `lang="nb"`, the title and the h1; `/api/health` → `{"status":"ok"}`, `/api/mode` → `{"ai_mode":false}`, `/api/nope` → 404 `not_found`; port 8000 not reachable from the host. Same result with `.env.example` copied to `.env`. Dev override (`compose.dev.yml`) starts and serves the page. Screenshots at 360 px and 1280 px in `.screenshots/` (gitignored).
 
 ## Spec Change Log
 

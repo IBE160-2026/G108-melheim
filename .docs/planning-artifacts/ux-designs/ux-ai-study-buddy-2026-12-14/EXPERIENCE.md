@@ -189,15 +189,17 @@ Notice title «Før du laster opp», above «Lag studiesett».
 | Any form, other bad or missing field (code `invalid_input`) | Noe er ikke fylt ut riktig. Sjekk feltet og prøv igjen. |
 | Study set, round or quiz still being made (code `set_not_ready`; the page normally goes to `/lager/{id}` instead) | Studiesettet er ikke klart ennå. Vent litt, eller gå til hjem. |
 | Quiz end, answers not accepted (code `answers_mismatch`) | Vi fikk ikke med alle svarene dine. Ta quizen på nytt fra spørsmål 1. |
-| Logged out / session ended | Du er logget ut. Logg inn for å fortsette. |
-| Not found (NFR-11, FR-4) | Vi finner ikke denne siden. · Adressen finnes ikke, eller siden er ikke din. · [Til hjem] |
-| Crash fallback (NFR-11) | Noe gikk galt hos oss. · Det var ikke din feil. Prøv igjen, eller gå til hjem. · [Prøv igjen] [Til hjem] |
+| Logged out / session ended (code `not_authenticated`) | Du er logget ut. Logg inn for å fortsette. |
+| Not found (NFR-11, FR-4; code `not_found`) | Vi finner ikke denne siden. · Adressen finnes ikke, eller siden er ikke din. · [Til hjem] |
+| Crash fallback (NFR-11; code `server_error`) | Noe gikk galt hos oss. · Det var ikke din feil. Prøv igjen, eller gå til hjem. · [Prøv igjen] [Til hjem] |
 | Lost connection during a round | Fikk ikke kontakt med nettstedet. Sjekk nettet og prøv igjen. · [Prøv igjen] |
 | Quiz feedback, screen reader | Riktig. · Feil. Riktig svar er: {svar}. |
 | Flashcard end, no XP | Kortrunder gir ingen XP. Ta quizen for å samle XP på de samme kortene. |
 | End screens, streak line | Kom tilbake i morgen for dag {n+1}. |
 
 *Changed 2026-12-14 at the epics step: added texts for the backend codes `password_too_long`, `invalid_input`, `set_not_ready` and `answers_mismatch`, which the stories use and this file lacked, and named the codes for the log-in and passwords-differ texts. The frontend's `src/lib/errors.ts` must have a text for every code (architecture AD-14).*
+
+*Changed 2026-12-15 in Story 1.1: named the codes `not_authenticated`, `not_found` and `server_error` for the session-ended, not-found and crash texts (readiness finding M4).*
 
 ## Component Patterns
 
