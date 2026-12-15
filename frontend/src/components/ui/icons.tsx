@@ -1,0 +1,68 @@
+/**
+ * Core game icons from DESIGN.md (24 px grid, round joins). All are
+ * decorative: the text next to them carries the meaning, so they are
+ * hidden from screen readers.
+ */
+type IconProps = { size?: number };
+
+const common = { "aria-hidden": true, focusable: false, viewBox: "-12 -12 24 24" } as const;
+
+/** Coin with two rings: XP. */
+export function CoinIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <circle r="10.5" fill="var(--color-coin)" stroke="var(--color-edge)" strokeWidth="2.5" />
+      <circle r="5.5" fill="none" stroke="var(--color-edge)" strokeWidth="2" />
+    </svg>
+  );
+}
+
+/** Flame with a coin-coloured core: the streak. */
+export function FlameIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M0 -11.5 C3 -6.5 9.5 -3 9.5 3 C9.5 8.5 5 11.5 0 11.5 C-5 11.5 -9.5 8.5 -9.5 3 C-9.5 -1.5 -6.5 -3.5 -5 -7.5 C-3.5 -4.5 -2.5 -3.5 -1 -2.5 C-1.5 -6 -1 -9 0 -11.5 Z"
+        fill="var(--color-flame)"
+        stroke="var(--color-edge)"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M0 2 C2.2 4 4.3 5.3 4.3 7.8 C4.3 10 2.3 11.5 0 11.5 C-2.3 11.5 -4.3 10 -4.3 7.8 C-4.3 5.3 -2.2 4 0 2 Z"
+        fill="var(--color-coin)"
+      />
+    </svg>
+  );
+}
+
+/** Checkpoint flag, reached state (mint with a check). */
+export function FlagIcon({ size = 20 }: IconProps) {
+  return (
+    <svg {...common} width={size} height={size}>
+      <path
+        d="M-6 11.5 V-11"
+        fill="none"
+        stroke="var(--color-ink)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M-6 -10.5 H8 L4.5 -5 L8 0.5 H-6 Z"
+        fill="var(--color-mint)"
+        stroke="var(--color-edge)"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M-2.2 -5 L0.3 -2.6 L4.4 -7.4"
+        fill="none"
+        stroke="var(--color-edge)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
