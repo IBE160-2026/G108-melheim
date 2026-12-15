@@ -149,7 +149,7 @@ Notice title «Før du laster opp», above «Lag studiesett».
 | Page title (`<title>`) | {skjermnavn} – AI Study Buddy (for a study set: {navn} – AI Study Buddy) |
 | Log in, pitch | Notatene dine blir kort og quiz. Øv fem minutter, samle XP. |
 | Log in and sign up, account note | Ingen e-post. Bare brukernavn og passord. |
-| Sign up, hints | Brukernavn: 3–30 tegn: bokstaver, tall, - og _ · Passord: Minst 8 tegn. |
+| Sign up, hints (username · password; *changed 2026-12-15 in Story 1.3: no field-name prefix, since the label names the field*) | 3–30 tegn: bokstaver, tall, - og _ · Minst 8 tegn. |
 | Sign up, under the button | Du blir logget inn med en gang. |
 | Password toggle (accessible name) | Vis passord · Skjul passord |
 | Empty home, heading | Første steg: notatene dine |

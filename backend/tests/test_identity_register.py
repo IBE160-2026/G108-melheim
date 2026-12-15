@@ -1,5 +1,6 @@
 """Sign-up (Story 1.3): FR-1 rules, NFR-6 no email, NFR-7 bcrypt hash only."""
 
+import logging
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -10,6 +11,7 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, inspect, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ErrorCode
@@ -181,10 +183,46 @@ def test_fr1_missing_field_gives_invalid_input_with_field(client: TestClient, mi
     _assert_error(client.post(URL, json=body), 422, "invalid_input", missing)
 
 
-def test_fr1_wrong_type_or_huge_input_gives_invalid_input(client: TestClient) -> None:
+def test_fr1_wrong_type_gives_invalid_input(client: TestClient) -> None:
     body = {"username": 42, "password": GOOD_PASSWORD, "confirm_password": GOOD_PASSWORD}
     _assert_error(client.post(URL, json=body), 422, "invalid_input", "username")
-    _assert_error(_register(client, password="p" * 5000), 422, "invalid_input", "password")
+
+
+def test_fr1_huge_input_gets_the_rule_codes(client: TestClient) -> None:
+    _assert_error(_register(client, "u" * 5000), 422, "username_invalid", "username")
+    _assert_error(_register(client, password="p" * 5000), 422, "password_too_long", "password")
+
+
+def test_fr1_password_is_nfc_normalized_before_hashing(
+    client: TestClient, db_session: Session
+) -> None:
+    # "å" as a + combining ring (NFD) in one field and as one letter in the other.
+    response = _register(client, password="passåord1", confirm_password="passåord1")
+    assert response.status_code == 201
+    (user,) = _users(db_session)
+    assert bcrypt.checkpw("passåord1".encode(), user.password_hash.encode())
+
+
+def test_nfr7_password_and_hash_never_reach_the_log(
+    client: TestClient, db_session: Session, caplog: pytest.LogCaptureFixture
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    _register(client, password="hemmelig-logg-1")
+    (user,) = _users(db_session)
+    assert "Account created" in caplog.text
+    assert "hemmelig-logg-1" not in caplog.text
+    assert user.password_hash not in caplog.text
+
+
+def test_nfr11_other_integrity_errors_are_not_reported_as_taken(
+    db_session: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def broken_add(_db: Session, _user: User) -> None:
+        raise IntegrityError("INSERT", {}, Exception("NOT NULL constraint failed: users.x"))
+
+    monkeypatch.setattr(service.repo, "add_user", broken_add)
+    with pytest.raises(IntegrityError):
+        service.register(db_session, "sara_n", GOOD_PASSWORD, GOOD_PASSWORD)
 
 
 def test_nfr11_body_that_is_not_json_gives_invalid_input(client: TestClient) -> None:

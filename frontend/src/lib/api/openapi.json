@@ -257,17 +257,14 @@
         "properties": {
           "username": {
             "type": "string",
-            "maxLength": 1000,
             "title": "Username"
           },
           "password": {
             "type": "string",
-            "maxLength": 1000,
             "title": "Password"
           },
           "confirm_password": {
             "type": "string",
-            "maxLength": 1000,
             "title": "Confirm Password"
           }
         },

@@ -20,11 +20,25 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className" | 
  * (DESIGN.md, Field + error). The error sits right under the field, before the
  * hint, with a warning icon and ink text, so it is never shown by colour alone.
  */
-export function TextField({ label, hint, error, trailing, ref, ...inputProps }: TextFieldProps) {
+export function TextField({
+  label,
+  hint,
+  error,
+  trailing,
+  ref,
+  "aria-describedby": extraDescribedBy,
+  "aria-invalid": extraInvalid,
+  ...inputProps
+}: TextFieldProps) {
   const id = useId();
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
-  const describedBy = [error ? errorId : null, hint ? hintId : null].filter(Boolean).join(" ");
+  // A caller's own description (such as the shared log-in error in Story 1.4)
+  // comes after the field's error and hint.
+  const describedBy = [error ? errorId : null, hint ? hintId : null, extraDescribedBy]
+    .filter(Boolean)
+    .join(" ");
+  const invalid = Boolean(error) || extraInvalid === true || extraInvalid === "true";
 
   return (
     <div className={styles.field}>
@@ -37,7 +51,7 @@ export function TextField({ label, hint, error, trailing, ref, ...inputProps }: 
           ref={ref}
           id={id}
           className={styles.input}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={invalid ? true : undefined}
           aria-describedby={describedBy || undefined}
         />
         {trailing}

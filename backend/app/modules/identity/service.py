@@ -40,9 +40,17 @@ def _invalid(code: ErrorCode, field: str, status_code: int = 422) -> AppError:
     return AppError(code, status_code, field=field)
 
 
+def normalize_password(raw: str) -> str:
+    """One Unicode form, so «å» typed as a + ring on one device and as one
+    letter on another gives the same hash. Log-in (Story 1.4) must use this too."""
+    return unicodedata.normalize("NFC", raw)
+
+
 def register(db: Session, raw_username: str, password: str, confirm_password: str) -> User:
     """Create an account, or raise AppError with the code and field of the first problem."""
     username = normalize_username(raw_username)
+    password = normalize_password(password)
+    confirm_password = normalize_password(confirm_password)
     if USERNAME_PATTERN.fullmatch(username) is None:
         raise _invalid(ErrorCode.USERNAME_INVALID, "username")
     key = username_key(username)
@@ -66,9 +74,12 @@ def register(db: Session, raw_username: str, password: str, confirm_password: st
     try:
         repo.add_user(db, user)
         db.commit()
-    except IntegrityError:
-        # Two sign-ups with the same name at once: the unique key decides.
+    except IntegrityError as error:
         db.rollback()
+        # Two sign-ups with the same name at once: the unique key decides. Any
+        # other integrity error is a bug and goes on as a 500 server_error.
+        if "username_key" not in str(error.orig):
+            raise
         raise _invalid(ErrorCode.USERNAME_TAKEN, "username", 409) from None
     logger.info("Account created: %s", user.id)
     return user

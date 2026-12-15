@@ -1,6 +1,7 @@
 "use client";
 
 import type { FormEvent, Ref } from "react";
+import { WarningIcon } from "@/components/ui/Icons";
 import { PasswordField } from "@/components/ui/PasswordField";
 import { PrimaryButton } from "@/components/ui/PrimaryButton";
 import { TextField } from "@/components/ui/TextField";
@@ -39,7 +40,9 @@ export function SignUpForm({
 }: SignUpFormProps) {
   return (
     // noValidate: the server checks the rules on submit, not the browser.
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
+    // method="post": if the form is sent before the page script has loaded,
+    // the passwords never end up in the address bar or the history.
+    <form className={styles.form} method="post" onSubmit={onSubmit} noValidate>
       <TextField
         ref={usernameRef}
         label="Brukernavn"
@@ -75,13 +78,21 @@ export function SignUpForm({
         onVisibleChange={onConfirmVisibleChange}
         onChange={(event) => onChange("confirm_password", event.target.value)}
       />
-      {/* Always in the page, so a message put here is announced once. */}
-      <div role="alert" className={styles.formError}>
-        {errors.form ? <p>{errors.form}</p> : null}
+      <div className={styles.actions}>
+        {/* Always rendered and never display:none, so screen readers know the
+            live region before a message is put in it, and announce it once. */}
+        <div role="alert" className={styles.formError}>
+          {errors.form ? (
+            <p>
+              <WarningIcon />
+              <span>{errors.form}</span>
+            </p>
+          ) : null}
+        </div>
+        <PrimaryButton type="submit" busy={busy} busyLabel="Lager konto …">
+          Lag konto
+        </PrimaryButton>
       </div>
-      <PrimaryButton type="submit" busy={busy} busyLabel="Lager konto …">
-        Lag konto
-      </PrimaryButton>
     </form>
   );
 }

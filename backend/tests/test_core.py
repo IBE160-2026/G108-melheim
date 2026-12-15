@@ -1,14 +1,16 @@
 """Core plumbing: test database, clock, migrations and the exported schema (AD-15)."""
 
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 
+import pytest
 from alembic import command
 from alembic.config import Config
 from alembic.script import ScriptDirectory
-from sqlalchemy import Engine, text
+from sqlalchemy import Column, Engine, Integer, MetaData, Table, insert, select, text
 
 from app.core import clock
+from app.core.db import UtcDateTime
 from app.export_openapi import render_openapi
 from tests.conftest import REPO_ROOT, FakeClock
 
@@ -58,3 +60,28 @@ def test_ad15_migrations_upgrade_to_head_on_sqlite(tmp_path: Path) -> None:
     config = _alembic_config()
     config.set_main_option("sqlalchemy.url", f"sqlite:///{tmp_path / 'migrate.db'}")
     command.upgrade(config, "head")
+
+
+def test_ad15_utc_datetime_stores_and_reads_utc(engine: Engine) -> None:
+    table = Table(
+        "utc_check",
+        MetaData(),
+        Column("id", Integer, primary_key=True),
+        Column("at", UtcDateTime, nullable=True),
+    )
+    table.create(engine)
+    oslo_winter = timezone(timedelta(hours=1))
+    with engine.begin() as connection:
+        connection.execute(
+            insert(table),
+            [
+                {"id": 1, "at": datetime(2026, 12, 1, 10, 0, tzinfo=oslo_winter)},
+                {"id": 2, "at": None},
+            ],
+        )
+        rows = dict(connection.execute(select(table.c.id, table.c.at)).all())
+        assert rows[1] == datetime(2026, 12, 1, 9, 0, tzinfo=UTC)
+        assert rows[1].tzinfo is UTC
+        assert rows[2] is None
+        with pytest.raises(Exception, match="timezone-aware"):
+            connection.execute(insert(table), {"id": 3, "at": datetime(2026, 12, 1, 10, 0)})

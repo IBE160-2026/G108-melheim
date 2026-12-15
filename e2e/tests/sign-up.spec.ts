@@ -177,6 +177,27 @@ test("UX-DR18: the password toggle shows and hides, and focus stays on it", asyn
   await expect(password(page)).toHaveAttribute("type", "password");
 });
 
+test("UX-DR18: both password fields go back to hidden after submit", async ({ page }) => {
+  await openSignUp(page);
+  await fill(page, newUsername(), "hemmelig1", "hemmelig2");
+  await page.getByRole("button", { name: "Vis passord" }).first().click();
+  await page.getByRole("button", { name: "Vis passord" }).click();
+  await expect(password(page)).toHaveAttribute("type", "text");
+  await expect(confirm(page)).toHaveAttribute("type", "text");
+  await submit(page).click();
+  await expect(confirm(page)).toBeFocused();
+  await expect(password(page)).toHaveAttribute("type", "password");
+  await expect(confirm(page)).toHaveAttribute("type", "password");
+  await expect(page.getByRole("button", { name: "Vis passord" })).toHaveCount(2);
+});
+
+test("NFR-11: the form-level alert region is in the page before any message", async ({ page }) => {
+  await openSignUp(page);
+  // The region is in the accessibility tree before any message is put in it.
+  await expect(page.getByRole("main").getByRole("alert")).toBeAttached();
+  await expect(page.getByRole("main").getByRole("alert")).not.toHaveCSS("display", "none");
+});
+
 test("NFR-9, UX-DR58: keyboard reaches every control in reading order with a focus ring", async ({
   page,
 }) => {

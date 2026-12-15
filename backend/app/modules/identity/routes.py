@@ -4,7 +4,7 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
@@ -12,15 +12,14 @@ from app.modules.identity import service
 
 router = APIRouter(prefix="/api/auth", tags=["identity"])
 
-# A generous cap on raw input size. The real rules (FR-1) are checked in the
-# service, so a long username still gets `username_invalid`.
-_MAX_RAW = 1000
-
 
 class RegisterIn(BaseModel):
-    username: str = Field(max_length=_MAX_RAW)
-    password: str = Field(max_length=_MAX_RAW)
-    confirm_password: str = Field(max_length=_MAX_RAW)
+    # No length caps here: the service checks the FR-1 rules, so any too long
+    # value gets its own code (username_invalid, password_too_long), and both
+    # checks run before bcrypt sees the password.
+    username: str
+    password: str
+    confirm_password: str
 
 
 class Me(BaseModel):

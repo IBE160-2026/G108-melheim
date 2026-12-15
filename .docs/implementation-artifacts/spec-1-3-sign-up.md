@@ -2,7 +2,7 @@
 title: 'Story 1.3: Sign up'
 type: 'feature'
 created: '2026-12-15'
-status: 'in-review'
+status: 'done'
 baseline_commit: '3223420bd1785eb666faa95a0e83c9f7343f23d4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -96,6 +96,34 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review pass 1 (bmad-code-review, 2026-12-15; layers: blind-hunter BH, edge-case-hunter EC, verification-gap VG, acceptance-auditor AA). All four layers reported. Decisions taken unattended and logged as delegated.
+
+| # | Source | Finding | Verdict | Evidence / route |
+|---|---|---|---|---|
+| 1 | EC | Form sent before hydration does a native GET with the passwords in the URL | medium | `<form>` had no `method`; patch: `method="post"` |
+| 2 | EC | Password not Unicode-normalised: same visible password can hash differently | medium | NFD «å» from another keyboard would fail log-in in 1.4; patch: `normalize_password` (NFC) + test; epic context tells 1.4 to use it |
+| 3 | EC | `TextField` drops a caller's `aria-describedby` / `aria-invalid` | medium | Story 1.4 needs one log-in error tied to both fields; patch: merge them + Vitest |
+| 4 | AA+EC | Input over 1000 chars gets `invalid_input`, not `username_invalid` / `password_too_long` | medium | AC: too long password → `password_too_long`; patch: caps removed (rules run before bcrypt), tests changed |
+| 5 | AA+BH | Empty `role="alert"` box was `display:none`, so not in the accessibility tree before the message; no warning icon | medium | patch: box always rendered, message gets `WarningIcon`; e2e checks the region is attached |
+| 6 | VG | «Back to hidden after submit» (UX-DR18) untested | medium | patch: e2e opens both toggles, submits, expects `type="password"` |
+| 7 | BH | Any `IntegrityError` reported as «Brukernavnet er tatt» | low | hides real bugs as a wrong message; direct fix: only `username_key` clashes map, others re-raise (500) + test |
+| 8 | BH | No test that the password and hash never reach the log | low | patch: caplog test |
+| 9 | BH | `UtcDateTime` has no direct tests | low | shared type for later stories; patch: naive refused, +01:00 read back as UTC, NULL |
+| 10 | AA | EXPERIENCE.md still had the old hint wording | low | patch: copy table updated with a change note |
+| 11 | AA+BH | PRD FR-1 / UX-DR36 say logged in after sign-up; 72-byte limit missing in FR-1 | low | patch: FR-1 notes 1.3/1.4 split and the 72-byte limit, change log; UX-DR36 notes the 1.4 parts |
+| 12 | EC+BH | `password_too_long` text («Æ, ø og å teller som to») is wrong for é/emoji | low | approved copy; changing it is Steffen's call (readiness M6 copy read-through); defer |
+| 13 | EC | Busy state stays if `router.push` never completes | low | unlikely (same-origin client navigation); fix adds state handling; reject |
+| 14 | AA | Spec Code Map/Tasks name `BrandHeader`, `signUpForm.ts` | false | fix would edit this spec; renames are in Implementation Notes; reject |
+| 15 | AA | `strip()` removes all Unicode whitespace, not only spaces | low | sensible and tested (`\t`); no user harm; reject |
+| 16 | AA | Icons have no CSS Module | false | icons carry no styles; existing `Icons.tsx` pattern from 1.2; reject |
+| 17 | BH | README says 1.3 done while sprint status is in-progress | false | status is set to done on the branch before merge; reject |
+| 18 | BH | Tests use bcrypt cost 12, slow suite | false | 61 backend tests run in ~7 s; reject |
+| 19 | BH | `expectMainFitsWidth` became stricter, may be flaky | low | recorded in Implementation Notes; elements sit 20 px inside the edge; reject |
+| 20 | BH | 200 % zoom test only emulates a 640 px viewport | low | pre-existing approach from 1.2, documented there; manual zoom row stays; reject |
+| 21 | BH | No direct test of the DB unique key | false | `test_fr1_race_on_the_unique_key_gives_username_taken` bypasses the check and hits the real unique key through `repo.add_user`; reject |
+
+**Errors found in AI-generated code:** #1 (passwords could land in the URL), #2 (unnormalised password hash), #3 (shared component silently dropped caller ARIA), #4 (input cap contradicted the AC), #5 (live region hidden, so messages might not be announced), #7 (catch-all error mapping). The first implementation also had three errors caught by the tools before review: a lint error for refs in an object prop, a file-name clash on a case-insensitive disk, and a `DOMParser` test that cannot run in Node (see Implementation Notes).
 
 ## Verification
 
