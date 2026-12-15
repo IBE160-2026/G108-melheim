@@ -97,6 +97,7 @@ Steffen ville finne startprompten, vite om han trenger en egen goal.md, og om na
 - **Korrigert:** v1 har ingen CI (`epics.md:173`: testkommandoen i containeren er merge-porten, AD-15). Regelen gjelder derfor testkommandoen på main i stedet for CI.
 - Promptteksten ble 4 162 tegn og er strammet inn til 3 980 uten at innholdet er endret: kortere eksempel på commit-melding, kortere tekst om skjermbilder og retrospektiver, og setningen om kort sammendrag er flyttet inn i steg 1. Commit `fb0255f`, ikke pushet.
 - **Push** (prompt: «ja, push til main»): `3ba9286`, `fb0255f` og loggene ble pushet til main (`20bc81c..2799be8`).
+- **GOAL.md** (prompter: «[Image #1] sensor skriver denne promten. hvordan bør jeg skrive min?» og «i want to do it like the sensor»): skjermbildet viser at sensor starter med `/goal gjennomfør oppgaven som står i …\GOAL.md`. Claude anbefalte først å la sluttbetingelsen stå i selve `/goal`-linja, siden dommer-modellen ikke kan åpne filer. Steffen valgte å gjøre det som sensor. Startprompten er flyttet til `GOAL.md` i prosjektroten med `git mv`, så historikken følger med, og startes med `/goal gjennomfør oppgaven som står i GOAL.md`. For at dommeren likevel skal se betingelsen, skal Claude først sitere «Done when»-delen ordrett i samtalen. Uten 4 000-tegnsgrensen er formuleringene som ble kuttet satt tilbake, og nødbremsen har fått regelen om åtte blocked stories totalt. Commit `f4750b9`.
 
 ### Åpne punkter
 - Start nattkjøringen når Steffen sier fra (står allerede i issues.md).
