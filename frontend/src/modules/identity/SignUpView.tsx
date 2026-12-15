@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ChevronLeftIcon } from "@/components/ui/Icons";
+import { UtilityLink } from "@/components/ui/UtilityLink";
 import { registerAccount } from "./api";
 import { SignUpForm } from "./SignUpForm";
 import {
@@ -13,11 +14,12 @@ import {
   type SignUpErrors,
   type SignUpField,
 } from "./signUpState";
+import { useGuestRedirect } from "./useGuestRedirect";
 import styles from "./SignUpView.module.css";
 
 /** The /registrer screen (FR-1): heading, account note and the form. */
 export function SignUpView() {
-  const router = useRouter();
+  useGuestRedirect();
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState<SignUpErrors>(noErrors);
   const [busy, setBusy] = useState(false);
@@ -52,9 +54,12 @@ export function SignUpView() {
     setPasswordVisible(false);
     setConfirmVisible(false);
     try {
+      // The backend logs the new student in at once (FR-1).
       await registerAccount(values);
-      // Story 1.4 logs the student in here; for now the account exists and we go home.
-      router.push("/");
+      // A full page load: the client router may hold the redirect to /logg-inn
+      // it saw while there was no cookie yet.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/");
     } catch (error) {
       setErrors(errorsFor(error));
       setValues(valuesAfterError);
@@ -66,6 +71,10 @@ export function SignUpView() {
 
   return (
     <div className={styles.view}>
+      <UtilityLink href="/logg-inn" className={styles.back}>
+        <ChevronLeftIcon />
+        Logg inn
+      </UtilityLink>
       <div className={styles.intro}>
         <h1 className={styles.title}>Lag en konto</h1>
         <p className={styles.note}>Ingen e-post. Bare brukernavn og passord.</p>

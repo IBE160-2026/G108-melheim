@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ApiError, apiFetch, isNetworkError, parseErrorBody } from "@/lib/api/client";
+import {
+  ApiError,
+  apiFetch,
+  isNetworkError,
+  parseErrorBody,
+  SESSION_ENDED_URL,
+} from "@/lib/api/client";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -85,5 +91,58 @@ describe("apiFetch", () => {
 
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{oops", { status: 200 })));
     await expect(apiFetch("/health")).rejects.toMatchObject({ status: 200, code: "server_error" });
+  });
+});
+
+describe("apiFetch 401 handling (AD-11, UX-DR53)", () => {
+  const notAuthenticated = { error: { code: "not_authenticated", field: null, params: null } };
+  const wrongPassword = { error: { code: "invalid_credentials", field: null, params: null } };
+
+  function stubBrowser(body: unknown) {
+    const assign = vi.fn();
+    vi.stubGlobal("window", { location: { assign } });
+    const fetchMock = vi.fn().mockResolvedValue(Response.json(body, { status: 401 }));
+    vi.stubGlobal("fetch", fetchMock);
+    return { assign, fetchMock };
+  }
+
+  it("FR-2: a 401 on any other request sends the student to /logg-inn?utlopt=1", async () => {
+    const { assign } = stubBrowser(notAuthenticated);
+    await expect(apiFetch("/me")).rejects.toMatchObject({ status: 401, code: "not_authenticated" });
+    expect(assign).toHaveBeenCalledWith(SESSION_ENDED_URL);
+    expect(SESSION_ENDED_URL).toBe("/logg-inn?utlopt=1");
+  });
+
+  it("FR-2: a 401 from POST /auth/login is the log-in error, with no redirect", async () => {
+    const { assign } = stubBrowser(wrongPassword);
+    const error = await apiFetch("/auth/login", { method: "post", body: "{}" }).catch(
+      (caught: unknown) => caught,
+    );
+    expect(error).toMatchObject({ status: 401, code: "invalid_credentials" });
+    expect(assign).not.toHaveBeenCalled();
+  });
+
+  it("FR-2: a GET to /auth/login is not the log-in request, so its 401 redirects", async () => {
+    const { assign } = stubBrowser(notAuthenticated);
+    await apiFetch("/auth/login").catch(() => undefined);
+    expect(assign).toHaveBeenCalledOnce();
+  });
+
+  it("AD-11: redirectOn401 false only reports the 401 and is not sent to fetch", async () => {
+    const { assign, fetchMock } = stubBrowser(notAuthenticated);
+    await expect(apiFetch("/me", { redirectOn401: false })).rejects.toMatchObject({
+      status: 401,
+    });
+    expect(assign).not.toHaveBeenCalled();
+    expect(fetchMock.mock.calls[0][1]).not.toHaveProperty("redirectOn401");
+  });
+
+  it("AD-14: other errors never redirect", async () => {
+    const assign = vi.fn();
+    vi.stubGlobal("window", { location: { assign } });
+    const body = { error: { code: "not_found", field: null, params: null } };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(body, { status: 404 })));
+    await apiFetch("/nope").catch(() => undefined);
+    expect(assign).not.toHaveBeenCalled();
   });
 });

@@ -2,17 +2,10 @@ import { expect, test, type Page } from "@playwright/test";
 import {
   expectMainFitsWidth,
   expectNoAxeViolations,
+  newUsername,
   screenshotDir,
   sidewaysOverflow,
 } from "./helpers";
-
-// The e2e database lives for one run, so every account name is unique per run.
-const runId = Date.now().toString(36);
-let counter = 0;
-function newUsername(): string {
-  counter += 1;
-  return `e2e_${runId}_${counter}`;
-}
 
 const username = (page: Page) => page.getByLabel("Brukernavn");
 const password = (page: Page) => page.getByLabel("Passord", { exact: true });
@@ -44,9 +37,11 @@ for (const width of [360, 1280]) {
     await expect(password(page)).toHaveAttribute("autocomplete", "new-password");
     await expect(confirm(page)).toHaveAttribute("autocomplete", "new-password");
     await expect(page.getByRole("button", { name: "Vis passord" })).toHaveCount(2);
+    await expect(page.getByText("Du blir logget inn med en gang.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Logg inn" })).toHaveAttribute("href", "/logg-inn");
     expect(await sidewaysOverflow(page)).toBe(0);
     await expectNoAxeViolations(page);
-    await page.screenshot({ path: `${screenshotDir}/1-3-registrer-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `${screenshotDir}/1-4-registrer-${width}.png`, fullPage: true });
 
     // Error state: an empty form gives the username message, never a crash page.
     await submit(page).click();
@@ -58,21 +53,27 @@ for (const width of [360, 1280]) {
     expect(await sidewaysOverflow(page)).toBe(0);
     await expectNoAxeViolations(page);
     await page.screenshot({
-      path: `${screenshotDir}/1-3-registrer-feil-${width}.png`,
+      path: `${screenshotDir}/1-4-registrer-feil-${width}.png`,
       fullPage: true,
     });
   });
 }
 
-test("FR-1: valid sign-up creates the account and goes home", async ({ page }) => {
+test("FR-1: valid sign-up creates the account and lands home logged in", async ({ page }) => {
   const name = newUsername();
   await openSignUp(page);
   await fill(page, `  ${name} `, "hemmelig1");
   await submit(page).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page).toHaveTitle("Start – AI Study Buddy");
+  await expect(page).toHaveTitle("Hjem – AI Study Buddy");
+  await expect(page.getByText(`Du er logget inn som ${name}.`)).toBeVisible();
+
+  // Logged in, the sign-up page sends the student home (AD-11).
+  await page.goto("/registrer");
+  await expect(page).toHaveURL(/\/$/);
 
   // The same name in other letter case is taken; the username is kept.
+  await page.context().clearCookies();
   await openSignUp(page);
   await fill(page, name.toUpperCase(), "hemmelig1");
   await submit(page).click();
@@ -204,6 +205,7 @@ test("NFR-9, UX-DR58: keyboard reaches every control in reading order with a foc
   await openSignUp(page);
   const order = [
     page.getByRole("link", { name: "AI Study Buddy" }),
+    page.getByRole("link", { name: "Logg inn" }),
     username(page),
     password(page),
     page.getByRole("button", { name: "Vis passord" }).first(),
@@ -246,7 +248,7 @@ test("NFR-8: sign-up reflows at 320 CSS px with no sideways scroll", async ({ pa
   expect(await sidewaysOverflow(page)).toBe(0);
   await expectMainFitsWidth(page, 320);
   await expectNoAxeViolations(page);
-  await page.screenshot({ path: `${screenshotDir}/1-3-registrer-320.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshotDir}/1-4-registrer-320.png`, fullPage: true });
 });
 
 test("NFR-8: sign-up works at 200% zoom (1280 px window)", async ({ browser }) => {
@@ -259,6 +261,6 @@ test("NFR-8: sign-up works at 200% zoom (1280 px window)", async ({ browser }) =
   expect(await sidewaysOverflow(page)).toBe(0);
   await expectMainFitsWidth(page, 640);
   await expectNoAxeViolations(page);
-  await page.screenshot({ path: `${screenshotDir}/1-3-registrer-zoom200.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshotDir}/1-4-registrer-zoom200.png`, fullPage: true });
   await context.close();
 });

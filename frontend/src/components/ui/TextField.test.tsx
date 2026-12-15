@@ -21,4 +21,15 @@ describe("TextField", () => {
     expect(tag).not.toContain("aria-invalid");
     expect(tag).not.toContain("aria-describedby");
   });
+
+  it("UX-DR8: a field marked invalid by its caller gets the error border too", () => {
+    // The box is the element around the input; its class list grows by the error class.
+    const boxClass = (html: string) => html.match(/<div class="([^"]*)"><input/)?.[1] ?? "missing";
+    const plain = boxClass(renderToStaticMarkup(<TextField label="Brukernavn" />));
+    const shared = boxClass(renderToStaticMarkup(<TextField label="Brukernavn" aria-invalid />));
+    const own = boxClass(renderToStaticMarkup(<TextField label="Brukernavn" error="Feil" />));
+    expect(plain).not.toBe("missing");
+    expect(shared).not.toBe(plain);
+    expect(shared).toBe(own);
+  });
 });

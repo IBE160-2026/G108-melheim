@@ -1,0 +1,10 @@
+/* button-utility as a <button>: the same look as UtilityLink. */
+.utility {
+  composes: utility from "./UtilityLink.module.css";
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.utility[aria-disabled="true"] {
+  cursor: progress;
+}

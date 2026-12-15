@@ -9,12 +9,12 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Stories 1.1 to 1.3 are done. The site starts, shows a styled start page in the
-> dark "pocket arcade" look, and you can make an account at `/registrer` (username and
-> password, no email). Log-in, notes, flashcards and quizzes arrive in the next stories
-> (see the [epics](.docs/planning-artifacts/epics.md)).
+> Status: Stories 1.1 to 1.4 are done. The site starts in the dark "pocket arcade" look. You
+> can make an account at `/registrer` (username and password, no email), log in at
+> `/logg-inn`, see a simple home page and log out. Notes, flashcards and quizzes arrive in the
+> next stories (see the [epics](.docs/planning-artifacts/epics.md)).
 
-<img src=".docs/images/start-page-desktop.png" alt="The start page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch and three game chips (XP, Rekke, Sjekkpunkt)" width="640">
+<img src=".docs/images/log-in-desktop.png" alt="The log-in page on a desktop: dark background, the logo, the heading AI Study Buddy, a short pitch, three game chips (XP, Rekke, Sjekkpunkt), the username and password fields, the yellow button Logg inn and the link Lag en konto" width="640">
 
 ## Prerequisites
 
@@ -42,13 +42,16 @@ docker compose ps
 ```
 
 When all three services (`db`, `backend`, `frontend`) show `(healthy)` in the STATUS column,
-open <http://localhost:3000>. You should see the start page «AI Study Buddy».
+open <http://localhost:3000>. You are sent to the log-in page «AI Study Buddy»
+(<http://localhost:3000/logg-inn>).
 
-To try sign-up, press «Lag en konto» (or open <http://localhost:3000/registrer>). Pick a
+To make an account, press «Lag en konto» (or open <http://localhost:3000/registrer>). Pick a
 username of 3–30 characters (letters a–z, æ, ø, å, digits, `-` and `_`) and a password of at
-least 8 characters. After «Lag konto» the site goes back to the start page; logging in arrives
-in Story 1.4. Accounts are stored in the database volume, so `docker compose down -v` deletes
-them.
+least 8 characters. After «Lag konto» you are logged in and land on the home page «Hjem».
+Press «Logg ut» at the top to log out; log in again on `/logg-inn` with the same username
+(letter case does not matter) and password. You stay logged in on that browser for 30 days.
+Accounts and sessions are stored in the database volume, so `docker compose down -v` deletes
+them. A ready-made test user arrives in Story 2.7.
 
 **Port 3000 already in use?** Docker then stops with an error like "port is already allocated".
 Stop the other program that uses port 3000 (often another dev server), then run
@@ -180,17 +183,19 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ├── backend/               # FastAPI, Python 3.13, uv
 │   ├── app/main.py        # app setup and the system routes /api/health and /api/mode
 │   ├── app/seed.py        # idempotent seed data, run at every start
-│   ├── app/core/          # shared code: settings, db, errors, clock
-│   ├── app/modules/       # one folder per feature slice (identity = accounts)
+│   ├── app/core/          # shared code: settings, db, errors, clock, session cookie
+│   ├── app/modules/       # one folder per feature slice (identity = accounts, sessions)
 │   ├── migrations/        # Alembic database migrations
 │   └── tests/             # pytest
 ├── frontend/              # Next.js 16 (App Router), TypeScript
 │   ├── public/fonts/      # self-hosted fonts (Rubik, Source Serif 4) and their licences
 │   └── src/
-│       ├── app/           # pages (Norwegian routes)
+│       ├── app/           # pages (Norwegian routes: /logg-inn, /registrer, / = home)
+│       ├── proxy.ts       # sends visitors without a session cookie to /logg-inn
 │       ├── components/ui/ # shared UI components
-│       ├── modules/       # one folder per feature slice (identity = sign-up)
+│       ├── modules/       # one folder per feature slice (identity = log-in, sign-up, log-out)
 │       ├── lib/           # API client, generated API types, error texts
+│       ├── test/          # helpers for the Vitest component tests
 │       └── styles/        # design tokens (tokens.css) and global styles
 ├── e2e/                   # Playwright + axe browser tests
 ├── .docs/                 # planning and process documents

@@ -92,6 +92,7 @@ export function SignUpForm({
         <PrimaryButton type="submit" busy={busy} busyLabel="Lager konto …">
           Lag konto
         </PrimaryButton>
+        <p className={styles.loginNote}>Du blir logget inn med en gang.</p>
       </div>
     </form>
   );
