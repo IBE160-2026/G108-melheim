@@ -23,6 +23,16 @@ describe("making screen", () => {
     expect(html).toMatch(/<a[^>]*href="\/"[^>]*>Gå til hjem<\/a>/);
   });
 
+  it("FR-8: in AI mode the screen says the KI makes the cards and that it takes up to 1:30", () => {
+    const text = textOf(render({ aiMode: true }));
+    expect(text).toContain(
+      "KI-en lager kort og quiz fra notatene, og vi sjekker at hvert sitat står i teksten.",
+    );
+    expect(text).toContain("Opptil 1:30 med KI");
+    expect(text).not.toContain("OpenRouter");
+    expect(textOf(render())).not.toContain("Opptil 1:30");
+  });
+
   it("UX-DR31: the bar and the counter are hidden from screen readers, nothing live says the time", () => {
     const html = render();
     expect(html).toMatch(/<p[^>]*aria-hidden="true"[^>]*>Har ventet 0:24<\/p>/);
