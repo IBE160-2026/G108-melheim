@@ -5,6 +5,9 @@ environment without printing it and never written on the command line:
 
     set -a; . ../.env; set +a; uv run python scripts/check_model.py
 
+It refuses to run when the review material already exists, so a filled-in sheet is never
+overwritten; pass `--overwrite` to replace it on purpose.
+
 It sends each complete sample note (Bokmål, Nynorsk, English) through the real adapter and
 the shared checker, one call per file, and stops at the first failed call without retrying.
 For each file it prints items returned, items dropped by the checker, language kept, cost
@@ -47,7 +50,7 @@ MARKERS = {
 def language_kept(lang: str, text: str) -> bool:
     """True when the expected language's marker words are at least as many as any other's
     and there is at least one."""
-    words = re.findall(r"[a-zæøåA-ZÆØÅ]+", text.lower())
+    words = re.findall(r"\w+", text.lower())
     counts = {code: sum(word in markers for word in words) for code, markers in MARKERS.items()}
     return counts[lang] > 0 and counts[lang] >= max(counts.values())
 
@@ -77,7 +80,8 @@ def render_sheet(data: dict) -> str:
         "5. **Item rules (FR-10)**: one fact, precise question, short answer, plausible options of "
         "the same kind, no all/none of the above, no trick, absolute or negative question.",
         "",
-        "Then write **Verdict**: `correct` (all five ok), `incorrect` (check 1, 2 or 5 fails) or "
+        "Then write **Verdict**: `correct` (all five ok), `incorrect` (check 1, 2, 4 or 5 fails) "
+        "or "
         "`answer-not-in-quote` (the answer is right but the quote does not show it). Add a "
         "comment when something is odd. The column «Answer in quote» is only a machine hint (the "
         "correct answer text occurs in the quote); it is not a result. When done, count the share "
@@ -90,8 +94,8 @@ def render_sheet(data: dict) -> str:
         lines += [
             f"## {file['source']} ({file['lang']}, {len(file['items'])} items)",
             "",
-            "| # | Question | Options (* = correct) | Quote | Answer in quote | 1 | 2 | 3 | 4 | 5 "
-            "| Verdict | Comment |",
+            "| # | Question | Options (* = correct) | Quote | Answer in quote | 1 Answer right "
+            "| 2 One right | 3 Quote supports | 4 Language | 5 FR-10 rules | Verdict | Comment |",
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
         for item in file["items"]:
@@ -128,6 +132,11 @@ class RecordingTransport(httpx.BaseTransport):
 
 
 def main() -> int:
+    outputs = [TESTING / "ai-review-items.json", TESTING / "ai-items-review-sheet.md"]
+    if any(path.exists() for path in outputs) and "--overwrite" not in sys.argv[1:]:
+        # A rerun would replace a sheet a person may have filled in, and cost money again.
+        print("The review material already exists. Pass --overwrite to replace it.")
+        return 1
     settings = Settings()
     if not settings.openrouter_api_key.get_secret_value().strip():
         print("No OPENROUTER_API_KEY in the environment.")
@@ -144,11 +153,14 @@ def main() -> int:
         try:
             candidates = generator.generate(pages, lang)
         except Exception as error:  # stop at the first failure, no retry
-            print(f"{lang}: stopped, {type(error).__name__}: {error} (status {transport.status})")
+            # Only the class name and the status: an error text could carry request details.
+            print(f"{lang}: stopped, {type(error).__name__} (status {transport.status})")
             return 1
         seconds = time.monotonic() - started
         items = checker.check(candidates, pages, seed_for(pages))
-        usage = json.loads(transport.body).get("usage") or {}
+        answer = json.loads(transport.body)
+        usage = (answer.get("usage") if isinstance(answer, dict) else None) or {}
+        cost = usage.get("cost") or 0
         rows = []
         for item in items:
             answer = item.options[item.correct_index]
@@ -166,7 +178,7 @@ def main() -> int:
         print(
             f"{lang}: {len(candidates)} returned, {len(candidates) - len(items)} dropped by "
             f"the checker, {len(items)} kept, language kept {kept}/{len(rows)}, "
-            f"cost ${usage.get('cost', 0):.6f}, {seconds:.1f} s"
+            f"cost ${cost:.6f}, {seconds:.1f} s"
         )
         files.append(
             {
@@ -175,7 +187,7 @@ def main() -> int:
                 "returned": len(candidates),
                 "dropped": len(candidates) - len(items),
                 "language_kept": kept,
-                "cost_usd": usage.get("cost"),
+                "cost_usd": cost,
                 "seconds": round(seconds, 1),
                 "items": rows,
             }

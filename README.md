@@ -192,7 +192,7 @@ test mode. `.env` is ignored by git, so a key you put there is never committed. 
 AI mode needs an [OpenRouter](https://openrouter.ai) key. Nothing in this README needs one.
 
 1. Create an account at openrouter.ai (the account holder must be at least 18) and add a small
-   amount of credit: OpenRouter adds a 5.5 % fee with a minimum of USD 0.80. Then create a key at
+   amount of credit: OpenRouter adds a 5.5 % fee with a minimum of USD 0.80 (as checked in December 2026; the terms are on openrouter.ai and may change). Then create a key at
    openrouter.ai/settings/keys and set a **credit limit of $5** on it, so the whole project stays
    under its $5 cap. A study set costs a fraction of a cent (about $0.0009 for 1 000 words).
    In the account's privacy settings keep prompt logging and training on your data **off**.
@@ -220,7 +220,7 @@ questions are fill-in-the-blank sentences, so they test the wording more than th
 wrong option can sometimes also be correct. AI mode writes real questions, but the model can still be
 wrong, which is why every item shows its quote and the label says «Kan inneholde feil – sjekk sitatet.»
 
-**Check the model (optional, needs a key).** `backend/scripts/check_model.py` sends the three complete
+**Check the model (optional, needs a key).** `backend/scripts/check_model.py` (the one step here that runs outside Docker: it needs [uv](https://docs.astral.sh/uv/) installed) sends the three complete
 sample notes to the model and prints items returned, items dropped by the checker, cost and time. It
 also writes the material for the manual review. Put the key in `.env`, then run it from `backend/`
 without ever writing the key on the command line:

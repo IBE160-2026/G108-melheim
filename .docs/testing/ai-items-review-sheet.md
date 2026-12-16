@@ -10,11 +10,11 @@ For each item, fill the five NFR-5 checks with `ok` or a short note (`x` = fails
 4. **Language**: question and options are in the language of the notes (nb, nn or en).
 5. **Item rules (FR-10)**: one fact, precise question, short answer, plausible options of the same kind, no all/none of the above, no trick, absolute or negative question.
 
-Then write **Verdict**: `correct` (all five ok), `incorrect` (check 1, 2 or 5 fails) or `answer-not-in-quote` (the answer is right but the quote does not show it). Add a comment when something is odd. The column «Answer in quote» is only a machine hint (the correct answer text occurs in the quote); it is not a result. When done, count the share of `correct` (target at least 80 % of the items, SM-3), fill in the row in `.docs/testing/manual-test-log.md` and write the date and your name at the bottom.
+Then write **Verdict**: `correct` (all five ok), `incorrect` (check 1, 2, 4 or 5 fails) or `answer-not-in-quote` (the answer is right but the quote does not show it). Add a comment when something is odd. The column «Answer in quote» is only a machine hint (the correct answer text occurs in the quote); it is not a result. When done, count the share of `correct` (target at least 80 % of the items, SM-3), fill in the row in `.docs/testing/manual-test-log.md` and write the date and your name at the bottom.
 
 ## notat-nb.txt (nb, 15 items)
 
-| # | Question | Options (* = correct) | Quote | Answer in quote | 1 | 2 | 3 | 4 | 5 | Verdict | Comment |
+| # | Question | Options (* = correct) | Quote | Answer in quote | 1 Answer right | 2 One right | 3 Quote supports | 4 Language | 5 FR-10 rules | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Omtrent hvor mye strøm produserer norske kraftverk i et normalt år? | *150 terawattimer; 120 terawattimer; 180 terawattimer | I et normalt år produserer norske kraftverk omtrent 150 terawattimer strøm. | yes | | | | | | | |
 | 2 | Hvilket år bygget Norsk Hydro et stort kraftverk ved Vemork? | 1921; 1901; *1911 | Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i 1911. | yes | | | | | | | |
@@ -34,7 +34,7 @@ Then write **Verdict**: `correct` (all five ok), `incorrect` (check 1, 2 or 5 fa
 
 ## notat-nn.txt (nn, 15 items)
 
-| # | Question | Options (* = correct) | Quote | Answer in quote | 1 | 2 | 3 | 4 | 5 | Verdict | Comment |
+| # | Question | Options (* = correct) | Quote | Answer in quote | 1 Answer right | 2 One right | 3 Quote supports | 4 Language | 5 FR-10 rules | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 16 | Kva by voks fram som ein rik handelsstad gjennom handelen med tørrfisk frå Lofoten? | Ålesund; Trondheim; *Bergen | Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som Bergen. | yes | | | | | | | |
 | 17 | Når driv dei fleste fiskarane sesongfiske etter skrei i Lofoten? | Frå september til desember; Frå mai til august; *Frå januar til april | Dei fleste fiskarane driv sesongfiske frå januar til april, og fisken blir hengd til tørking på store trerekkar. | yes | | | | | | | |
@@ -54,7 +54,7 @@ Then write **Verdict**: `correct` (all five ok), `incorrect` (check 1, 2 or 5 fa
 
 ## notat-en.txt (en, 15 items)
 
-| # | Question | Options (* = correct) | Quote | Answer in quote | 1 | 2 | 3 | 4 | 5 | Verdict | Comment |
+| # | Question | Options (* = correct) | Quote | Answer in quote | 1 Answer right | 2 One right | 3 Quote supports | 4 Language | 5 FR-10 rules | Verdict | Comment |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 31 | Which organization funded ARPANET? | National Science Foundation; *United States Department of Defense; United States Department of Commerce | The first important project was ARPANET, which was funded by the United States Department of Defense in the late 1960s. | yes | | | | | | | |
 | 32 | On what date was the first message sent between UCLA and the Stanford Research Institute? | 29 October 1971; 1 January 1983; *29 October 1969 | On 29 October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute. | yes | | | | | | | |

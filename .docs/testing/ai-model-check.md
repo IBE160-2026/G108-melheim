@@ -18,9 +18,8 @@ items and quotes, no key, header or raw answer.
 
 - **Language.** The count looks for marker words, so a question with none counts as «not kept». The
   three misses are «Når renner smeltevann inn i magasinene?» (Bokmål), «Kor mange fiskarar var det i
-  Noreg i 1950?» and «Kor mykje sjømat selde Noreg for i 2022?» (Nynorsk): all three are in the right
-  language by a quick read, so the model kept the language in all 45 items. Nynorsk was not mixed with
-  Bokmål in any item. A person still checks this (NFR-5 check 4) in the review.
+  Noreg i 1950?» and «Kor mykje sjømat selde Noreg for i 2022?» (Nynorsk): all three look to be in the right
+  language at a quick look by Claude (a first impression, not a review), so the language seems kept in all 45 items. No mix of Nynorsk and Bokmål was seen. A person still decides this (NFR-5 check 4) in the review; a language failure gives the verdict `incorrect`.
 - **Misquotes.** 0 of 45 dropped: every quote stands word for word in the notes and is at most 40 words.
   That says the quotes are real, not that the answers are right (see below).
 - **Cost and time.** About $0.0009 and 5.8 to 9.4 s for a note of about 1 000 words; FR-16 and NFR-10 are

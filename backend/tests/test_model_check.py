@@ -40,7 +40,7 @@ def test_fr16_every_recorded_fixture_names_the_model_in_env_example() -> None:
     for file in files:
         saved = json.loads(file.read_text(encoding="utf-8"))
         assert saved["model"] == model, f"{file.name} was recorded with another model"
-        assert saved["response"].get("model", model) == model  # what the provider says it ran
+        assert saved["response"]["model"] == model  # what the provider says it ran, must be there
 
 
 def test_nfr6_no_key_in_fixtures_or_review_material() -> None:
@@ -63,14 +63,14 @@ def test_nfr5_the_review_material_has_at_least_30_items_with_quotes_in_the_notes
         assert len(item["quote"].split()) <= 40
 
 
-def test_nfr5_the_review_sheet_leaves_every_result_empty() -> None:
+def test_nfr5_the_review_sheet_has_a_row_per_item_with_all_result_columns() -> None:
+    """Shape only, so it keeps passing after a person has filled in the results."""
     data = review_data()
     sheet = (TESTING / "ai-items-review-sheet.md").read_text(encoding="utf-8")
     rows = [line for line in sheet.splitlines() if re.match(r"\| \d+ \|", line)]
     assert len(rows) == data["total"]
     for row in rows:
-        # the cells after «Answer in quote»: five checks, the verdict and the comment
-        assert row.endswith("| | | | | | | |"), row
+        assert len(re.findall(r"(?<!\\)\|", row)) == 13, row  # 12 cells
 
 
 def test_nfr4_each_sample_note_has_key_points() -> None:
@@ -121,10 +121,18 @@ def test_nfr5_render_sheet_escapes_pipes_and_marks_the_correct_option() -> None:
     sheet = script.render_sheet(data)
     assert "A \\| B?" in sheet and "x; *y; z" in sheet
     row = next(line for line in sheet.splitlines() if line.startswith("| 1 |"))
-    assert row.endswith("| no | | | | | | | |")
+    assert row.endswith("| no | | | | | | | |")  # a fresh sheet has every result cell empty
 
 
 def test_nfr6_the_check_script_stops_without_a_key(monkeypatch, capsys) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    monkeypatch.setattr("sys.argv", ["check_model.py", "--overwrite"])
     assert load_script().main() == 1
     assert "No OPENROUTER_API_KEY" in capsys.readouterr().out
+
+
+def test_nfr6_the_check_script_will_not_overwrite_an_existing_review(monkeypatch, capsys) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "x")  # never used: it stops before any call
+    monkeypatch.setattr("sys.argv", ["check_model.py"])
+    assert load_script().main() == 1
+    assert "already exists" in capsys.readouterr().out
