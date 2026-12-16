@@ -18,6 +18,7 @@ services:
       # Files outside backend/ that the tests compare against (read-only).
       - ./.env.example:/repo/.env.example:ro
       - ./sample-notes:/repo/sample-notes:ro
+      - ./.docs/testing:/repo/.docs/testing:ro
       - ./frontend/src/lib/api/openapi.json:/repo/frontend/src/lib/api/openapi.json:ro
 
   frontend-test:
