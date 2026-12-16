@@ -87,6 +87,7 @@ def _ai_items(
     started = clock.monotonic()
     try:
         candidates = generator.generate(pages, lang)
+        items = checker.check(candidates, pages, seed)
     except Exception as failure:
         # A GeneratorFailure is the expected case. Any other error in the adapter must not
         # leave the set in `making` either, so it falls back the same way. Only the reason
@@ -99,13 +100,15 @@ def _ai_items(
             clock.monotonic() - started,
         )
         return None
-    items = checker.check(candidates, pages, seed)
     logger.info(
-        "AI generation with model %s, prompt %s: %d candidates, %d passed the checker",
+        "AI generation with model %s, prompt %s in %.1f s: %d candidates, %d passed the checker;"
+        " cause %s",
         model,
         PROMPT_VERSION,
+        clock.monotonic() - started,
         len(candidates),
         len(items),
+        "ai" if items else "no_usable_items",
     )
     if not items:
         return None

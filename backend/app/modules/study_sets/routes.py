@@ -108,7 +108,7 @@ def create_study_set(
     )
     if is_new:
         # The job gets only the set id and opens its own session (AD-5).
-        background.add_task(service.finish_set, factory, study_set.id, None, settings)
+        background.add_task(service.finish_set, factory, study_set.id, settings=settings)
     return SetCreated(id=study_set.id)
 
 

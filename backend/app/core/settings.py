@@ -8,7 +8,7 @@ working local default, and `.env.example` lists them all.
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
 
     # The OpenRouter model for AI mode (FR-16). Only a setting; the privacy and schema
     # parameters of the request are constants in code (AD-8).
-    openrouter_model: str = "openai/gpt-6-luna"
+    openrouter_model: str = Field(default="openai/gpt-6-luna", max_length=100)
 
     # Folder with the sample notes the seed reads (mounted read-only by Compose).
     sample_notes_dir: str = "/sample-notes"

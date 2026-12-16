@@ -26,6 +26,10 @@ logger = logging.getLogger(__name__)
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 PROMPT_VERSION = "v1"
 TIMEOUT_SECONDS = 90.0
+CONNECT_TIMEOUT_SECONDS = 10.0
+# httpx applies a timeout to each phase, not to the whole call. The 90 s total (AD-8) is
+# Story 4.2's; here one phase may take at most 90 s and connecting at most 10 s.
+TIMEOUT = httpx.Timeout(TIMEOUT_SECONDS, connect=CONNECT_TIMEOUT_SECONDS)
 
 # Request constants (AD-8). They are code, not settings, so no setting can loosen privacy.
 MAX_TOKENS = 8000
@@ -110,9 +114,9 @@ class OpenRouterGenerator:
         return parse_answer(data)
 
     def _post(self, body: dict[str, Any]) -> dict[str, Any]:
-        headers = {"Authorization": f"Bearer {self._key.get_secret_value()}"}
+        headers = {"Authorization": f"Bearer {self._key.get_secret_value().strip()}"}
         try:
-            with httpx.Client(timeout=TIMEOUT_SECONDS, transport=self._transport) as client:
+            with httpx.Client(timeout=TIMEOUT, transport=self._transport) as client:
                 response = client.post(API_URL, json=body, headers=headers)
         except httpx.TimeoutException:
             raise GeneratorFailure("timeout") from None

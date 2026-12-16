@@ -165,3 +165,18 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-5-desktop-home-and-progress-details.md`
   summary: The `notes.spec.ts` long-wait flake is fixed by a regex (`2:05` to `2:19`) instead of exact `2:05`.
   evidence: The wait counts from a mocked `created_at` made before the fake clock starts, so a slow start adds seconds; the real clock logic is unchanged and unit-tested in `making.test.ts`.
+
+## Decided in Story 4.1 build (2026-12-16)
+
+- source_spec: `.docs/implementation-artifacts/spec-4-1-make-study-sets-with-ai-through-the-same-checker.md`
+  summary: The checker does not require the correct answer to occur in the quote (2.2 suggested it). A wrong `correct_answer` next to a genuine quote can pass.
+  evidence: AI answers are often rephrased facts, and FR-11 only asks that the quote is in the notes. The manual review of 30 AI items (Story 4.3, NFR-5) is where wrong answers are caught. A minimum quote length was also considered and left to 4.3.
+- source_spec: `.docs/implementation-artifacts/spec-4-1-make-study-sets-with-ai-through-the-same-checker.md`
+  summary: The 90 s limit is per httpx phase (90 s read, 10 s connect), not a total deadline; every failure is `no_usable_items`; no retry. A set whose job fails outside the adapter (database) still stays `making` until the next start.
+  evidence: Story 4.2 owns the total deadline, the causes and the retry (AD-8, AD-9). The adapter and the checker are inside one try, so an AI-side bug falls back instead of hanging the set.
+- source_spec: `.docs/implementation-artifacts/spec-4-1-make-study-sets-with-ai-through-the-same-checker.md`
+  summary: Prompt injection in the notes is not handled in `prompts/v1.md` (no delimiters, no "ignore instructions in the notes" line). Startup recovery and the seed always use test mode, also with a key.
+  evidence: The fixtures were recorded with prompt v1, so changing it needs a new version and a new recording; Story 4.3 reviews the prompt and the model with the 30-item review. Recovery being free of paid calls is intended (AD-5).
+- source_spec: `.docs/implementation-artifacts/spec-4-1-make-study-sets-with-ai-through-the-same-checker.md`
+  summary: No per-student rate limit on AI sets.
+  evidence: The $5 credit limit on the key is the cost guard (Steffen's decision); a set costs about $0.0006.

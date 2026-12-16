@@ -194,6 +194,15 @@ BROKEN = {
 
 @pytest.mark.parametrize("name", list(BROKEN))
 def test_fr17_broken_answer_gives_zero_ai_items_and_falls_back(name: str) -> None:
+    # The adapter and the checker together give zero items (or the adapter refuses) ...
+    try:
+        candidates = parse_answer(BROKEN[name])
+    except GeneratorFailure:
+        candidates = []
+    from app.modules.generation import checker
+
+    assert checker.check(candidates, PAGES, "seed") == []
+    # ... so the set is made in test mode, never a crash.
     result, _ = run(BROKEN[name], pages=PAGES)
     # Zero items from the AI, no crash, and the fallback is labelled (Story 4.1: one cause).
     assert result.cause == "no_usable_items"
@@ -353,5 +362,60 @@ def test_fr20_an_ai_set_and_a_test_mode_set_have_the_same_shape(
     assert (test_set["cause"], ai_set["cause"]) == ("no_key", "ai")
 
 
-def test_nfr3_the_settings_default_model_and_the_env_example_agree() -> None:
-    assert Settings().openrouter_model == "openai/gpt-6-luna"
+def test_fr16_the_env_example_model_is_the_settings_default(monkeypatch) -> None:
+    from tests.test_system import _env_example_values
+
+    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
+    default = Settings(_env_file=None).openrouter_model
+    assert default == "openai/gpt-6-luna"
+    assert _env_example_values()["OPENROUTER_MODEL"] == default
+
+
+def test_ad8_the_request_has_a_90_second_phase_timeout_and_a_10_second_connect() -> None:
+    seen = {}
+
+    class Spy(Replay):
+        def handle_request(self, request):
+            seen.update(request.extensions["timeout"])
+            return super().handle_request(request)
+
+    generation.make_items(PAGES, "nb", "s", SETTINGS, Spy(items_answer(good_item())))
+    assert seen["read"] == 90.0 and seen["connect"] == 10.0
+
+
+def test_fr16_a_checker_crash_still_falls_back_instead_of_hanging_the_set(monkeypatch) -> None:
+    real = generation.checker.check
+    calls = []
+
+    def boom_once(*args, **kwargs):
+        calls.append(1)
+        if len(calls) == 1:  # the AI candidates; the test-mode fallback then works
+            raise RuntimeError("checker bug")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(generation.checker, "check", boom_once)
+    result = generation.make_items(
+        [PageText(None, NB)], "nb", "s", SETTINGS, Replay(items_answer(good_item()))
+    )
+    assert result.cause == "no_usable_items" and result.items
+
+
+def test_fr16_a_key_with_stray_whitespace_is_sent_trimmed() -> None:
+    padded = Settings(openrouter_api_key=f" {FAKE_KEY}\n", openrouter_model="m")
+    transport = Replay(items_answer(good_item()))
+    generation.make_items(PAGES, "nb", "s", padded, transport)
+    assert transport.requests[0].headers["authorization"] == f"Bearer {FAKE_KEY}"
+
+
+def test_ad3_migration_0007_adds_nullable_model_and_prompt_version(tmp_path) -> None:
+    from alembic import command
+    from sqlalchemy import create_engine, inspect
+
+    from tests.test_core import _alembic_config
+
+    config = _alembic_config()
+    url = f"sqlite+pysqlite:///{tmp_path / 'm.db'}"
+    config.set_main_option("sqlalchemy.url", url)
+    command.upgrade(config, "head")
+    columns = {c["name"]: c for c in inspect(create_engine(url)).get_columns("study_sets")}
+    assert columns["model"]["nullable"] and columns["prompt_version"]["nullable"]

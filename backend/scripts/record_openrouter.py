@@ -55,7 +55,7 @@ def main() -> int:
         return 1
     FIXTURES.mkdir(parents=True, exist_ok=True)
     for lang, name in FILES.items():
-        text = (SAMPLES / name).read_text(encoding="utf-8")
+        text = (SAMPLES / name).read_text(encoding="utf-8").replace("\r\n", "\n")
         notes = "\n\n".join(text.split("\n\n")[:PARAGRAPHS]).strip()
         transport = RecordingTransport()
         generator = OpenRouterGenerator(
@@ -65,8 +65,7 @@ def main() -> int:
             generator.generate([PageText(None, notes)], lang)
         except Exception as error:  # record what happened, then stop
             print(f"{lang}: stopped, {type(error).__name__}: {error} (status {transport.status})")
-            if transport.status != 200:
-                return 1
+            return 1  # never save a fixture from an answer the adapter could not use
         saved = {
             "model": settings.openrouter_model,
             "lang": lang,
