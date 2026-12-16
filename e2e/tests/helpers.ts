@@ -47,3 +47,21 @@ export async function createAccount(request: APIRequestContext, name: string, pa
   });
   expect(response.status()).toBe(201);
 }
+
+/**
+ * The checks every screen gets in the final-check test: no sideways scroll, nothing cut off at
+ * the right and no axe violations, at 360 px and at 1280 px, with a screenshot of each. The
+ * viewport is put back to what it was.
+ */
+export async function checkScreen(page: Page, shot: string) {
+  const start = page.viewportSize() ?? { width: 360, height: 780 };
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: width === 360 ? 780 : 900 });
+    expect(await sidewaysOverflow(page)).toBe(0);
+    await expectMainFitsWidth(page, width);
+    await expectNoAxeViolations(page);
+    await page.screenshot({ path: `${screenshotDir}/final-${shot}-${width}.png`, fullPage: true });
+  }
+  await page.setViewportSize(start);
+}
