@@ -37,9 +37,19 @@ class Generator(Protocol):
 
 class GeneratorFailure(Exception):
     """An adapter could not produce candidates (AD-6). `kind` is one of `timeout`, `network`,
-    `http` and `unusable`; `detail` is a short reason with no notes text and no key."""
+    `http` and `unusable`; `detail` is a short reason with no notes text and no key. For
+    `http`, `status` is the HTTP status and `retry_after` the seconds the server asked us
+    to wait (Story 4.2 maps these to a cause and decides on a retry)."""
 
-    def __init__(self, kind: str, detail: str = "") -> None:
+    def __init__(
+        self,
+        kind: str,
+        detail: str = "",
+        status: int | None = None,
+        retry_after: float | None = None,
+    ) -> None:
         super().__init__(f"{kind}: {detail}" if detail else kind)
         self.kind = kind
         self.detail = detail
+        self.status = status
+        self.retry_after = retry_after

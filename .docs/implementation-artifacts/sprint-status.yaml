@@ -64,6 +64,6 @@ development_status:
 
   epic-4: in-progress
   4-1-make-study-sets-with-ai-through-the-same-checker: done
-  4-2-fall-back-to-test-mode-with-a-clear-reason: backlog
+  4-2-fall-back-to-test-mode-with-a-clear-reason: done
   4-3-check-the-chosen-model-and-review-ai-items-by-hand: backlog
   epic-4-retrospective: optional

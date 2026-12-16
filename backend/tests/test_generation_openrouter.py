@@ -229,31 +229,245 @@ def test_fr17_the_checker_drops_an_ai_item_with_a_repeated_question() -> None:
     assert len(result.items) == 1
 
 
-@pytest.mark.parametrize("status", [400, 401, 402, 404, 408, 429, 500, 503])
-def test_fr18_an_error_status_falls_back_to_test_mode_in_this_story(status: int) -> None:
+@pytest.mark.parametrize("status", [400, 401, 402, 403, 404, 413, 422])
+def test_fr18_ad8_a_refusing_status_falls_back_at_once_as_ai_refused(status: int) -> None:
     result, transport = run({"error": {"message": "no"}}, status=status, pages=[PageText(None, NB)])
-    assert result.cause == "no_usable_items" and result.items  # test-mode items
-    assert len(transport.requests) == 1  # no retry yet (Story 4.2)
+    assert result.cause == "ai_refused" and result.items  # test-mode items
+    assert len(transport.requests) == 1  # no retry
+
+
+@pytest.mark.parametrize("status", [408, 429, 500, 502, 503, 504])
+def test_fr18_ad8_a_retryable_status_is_tried_twice_then_falls_back_as_timeout(
+    status: int, fake_clock
+) -> None:
+    result, transport = run({"error": {"message": "no"}}, status=status, pages=[PageText(None, NB)])
+    assert result.cause == "timeout" and result.items
+    assert len(transport.requests) == 2  # exactly one retry
+
+
+@pytest.mark.parametrize("status", [201, 301])
+def test_fr18_an_odd_success_or_redirect_status_is_no_usable_items(status: int) -> None:
+    result, transport = run({}, status=status, pages=[PageText(None, NB)])
+    assert result.cause == "no_usable_items" and len(transport.requests) == 1
 
 
 def test_fr18_a_network_error_or_timeout_falls_back() -> None:
     class Boom(httpx.BaseTransport):
         def __init__(self, error: Exception) -> None:
             self.error = error
+            self.calls = 0
 
         def handle_request(self, request):
+            self.calls += 1
             raise self.error
 
+    expected = {  # a lost connection is tried again; a bug is not the AI's fault, no retry
+        httpx.ConnectError: "timeout",
+        httpx.ReadTimeout: "timeout",
+        RuntimeError: "no_usable_items",
+    }
     for error in (httpx.ConnectError("down"), httpx.ReadTimeout("slow"), RuntimeError("bug")):
-        result = generation.make_items([PageText(None, NB)], "nb", "s", SETTINGS, Boom(error))
-        assert result.cause == "no_usable_items" and result.items
+        boom = Boom(error)
+        result = generation.make_items([PageText(None, NB)], "nb", "s", SETTINGS, boom)
+        assert result.cause == expected[type(error)] and result.items
+        assert boom.calls == (1 if isinstance(error, RuntimeError) else 2)
+
+
+# --- the retry, Retry-After, the 90 s total and the backup model (Story 4.2) ----------
+
+
+class Sequence(httpx.BaseTransport):
+    """Answers with the given (status, body, headers) in turn and keeps the requests."""
+
+    def __init__(self, *answers: tuple) -> None:
+        self.answers = list(answers)
+        self.requests: list[httpx.Request] = []
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        self.requests.append(request)
+        status, body, *rest = self.answers[min(len(self.requests), len(self.answers)) - 1]
+        return httpx.Response(status, json=body, headers=rest[0] if rest else None)
+
+    def models(self) -> list[str]:
+        return [json.loads(request.content)["model"] for request in self.requests]
+
+
+@pytest.fixture
+def waits(fake_clock, monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    """Replaces the retry wait: records it and moves the fake clock on."""
+    seen: list[float] = []
+
+    def fake_sleep(seconds: float) -> None:
+        seen.append(seconds)
+        fake_clock.advance(seconds)
+
+    monkeypatch.setattr(generation.clock, "sleep", fake_sleep)
+    return seen
+
+
+def make(transport, settings: Settings = SETTINGS):
+    return generation.make_items(PAGES, "nb", "seed", settings, transport)
+
+
+def test_fr18_ad8_the_retry_can_succeed_and_the_set_is_ai(waits) -> None:
+    transport = Sequence((503, {}), (200, items_answer(good_item())))
+    result = make(transport)
+    assert result.cause == "ai" and len(transport.requests) == 2 and waits == []
+
+
+def test_fr18_ad8_retry_after_inside_the_time_left_is_waited_out(waits) -> None:
+    transport = Sequence((429, {}, {"Retry-After": "20"}), (200, items_answer(good_item())))
+    assert make(transport).cause == "ai"
+    assert waits == [20.0]
+
+
+def test_fr18_ad8_retry_after_beyond_the_time_left_means_no_retry(waits) -> None:
+    transport = Sequence((429, {}, {"Retry-After": "100"}), (200, items_answer(good_item())))
+    result = make(transport)
+    assert result.cause == "timeout" and len(transport.requests) == 1 and waits == []
+
+
+def test_fr18_ad8_a_retry_needs_at_least_10_seconds_left_after_the_wait(waits) -> None:
+    # 90 s total: an 80 s wait leaves exactly 10 s (allowed), an 81 s wait leaves 9 s (not).
+    allowed = Sequence((429, {}, {"Retry-After": "80"}), (200, items_answer(good_item())))
+    assert make(allowed).cause == "ai" and waits == [80.0]
+    refused = Sequence((429, {}, {"Retry-After": "81"}), (200, items_answer(good_item())))
+    assert make(refused).cause == "timeout" and len(refused.requests) == 1
+
+
+def test_fr18_ad8_no_retry_when_the_first_call_used_the_time(fake_clock, waits) -> None:
+    class Slow(Sequence):
+        def handle_request(self, request):
+            fake_clock.advance(85)  # the first answer came after 85 s
+            return super().handle_request(request)
+
+    transport = Slow((503, {}), (200, items_answer(good_item())))
+    assert make(transport).cause == "timeout" and len(transport.requests) == 1
+
+
+def test_fr18_ad8_the_request_is_given_only_the_time_that_is_left(fake_clock, waits) -> None:
+    seen: list[float] = []
+
+    class Spy(Sequence):
+        def handle_request(self, request):
+            seen.append(request.extensions["timeout"]["read"])
+            fake_clock.advance(30)
+            return super().handle_request(request)
+
+    make(Spy((503, {}), (200, items_answer(good_item()))))
+    assert seen == [90.0, 60.0]
+
+
+def test_fr18_ad8_a_slow_answer_that_passes_the_90_seconds_is_a_timeout(fake_clock) -> None:
+    class Trickle(httpx.SyncByteStream):
+        def __iter__(self):
+            fake_clock.advance(91)  # the body arrives, but after the deadline
+            yield json.dumps(items_answer(good_item())).encode()
+
+    class Late(httpx.BaseTransport):
+        def handle_request(self, request):
+            return httpx.Response(200, stream=Trickle())
+
+    result = generation.make_items([PageText(None, NB)], "nb", "s", SETTINGS, Late())
+    assert result.cause == "timeout" and result.items
+
+
+def test_fr18_ad8_a_stalled_call_is_cut_off_at_the_total(monkeypatch) -> None:
+    import threading
+
+    release = threading.Event()
+
+    class Stall(httpx.BaseTransport):
+        def handle_request(self, request):
+            release.wait(5)  # the server never answers
+            return httpx.Response(200, json={})
+
+    generator = OpenRouterGenerator(SecretStr(FAKE_KEY), "m", Stall())
+    try:
+        with pytest.raises(GeneratorFailure) as failure:
+            generator.generate(PAGES, "nb", time_left=0.2)
+        assert failure.value.kind == "timeout"
+    finally:
+        release.set()
+
+
+def test_fr18_a_corrupt_body_is_unusable_not_a_timeout() -> None:
+    class Corrupt(httpx.BaseTransport):
+        def handle_request(self, request):
+            raise httpx.DecodingError("bad gzip")
+
+    result = generation.make_items([PageText(None, NB)], "nb", "s", SETTINGS, Corrupt())
+    assert result.cause == "no_usable_items"
+
+
+def test_fr18_a_runaway_answer_body_is_unusable() -> None:
+    big = b"x" * 2_100_000
+    result, _ = run(big, pages=[PageText(None, NB)])
+    assert result.cause == "no_usable_items"
+
+
+def test_fr16_fr18_the_backup_model_is_used_on_the_retry_only(waits) -> None:
+    settings = Settings(
+        openrouter_api_key=FAKE_KEY, openrouter_model="main/model", openrouter_backup_model="b/m"
+    )
+    transport = Sequence((500, {}), (200, items_answer(good_item())))
+    result = make(transport, settings)
+    assert transport.models() == ["main/model", "b/m"]
+    assert result.cause == "ai" and result.model == "b/m"  # the model that made the items
+
+
+def test_fr16_without_a_backup_model_the_retry_uses_the_same_model(waits) -> None:
+    transport = Sequence((500, {}), (500, {}))
+    make(transport)
+    assert transport.models() == ["test/model", "test/model"]
+
+
+def test_fr18_ad8_a_refusal_is_never_retried_even_with_a_backup_model() -> None:
+    settings = Settings(
+        openrouter_api_key=FAKE_KEY, openrouter_model="m", openrouter_backup_model="b"
+    )
+    transport = Sequence((402, {"error": {"message": "credit"}}))
+    assert make(transport, settings).cause == "ai_refused" and len(transport.requests) == 1
+
+
+def test_fr18_the_retry_that_is_refused_gives_the_refused_cause(waits) -> None:
+    assert make(Sequence((503, {}), (401, {}))).cause == "ai_refused"
+
+
+def test_fr18_an_unusable_answer_is_not_retried(waits) -> None:
+    transport = Sequence((200, answer("not json")), (200, items_answer(good_item())))
+    assert make(transport).cause == "no_usable_items" and len(transport.requests) == 1
+
+
+def test_fr13_one_to_nine_ai_items_are_kept_without_a_fallback() -> None:
+    result, _ = run(items_answer(good_item()))
+    assert result.cause == "ai" and 1 <= len(result.items) <= 9
+
+
+def test_nfr6_fr18_a_fallback_is_logged_with_cause_model_and_prompt_but_no_notes_or_key(
+    caplog: pytest.LogCaptureFixture, waits
+) -> None:
+    caplog.set_level(logging.INFO)
+    make(Sequence((503, {}), (503, {})))
+    text = caplog.text
+    assert "cause timeout" in text and "test/model" in text and "prompt v1" in text
+    assert FAKE_KEY not in text and "sk-or-" not in text and QUOTE[:30] not in text
+
+
+def test_nfr6_a_retry_after_header_is_read_as_seconds_only() -> None:
+    from app.modules.generation.openrouter import _retry_after
+
+    assert _retry_after("12") == 12.0 and _retry_after("1.5") == 1.5
+    assert _retry_after(None) is None and _retry_after("-3") is None
+    assert _retry_after("inf") is None and _retry_after("nan") is None
+    assert _retry_after("Wed, 21 Oct 2026 07:28:00 GMT") is None
 
 
 def test_ad6_the_adapter_raises_generator_failure_with_a_kind() -> None:
     generator = OpenRouterGenerator(SecretStr(FAKE_KEY), "m", Replay({}, 401))
     with pytest.raises(GeneratorFailure) as failure:
         generator.generate(PAGES, "nb")
-    assert failure.value.kind == "http"
+    assert failure.value.kind == "http" and failure.value.status == 401
     with pytest.raises(GeneratorFailure) as failure:
         OpenRouterGenerator(SecretStr(FAKE_KEY), "m", Replay(b"<html>")).generate(PAGES, "nb")
     assert failure.value.kind == "unusable"
@@ -327,10 +541,28 @@ def test_ad9_a_failed_ai_job_makes_a_test_mode_set_not_a_stuck_one(
     status = client.get(f"/api/study-sets/{set_id}/status").json()
     assert status["status"] == "ready" and status["ai_mode"] is True
     detail = client.get(f"/api/study-sets/{set_id}").json()
-    assert detail["cause"] == "no_usable_items" and detail["item_count"] >= 3
+    assert detail["cause"] == "ai_refused" and detail["item_count"] >= 3
     with factory_for(engine)() as db:
         row = db.get(StudySet, uuid.UUID(set_id))
         assert row.model is None and row.prompt_version == generation.TEST_MODE_PROMPT_VERSION
+
+
+@pytest.mark.parametrize(
+    ("status", "body", "cause"),
+    [
+        (402, {"error": "credit"}, "ai_refused"),
+        (404, {"error": "no provider meets your privacy settings"}, "ai_refused"),
+        (503, {"error": "down"}, "timeout"),
+        (200, answer("not json"), "no_usable_items"),
+    ],
+)
+def test_fr18_the_set_route_returns_each_fallback_cause(
+    app, two_students, engine, monkeypatch, waits, status, body, cause
+) -> None:
+    client = two_students.a.client
+    set_id = make_set(client, engine, monkeypatch, app, body, status)
+    detail = client.get(f"/api/study-sets/{set_id}").json()
+    assert detail["cause"] == cause and detail["item_count"] >= 3
 
 
 def test_ad5_the_dry_run_on_add_notes_makes_no_ai_call(
@@ -371,7 +603,7 @@ def test_fr16_the_env_example_model_is_the_settings_default(monkeypatch) -> None
     assert _env_example_values()["OPENROUTER_MODEL"] == default
 
 
-def test_ad8_the_request_has_a_90_second_phase_timeout_and_a_10_second_connect() -> None:
+def test_ad8_the_request_has_a_90_second_total_and_a_10_second_connect(fake_clock) -> None:
     seen = {}
 
     class Spy(Replay):
@@ -419,3 +651,11 @@ def test_ad3_migration_0007_adds_nullable_model_and_prompt_version(tmp_path) -> 
     command.upgrade(config, "head")
     columns = {c["name"]: c for c in inspect(create_engine(url)).get_columns("study_sets")}
     assert columns["model"]["nullable"] and columns["prompt_version"]["nullable"]
+
+
+def test_fr16_the_backup_model_is_optional_and_empty_in_env_example(monkeypatch) -> None:
+    from tests.test_system import _env_example_values
+
+    monkeypatch.delenv("OPENROUTER_BACKUP_MODEL", raising=False)
+    assert Settings(_env_file=None).openrouter_backup_model == ""
+    assert _env_example_values()["OPENROUTER_BACKUP_MODEL"] == ""
