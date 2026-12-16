@@ -102,4 +102,6 @@
 - [ ] 2026-12-16 [story-4-1](2026-12-16-10-30-00-story-4-1-make-study-sets-with-ai-through-the-same-checker.md) — Story 4.3: gjennomgang av 30 KI-elementer for hånd, prompt injection og sitatlengde, AI-modus-skjermbilde i README (videreført i story 4.3: se de to nye punktene under)
 - [ ] 2026-12-16 [story-4-3](2026-12-16-12-25-00-story-4-3-check-the-chosen-model-and-review-ai-items-by-hand.md) — gå gjennom de 45 KI-elementene i `.docs/testing/ai-items-review-sheet.md` for hånd (fem NFR-5-sjekker, mål minst 80 %), og før resultatet i `.docs/testing/manual-test-log.md`; avgjør om svar-i-sitat-sjekk eller prompt v2 trengs
 - [ ] 2026-12-16 [story-4-3](2026-12-16-12-25-00-story-4-3-check-the-chosen-model-and-review-ai-items-by-hand.md) — les totalforbruket fra OpenRouter-kontoen (Claude vet om 6 kall, ca. $0,0044) og før det i manual-test-log; ta skjermbilder av et KI-sett og et testmodus-sett til README
-
+- [ ] 2026-12-16 [final-check](2026-12-16-13-00-00-final-check.md) — bestem om hjem skal vise en annen tomtilstand enn «Første steg: notatene dine» når brukeren har slettet alle sett men har XP og rekke
+- [ ] 2026-12-16 [final-check](2026-12-16-13-00-00-final-check.md) — `.docs/implementation-artifacts/spec-2-4-*.md` mangler (story 2.4 ble bygget uten spec-fil); avgjør om den skal skrives i etterkant eller om sesjonsloggen er nok
+- [ ] 2026-12-16 [final-check](2026-12-16-13-00-00-final-check.md) — kjør README fra en ren maskin uten Docker-cache (sluttkontrollens kloning brukte cachede bilder); fyll inn raden i `.docs/testing/manual-test-log.md`
