@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     # SecretStr keeps it out of repr() and logs; read with .get_secret_value().
     openrouter_api_key: SecretStr = SecretStr("")
 
+    # The OpenRouter model for AI mode (FR-16). Only a setting; the privacy and schema
+    # parameters of the request are constants in code (AD-8).
+    openrouter_model: str = "openai/gpt-6-luna"
+
     # Folder with the sample notes the seed reads (mounted read-only by Compose).
     sample_notes_dir: str = "/sample-notes"
 

@@ -33,3 +33,13 @@ class Generator(Protocol):
     """The port: an adapter only produces candidates (AD-6)."""
 
     def generate(self, pages: list[PageText], lang: str) -> list[CandidateItem]: ...
+
+
+class GeneratorFailure(Exception):
+    """An adapter could not produce candidates (AD-6). `kind` is one of `timeout`, `network`,
+    `http` and `unusable`; `detail` is a short reason with no notes text and no key."""
+
+    def __init__(self, kind: str, detail: str = "") -> None:
+        super().__init__(f"{kind}: {detail}" if detail else kind)
+        self.kind = kind
+        self.detail = detail
