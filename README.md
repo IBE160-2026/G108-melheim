@@ -207,8 +207,9 @@ AI mode needs an [OpenRouter](https://openrouter.ai) key. Nothing in this README
 If the model fails or no item passes the checker, the set is made in test mode and the label says
 why: «KI-tjenesten sa nei, for eksempel fordi kreditten er brukt opp.» (the key or credit was
 refused), «KI-tjenesten svarte ikke i tide.» (no answer within 90 s in total, also after one retry)
-or «KI-en ga ingen kort vi kunne bruke.» (nothing passed the checker). A time-out, 408, 429 or 5xx
-is tried once more, if at least 10 s of the 90 remain. The tests never use a key: they replay answers recorded once from the sample notes
+or «KI-en ga ingen kort vi kunne bruke.» (nothing passed the checker). A 408, 429, 5xx or lost connection
+is tried once more, if at least 10 s of the 90 remain (a call that used the whole 90 s has nothing left
+for a retry). The tests never use a key: they replay answers recorded once from the sample notes
 (`backend/tests/fixtures/openrouter/`, recorded with `backend/scripts/record_openrouter.py`).
 
 ## Run the tests

@@ -2,7 +2,7 @@
 title: 'Story 4.2: Fall back to test mode with a clear reason'
 type: 'feature'
 created: '2026-12-16'
-status: 'in-progress'
+status: 'done'
 route: 'dispatch'
 context:
   - '{project-root}/.docs/implementation-artifacts/spec-4-1-make-study-sets-with-ai-through-the-same-checker.md'
@@ -45,3 +45,4 @@ context:
 ## Spec Change Log
 
 - 2026-12-16: created and built in one run (autonomous build).
+- 2026-12-16 (code review): the 90 s total became a real wall-clock total (worker thread, caller waits `time_left`); answers over 2 MB and corrupt bodies are `unusable`; `Retry-After` of `inf`/`nan` counts as absent. Kept as decided: every 4xx except 408/429 is `ai_refused` (spec); 501/505 are not special-cased (spec says 5xx); a call that used the whole 90 s has no retry left, so a read time-out is in practice not retried; the retry wait (up to 80 s) holds the background job thread, which is fine because the job runs in the background; the `Generator` port keeps `generate(pages, lang)`, only the OpenRouter adapter takes `time_left`.

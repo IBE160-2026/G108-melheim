@@ -26,7 +26,6 @@ TEST_MODE_PROMPT_VERSION = "test-mode-2"
 MIN_SECONDS_FOR_RETRY = 10.0
 # HTTP statuses that may pass by themselves: try once more (AD-8).
 RETRYABLE_STATUSES = {408, 429}
-MAX_TOTAL_SECONDS = TIMEOUT_SECONDS
 
 
 def has_key(settings: Settings) -> bool:
@@ -109,7 +108,7 @@ def _ai_items(
     backup model if set) when the first failed in a way that may pass and 10 s remain of the
     90 s total. Logs time, cause, model and prompt version, never the notes text or the key."""
     started = clock.monotonic()
-    deadline = started + MAX_TOTAL_SECONDS
+    deadline = started + TIMEOUT_SECONDS
     model = settings.openrouter_model
     backup = settings.openrouter_backup_model.strip()
     failure: Exception = GeneratorFailure("unusable")  # replaced by the first failure

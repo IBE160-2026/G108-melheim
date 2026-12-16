@@ -372,6 +372,40 @@ def test_fr18_ad8_a_slow_answer_that_passes_the_90_seconds_is_a_timeout(fake_clo
     assert result.cause == "timeout" and result.items
 
 
+def test_fr18_ad8_a_stalled_call_is_cut_off_at_the_total(monkeypatch) -> None:
+    import threading
+
+    release = threading.Event()
+
+    class Stall(httpx.BaseTransport):
+        def handle_request(self, request):
+            release.wait(5)  # the server never answers
+            return httpx.Response(200, json={})
+
+    generator = OpenRouterGenerator(SecretStr(FAKE_KEY), "m", Stall())
+    try:
+        with pytest.raises(GeneratorFailure) as failure:
+            generator.generate(PAGES, "nb", time_left=0.2)
+        assert failure.value.kind == "timeout"
+    finally:
+        release.set()
+
+
+def test_fr18_a_corrupt_body_is_unusable_not_a_timeout() -> None:
+    class Corrupt(httpx.BaseTransport):
+        def handle_request(self, request):
+            raise httpx.DecodingError("bad gzip")
+
+    result = generation.make_items([PageText(None, NB)], "nb", "s", SETTINGS, Corrupt())
+    assert result.cause == "no_usable_items"
+
+
+def test_fr18_a_runaway_answer_body_is_unusable() -> None:
+    big = b"x" * 2_100_000
+    result, _ = run(big, pages=[PageText(None, NB)])
+    assert result.cause == "no_usable_items"
+
+
 def test_fr16_fr18_the_backup_model_is_used_on_the_retry_only(waits) -> None:
     settings = Settings(
         openrouter_api_key=FAKE_KEY, openrouter_model="main/model", openrouter_backup_model="b/m"
@@ -425,6 +459,7 @@ def test_nfr6_a_retry_after_header_is_read_as_seconds_only() -> None:
 
     assert _retry_after("12") == 12.0 and _retry_after("1.5") == 1.5
     assert _retry_after(None) is None and _retry_after("-3") is None
+    assert _retry_after("inf") is None and _retry_after("nan") is None
     assert _retry_after("Wed, 21 Oct 2026 07:28:00 GMT") is None
 
 
