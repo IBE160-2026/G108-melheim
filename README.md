@@ -9,7 +9,7 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epics 1 to 4 are done, so the whole examiner path works in test mode, with no AI key
+> Status: Epics 1 to 4 and the final check are done, so the whole examiner path works in test mode, with no AI key
 > and no network after the first build: make an account or log in as the test user, add notes
 > (a PDF or pasted text), get a study set, go through the cards, take a quiz, see the result and
 > XP, and watch the streak and the progress on home. Each student sees only their own data. AI
@@ -279,7 +279,14 @@ docker compose -f compose.e2e.yml down -v
 
 The e2e tests include the whole examiner path (`e2e/tests/examiner-path.spec.ts`: sign up or log in
 as the test user, notes, set, flashcard round, quiz, result, streak, delete) with an axe check on every
-screen. Manual checks that the automated tests cannot do are recorded in the
+screen. The final check, `e2e/tests/final-check.spec.ts`, is one long flow for the whole product:
+sign up, log in and out twice, a set from pasted text and one from a PDF, a flashcard round, quizzes
+up to the daily XP limit, home progress, delete and log out. It also tries bad input (empty or too
+short notes, a name over 80 characters, wrong password, a taken username, an encrypted, damaged or
+not-a-PDF file, no file) and repeated actions (double click, the same notes twice, reload midway).
+Each main screen it reaches (log-in, sign-up errors, home, both add-notes forms, the set page, the card and quiz screens, the results, the delete dialog, not-found) gets an axe check and a no-sideways-scroll check at 360 px and 1280 px. It does not cover AI mode, which needs a key.
+To run only that spec, use `docker compose -f compose.e2e.yml run --build --rm e2e npx playwright test final-check`
+(it starts the site first and skips the Prettier and type checks of the full command; clean up with `docker compose -f compose.e2e.yml down -v`). Manual checks that the automated tests cannot do are recorded in the
 [manual test log](.docs/testing/manual-test-log.md).
 
 ## Development mode (for the group)
@@ -307,14 +314,16 @@ docker compose -f compose.test.yml run --rm --build -v ./frontend/src/lib/api:/a
 The first command exports the backend's OpenAPI schema to `frontend/src/lib/api/openapi.json`
 without starting a server; the second turns it into `frontend/src/lib/api/schema.d.ts`.
 
-## Not built, and checks not yet done
+## Known limits, and checks not yet done
 
 This list names every Should and Could item that is not built or not checked, with the reason
-(PRD section 6.1). Must items are all built; AI mode (Epic 4) is built and the model is checked (Story 4.3); the manual review of the AI items is not done yet.
+(PRD section 6.1). Must items are all built. AI mode (FR-8, FR-16 to FR-18, Epic 4) is built, with the
+fallback to test mode and a backup model, and the model is checked (Stories 4.1 to 4.3, see "AI mode
+(optional)"); the manual review of the AI items is not done yet.
 
 | Item | Status | Reason |
 | --- | --- | --- |
-| AI mode through OpenRouter, the fallback to test mode, a backup model (FR-8, FR-16 to FR-18, a Could) | Built | Stories 4.1 and 4.2, with the model checked in Story 4.3 (see "AI mode (optional)"). The 45-item review by a person is prepared and not done: a row in the manual test log. |
+| The 45-item review of AI items by a person (NFR-5) | Not done | Prepared in [`.docs/testing/ai-items-review-sheet.md`](.docs/testing/ai-items-review-sheet.md), with a row in the manual test log. Only a person can do it, so the result is left empty. |
 | A screenshot of an AI-mode set in this README | Not made | The browser tests have no fake AI provider, so only a real key can show an AI-mode screen, and the key is used only to check the model. A row in the manual test log asks Steffen to take it with his own key. |
 | Instructions hidden in the notes (prompt injection) | Known limit | Prompt v1 has no line that tells the model to ignore instructions inside the notes. The model only returns items and every item must pass the checker, so the damage is limited. See `.docs/testing/ai-model-check.md`. |
 | NFR-8 Should: current Safari, Firefox and Edge, on desktop and phone | Not checked | The automated tests run in Chromium only. The manual checks are prepared in the [manual test log](.docs/testing/manual-test-log.md) and not done yet. Where a browser fails, it will be listed here. |
