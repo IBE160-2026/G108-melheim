@@ -1,0 +1,53 @@
+{
+  "model": "openai/gpt-6-luna",
+  "lang": "nn",
+  "source": "notat-nn.txt",
+  "notes": "Havbruk og fiskeri i Noreg\n\nNoreg har ei av dei lengste kystlinene i verda, og havet har alltid vore viktig for busetnaden langs kysten. I hundrevis av år fiska folk torsk, sild og andre artar for å skaffe mat til familiane sine. Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som Bergen. Mange av dei gamle fiskeværa finst framleis, og dei er no populære turistmål.\n\nTorskefisket i Lofoten er framleis eit av dei store fiskeria i landet. Kvart år kjem skreien, som er gytetorsk, frå Barentshavet til kysten av Nord-Noreg. Dei fleste fiskarane driv sesongfiske frå januar til april, og fisken blir hengd til tørking på store trerekkar. Tørrfisken blir sendt til Italia, der han blir brukt i tradisjonelle rettar.\n\nSildefisket har hatt store svingingar. På 1960-talet vart sildebestanden nesten utrydda av overfiske, og mange fiskarar mista levebrødet. Etter dette kom det strengare reglar, og bestandane har seinare tatt seg opp att. Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.\n\nHavbruk er den nyaste og største delen av sjømatnæringa. Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i Hordaland. Laksen veks i store merdar i sjøen, og han blir fôra med pellets som mellom anna inneheld fiskemjøl, vegetabilske råvarer og olje. I dag produserer norske selskap meir enn éin million tonn laks i året, og Noreg er den største eksportøren av atlantisk laks i verda.",
+  "status": 200,
+  "response": {
+    "id": "gen-1797377488-4wGdHfAuaRckT2BBjseu",
+    "object": "chat.completion",
+    "created": 1797377488,
+    "model": "openai/gpt-6-luna",
+    "provider": "OpenAI",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\":[{\"question\":\"Kvar vart tørrfisk frå Lofoten seld i mellomalderen?\",\"correct_answer\":\"Sør-Europa\",\"wrong_options\":[\"Aust-Europa\",\"Nord-Europa\"],\"quote\":\"Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som Bergen.\"},{\"question\":\"Kva vart tørrfisken frå Lofoten seld for å skaffe til familiane?\",\"correct_answer\":\"Mat\",\"wrong_options\":[\"Klede\",\"Reiskapar\"],\"quote\":\"I hundrevis av år fiska folk torsk, sild og andre artar for å skaffe mat til familiane sine.\"},{\"question\":\"Kva slags torsk er skrei?\",\"correct_answer\":\"Gytetorsk\",\"wrong_options\":[\"Oppdrettstorsk\",\"Småtorsk\"],\"quote\":\"Kvart år kjem skreien, som er gytetorsk, frå Barentshavet til kysten av Nord-Noreg.\"},{\"question\":\"Når driv dei fleste fiskarane sesongfiske etter skrei?\",\"correct_answer\":\"Januar til april\",\"wrong_options\":[\"Mai til august\",\"September til desember\"],\"quote\":\"Dei fleste fiskarane driv sesongfiske frå januar til april, og fisken blir hengd til tørking på store trerekkar.\"},{\"question\":\"Kva land blir tørrfisken frå Lofoten sendt til?\",\"correct_answer\":\"Italia\",\"wrong_options\":[\"Spania\",\"Frankrike\"],\"quote\":\"Tørrfisken blir sendt til Italia, der han blir brukt i tradisjonelle rettar.\"},{\"question\":\"Kva skjedde med sildebestanden på 1960-talet?\",\"correct_answer\":\"Han vart nesten utrydda\",\"wrong_options\":[\"Han vart dobla\",\"Han vart stabil\"],\"quote\":\"På 1960-talet vart sildebestanden nesten utrydda av overfiske, og mange fiskarar mista levebrødet.\"},{\"question\":\"Kva fastset kvotesystemet?\",\"correct_answer\":\"Kor mykje fisk kvar båt kan ta\",\"wrong_options\":[\"Kor mange båtar kvar hamn kan ha\",\"Kor lenge kvar båt kan fiske\"],\"quote\":\"Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.\"},{\"question\":\"Kor ofte blir kvotane justerte?\",\"correct_answer\":\"Kvart år\",\"wrong_options\":[\"Kvart halvår\",\"Kvart femte år\"],\"quote\":\"Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.\"},{\"question\":\"Kven gir råd som kvotane blir justerte på grunnlag av?\",\"correct_answer\":\"Forskarar ved Havforskingsinstituttet\",\"wrong_options\":[\"Fiskarar ved Havforskingsinstituttet\",\"Forskarar ved Noregs Bank\"],\"quote\":\"Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.\"},{\"question\":\"Når vart dei første oppdrettsanlegga for laks sette ut?\",\"correct_answer\":\"På 1970-talet\",\"wrong_options\":[\"På 1950-talet\",\"På 1990-talet\"],\"quote\":\"Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i Hordaland.\"},{\"question\":\"Kvar vart dei første oppdrettsanlegga for laks sette ut?\",\"correct_answer\":\"Hordaland\",\"wrong_options\":[\"Nordland\",\"Rogaland\"],\"quote\":\"Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i Hordaland.\"},{\"question\":\"Kva veks laksen i i oppdrett?\",\"correct_answer\":\"Store merdar i sjøen\",\"wrong_options\":[\"Små dammar på land\",\"Store bur i ferskvatn\"],\"quote\":\"Laksen veks i store merdar i sjøen, og han blir fôra med pellets som mellom anna inneheld fiskemjøl, vegetabilske råvarer og olje.\"},{\"question\":\"Kva blir laksen fôra med?\",\"correct_answer\":\"Pellets\",\"wrong_options\":[\"Plankton\",\"Tørrfisk\"],\"quote\":\"Laksen veks i store merdar i sjøen, og han blir fôra med pellets som mellom anna inneheld fiskemjøl, vegetabilske råvarer og olje.\"},{\"question\":\"Kor mykje laks produserer norske selskap i året?\",\"correct_answer\":\"Meir enn éin million tonn\",\"wrong_options\":[\"Mindre enn ein halv million tonn\",\"Om lag to millionar tonn\"],\"quote\":\"I dag produserer norske selskap meir enn éin million tonn laks i året, og Noreg er den største eksportøren av atlantisk laks i verda.\"},{\"question\":\"Kva posisjon har Noreg i eksporten av atlantisk laks?\",\"correct_answer\":\"Største eksportøren i verda\",\"wrong_options\":[\"Nest største eksportøren i verda\",\"Tredje største eksportøren i verda\"],\"quote\":\"I dag produserer norske selskap meir enn éin million tonn laks i året, og Noreg er den største eksportøren av atlantisk laks i verda.\"}]}",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 856,
+      "completion_tokens": 1191,
+      "total_tokens": 2047,
+      "cost": 0.0006811,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006811,
+        "upstream_inference_prompt_cost": 8.56e-05,
+        "upstream_inference_completions_cost": 0.0005955
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

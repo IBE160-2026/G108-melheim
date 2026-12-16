@@ -93,12 +93,19 @@ def making_set_ids(db: Session) -> list[uuid.UUID]:
     return list(db.scalars(select(StudySet.id).where(StudySet.status == "making")))
 
 
-def mark_ready(db: Session, set_id: uuid.UUID, cause: str) -> bool:
-    """`making` -> `ready` with its cause. False if the set is gone or already finished."""
+def mark_ready(
+    db: Session,
+    set_id: uuid.UUID,
+    cause: str,
+    model: str | None = None,
+    prompt_version: str | None = None,
+) -> bool:
+    """`making` -> `ready` with its cause, model and prompt version. False if the set is gone
+    or already finished."""
     result = db.execute(
         update(StudySet)
         .where(StudySet.id == set_id, StudySet.status == "making")
-        .values(status="ready", cause=cause)
+        .values(status="ready", cause=cause, model=model, prompt_version=prompt_version)
     )
     return result.rowcount == 1
 

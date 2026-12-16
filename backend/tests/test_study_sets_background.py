@@ -222,11 +222,11 @@ def test_nfr11_a_set_removed_mid_job_saves_nothing_and_does_not_crash(
     set_id = insert_making(engine, owner)
     real_make = generation.make_items
 
-    def delete_then_make(pages, lang, seed):
+    def delete_then_make(pages, lang, seed, *rest):
         with factory_for(engine)() as db:  # the student deletes the set while it is made
             repo.delete_set_for_job(db, set_id)
             db.commit()
-        return real_make(pages, lang, seed)
+        return real_make(pages, lang, seed, *rest)
 
     monkeypatch.setattr(generation, "make_items", delete_then_make)
     service.finish_set(factory_for(engine), set_id)  # must not raise

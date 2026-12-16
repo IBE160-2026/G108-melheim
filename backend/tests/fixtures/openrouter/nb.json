@@ -1,0 +1,62 @@
+{
+  "model": "openai/gpt-6-luna",
+  "lang": "nb",
+  "source": "notat-nb.txt",
+  "notes": "Fornybar energi i Norge\n\nNorge har en uvanlig energisituasjon sammenlignet med de fleste andre land i Europa. Nesten all elektrisk kraft i landet kommer fra vannkraft, og dette gjør at elektrisiteten har lave utslipp av klimagasser. Vannkraftverkene utnytter høydeforskjellen mellom fjellvann og dalbunn, og vannet driver turbiner som er koblet til generatorer. I et normalt år produserer norske kraftverk omtrent 150 terawattimer strøm.\n\nDe første store kraftverkene ble bygget tidlig på 1900-tallet. Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i 1911. Kraften ble brukt til å lage kunstgjødsel av luft og vann, og prosessen krevde store mengder elektrisitet. Industrien vokste raskt, og mange små tettsteder ble til byer rundt kraftverkene.\n\nEtter andre verdenskrig bygde Norge ut vannkraften i et høyt tempo. Staten og kommunene eide de fleste kraftselskapene, og de lave strømprisene ga landet et konkurransefortrinn. Aluminiumsindustrien fikk fotfeste langs fjordene, for eksempel i Årdal og Sunndal. Slike bedrifter bruker svært mye strøm, og de kunne tilby stabile arbeidsplasser i distriktene.\n\nMagasinene er viktige for å jevne ut produksjonen. Om sommeren renner smeltevann inn i magasinene, og om vinteren tappes vannet ut når forbruket er størst. Nedbøren varierer fra år til år, og derfor varierer også kraftproduksjonen. Et tørt år kan gi en produksjon som er flere terawattimer lavere enn normalt, og da stiger strømprisen.",
+  "status": 200,
+  "response": {
+    "id": "gen-1797377480-h4G28ByNswXuCi5wU4h8",
+    "object": "chat.completion",
+    "created": 1797377480,
+    "model": "openai/gpt-6-luna",
+    "provider": "OpenAI",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\":[{\"question\":\"Hvor kommer nesten all elektrisk kraft i Norge fra?\",\"correct_answer\":\"Vannkraft\",\"wrong_options\":[\"Vindkraft\",\"Kjernekraft\"],\"quote\":\"Nesten all elektrisk kraft i landet kommer fra vannkraft, og dette gjør at elektrisiteten har lave utslipp av klimagasser.\"},{\"question\":\"Hva bidrar til at norsk elektrisitet har lave utslipp av klimagasser?\",\"correct_answer\":\"At nesten all elektrisitet kommer fra vannkraft\",\"wrong_options\":[\"At nesten all elektrisitet kommer fra kullkraft\",\"At nesten all elektrisitet kommer fra gasskraft\"],\"quote\":\"Nesten all elektrisk kraft i landet kommer fra vannkraft, og dette gjør at elektrisiteten har lave utslipp av klimagasser.\"},{\"question\":\"Hva utnytter vannkraftverkene for å produsere kraft?\",\"correct_answer\":\"Høydeforskjellen mellom fjellvann og dalbunn\",\"wrong_options\":[\"Temperaturforskjellen mellom fjellvann og dalbunn\",\"Saltinnholdet mellom fjellvann og dalbunn\"],\"quote\":\"Vannkraftverkene utnytter høydeforskjellen mellom fjellvann og dalbunn, og vannet driver turbiner som er koblet til generatorer.\"},{\"question\":\"Hva er turbinene koblet til i vannkraftverkene?\",\"correct_answer\":\"Generatorer\",\"wrong_options\":[\"Transformatorer\",\"Kompressorer\"],\"quote\":\"Vannkraftverkene utnytter høydeforskjellen mellom fjellvann og dalbunn, og vannet driver turbiner som er koblet til generatorer.\"},{\"question\":\"Hvor mye strøm produserer norske kraftverk omtrent i et normalt år?\",\"correct_answer\":\"150 terawattimer\",\"wrong_options\":[\"100 terawattimer\",\"200 terawattimer\"],\"quote\":\"I et normalt år produserer norske kraftverk omtrent 150 terawattimer strøm.\"},{\"question\":\"Når bygget Norsk Hydro et stort kraftverk ved Vemork?\",\"correct_answer\":\"I 1911\",\"wrong_options\":[\"I 1901\",\"I 1921\"],\"quote\":\"Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i 1911.\"},{\"question\":\"Hva ble kraften fra Vemork brukt til å lage?\",\"correct_answer\":\"Kunstgjødsel av luft og vann\",\"wrong_options\":[\"Stål av jern og kull\",\"Papir av tre og vann\"],\"quote\":\"Kraften ble brukt til å lage kunstgjødsel av luft og vann, og prosessen krevde store mengder elektrisitet.\"},{\"question\":\"Når bygde Norge ut vannkraften i et høyt tempo?\",\"correct_answer\":\"Etter andre verdenskrig\",\"wrong_options\":[\"Før første verdenskrig\",\"Mellom verdenskrigene\"],\"quote\":\"Etter andre verdenskrig bygde Norge ut vannkraften i et høyt tempo.\"},{\"question\":\"Hvem eide de fleste kraftselskapene etter andre verdenskrig?\",\"correct_answer\":\"Staten og kommunene\",\"wrong_options\":[\"Private investorer og banker\",\"Fagforeninger og industribedrifter\"],\"quote\":\"Staten og kommunene eide de fleste kraftselskapene, og de lave strømprisene ga landet et konkurransefortrinn.\"},{\"question\":\"Hvilke steder nevnes som eksempler på aluminiumsindustri langs fjordene?\",\"correct_answer\":\"Årdal og Sunndal\",\"wrong_options\":[\"Rjukan og Vemork\",\"Bergen og Stavanger\"],\"quote\":\"Aluminiumsindustrien fikk fotfeste langs fjordene, for eksempel i Årdal og Sunndal.\"},{\"question\":\"Når renner smeltevann inn i magasinene?\",\"correct_answer\":\"Om sommeren\",\"wrong_options\":[\"Om vinteren\",\"Om høsten\"],\"quote\":\"Om sommeren renner smeltevann inn i magasinene, og om vinteren tappes vannet ut når forbruket er størst.\"},{\"question\":\"Hva skjer med strømprisen når et tørt år gir lavere kraftproduksjon?\",\"correct_answer\":\"Den stiger\",\"wrong_options\":[\"Den synker\",\"Den forblir uendret\"],\"quote\":\"Et tørt år kan gi en produksjon som er flere terawattimer lavere enn normalt, og da stiger strømprisen.\"}]}",
+          "refusal": null,
+          "reasoning": null,
+          "reasoning_details": [
+            {
+              "type": "reasoning.encrypted",
+              "data": "gAAAAABrIc3KO32OsBFCGcaWNdyUtHQiI0qYWzZIMsjvEJVALyF1_kHRccwwlvvYbKsjFzLjVpXF55HwSdZpf6zPVnWj-bVTrcdf8basoVGy405c3gaEcMbYLe_6fTE7aoElHArCFE9d1sWe-pEkYChvyUZa0WabD5o86Ae-isUhXvHJoix8c35NkU4Q6q_KVysGcO02mzaZykTwMwrqG9F5TgOw1wXCGmxE5VW8anH6x5JADKl-bI62oh-3yCZNPlyupP4oNhf1gnld34Vx0b_b-eMWWPWCIe8iJML01i5IUIojb_Mj0omNOF9Eq0lwuFCcMU-ePRLtgjnSB5LolDwmUqtMd0mpZn-EEy5LE37inAVGFeghZKlhcMMRgBSh8qxDEVP1eSiaLrXpimkj6AkhpoYYSIyO8yJ1xszvpb9rg1u6jcRq8V9uUDWINUDhFodnbbg98u31sEBuYohUMBoTtBW2lNIkMsEVsNaAmKxD4_2NbgMX7_l1FRg58JhRCFu6_vUEAwqnt6urfb4nqVcfMinZX_HOR6ZLAAWZZqY08ASZ9_gCcN5NTz3x1IqyZluUvpAySRsrHzbCL6Yd13jS97YQgKzSTJ3RRA_VR5yUBKS7_rY44YU8YauJvGSdSVB-qIfxTor3Ewh43A0a3vARnE1qFrUX9MWE6LuSu-Ur4-DKP8UqdIjchoYJn8_78ZTqYxV3M_AwDczrG0vHAdm8r5D46jOP-ETwPcrBaMcv9nyAIjpJlc_4vcYAugoH23bNjIvBflwg9NWDs_A7P_PtO6L9Em1l7PF8wdM3NVaCG0PkXXKeRBZ4CwvZmgMWK8aedRyN3bP8fieowgKZ4WI4WaqZxVDulpR8XY5RCjFtsxce6xtUbYrfekMFLuG8Ld7fXr3cPc-vsCEbVzWuuxtzeVNJHOZLcnBDswhhBCqVQPzILfTtT6u0P1Z_-61bCrVi_e4ylzfHo28BXosoCh-mQwYvJE-RFBriW-YasOhDnnDHO6h9SbQUOdt8ekdLDxYGRq_t64tQr5ryQ0EuFWXtvdQ7PhTlXKDRDU9-IpQyCEdVSNVutritiPmhb90SqsuVETxCU7kn-l-zh91j-ezT-C7DY5_fZor_A7KPPnhSRWFZuDF8aagBUaKB6E-QUE1e18AsxJ4doypxmyup0ydv8NojpHtjTaCu7RWLNPpMLlkxicNN7l_ylqE_Jju4ob5-IagqwNUtlmNs10UY8LtSaw0GXEvBj_TZoNaSRVyaMDIjqw2liwb36zCAoLzKdLQZc2DNbVH583cjAwn_iRoX6mv6-HymwVt_9Vs51ZUK5ofT5QKZfk-WNtP4_bTbIGhxuI12TRF0MEPsTNVlx6ddntjxR4ViJ7419ZsgJHFImKxIAiUpQAplFydgwX2qLoXyxRQeyyTRdaVckvxdGukGxYEVH6RpHeJ_GFES7oWHd7jBCzoveq6Rtl_oDpIgRqQkNATd2nKBhQfQI6pnvjueb_8uxWQv4S9i8QyVqe7qZPm7ZdU_2xtu3q7IHNx4DEYczRhhaQvqXgbCP5lCi6h1jMvsd0j1YA3Bs-O-raOTRTUFNwl6rCJIdv-49BJ3JNar1TsCxciTEgW5FNk2GEB7Kt1azIkuPuTBa7WcUsH5jAtN4LoJ43SgtDm2-pjUHr18JEDBpU1ATlPfGM28nFYFbJPtEYLWxDPFKSA59LJ3L9pZ8SdLw_ErE516h6-FnZjSYOWk_vMh2msvKu5gEUtcskCX-fbIpamnJIKXPFmAgi5COj5-x_uMZkHmEfcCXyxZ2GYbKgIU_Q4jYk0VE1IJRBE8svY0oLqYAt5zYAHpzvaIhXDASrI8NtSZ6f6sFepGknvXSGZYP6iBVK67aMwitbd8-hquxsu1f2NJeY_EcMuoeMb99JpBg9MGu44_JsMk3jiusVBhTHHuhK_qpBEb7CCFfgUgIGcRiQxQeyJ0Yti0O4xk8oZKjqR3syzFztyfOs_rYUIeXkZTIsyHMcjLFf5ZfwxwhRIF49A29QsHMYCmhkJcVrxP7XWBwTqEAVvaAvkeyFhsu16Ns2-D5BeMmtsOStT6Fl946mi_R7P0QSFn6BZ2UOdPzZCQdFNxAZYJ6OBap15bz_PYAGux_j9v-RADwL-QYaIKkNJWRN3dcu4Ns3x3rsl0p0J6SP287GgZxA5a69LorfI5fyQf0mEpUwLaAs4s7ydiE70ifL-UEkgzQcuVhlmi2YWFg3M1CbzDTVVRXnhFkH8njWWfQ6S6WGecwnh2L4tlOZS7XcqRkiqUc-_6jIOU0ynoBu12KUP2vV1G_joJOnsbKyzy-KV_wmK1dWJ3prg-Nnp_ck5BqpUKkcIa6824KuioIpUMYVaAd8WW1BpYIFx1UiDTOZTH6HwxCx4GnUsISmHGYp1uCQoZfqexaYupp5gqw7gO5muMmz17FZ3kDS9Ju1aR_megjDml95xTF2JA7pFx3cFm7LEdOhC-0iLvxZcTHWwUevc9HwpHSu4KeEL2Jr9oRhAc-tCLcvtlWxXPUZtQBZelFr3Mgpz1Go5Ymk2LtTCpk7kNVNbYLjT7Yj825JBix9umDLM9UPxrUekI2HZO--pVpTBiGfwM5IPETGzt0jZFNKPj7Qgzw1FPK3vXIk5q6pcrdyF-QqHMe61PZS7TzTFM677d_YkFxM685zMcgSogFv8_ZLnEV6SRsnyQpIMbRbaXyo0eYubv1huntV9mfQkmdhrImPruoLE52-Aqg4c03A3PvUv0Oub_uj7ke7V4EIBorF0xy_Dbr8C5oZksdZkCTNxEcuHqm2jtmEpKXjvwW9RYOzvVmeyf0dBkQAwxzFBxGhwXaD48tw0S7Eqlk5OhUWyjCqHCimnXgEF6a8XQA26vS9VQFboI13Pb2-jsHk2t7rq-JXXq9rEwj6nVlnGuLaUwsGbYuyJkOCkGbM4LwRAnMnMg4LWCspDWj3m-4oY-fupRgg_3CnOSsKNa34hGTYrSYHaJUkBa7VbZDyQsb5h_bpBqsZX5Ecx9T2tpIbRE-RYOKwapYWUW3mkwX4qxX6b0radyNyM9Xzu2Qrap0ft1e1VciqCv1pTA1eU5HLALt-TzyergH_ZLq2B1BGH8reVZXUPSadmIdFXZ-3HWSBfcFAEPx-Uxa4_RFcyzs9ZChoAcMx9HNqeC42nCKx51xmSAb5rMEdIHEQxwapWEU8MtygpMknubibPDOx-OnBdnQhz_boZm5A4iKpvFJN8yOWjFtHyH-c79Of8S7UmFKkyzX29CpbZeOYgQBGhAkQSNPKkM_u1zfoA5-aOIE9IVlvxpoakqPN_ycBC3v9z2XkKbaDVTD8XfiFsQX2WYlTMPFlgIKuQhjwKGZ1hatObScc_Z3EeMu-srpBz_ktETzof_b98HgQBDpGcigBkU40blWnJqtxNId_Df2wR5Or2cy8Io0nByTO9VtUwR1H2QIKd6Us9XPNp29plixGbAjpsAzzO_rMozyrpIi2My1F4UBqAbwfc7nCNQvfTy0lC8TcD1GPb4LjpDKuvTiqXsVou71_iW4I6PT60N2ZqZBnFT0k1rqsVaV0QjfmH-wocVGr4Bb-veUCVy336N5dOB09_AyP0fodTyyYn8jCsJVE8XmUDMlTmDMJdibcUJtkO9qMWuXs4fnJFZUsnEvQAi_wTt_7B1AtdW1VxTxp01fs7iB0BavJfbUmYEYh27uoK1nZ8_3epaHOgb8ebFZMlKq0OMDnRGrhqQeTAAgBtscVmc3Hn4BXbsAsR4jSlJA7Ny3nPJybk4bCldQHT67-C9rhREzbqyef-Ive2mG0Ecdt4UDyQpOSg16hwl4LrYwwKmjcwAe1uRD-sCa9a9L5JWKwReMGd0PVgwEn-HoIypl8gQwiMTpp80cOrmH30iUHAbSORJijulnA9rCwYu6n0dOM69JPvxkVNi7H4z9oCVNdI86LkqgIclBlOuggRIFvbFG2DWYL4z068wrv9WGJ7jb1bcjQ0k_2uLjOxhEJIx5F4mzmw4t-msbSUvfxCY682nRUemtizn90DhSuhpMt4ektV-_6uKrU4r-7bsT6QnjVFePDlfRN9rNc8mJGbmYLqqW_qLM7SQgdHrMZcixOA9dLj7YUXpnYs0mzFehQIozsBizW2r7AMlqMkmMU5jcwCpYa0j0hPMU1z4jzkMCF-cPjWhL1kwBScyKPWPj54kKKrFqGSjSfmcDa65cEVZLympXT9pon3upVTVTG6psWb436a3EYdrjh217eU0IKUpWJ2eSqUqc7mp8KOy5QTeWWO1zzp8EXN9p_I-HtRpPTyUoQRBxunUSjEwhKXxhwjMCZxEpdP3rt57HCDgcq-iPW0XLGGXueCC53NnZG31oJ529cvzO0UG7Pyc0aLO6ukQM8t1J4OW4DA7QTGS4dgg_ZBTeyXfya39EY_-SEGHpPO24bKXFSC23nJTufY7MT3no8QthjJp-aWaPi_P8t3UrG8Ab80TTcGu0fEMKFFlces1haxaGp6tg0A6VbX2uKefWp-HUffidgm__orMJO2zGwozDOIRXmMJ6c6y6elrHV3p2d-OIfzNUNAUHFTlUkTFTo75bUryktONqGZTiY_CBlqZEaapN-MuZ-T_ibna64tgvKPot59F7UG4XtW1dxNtZBZouv1U1VKlrdA2gfUhP0hihFUDZuzG7csiaGwCPV1Bacd7FPNxNbh9c-_5kh4BCyhyJKiee6_noi5qiVC8Gs8YUaH7R9FFnWbqPYCUbz7sjbZhRjsz4PecukmIqCAAYCElrneHoEAJT-57S0EK_Z7JeDIttlYdM6Dk.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC02LWx1bmEtMjAyNjA5MjJ8b3BlbmFpIn0",
+              "format": "openai-responses-v1",
+              "id": "rs_04056550fffb7a73016b21cdc9a49487d1b70774cdadeef4f8",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 811,
+      "completion_tokens": 1118,
+      "total_tokens": 1929,
+      "cost": 0.0006401,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0006401,
+        "upstream_inference_prompt_cost": 8.11e-05,
+        "upstream_inference_completions_cost": 0.000559
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 164,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "model": "openai/gpt-6-luna",
+  "lang": "en",
+  "source": "notat-en.txt",
+  "notes": "A Short History of the Internet\n\nThe internet is so familiar today that many people forget how recent it is. Only a few decades ago, computers were large machines that sat in separate rooms and could not share information with each other. The story of how they were connected involves universities, governments, small research teams and a series of technical ideas that turned out to be surprisingly durable.\n\nThe first important project was ARPANET, which was funded by the United States Department of Defense in the late 1960s. Its goal was to let researchers at different universities share expensive computers. On 29 October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute. The system crashed after the first two letters of the word \"login\", but the connection worked a little later the same evening.\n\nA key idea behind ARPANET was packet switching. Instead of reserving a whole telephone line for each conversation, the network cut data into small packets and sent them separately. Each packet could take a different route and was put back together at the destination. Paul Baran and Donald Davies developed the concept independently, and it made the network more robust because traffic could go around broken links.\n\nBy the early 1970s, several separate networks existed, and they used different rules. Vint Cerf and Robert Kahn designed a common set of rules called the Transmission Control Protocol and the Internet Protocol, usually shortened to TCP/IP. The protocols were adopted by ARPANET on 1 January 1983, and this date is often described as the birthday of the internet. A network of networks needs shared rules, and TCP/IP provided them.",
+  "status": 200,
+  "response": {
+    "id": "gen-1797377496-s2UcRC6KxRDgjEGf66Kb",
+    "object": "chat.completion",
+    "created": 1797377496,
+    "model": "openai/gpt-6-luna",
+    "provider": "OpenAI",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "{\"items\":[{\"question\":\"Which project was funded by the United States Department of Defense in the late 1960s?\",\"correct_answer\":\"ARPANET\",\"wrong_options\":[\"NSFNET\",\"BITNET\"],\"quote\":\"The first important project was ARPANET, which was funded by the United States Department of Defense in the late 1960s.\"},{\"question\":\"What was ARPANET's goal?\",\"correct_answer\":\"To let researchers at different universities share expensive computers\",\"wrong_options\":[\"To connect government offices for telephone calls\",\"To let businesses exchange commercial data\"],\"quote\":\"Its goal was to let researchers at different universities share expensive computers.\"},{\"question\":\"On what date was the first message sent between UCLA and the Stanford Research Institute?\",\"correct_answer\":\"29 October 1969\",\"wrong_options\":[\"1 January 1983\",\"29 October 1971\"],\"quote\":\"On 29 October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute.\"},{\"question\":\"What word was the first message attempting to send?\",\"correct_answer\":\"login\",\"wrong_options\":[\"logon\",\"hello\"],\"quote\":\"The system crashed after the first two letters of the word \\\"login\\\", but the connection worked a little later the same evening.\"},{\"question\":\"What happened to the first message after its first two letters?\",\"correct_answer\":\"The system crashed\",\"wrong_options\":[\"The connection was permanently lost\",\"The message reached its destination\"],\"quote\":\"The system crashed after the first two letters of the word \\\"login\\\", but the connection worked a little later the same evening.\"},{\"question\":\"What networking idea involved cutting data into small packets and sending them separately?\",\"correct_answer\":\"Packet switching\",\"wrong_options\":[\"Circuit switching\",\"Message switching\"],\"quote\":\"Instead of reserving a whole telephone line for each conversation, the network cut data into small packets and sent them separately.\"},{\"question\":\"Which two people independently developed the concept of packet switching?\",\"correct_answer\":\"Paul Baran and Donald Davies\",\"wrong_options\":[\"Vint Cerf and Robert Kahn\",\"Paul Baran and Vint Cerf\"],\"quote\":\"Paul Baran and Donald Davies developed the concept independently, and it made the network more robust because traffic could go around broken links.\"},{\"question\":\"Why did packet switching make the network more robust?\",\"correct_answer\":\"Traffic could go around broken links\",\"wrong_options\":[\"Packets could be stored permanently\",\"Each conversation had a dedicated telephone line\"],\"quote\":\"Paul Baran and Donald Davies developed the concept independently, and it made the network more robust because traffic could go around broken links.\"},{\"question\":\"Who designed a common set of rules for the separate networks?\",\"correct_answer\":\"Vint Cerf and Robert Kahn\",\"wrong_options\":[\"Paul Baran and Donald Davies\",\"Vint Cerf and Paul Baran\"],\"quote\":\"Vint Cerf and Robert Kahn designed a common set of rules called the Transmission Control Protocol and the Internet Protocol, usually shortened to TCP/IP.\"},{\"question\":\"What is the usual shortened name for the Transmission Control Protocol and the Internet Protocol?\",\"correct_answer\":\"TCP/IP\",\"wrong_options\":[\"HTTP\",\"ARPANET\"],\"quote\":\"Vint Cerf and Robert Kahn designed a common set of rules called the Transmission Control Protocol and the Internet Protocol, usually shortened to TCP/IP.\"},{\"question\":\"When did ARPANET adopt TCP/IP?\",\"correct_answer\":\"1 January 1983\",\"wrong_options\":[\"29 October 1969\",\"1 January 1973\"],\"quote\":\"The protocols were adopted by ARPANET on 1 January 1983, and this date is often described as the birthday of the internet.\"},{\"question\":\"What is 1 January 1983 often described as?\",\"correct_answer\":\"The birthday of the internet\",\"wrong_options\":[\"The launch of ARPANET\",\"The first packet-switching test\"],\"quote\":\"The protocols were adopted by ARPANET on 1 January 1983, and this date is often described as the birthday of the internet.\"}]}",
+          "refusal": null,
+          "reasoning": null
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 741,
+      "completion_tokens": 832,
+      "total_tokens": 1573,
+      "cost": 0.0004901,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0004901,
+        "upstream_inference_prompt_cost": 7.41e-05,
+        "upstream_inference_completions_cost": 0.000416
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  }
+}

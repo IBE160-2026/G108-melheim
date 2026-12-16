@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core import clock
 from app.core.errors import AppError, ErrorCode
+from app.core.settings import Settings
 from app.modules.generation import service as generation
 from app.modules.generation.types import Cause, GenerationResult
 from app.modules.notes import service as notes
@@ -140,13 +141,18 @@ def _clean_key(raw: str | None) -> str | None:
 
 
 def finish_set(
-    factory: sessionmaker[Session], set_id: uuid.UUID, cause: Cause | None = None
+    factory: sessionmaker[Session],
+    set_id: uuid.UUID,
+    cause: Cause | None = None,
+    settings: Settings | None = None,
 ) -> None:
     """The background job: make the items of a `making` set and mark it `ready`.
 
-    Given only the set id; opens its own session. Items, status and cause are saved
-    in one transaction. If the set is gone by then, nothing is saved. Never raises:
-    an unexpected failure is logged and the set stays `making` for startup recovery.
+    Given only the set id (and the settings, which decide AI or test mode); opens its own
+    session. Without settings the items come from test mode (seed, startup recovery). Items,
+    status and cause are saved in one transaction. If the set is gone by then, nothing is
+    saved. Never raises: an unexpected failure is logged and the set stays `making` for
+    startup recovery.
     A set for which no item can be made is removed (the dry run makes that very rare).
     """
     with factory() as db:
@@ -155,13 +161,15 @@ def finish_set(
             if study_set is None or study_set.status != "making":
                 return
             pages = notes.pages_of(db, set_id)
-            result = generation.make_items(pages, study_set.lang, study_set.seed)
+            result = generation.make_items(pages, study_set.lang, study_set.seed, settings)
             if not result.items:
                 logger.error("Study set %s: no items in the background job; removing it", set_id)
                 repo.delete_set_for_job(db, set_id)
                 db.commit()
                 return
-            if not repo.mark_ready(db, set_id, cause or result.cause):
+            if not repo.mark_ready(
+                db, set_id, cause or result.cause, result.model, result.prompt_version
+            ):
                 db.rollback()
                 return
             repo.add_items(db, _item_rows(set_id, result))

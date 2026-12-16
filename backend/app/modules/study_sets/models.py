@@ -35,6 +35,10 @@ class StudySet(Base):
     status: Mapped[str] = mapped_column(String(10), default="ready")
     idempotency_key: Mapped[str | None] = mapped_column(String(100), default=None)
     seed: Mapped[str] = mapped_column(String(64))
+    # What made the items (Story 4.1): the AI model (NULL in test mode) and the prompt
+    # version. NULL while `making` and on sets made before Story 4.1.
+    model: Mapped[str | None] = mapped_column(String(100), default=None)
+    prompt_version: Mapped[str | None] = mapped_column(String(30), default=None)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime)
 
 

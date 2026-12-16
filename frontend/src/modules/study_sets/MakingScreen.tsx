@@ -9,6 +9,7 @@ export const makingTexts = {
   title: "Lager studiesettet",
   test: "Vi lager kort og quiz fra setninger i notatene.",
   ai: "KI-en lager kort og quiz fra notatene, og vi sjekker at hvert sitat står i teksten.",
+  aiTime: "Opptil 1:30 med KI",
   leaveTitle: "Du kan gå fra siden.",
   leaveBody: "Studiesettet dukker opp på hjemsiden når det er klart.",
   longWait: "Det tar lengre tid enn vanlig. Du kan fortsatt gå fra siden.",
@@ -56,6 +57,7 @@ export function MakingScreen({
       </div>
       <div>
         <p className={styles.mode}>{aiMode ? makingTexts.ai : makingTexts.test}</p>
+        {aiMode ? <p className={styles.mode}>{makingTexts.aiTime}</p> : null}
         {/* Always in the page, so the one long-wait line is announced when it is added. */}
         <div role="status" aria-live="polite" aria-atomic="true">
           {longWait ? <p className={styles.long}>{makingTexts.longWait}</p> : null}

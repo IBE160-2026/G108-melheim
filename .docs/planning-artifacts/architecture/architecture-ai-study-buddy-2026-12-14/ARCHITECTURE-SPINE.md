@@ -157,7 +157,7 @@ Arrows point from a slice to what it may call. A slice calls another slice only 
 - **Prevents:** a setting that loosens privacy; retries past the time budget; the key leaking; truncated answers that always fall back.
 - **Rule:**
   - **Client.** The adapter is a thin sync `httpx.Client`.
-  - **Model.** The model is the setting `OPENROUTER_MODEL`; the default in `.env.example` is `openai/gpt-6-luna` (PRD OQ-2, decided 2026-12-14; total OpenRouter spend for the project at most 50 NOK, kept by a credit limit of about $4 on the key). *Changed 2026-12-14 at the epics step: OQ-2 moved from Deferred to decided.*
+  - **Model.** The model is the setting `OPENROUTER_MODEL`; the default in `.env.example` is `openai/gpt-6-luna` (PRD OQ-2, decided 2026-12-14; total OpenRouter spend for the project at most $5, kept by a credit limit of $5 on the key). *Changed 2026-12-14 at the epics step: OQ-2 moved from Deferred to decided. Changed 2026-12-16 in Story 4.1: the cap is $5 instead of 50 NOK / about $4, because Steffen set the limit on the key to $5.* Story 4.1 also sets `max_tokens` and reasoning `low` as constants (`reasoning: {"effort": "low"}`), stores `model` and `prompt_version` on `study_sets` (migration 0007) and, until Story 4.2, makes any adapter failure a `no_usable_items` fallback with one request and a 90 s timeout and no retry.
   - **Request constants.** Every request sends these values, which are constants in code, not settings:
     - `response_format` `json_schema` with `strict: true`
     - `provider.require_parameters: true`

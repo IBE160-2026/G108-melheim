@@ -62,8 +62,8 @@ development_status:
   3-6-the-examiner-path-works-from-start-to-finish: done
   epic-3-retrospective: optional
 
-  epic-4: backlog
-  4-1-make-study-sets-with-ai-through-the-same-checker: backlog
+  epic-4: in-progress
+  4-1-make-study-sets-with-ai-through-the-same-checker: done
   4-2-fall-back-to-test-mode-with-a-clear-reason: backlog
   4-3-check-the-chosen-model-and-review-ai-items-by-hand: backlog
   epic-4-retrospective: optional

@@ -37,10 +37,10 @@ def test_nfr2_mode_without_key_is_test_mode(client: TestClient) -> None:
     assert response.json() == {"ai_mode": False}
 
 
-def test_nfr2_mode_with_key_stays_test_mode_until_story_4_1(app, client: TestClient) -> None:
+def test_nfr2_mode_with_key_is_ai_mode(app, client: TestClient) -> None:
     app.dependency_overrides[get_settings] = lambda: Settings(openrouter_api_key="sk-or-v1-x")
     response = client.get("/api/mode")
-    assert response.json() == {"ai_mode": False}
+    assert response.json() == {"ai_mode": True}
 
 
 def test_nfr2_env_example_lists_every_setting() -> None:
