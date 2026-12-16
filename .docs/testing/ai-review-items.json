@@ -1,0 +1,581 @@
+{
+  "model": "openai/gpt-6-luna",
+  "prompt_version": "v1",
+  "date": "2026-12-16",
+  "total": 45,
+  "files": [
+    {
+      "lang": "nb",
+      "source": "notat-nb.txt",
+      "returned": 15,
+      "dropped": 0,
+      "language_kept": 14,
+      "cost_usd": 0.00089055,
+      "seconds": 8.4,
+      "items": [
+        {
+          "question": "Omtrent hvor mye strøm produserer norske kraftverk i et normalt år?",
+          "options": [
+            "150 terawattimer",
+            "120 terawattimer",
+            "180 terawattimer"
+          ],
+          "correct_index": 0,
+          "quote": "I et normalt år produserer norske kraftverk omtrent 150 terawattimer strøm.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvilket år bygget Norsk Hydro et stort kraftverk ved Vemork?",
+          "options": [
+            "1921",
+            "1901",
+            "1911"
+          ],
+          "correct_index": 2,
+          "quote": "Rjukan ble et av de viktigste industristedene fordi Norsk Hydro bygget et stort kraftverk ved Vemork i 1911.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvilken industrigren fikk fotfeste langs fjordene etter andre verdenskrig?",
+          "options": [
+            "Aluminiumsindustrien",
+            "Stålindustrien",
+            "Papirindustrien"
+          ],
+          "correct_index": 0,
+          "quote": "Aluminiumsindustrien fikk fotfeste langs fjordene, for eksempel i Årdal og Sunndal.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Når renner smeltevann inn i magasinene?",
+          "options": [
+            "Om høsten",
+            "Om sommeren",
+            "Om våren"
+          ],
+          "correct_index": 1,
+          "quote": "Om sommeren renner smeltevann inn i magasinene, og om vinteren tappes vannet ut når forbruket er størst.",
+          "answer_in_quote": true,
+          "language_ok": false
+        },
+        {
+          "question": "Hva kan magasinene gjøre når det blåser mye?",
+          "options": [
+            "Lagre strøm",
+            "Lagre vann",
+            "Lagre vind"
+          ],
+          "correct_index": 1,
+          "quote": "Vindkraften er variabel, men den passer godt sammen med vannkraften fordi magasinene kan lagre vann når det blåser mye.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvor stor del av strømmen til en vanlig husholdning kan et stort takanlegg dekke?",
+          "options": [
+            "En firedel",
+            "En tredel",
+            "Halvparten"
+          ],
+          "correct_index": 1,
+          "quote": "En vanlig husholdning bruker omtrent 16 000 kilowattimer i året, og et stort takanlegg kan dekke en tredel av dette.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hva betyr elektrifisering?",
+          "options": [
+            "At elektrisitet erstattes med fossile energikilder",
+            "At fossile energikilder erstattes med elektrisitet",
+            "At energibruken erstattes med hydrogen"
+          ],
+          "correct_index": 1,
+          "quote": "Det betyr at fossile energikilder, som olje og gass, erstattes med elektrisitet.",
+          "answer_in_quote": false,
+          "language_ok": true
+        },
+        {
+          "question": "Hva kalles det når olje- og gassfelt får strøm fra land?",
+          "options": [
+            "Strøm fra felt",
+            "Energi fra sokkelen",
+            "Kraft fra land"
+          ],
+          "correct_index": 2,
+          "quote": "Dette kalles kraft fra land, og det er både dyrt og omstridt, fordi strømmen da ikke kan brukes av andre.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvilket selskap eier og driver hovedtransmisjonsnettet?",
+          "options": [
+            "Statnett",
+            "Northern Lights",
+            "Norsk Hydro"
+          ],
+          "correct_index": 0,
+          "quote": "Statnett eier og driver hovedtransmisjonsnettet, og selskapet må sørge for at produksjon og forbruk er i balanse hvert sekund.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hva kalles prosessen der vann spaltes med elektrisitet for å lage hydrogen?",
+          "options": [
+            "Forbrenning",
+            "Elektrolyse",
+            "Kondensasjon"
+          ],
+          "correct_index": 1,
+          "quote": "Hydrogen kan lages ved å spalte vann med elektrisitet, og dette kalles elektrolyse.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvor mange ganger så mye varme som strøm den bruker, kan en varmepumpe gi?",
+          "options": [
+            "To til tre ganger",
+            "Fire til fem ganger",
+            "Tre til fire ganger"
+          ],
+          "correct_index": 2,
+          "quote": "En varmepumpe henter varme fra luften, og den gir tre til fire ganger så mye varme som den bruker i strøm.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Når ble klimaavtalen i Paris vedtatt?",
+          "options": [
+            "12. desember 2016",
+            "12. desember 2015",
+            "12. desember 2014"
+          ],
+          "correct_index": 1,
+          "quote": "Klimaavtalen i Paris ble vedtatt 12. desember 2015, og landene ble enige om å begrense oppvarmingen til godt under 2 grader.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvor lagrer Northern Lights CO2?",
+          "options": [
+            "I en geologisk formasjon under Norskehavet",
+            "I en geologisk formasjon under Nordsjøen",
+            "I en geologisk formasjon under Barentshavet"
+          ],
+          "correct_index": 1,
+          "quote": "Prosjektet Northern Lights tar imot CO2 fra industri i flere land og lagrer den i en geologisk formasjon under Nordsjøen.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvilke tiltak krever moderne konsesjonsvilkår for å bedre forholdene i regulerte elver?",
+          "options": [
+            "Flomvern og laksetrapper",
+            "Vannmagasiner og fisketrapper",
+            "Minstevannføring og fiskepassasjer"
+          ],
+          "correct_index": 2,
+          "quote": "Moderne konsesjonsvilkår krever derfor minstevannføring og fiskepassasjer, og kraftselskapene må ofte gjennomføre tiltak for å bøte på skadene.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Hvilken måleenhet brukes for effekt?",
+          "options": [
+            "Wattimer",
+            "Kilowattimer",
+            "Watt"
+          ],
+          "correct_index": 2,
+          "quote": "effekt måles i watt og sier noe om hvor raskt energi brukes, mens energi måles i wattimer og sier noe om hvor mye som er brukt over tid.",
+          "answer_in_quote": true,
+          "language_ok": true
+        }
+      ]
+    },
+    {
+      "lang": "nn",
+      "source": "notat-nn.txt",
+      "returned": 15,
+      "dropped": 0,
+      "language_kept": 13,
+      "cost_usd": 0.0009608,
+      "seconds": 9.4,
+      "items": [
+        {
+          "question": "Kva by voks fram som ein rik handelsstad gjennom handelen med tørrfisk frå Lofoten?",
+          "options": [
+            "Ålesund",
+            "Trondheim",
+            "Bergen"
+          ],
+          "correct_index": 2,
+          "quote": "Tørrfisk frå Lofoten vart seld til Sør-Europa alt i mellomalderen, og handelen bygde opp rike handelsstader som Bergen.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Når driv dei fleste fiskarane sesongfiske etter skrei i Lofoten?",
+          "options": [
+            "Frå september til desember",
+            "Frå mai til august",
+            "Frå januar til april"
+          ],
+          "correct_index": 2,
+          "quote": "Dei fleste fiskarane driv sesongfiske frå januar til april, og fisken blir hengd til tørking på store trerekkar.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kva skjedde med sildebestanden på 1960-talet?",
+          "options": [
+            "Han flytta frå kysten til Barentshavet",
+            "Han voks kraftig på grunn av freding",
+            "Han vart nesten utrydda av overfiske"
+          ],
+          "correct_index": 2,
+          "quote": "På 1960-talet vart sildebestanden nesten utrydda av overfiske, og mange fiskarar mista levebrødet.",
+          "answer_in_quote": false,
+          "language_ok": true
+        },
+        {
+          "question": "Kven gir råd som ligg til grunn for dei årlege justeringane av fiskekvotane?",
+          "options": [
+            "Forskarar ved Havforskingsinstituttet",
+            "Forskarar ved Meteorologisk institutt",
+            "Forskarar ved Universitetet i Tromsø"
+          ],
+          "correct_index": 0,
+          "quote": "Kvotesystemet fastset kor mykje fisk kvar båt kan ta, og kvotane blir justerte kvart år på grunnlag av råd frå forskarar ved Havforskingsinstituttet.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kvar vart dei første oppdrettsanlegga for laks sette ut på 1970-talet?",
+          "options": [
+            "Finnmark",
+            "Hordaland",
+            "Nordland"
+          ],
+          "correct_index": 1,
+          "quote": "Dei første oppdrettsanlegga for laks vart sette ut på 1970-talet i Hordaland.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kva er lakselus?",
+          "options": [
+            "Ein sopp som veks på merdane",
+            "Ein parasitt som festar seg til fisken",
+            "Ein bakterie som spreier seg i sjøvatnet"
+          ],
+          "correct_index": 1,
+          "quote": "Lakselus er ein parasitt som festar seg til fisken, og han kan spreie seg til villaksen når den vandrar forbi anlegga.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kva må oppdrettarane gjere når dei mistar fisk?",
+          "options": [
+            "Stanse all fôring",
+            "Rapportere det",
+            "Flytte alle merdane"
+          ],
+          "correct_index": 1,
+          "quote": "Oppdrettarane må no bruke sterkare nøter, og dei må rapportere kvar gong dei mistar fisk.",
+          "answer_in_quote": false,
+          "language_ok": true
+        },
+        {
+          "question": "Kva er éi løysing som selskap prøver for å redusere lusa og rømmingane?",
+          "options": [
+            "Mindre merdar nær kysten",
+            "Opne anlegg i elvar",
+            "Lukka anlegg på land"
+          ],
+          "correct_index": 2,
+          "quote": "Nokre selskap prøver nye løysingar, til dømes lukka anlegg på land og store havgåande merdar som kan liggje langt frå kysten.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kva slags utstyr har moderne fiskebåtar for å finne fisken raskare?",
+          "options": [
+            "Ekkolodd og satellittnavigasjon",
+            "Radar og undervasskamera",
+            "Sonar og radiosendarar"
+          ],
+          "correct_index": 0,
+          "quote": "Moderne fiskebåtar har ekkolodd og satellittnavigasjon, og dei kan finne fisken raskare enn før.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kor mange fiskarar var det i Noreg i 1950?",
+          "options": [
+            "Over 100 000",
+            "Under 10 000",
+            "Om lag 50 000"
+          ],
+          "correct_index": 0,
+          "quote": "I 1950 var det over 100 000 fiskarar i Noreg, mens talet i dag ligg under 10 000.",
+          "answer_in_quote": true,
+          "language_ok": false
+        },
+        {
+          "question": "Kor mykje sjømat selde Noreg for i 2022?",
+          "options": [
+            "Omtrent 100 milliardar kroner",
+            "Omtrent 150 milliardar kroner",
+            "Omtrent 200 milliardar kroner"
+          ],
+          "correct_index": 1,
+          "quote": "I 2022 selde Noreg sjømat for omtrent 150 milliardar kroner, og laks stod for det meste av dette.",
+          "answer_in_quote": true,
+          "language_ok": false
+        },
+        {
+          "question": "Kva land forvaltar Noreg torskebestanden i Barentshavet saman med?",
+          "options": [
+            "Danmark",
+            "Russland",
+            "Island"
+          ],
+          "correct_index": 1,
+          "quote": "Torskebestanden i Barentshavet blir forvalta saman med Russland, og dei to landa møtest kvart år i ein felles fiskerikommisjon.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kva handlar berekraftsmål nummer 14 om?",
+          "options": [
+            "Reint vatn",
+            "Liv i havet",
+            "Stoppa svolt"
+          ],
+          "correct_index": 1,
+          "quote": "FN har sett opp berekraftsmål, og mål nummer 14 handlar om liv i havet.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Kva skjer med mange fiskeartar når temperaturen i havet stig?",
+          "options": [
+            "Dei flyttar seg nordover",
+            "Dei flyttar seg til djupare vatn",
+            "Dei flyttar seg sørover"
+          ],
+          "correct_index": 0,
+          "quote": "Når temperaturen stig, flyttar mange fiskeartar seg nordover.",
+          "answer_in_quote": false,
+          "language_ok": true
+        },
+        {
+          "question": "Kva viser merkeordninga MSC om fisk?",
+          "options": [
+            "At fisken er fanga på ein berekraftig måte",
+            "At fisken er fanga lokalt",
+            "At fisken er oppdretta på land"
+          ],
+          "correct_index": 0,
+          "quote": "Merkeordningar, til dømes MSC, viser at fisken er fanga på ein berekraftig måte.",
+          "answer_in_quote": true,
+          "language_ok": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "source": "notat-en.txt",
+      "returned": 15,
+      "dropped": 0,
+      "language_kept": 15,
+      "cost_usd": 0.000713175,
+      "seconds": 5.8,
+      "items": [
+        {
+          "question": "Which organization funded ARPANET?",
+          "options": [
+            "National Science Foundation",
+            "United States Department of Defense",
+            "United States Department of Commerce"
+          ],
+          "correct_index": 1,
+          "quote": "The first important project was ARPANET, which was funded by the United States Department of Defense in the late 1960s.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "On what date was the first message sent between UCLA and the Stanford Research Institute?",
+          "options": [
+            "29 October 1971",
+            "1 January 1983",
+            "29 October 1969"
+          ],
+          "correct_index": 2,
+          "quote": "On 29 October 1969, the first message was sent between a machine at UCLA and one at the Stanford Research Institute.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "What was the name of the data-transmission idea behind ARPANET?",
+          "options": [
+            "Message routing",
+            "Packet switching",
+            "Circuit switching"
+          ],
+          "correct_index": 1,
+          "quote": "A key idea behind ARPANET was packet switching.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Which two people developed packet switching independently?",
+          "options": [
+            "Larry Page and Sergey Brin",
+            "Vint Cerf and Robert Kahn",
+            "Paul Baran and Donald Davies"
+          ],
+          "correct_index": 2,
+          "quote": "Paul Baran and Donald Davies developed the concept independently, and it made the network more robust because traffic could go around broken links.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "On what date did ARPANET adopt TCP/IP?",
+          "options": [
+            "1 January 1984",
+            "29 October 1969",
+            "1 January 1983"
+          ],
+          "correct_index": 2,
+          "quote": "The protocols were adopted by ARPANET on 1 January 1983, and this date is often described as the birthday of the internet.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Who chose the @ symbol to separate a user name from a machine name?",
+          "options": [
+            "Ray Tomlinson",
+            "Tim Berners-Lee",
+            "Vint Cerf"
+          ],
+          "correct_index": 0,
+          "quote": "Email appeared in 1971, when Ray Tomlinson sent a message between two computers and chose the @ symbol to separate the user name from the machine name.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "In what year was the Domain Name System introduced?",
+          "options": [
+            "1989",
+            "1983",
+            "1971"
+          ],
+          "correct_index": 1,
+          "quote": "The Domain Name System was introduced in 1983 to make addresses easier to remember.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Who invented the World Wide Web?",
+          "options": [
+            "Ray Tomlinson",
+            "Tim Berners-Lee",
+            "Robert Kahn"
+          ],
+          "correct_index": 1,
+          "quote": "The web is a service that runs on top of the internet, and it was invented by Tim Berners-Lee at CERN in 1989.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Which browser was released in 1993 and could show images together with text?",
+          "options": [
+            "Internet Explorer",
+            "Mosaic",
+            "Netscape Navigator"
+          ],
+          "correct_index": 1,
+          "quote": "The first popular web browser, Mosaic, was released in 1993 and could show images together with text.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "In what year did the internet bubble burst?",
+          "options": [
+            "2000",
+            "2001",
+            "1998"
+          ],
+          "correct_index": 0,
+          "quote": "The bubble burst in 2000, and many firms disappeared.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "Who founded Google?",
+          "options": [
+            "Larry Page and Sergey Brin",
+            "Vint Cerf and Robert Kahn",
+            "Paul Baran and Donald Davies"
+          ],
+          "correct_index": 0,
+          "quote": "Google was founded in 1998 by Larry Page and Sergey Brin, who were students at Stanford University.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "About how fast did dial-up modems transfer data?",
+          "options": [
+            "56 megabits per second",
+            "56 kilobits per second",
+            "1 gigabit per second"
+          ],
+          "correct_index": 1,
+          "quote": "Dial-up modems transferred about 56 kilobits per second, which made it slow to load even a simple picture.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "In what year did Facebook start?",
+          "options": [
+            "2004",
+            "2005",
+            "2006"
+          ],
+          "correct_index": 0,
+          "quote": "Facebook started in 2004, YouTube in 2005 and Twitter in 2006.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "In what year did Apple introduce the iPhone?",
+          "options": [
+            "2007",
+            "2006",
+            "2008"
+          ],
+          "correct_index": 0,
+          "quote": "Apple introduced the iPhone in 2007, and Android phones followed a year later.",
+          "answer_in_quote": true,
+          "language_ok": true
+        },
+        {
+          "question": "How many addresses did the old IPv4 system have?",
+          "options": [
+            "About 4.3 million",
+            "About 4.3 billion",
+            "About 43 billion"
+          ],
+          "correct_index": 1,
+          "quote": "New protocols such as IPv6 provide a vastly larger address space, because the old IPv4 system had only about 4.3 billion addresses.",
+          "answer_in_quote": true,
+          "language_ok": true
+        }
+      ]
+    }
+  ]
+}
