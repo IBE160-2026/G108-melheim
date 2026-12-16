@@ -46,7 +46,7 @@ IDs follow the PRD exactly (FR-1 to FR-29, NFR-1 to NFR-12), so stories, tests a
 
 **4.4 AI mode, test mode and fallback**
 
-- **FR-16 (Must): AI mode setup.** When an OpenRouter API key is set in `.env`, study sets are made in AI mode with the model named in `.env`. The model is a setting (no code change to switch). Default model in `.env.example`: a low-cost paid model with a zero-data-retention endpoint and structured output (`openai/gpt-6-luna`, OQ-2 decided 2026-12-14; total spend ≤ 50 NOK). Every request asks for structured output in the site's fixed format, and only providers that follow it may answer. **Could:** a backup model setting, used for the second try in FR-18. The README explains creating a key, adding a small amount of credit, where to put the key, keeping OpenRouter's prompt-logging/training settings off, that test mode is used with no key or no credit; it shows screenshots of an AI-mode set and a test-mode set and says what test mode cannot do. The key is used only on the server, never reaches the browser and is never logged.
+- **FR-16 (Must): AI mode setup.** When an OpenRouter API key is set in `.env`, study sets are made in AI mode with the model named in `.env`. The model is a setting (no code change to switch). Default model in `.env.example`: a low-cost paid model with a zero-data-retention endpoint and structured output (`openai/gpt-6-luna`, OQ-2 decided 2026-12-14; total spend ≤ $5). Every request asks for structured output in the site's fixed format, and only providers that follow it may answer. **Could:** a backup model setting, used for the second try in FR-18. The README explains creating a key, adding a small amount of credit, where to put the key, keeping OpenRouter's prompt-logging/training settings off, that test mode is used with no key or no credit; it shows screenshots of an AI-mode set and a test-mode set and says what test mode cannot do. The key is used only on the server, never reaches the browser and is never logged.
 - **FR-17 (Must): Shared checker.** Every item from AI mode or test mode passes the same checker before it is saved. The checker removes items that break FR-11, lack three different options with exactly one correct, or repeat a question; then shuffles options with the set's fixed seed. An unreadable AI answer gives zero items, not a crash. Tests feed broken fake-AI answers: invalid JSON, missing fields, wrong number of options, two correct options, quote not in the notes, quote spanning two pages, empty answer, error message inside a normal answer, refusal.
 - **FR-18 (Must): Fallback to test mode.** If AI mode fails, the set is made in test mode and the label says why. AI mode fails on an OpenRouter error (rate limit, no credit, no provider meeting NFR-6 privacy settings), no usable answer within 90 seconds total, or no item passing the checker. One retry (with the backup model if set) only for errors that might pass (time-out, rate limit, server error) and only if time remains within 90 s. Invalid key or no credit → immediate fallback, no retry. 1–9 passing items → keep them, tell the student, no fallback. Fallback is never silent (label names the cause). Every fallback is logged with time, reason and model — never notes text or key.
 - **FR-19 (Must): Test mode.** With no API key, sets are made in test mode with no network calls. Each item comes from one sentence: the question is the sentence with the answer word blanked wherever it appears; the answer is that word; the quote is the whole sentence. Only full sentences of normal length, never spanning two pages; skip back-pointing sentences ("Dette", "This"), links and reference lines. Answer word: never a stopword, never the first word; numbers and names first; each word used as answer at most once per set. Two wrong options: other words from the same notes, same kind (number/name/other) and similar length, not in the sentence; a sentence without two such words gives no item. Same notes → same set (items, order, options). **Should:** spread sentences across pages. Detailed starting values in addendum §1.3; the test-mode story fixes them and the golden files become the acceptance test.
@@ -175,7 +175,7 @@ IDs follow the PRD exactly (FR-1 to FR-29, NFR-1 to NFR-12), so stories, tests a
 
 **Open decisions that gate specific stories**
 
-- OQ-2 (model choice) was decided by the user on 2026-12-14: default model `openai/gpt-6-luna` (cheapest and most stable price on the shortlist, about USD 0.003–0.011 per 30-page set), total OpenRouter spend for the whole project at most 50 NOK, enforced by a credit limit of about USD 4 (≈ 45 NOK) on the key; no multi-model comparison. If OpenRouter does not offer that model with a zero-data-retention endpoint and structured output when Story 4.1 is built, the cheapest shortlist model that does is used and the reason is logged. The addendum §1.3 values are fixed in the test-mode rules story (Story 2.2, together with the checker); OQ-5 (800-word threshold) is also fixed in Story 2.2; OQ-4 (PDF extraction quality) is tested in the first upload story (Story 2.4). Deferred to the making story: polling interval and making-screen timing (within AD-5).
+- OQ-2 (model choice) was decided by the user on 2026-12-14: default model `openai/gpt-6-luna` (cheapest and most stable price on the shortlist, about USD 0.003–0.011 per 30-page set), total OpenRouter spend for the whole project at most $5, enforced by a credit limit of $5 on the key (changed 2026-12-16 in Story 4.1 from 50 NOK / about USD 4); no multi-model comparison. If OpenRouter does not offer that model with a zero-data-retention endpoint and structured output when Story 4.1 is built, the cheapest shortlist model that does is used and the reason is logged. The addendum §1.3 values are fixed in the test-mode rules story (Story 2.2, together with the checker); OQ-5 (800-word threshold) is also fixed in Story 2.2; OQ-4 (PDF extraction quality) is tested in the first upload story (Story 2.4). Deferred to the making story: polling interval and making-screen timing (within AD-5).
 
 ### UX Design Requirements
 
@@ -322,7 +322,7 @@ A student runs a flashcard round and takes a quiz on a set, sees right or wrong 
 With an API key in `.env`, study sets are made by an OpenRouter model, pass the same checker, and fall back to test mode with a clear label if anything fails.
 **FRs covered:** FR-8 (AI mode), FR-12 (AI mode), FR-13 (AI mode), FR-14 (AI and fallback labels), FR-16, FR-18, FR-20
 **Slices:** `generation` (OpenRouter adapter, prompts). The frontend only uses the AI texts already in the shared `components/ui/generation-label/labels.ts` (Story 2.1).
-**Notes:** A fake AI provider with recorded responses (NFR-3) means tests never need a key. Includes the manual review of 30 AI items (NFR-5) and one check of the chosen model (`openai/gpt-6-luna`) with a real key, keeping total OpenRouter spend under 50 NOK.
+**Notes:** A fake AI provider with recorded responses (NFR-3) means tests never need a key. Includes the manual review of 30 AI items (NFR-5) and one check of the chosen model (`openai/gpt-6-luna`) with a real key, keeping total OpenRouter spend under $5.
 
 ## Epic 1: Accounts and a running site
 
@@ -1227,7 +1227,7 @@ So that I can assess the site without an AI key, a paid account or help.
 
 ## Epic 4: AI mode with OpenRouter and fallback
 
-With an API key in `.env`, study sets are made by an OpenRouter model, pass the same checker, and fall back to test mode with a clear label if anything fails. A fake AI provider with recorded responses means tests never need a key. The epic ends with one check of the chosen model and a manual review of AI items, within a 50 NOK budget for the whole project.
+With an API key in `.env`, study sets are made by an OpenRouter model, pass the same checker, and fall back to test mode with a clear label if anything fails. A fake AI provider with recorded responses means tests never need a key. The epic ends with one check of the chosen model and a manual review of AI items, within a $5 budget for the whole project.
 
 ### Story 4.1: Make study sets with AI through the same checker
 
@@ -1239,15 +1239,17 @@ So that I get better questions than test mode, still checked against my notes.
 
 **Acceptance Criteria:**
 
-**Given** the OQ-2 decision (2026-12-14: `openai/gpt-6-luna`, at most 50 NOK OpenRouter spend for the whole project)
+**Given** the OQ-2 decision (2026-12-14: `openai/gpt-6-luna`, at most $5 OpenRouter spend for the whole project)
 **When** this story starts
 **Then** `.env.example` sets `OPENROUTER_MODEL=openai/gpt-6-luna`; if OpenRouter does not offer that model with a zero-data-retention endpoint and structured output, the cheapest shortlist model that does (`deepseek/deepseek-v4.1-flash`, `google/gemma-4-31b-it`) is used instead and the reason is logged in the session log
-**And** the README tells the user to set a credit limit of about USD 4 (≈ 45 NOK) on the key, so the project stays under its 50 NOK cap; recording the fixtures uses one real call per sample file (Bokmål, Nynorsk, English), and the model stays only a setting (FR-16).
+**And** the README tells the user to set a credit limit of $5 on the key, so the project stays under its $5 cap (changed 2026-12-16 from 50 NOK / about USD 4); recording the fixtures uses one real call per sample file (Bokmål, Nynorsk, English), and the model stays only a setting (FR-16).
 
 **Given** `OPENROUTER_API_KEY` is set in `.env`
 **When** a study set is made
 **Then** `generation` uses `OpenRouterGenerator` behind the same port: a thin sync `httpx.Client` that sends only the notes text and the output language (never the file or username), and, as code constants, `response_format` `json_schema` with `strict: true`, `provider.require_parameters: true`, `provider.zdr: true`, `provider.data_collection: "deny"`, reasoning low or off and `max_tokens: 8000`
 **And** only this adapter reads the key; it is never logged, returned or sent to the browser, and from this story `GET /api/mode` returns `{"ai_mode": true}` when a key is set.
+
+**Change note (Story 4.1, 2026-12-16):** the answer format is `{items: [{question, correct_answer, wrong_options[2], quote}]}`; the adapter puts the correct answer first and the checker shuffles. An item with the wrong number of wrong options is skipped alone, so one bad item does not cost the others. The checker does not require that the correct answer occurs in the quote: AI answers are often a rephrased fact, and the quote only has to stand in the notes (FR-11). Page markers (`=== Page N ===`) are sent for PDFs so a quote stays on one page. The dry run on add notes uses test mode only, so it never makes a paid call.
 
 **Given** the prompt
 **When** the adapter builds a request
@@ -1328,13 +1330,13 @@ So that I can always practise and know how my set was made.
 
 As the group,
 I want to check the chosen model with a real key and review AI items by hand,
-So that we know the AI items are good enough and the project stays under its 50 NOK budget.
+So that we know the AI items are good enough and the project stays under its $5 budget.
 
 **Requirements:** FR-12, FR-16, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, AD-8
 
 **Acceptance Criteria:**
 
-**Given** the chosen model from Story 4.1 and a key with a credit limit of about USD 4
+**Given** the chosen model from Story 4.1 and a key with a credit limit of $5
 **When** it is run once with a real key on the Bokmål, Nynorsk and English sample notes
 **Then** the group logs items returned, items dropped by the checker (misquotes), language kept, cost and response time for each file
 **And** no other model is compared; the model is changed only if the run shows it cannot meet FR-16, and then the reason is logged.
@@ -1357,9 +1359,9 @@ So that we know the AI items are good enough and the project stays under its 50 
 **Given** all real OpenRouter calls in the project (fixture recording, the model check and the review)
 **When** this story is done
 **Then** the total spend is read from the OpenRouter account and logged in the manual test log
-**And** it is confirmed to be under 50 NOK for the whole project.
+**And** it is confirmed to be under $5 for the whole project.
 
 **Given** the README
 **When** this story is done
-**Then** it has an AI-mode section: creating an OpenRouter key and what a key looks like (format only, for example `sk-or-v1-…`, never a real key), adding a small amount of credit (OpenRouter adds a 5.5% fee, minimum USD 0.80, and the account holder must be at least 18), setting a credit limit of about USD 4 on the key (from Story 4.1), putting the key in `.env`, the optional backup model, keeping OpenRouter's prompt-logging and training settings off, that test mode is used with no key or no credit, what test mode cannot do, and small screenshots of an AI-mode set and a test-mode set
+**Then** it has an AI-mode section: creating an OpenRouter key and what a key looks like (format only, for example `sk-or-v1-…`, never a real key), adding a small amount of credit (OpenRouter adds a 5.5% fee, minimum USD 0.80, and the account holder must be at least 18), setting a credit limit of $5 on the key (from Story 4.1), putting the key in `.env`, the optional backup model, keeping OpenRouter's prompt-logging and training settings off, that test mode is used with no key or no credit, what test mode cannot do, and small screenshots of an AI-mode set and a test-mode set
 **And** the "Not built" list from Story 3.6 is updated after Epic 4; the README links to the review in the manual test log; no real key is in the repo or its history, and the key appears in no log.

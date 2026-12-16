@@ -13,7 +13,7 @@ then made by simple rules instead of an AI model.
 > and no network after the first build: make an account or log in as the test user, add notes
 > (a PDF or pasted text), get a study set, go through the cards, take a quiz, see the result and
 > XP, and watch the streak and the progress on home. Each student sees only their own data. AI
-> mode through OpenRouter (Epic 4) is not built yet; the site is in test mode whatever `.env` says.
+> mode through OpenRouter is built (Story 4.1, see "AI mode (optional)") and is only on when a key is set in `.env`.
 > See the [epics](.docs/planning-artifacts/epics.md).
 
 ## Quick path for the examiner
@@ -184,9 +184,27 @@ cp .env.example .env
 ```
 
 `.env.example` lists every setting with a comment. `OPENROUTER_API_KEY` is empty, which means
-test mode. AI mode is added in Epic 4; until then the site stays in test mode even with a key.
-`.env` is ignored by git, so a key you put there is never committed. Restart with
+test mode. `.env` is ignored by git, so a key you put there is never committed. Restart with
 `docker compose up --build -d` after a change.
+
+### AI mode (optional)
+
+AI mode needs an [OpenRouter](https://openrouter.ai) key. Nothing in this README needs one.
+
+1. Create a key at openrouter.ai/settings/keys. Set a **credit limit of $5** on it, so the whole
+   project stays under its $5 cap. A study set costs a fraction of a cent.
+2. Put the key in `.env` after `OPENROUTER_API_KEY=` (a key looks like `sk-or-v1-` followed by 64
+   characters). Never paste it into a file that is committed.
+3. `OPENROUTER_MODEL` names the model; the default is `openai/gpt-6-luna`. It must offer a
+   zero-data-retention endpoint and structured output. The privacy settings of the request are
+   fixed in code and cannot be loosened by a setting.
+4. Restart with `docker compose up --build -d`. The add-notes page now says that the text is sent to
+   OpenRouter, and new study sets are made by the model. Every item still passes the same checker
+   as in test mode (the quote must stand in your notes), and the set is labelled «Laget av KI».
+
+If the model fails or no item passes the checker, the set is made in test mode and says so. The
+tests never use a key: they replay answers recorded once from the sample notes
+(`backend/tests/fixtures/openrouter/`, recorded with `backend/scripts/record_openrouter.py`).
 
 ## Run the tests
 
@@ -262,11 +280,11 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ## Not built, and checks not yet done
 
 This list names every Should and Could item that is not built or not checked, with the reason
-(PRD section 6.1). Must items are all built except AI mode, which is Epic 4.
+(PRD section 6.1). Must items are all built; AI mode (Epic 4) is built except the fallback causes and retry (Story 4.2) and the model check (Story 4.3).
 
 | Item | Status | Reason |
 | --- | --- | --- |
-| AI mode through OpenRouter, the fallback to test mode, a backup model (FR-8, FR-16 to FR-18, a Could) and a screenshot of AI mode | Not built yet | Epic 4. The site runs in test mode only, and a key in `.env` has no effect yet. |
+| AI mode through OpenRouter, the fallback to test mode, a backup model (FR-8, FR-16 to FR-18, a Could) and a screenshot of AI mode | Partly built | Story 4.1 built AI mode with a key (see "AI mode (optional)"); a failure falls back to test mode with one cause, `no_usable_items`. Story 4.2 adds the other causes, the retry and the 90 s total; the screenshot of AI mode and the check of the model come with Story 4.3. |
 | NFR-8 Should: current Safari, Firefox and Edge, on desktop and phone | Not checked | The automated tests run in Chromium only. The manual checks are prepared in the [manual test log](.docs/testing/manual-test-log.md) and not done yet. Where a browser fails, it will be listed here. |
 | NFR-10 Should: pages and actions within 1 s, measured with the browser's developer tools | Not measured by hand | Prepared in the manual test log. A 30-page PDF becomes a set in about 0.1 s in test mode (measured in Python, logged there). |
 
