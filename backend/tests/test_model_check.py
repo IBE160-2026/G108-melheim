@@ -134,5 +134,7 @@ def test_nfr6_the_check_script_stops_without_a_key(monkeypatch, capsys) -> None:
 def test_nfr6_the_check_script_will_not_overwrite_an_existing_review(monkeypatch, capsys) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "x")  # never used: it stops before any call
     monkeypatch.setattr("sys.argv", ["check_model.py"])
-    assert load_script().main() == 1
+    script = load_script()
+    script.TESTING = TESTING  # the mounted folder in the test container
+    assert script.main() == 1
     assert "already exists" in capsys.readouterr().out
