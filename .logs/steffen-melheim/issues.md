@@ -100,3 +100,6 @@
 - [ ] 2026-12-16 [story-3-6-the-examiner-path-works-from-start-to-finish](2026-12-16-09-00-00-story-3-6-the-examiner-path-works-from-start-to-finish.md) — manuelle tester for stien (README på ren maskin innen 15 min, tastatur UJ-1/2/3, mobil 360 px, Chrome/Safari/Firefox/Edge, tidtaking mot 1 s); fem rader i manual-test-log.md, resultat ikke fylt ut; oppdater «Not built» i README med det som feiler
 - [x] 2026-12-16 [story-4-1](2026-12-16-10-30-00-story-4-1-make-study-sets-with-ai-through-the-same-checker.md) — Story 4.2: riktig årsak (`ai_refused`/`timeout`), retry og total 90 s-frist; nå gir alle KI-feil `no_usable_items` (løst 2026-12-16 i story 4.2)
 - [ ] 2026-12-16 [story-4-1](2026-12-16-10-30-00-story-4-1-make-study-sets-with-ai-through-the-same-checker.md) — Story 4.3: gjennomgang av 30 KI-elementer for hånd, prompt injection og sitatlengde, AI-modus-skjermbilde i README
+- [ ] 2026-12-16 [story-4-3](TBD) — gå gjennom de 45 KI-elementene i `.docs/testing/ai-items-review-sheet.md` for hånd (fem NFR-5-sjekker, mål minst 80 %), og før resultatet i `.docs/testing/manual-test-log.md`; avgjør om svar-i-sitat-sjekk eller prompt v2 trengs
+- [ ] 2026-12-16 [story-4-3](TBD) — les totalforbruket fra OpenRouter-kontoen (Claude vet om 6 kall, ca. $0,0044) og før det i manual-test-log; ta skjermbilder av et KI-sett og et testmodus-sett til README
+

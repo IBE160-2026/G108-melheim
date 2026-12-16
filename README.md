@@ -9,11 +9,11 @@ notes so you can check the answer. XP and a daily streak keep you coming back. T
 on a PC and on a phone, and it runs fully in **test mode without any AI key**: questions are
 then made by simple rules instead of an AI model.
 
-> Status: Epics 1 to 3 are done, so the whole examiner path works in test mode, with no AI key
+> Status: Epics 1 to 4 are done, so the whole examiner path works in test mode, with no AI key
 > and no network after the first build: make an account or log in as the test user, add notes
 > (a PDF or pasted text), get a study set, go through the cards, take a quiz, see the result and
 > XP, and watch the streak and the progress on home. Each student sees only their own data. AI
-> mode through OpenRouter is built (Stories 4.1 and 4.2, see "AI mode (optional)") and is only on when a key is set in `.env`.
+> mode through OpenRouter is built (Stories 4.1 to 4.3, see "AI mode (optional)") and is only on when a key is set in `.env`.
 > See the [epics](.docs/planning-artifacts/epics.md).
 
 ## Quick path for the examiner
@@ -191,8 +191,11 @@ test mode. `.env` is ignored by git, so a key you put there is never committed. 
 
 AI mode needs an [OpenRouter](https://openrouter.ai) key. Nothing in this README needs one.
 
-1. Create a key at openrouter.ai/settings/keys. Set a **credit limit of $5** on it, so the whole
-   project stays under its $5 cap. A study set costs a fraction of a cent.
+1. Create an account at openrouter.ai (the account holder must be at least 18) and add a small
+   amount of credit: OpenRouter adds a 5.5 % fee with a minimum of USD 0.80. Then create a key at
+   openrouter.ai/settings/keys and set a **credit limit of $5** on it, so the whole project stays
+   under its $5 cap. A study set costs a fraction of a cent (about $0.0009 for 1 000 words).
+   In the account's privacy settings keep prompt logging and training on your data **off**.
 2. Put the key in `.env` after `OPENROUTER_API_KEY=` (a key looks like `sk-or-v1-` followed by 64
    characters). Never paste it into a file that is committed.
 3. `OPENROUTER_MODEL` names the model; the default is `openai/gpt-6-luna`. It must offer a
@@ -211,6 +214,27 @@ or «KI-en ga ingen kort vi kunne bruke.» (nothing passed the checker). A 408, 
 is tried once more, if at least 10 s of the 90 remain (a call that used the whole 90 s has nothing left
 for a retry). The tests never use a key: they replay answers recorded once from the sample notes
 (`backend/tests/fixtures/openrouter/`, recorded with `backend/scripts/record_openrouter.py`).
+
+Test mode (no key, or no credit) makes cards from sentences in your notes with simple rules: the
+questions are fill-in-the-blank sentences, so they test the wording more than the understanding, and a
+wrong option can sometimes also be correct. AI mode writes real questions, but the model can still be
+wrong, which is why every item shows its quote and the label says «Kan inneholde feil – sjekk sitatet.»
+
+**Check the model (optional, needs a key).** `backend/scripts/check_model.py` sends the three complete
+sample notes to the model and prints items returned, items dropped by the checker, cost and time. It
+also writes the material for the manual review. Put the key in `.env`, then run it from `backend/`
+without ever writing the key on the command line:
+
+```bash
+cd backend
+set -a; . ../.env; set +a; uv run python scripts/check_model.py
+```
+
+Do not run it for fun: it makes 3 paid calls (about $0.003). The result of the check is in
+[`.docs/testing/ai-model-check.md`](.docs/testing/ai-model-check.md), and the 45 items waiting for a
+person to review them are in [`.docs/testing/ai-items-review-sheet.md`](.docs/testing/ai-items-review-sheet.md)
+(the review result goes in the [manual test log](.docs/testing/manual-test-log.md)). The expected key
+points of each sample note are in [`sample-notes/key-points.md`](sample-notes/key-points.md).
 
 ## Run the tests
 
@@ -286,11 +310,13 @@ without starting a server; the second turns it into `frontend/src/lib/api/schema
 ## Not built, and checks not yet done
 
 This list names every Should and Could item that is not built or not checked, with the reason
-(PRD section 6.1). Must items are all built; AI mode (Epic 4) is built except the model check (Story 4.3).
+(PRD section 6.1). Must items are all built; AI mode (Epic 4) is built and the model is checked (Story 4.3); the manual review of the AI items is not done yet.
 
 | Item | Status | Reason |
 | --- | --- | --- |
-| AI mode through OpenRouter, the fallback to test mode, a backup model (FR-8, FR-16 to FR-18, a Could) and a screenshot of AI mode | Partly built | Story 4.1 built AI mode with a key (see "AI mode (optional)"); a failure falls back to test mode with the cause that says why, after one retry where that makes sense (Story 4.2, 90 s in total). The screenshot of AI mode needs a real answer and the check of the model comes with Story 4.3; Story 4.2 changed no screen, so there is nothing new to capture. |
+| AI mode through OpenRouter, the fallback to test mode, a backup model (FR-8, FR-16 to FR-18, a Could) | Built | Stories 4.1 and 4.2, with the model checked in Story 4.3 (see "AI mode (optional)"). The 45-item review by a person is prepared and not done: a row in the manual test log. |
+| A screenshot of an AI-mode set in this README | Not made | The browser tests have no fake AI provider, so only a real key can show an AI-mode screen, and the key is used only to check the model. A row in the manual test log asks Steffen to take it with his own key. |
+| Instructions hidden in the notes (prompt injection) | Known limit | Prompt v1 has no line that tells the model to ignore instructions inside the notes. The model only returns items and every item must pass the checker, so the damage is limited. See `.docs/testing/ai-model-check.md`. |
 | NFR-8 Should: current Safari, Firefox and Edge, on desktop and phone | Not checked | The automated tests run in Chromium only. The manual checks are prepared in the [manual test log](.docs/testing/manual-test-log.md) and not done yet. Where a browser fails, it will be listed here. |
 | NFR-10 Should: pages and actions within 1 s, measured with the browser's developer tools | Not measured by hand | Prepared in the manual test log. A 30-page PDF becomes a set in about 0.1 s in test mode (measured in Python, logged there). |
 
