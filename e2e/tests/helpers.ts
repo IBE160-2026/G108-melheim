@@ -56,12 +56,18 @@ export async function createAccount(request: APIRequestContext, name: string, pa
 export async function checkScreen(page: Page, shot: string) {
   const start = page.viewportSize() ?? { width: 360, height: 780 };
   await page.evaluate(() => document.fonts.ready);
-  for (const width of [360, 1280]) {
-    await page.setViewportSize({ width, height: width === 360 ? 780 : 900 });
-    expect(await sidewaysOverflow(page)).toBe(0);
-    await expectMainFitsWidth(page, width);
-    await expectNoAxeViolations(page);
-    await page.screenshot({ path: `${screenshotDir}/final-${shot}-${width}.png`, fullPage: true });
+  try {
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: width === 360 ? 780 : 900 });
+      expect(await sidewaysOverflow(page)).toBe(0);
+      await expectMainFitsWidth(page, width);
+      await expectNoAxeViolations(page);
+      await page.screenshot({
+        path: `${screenshotDir}/final-${shot}-${width}.png`,
+        fullPage: true,
+      });
+    }
+  } finally {
+    await page.setViewportSize(start);
   }
-  await page.setViewportSize(start);
 }

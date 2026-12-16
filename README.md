@@ -284,9 +284,9 @@ sign up, log in and out twice, a set from pasted text and one from a PDF, a flas
 up to the daily XP limit, home progress, delete and log out. It also tries bad input (empty or too
 short notes, a name over 80 characters, wrong password, a taken username, an encrypted, damaged or
 not-a-PDF file, no file) and repeated actions (double click, the same notes twice, reload midway).
-Every screen it reaches gets an axe check and a no-sideways-scroll check at 360 px and 1280 px.
+Each main screen it reaches (log-in, sign-up errors, home, both add-notes forms, the set page, the card and quiz screens, the results, the delete dialog, not-found) gets an axe check and a no-sideways-scroll check at 360 px and 1280 px. It does not cover AI mode, which needs a key.
 To run only that spec, use `docker compose -f compose.e2e.yml run --build --rm e2e npx playwright test final-check`
-(it starts the site first; clean up with `docker compose -f compose.e2e.yml down -v`). Manual checks that the automated tests cannot do are recorded in the
+(it starts the site first and skips the Prettier and type checks of the full command; clean up with `docker compose -f compose.e2e.yml down -v`). Manual checks that the automated tests cannot do are recorded in the
 [manual test log](.docs/testing/manual-test-log.md).
 
 ## Development mode (for the group)

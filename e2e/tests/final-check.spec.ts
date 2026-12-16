@@ -41,6 +41,14 @@ async function itemsOf(page: Page, id: string): Promise<Item[]> {
   return detail.items;
 }
 
+/** Does today count for the streak? (`GET /api/progress`, read through the logged-in session.) */
+async function todayCounted(page: Page): Promise<boolean> {
+  const progress = (await (await page.request.get("/api/progress")).json()) as {
+    today_counted: boolean;
+  };
+  return progress.today_counted;
+}
+
 /** Take the quiz through the page; the first `right` answers are right, the rest wrong. */
 async function takeQuiz(page: Page, right: number, shot?: string) {
   const heading = page.locator("main h2");
@@ -49,8 +57,9 @@ async function takeQuiz(page: Page, right: number, shot?: string) {
   for (let i = 0; i < items.length; i += 1) {
     await expect(heading).toContainText(`Spørsmål ${i + 1} av ${items.length}`);
     const text = (await page.locator("main h2[tabindex='-1']").first().textContent()) ?? "";
-    const item = items.find((it) => text.includes(it.question));
-    if (!item) throw new Error(`Question not found in the set: ${text}`);
+    const matches = items.filter((it) => text.includes(it.question));
+    if (matches.length !== 1) throw new Error(`Expected one matching question in: ${text}`);
+    const item = matches[0];
     const pick = i < right ? item.correct_index : (item.correct_index + 1) % item.options.length;
     await page.getByRole("group").getByRole("button").nth(pick).click();
     if (shot && i === 0) await checkScreen(page, shot);
@@ -61,7 +70,7 @@ async function takeQuiz(page: Page, right: number, shot?: string) {
   return items;
 }
 
-test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad input, repeats and axe", async ({
+test("UJ-1 to UJ-3, NFR-1, NFR-11: the whole product in one flow, with bad input, repeats and axe", async ({
   page,
 }) => {
   test.setTimeout(180_000);
@@ -79,7 +88,7 @@ test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad inpu
   await expect(page.getByText("Feil brukernavn eller passord.")).toBeVisible();
   await checkScreen(page, "02-logg-inn-feil");
 
-  // --- Sign up: bad input first, then a double click makes one account (FR-1) ---
+  // --- Sign up: bad input first, then a double click must not break sign-up (FR-1) ---
   await page.getByRole("link", { name: "Lag en konto" }).click();
   await expect(page).toHaveURL(/\/registrer$/);
   await page.getByLabel("Brukernavn").fill(name);
@@ -124,6 +133,7 @@ test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad inpu
   await expect(page.getByRole("heading", { level: 1, name: "Legg til notater" })).toBeVisible();
   await checkScreen(page, "06-legg-til");
   await page.getByRole("radio", { name: "Lim inn tekst" }).check();
+  await checkScreen(page, "06b-legg-til-tekst");
   await page.getByRole("button", { name: "Lag studiesett" }).click();
   await expect(page.getByText("Tekstfeltet er tomt.")).toBeVisible();
   await page.getByLabel("Notatene dine").fill(SHORT_NOTES);
@@ -146,6 +156,7 @@ test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad inpu
   const idA = setId(page);
   const itemsA = await itemsOf(page, idA);
   expect(itemsA.length).toBeGreaterThanOrEqual(10);
+  expect(new Set(itemsA.map((i) => i.question)).size).toBe(itemsA.length);
   await checkScreen(page, "08-studiesett");
   await page.reload(); // reload mid-way: the set is still there
   await expect(page.getByRole("heading", { level: 1, name: "Sett A" })).toBeVisible();
@@ -161,7 +172,9 @@ test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad inpu
   });
   const idB = setId(page);
   expect(idB).not.toBe(idA);
-  expect((await itemsOf(page, idB)).map((i) => i.question)).toEqual(itemsA.map((i) => i.question));
+  const shape = (items: Item[]) =>
+    items.map(({ question, options, correct_index }) => ({ question, options, correct_index }));
+  expect(shape(await itemsOf(page, idB))).toEqual(shape(itemsA));
 
   // --- PDF: no file, an encrypted, a damaged and a not-a-PDF file, then a good one (FR-5, FR-7) ---
   await page.goto("/legg-til");
@@ -195,11 +208,13 @@ test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad inpu
   await page.goto(`/studiesett/${idA}`);
   await page.getByRole("link", { name: /Start kortrunde/ }).click();
   await expect(page.locator("p", { hasText: /^Kort 1 av / })).toBeVisible();
+  await checkScreen(page, "11a-kort-forside");
   await page.locator("main button[aria-describedby]").click();
   await page.getByRole("button", { name: "Neste kort" }).click();
   await expect(page.locator("p", { hasText: /^Kort 2 av / })).toBeVisible();
   await page.reload();
   await expect(page.locator("p", { hasText: /^Kort 1 av / })).toBeVisible();
+  expect(await todayCounted(page)).toBe(false); // nothing was saved by the half round
   for (let i = 1; i <= itemsA.length; i += 1) {
     await page.locator("main button[aria-describedby]").click();
     await expect(page.getByText("Sitat fra notatene dine")).toBeVisible();
@@ -207,12 +222,13 @@ test("FR-1 to FR-29, NFR-1, NFR-11: the whole product in one flow, with bad inpu
     if (i < itemsA.length) {
       await page.getByRole("button", { name: "Neste kort" }).click();
     } else {
-      // A double click on the last button still stores one round.
+      // A double click on the last button must not break the end screen.
       await page.getByRole("button", { name: "Fullfør runden" }).dblclick();
     }
   }
   await expect(page.getByRole("heading", { level: 1, name: "Runden er ferdig!" })).toBeFocused();
   await checkScreen(page, "12-kort-ferdig");
+  expect(await todayCounted(page)).toBe(true); // the finished round counts for today
 
   // --- Quiz 1 on set A: reload midway, then every answer right: 10 XP each (FR-23 to FR-26) ---
   await page.goto(`/studiesett/${idA}/quiz`);
