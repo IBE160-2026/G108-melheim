@@ -28,6 +28,10 @@ class Settings(BaseSettings):
     # parameters of the request are constants in code (AD-8).
     openrouter_model: str = Field(default="openai/gpt-6-luna", max_length=100)
 
+    # Optional second model, used only for the one retry after a time-out, 408, 429 or 5xx
+    # (FR-16 Could). Empty means the retry uses the same model.
+    openrouter_backup_model: str = Field(default="", max_length=100)
+
     # Folder with the sample notes the seed reads (mounted read-only by Compose).
     sample_notes_dir: str = "/sample-notes"
 

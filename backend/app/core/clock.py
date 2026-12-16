@@ -21,6 +21,11 @@ def monotonic() -> float:
     return time.monotonic()
 
 
+def sleep(seconds: float) -> None:
+    """Wait. Here so tests can replace it and a retry wait never slows them down."""
+    time.sleep(seconds)
+
+
 def oslo_today() -> date:
     """Today's date in Europe/Oslo, derived from `now()`."""
     return now().astimezone(OSLO).date()

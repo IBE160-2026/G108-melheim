@@ -12,6 +12,7 @@ services:
     network_mode: none
     environment:
       OPENROUTER_API_KEY: ""
+      OPENROUTER_BACKUP_MODEL: ""
       REPO_ROOT: /repo
     volumes:
       # Files outside backend/ that the tests compare against (read-only).

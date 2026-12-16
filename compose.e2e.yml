@@ -23,6 +23,7 @@ services:
     env_file: !reset []
     environment:
       OPENROUTER_API_KEY: ""
+      OPENROUTER_BACKUP_MODEL: ""
     networks: [e2e]
 
   frontend:

@@ -5,9 +5,9 @@ language, never the file, the username or the set name. It is the only code that
 the API key; the key goes in one request header and is never logged or returned.
 
 The adapter only produces candidates, or raises `GeneratorFailure`. Quotes, page numbers
-and option order are decided by the shared checker, never here (AD-6). Retries, the
-90-second total and the exact cause per error belong to Story 4.2; here one request is
-made with a 90-second timeout and every failure is a `GeneratorFailure`.
+and option order are decided by the shared checker, never here (AD-6). One call makes one
+request within the time it is given; the retry, the 90-second total and the cause per
+error are decided by `make_items` (Story 4.2, AD-8, AD-9).
 """
 
 import json
@@ -18,6 +18,7 @@ from typing import Any
 import httpx
 from pydantic import SecretStr
 
+from app.core import clock
 from app.modules.generation.types import CandidateItem, GeneratorFailure
 from app.modules.notes.service import PageText
 
@@ -25,11 +26,8 @@ logger = logging.getLogger(__name__)
 
 API_URL = "https://openrouter.ai/api/v1/chat/completions"
 PROMPT_VERSION = "v1"
-TIMEOUT_SECONDS = 90.0
+TIMEOUT_SECONDS = 90.0  # the total for the whole job, retry included (AD-8)
 CONNECT_TIMEOUT_SECONDS = 10.0
-# httpx applies a timeout to each phase, not to the whole call. The 90 s total (AD-8) is
-# Story 4.2's; here one phase may take at most 90 s and connecting at most 10 s.
-TIMEOUT = httpx.Timeout(TIMEOUT_SECONDS, connect=CONNECT_TIMEOUT_SECONDS)
 
 # Request constants (AD-8). They are code, not settings, so no setting can loosen privacy.
 MAX_TOKENS = 8000
@@ -109,24 +107,41 @@ class OpenRouterGenerator:
         self.model = model
         self._transport = transport
 
-    def generate(self, pages: list[PageText], lang: str) -> list[CandidateItem]:
-        data = self._post(build_body(pages, lang, self.model))
+    def generate(
+        self, pages: list[PageText], lang: str, time_left: float = TIMEOUT_SECONDS
+    ) -> list[CandidateItem]:
+        """One request that must finish within `time_left` seconds in total (AD-8)."""
+        data = self._post(build_body(pages, lang, self.model), time_left)
         return parse_answer(data)
 
-    def _post(self, body: dict[str, Any]) -> dict[str, Any]:
+    def _post(self, body: dict[str, Any], time_left: float) -> dict[str, Any]:
         headers = {"Authorization": f"Bearer {self._key.get_secret_value().strip()}"}
+        deadline = clock.monotonic() + time_left
+        # httpx applies a timeout to each phase; the deadline check while the body arrives
+        # makes `time_left` a total even when the answer trickles in.
+        timeout = httpx.Timeout(time_left, connect=min(CONNECT_TIMEOUT_SECONDS, time_left))
+        chunks: list[bytes] = []
         try:
-            with httpx.Client(timeout=TIMEOUT, transport=self._transport) as client:
-                response = client.post(API_URL, json=body, headers=headers)
+            with httpx.Client(timeout=timeout, transport=self._transport) as client:
+                with client.stream("POST", API_URL, json=body, headers=headers) as response:
+                    if response.status_code != 200:
+                        raise GeneratorFailure(
+                            "http",
+                            f"status {response.status_code}",
+                            status=response.status_code,
+                            retry_after=_retry_after(response.headers.get("retry-after")),
+                        )
+                    for chunk in response.iter_bytes():
+                        chunks.append(chunk)
+                        if clock.monotonic() > deadline:
+                            raise GeneratorFailure("timeout", "total time used")
         except httpx.TimeoutException:
             raise GeneratorFailure("timeout") from None
         except httpx.HTTPError as error:
             # Only the class name: some messages carry the request URL or headers.
             raise GeneratorFailure("network", type(error).__name__) from None
-        if response.status_code != 200:
-            raise GeneratorFailure("http", f"status {response.status_code}")
         try:
-            data = response.json()
+            data = json.loads(b"".join(chunks))
         except ValueError:
             raise GeneratorFailure("unusable", "answer is not JSON") from None
         if not isinstance(data, dict):
@@ -139,6 +154,15 @@ class OpenRouterGenerator:
                 usage.get("completion_tokens"),
             )
         return data
+
+
+def _retry_after(value: str | None) -> float | None:
+    """`Retry-After` as seconds. A date, a negative number or rubbish counts as absent."""
+    try:
+        seconds = float(value) if value is not None else None
+    except ValueError:
+        return None
+    return seconds if seconds is not None and seconds >= 0 else None
 
 
 def parse_answer(data: dict[str, Any]) -> list[CandidateItem]:
